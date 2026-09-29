@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "status": "PROPOSED",
+  "enforcement": "Design specification only; implementation and user approval required",
+  "test_plan": "05_ACCEPTANCE_PLAN.md",
+  "check_ids": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "F01",
+    "F02",
+    "F03",
+    "F04"
+  ],
+  "result_states": [
+    "PASS",
+    "FAIL",
+    "NOT_RUN",
+    "BLOCKED",
+    "MOCK_PASS",
+    "LIVE_PASS"
+  ],
+  "rules": {
+    "no_fabricated_execution": true,
+    "no_mock_as_live": true,
+    "critical_security_failures_allowed": 0,
+    "unrun_checks_cannot_pass": true,
+    "criteria_changes_require_versioned_reason": true,
+    "failed_optional_connector_blocks_only_its_dependents": true,
+    "actual_install_uninstall_required": true,
+    "clean_kernel_reproduction_required": true,
+    "deepseek_only_path_required": true,
+    "no_claimed_model_parity_without_controlled_evaluation": true
+  },
+  "suggested_development_limits": {
+    "max_text_files_read": 200,
+    "max_bytes_per_text_file": 1048576,
+    "max_total_text_bytes": 26214400,
+    "max_parallel_workers": 3,
+    "max_delegation_depth": 2,
+    "paid_model_budget_without_explicit_approval": 0,
+    "remote_compute_without_explicit_approval": false
+  },
+  "phase_gates": {
+    "0": [
+      "Bounded environment and source audit",
+      "License reuse matrix",
+      "Evidence-backed architecture recommendation"
+    ],
+    "1": [
+      "Real DSH install/boot/tool/uninstall",
+      "Pinned upstream contract",
+      "Temporary isolated profile"
+    ],
+    "2": [
+      "Real Python and R kernels",
+      "Executor-owned receipts",
+      "Clean-kernel reproduction",
+      "Failure and isolation tests"
+    ],
+    "3": [
+      "Connector fixtures and bounded live probes",
+      "Claim/source support checks",
+      "Declared model evaluation budget"
+    ],
+    "4": [
+      "Domain methods tests",
+      "Remote live tests only on approved hosts"
+    ],
+    "5": [
+      "Fresh-user end-to-end test",
+      "Budgeted same-model comparison",
+      "License and privacy audit",
+      "No automatic public release"
+    ]
+  }
+}

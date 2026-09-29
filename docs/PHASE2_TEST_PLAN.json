@@ -1,0 +1,290 @@
+{
+  "schema_version": "1.0",
+  "phase": 2,
+  "frozen_at": "2026-09-26T14:57:12.818990+00:00",
+  "mode": "SYNTHETIC_DEV_ONLY",
+  "model_live_test": "NOT_RUN",
+  "numeric_tolerance": {
+    "atol": 1e-10,
+    "rtol": 1e-08,
+    "formula": "abs(a-b) <= atol + rtol*abs(b)"
+  },
+  "oracle": {
+    "rows": 12,
+    "groups": {
+      "control": {
+        "n": 6,
+        "mean": 100.0
+      },
+      "treated": {
+        "n": 6,
+        "mean": 70.0
+      }
+    },
+    "difference": -30.0,
+    "sample_ids": "C01..C06,T01..T06",
+    "nonfinite_allowed": false
+  },
+  "plot_checks": {
+    "decoded_format": "PNG",
+    "minimum_dimensions": [
+      320,
+      240
+    ],
+    "nonuniform_pixels": true,
+    "compare": "numeric plotting data and structural PNG checks; no byte/pixel equality claim"
+  },
+  "limits": {
+    "input_file_bytes": 16777216,
+    "input_total_bytes": 67108864,
+    "output_bytes": 67108864,
+    "log_bytes": 65536,
+    "rich_output_bytes": 262144,
+    "execution_seconds": 120,
+    "startup_seconds": 120,
+    "cancel_grace_seconds": 5,
+    "max_kernels": 2,
+    "threads": 1,
+    "memory_enforcement": "NOT_ENFORCED; OOM test NOT_RUN unless safe quota becomes available"
+  },
+  "checks": [
+    {
+      "id": "P2-01",
+      "name": "安装与解析",
+      "assertions": "保留根清单；旧策略真实失败、新声明可读策略成功；tarball 在仓库外安装；开发/无关 CWD 同入口启动；全部运行资源位于安装闭包",
+      "parents": [
+        "A01"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-02",
+      "name": "环境",
+      "assertions": "独立 Python/R prefix 实际版本和 ready 握手；白名单环境、全局元数据不变；缺依赖 doctor 明确失败",
+      "parents": [
+        "C01",
+        "C02",
+        "F04"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-03",
+      "name": "Python 持久",
+      "assertions": "相同 kernel 连续写读变量且 PID/generation 不变；另一项目与 agent 读不到",
+      "parents": [
+        "C01",
+        "A03"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-04",
+      "name": "R 持久",
+      "assertions": "真实 IRkernel 连续写读变量且 PID/generation 不变；另一项目与 agent 读不到",
+      "parents": [
+        "C02",
+        "A03"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-05",
+      "name": "调度与归属",
+      "assertions": "同 kernel 串行；并发不同 scope 无串线；request key 幂等；旧 generation/msg_id/迟到输出不改变已封存回执",
+      "parents": [
+        "E03",
+        "C08"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-06",
+      "name": "完成语义",
+      "assertions": "Python raise/R stop 失败且 kernel 存活；warning/stderr 区分；伪造成功 stdout 无效；成功 request 的进程退出码 null",
+      "parents": [
+        "C05",
+        "C08"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-07",
+      "name": "输入登记",
+      "assertions": "实际字节快照/hash；源文件变更/删除后旧 recipe 仍可运行；读取竞态拒绝；代码同样冻结",
+      "parents": [
+        "C06",
+        "E02"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-08",
+      "name": "文件边界",
+      "assertions": "绝对/../跨项目/symlink/hardlink/FIFO/超限拒绝；执行只接受审核目录清单内代码；kernel 对外文件访问拒绝",
+      "parents": [
+        "A03",
+        "E02",
+        "E06"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-09",
+      "name": "成果封存",
+      "assertions": "staging→hash manifest→seal→登记；缺输出不得 succeeded；旧版本不覆写；篡改后新 check 失败且旧回执不变",
+      "parents": [
+        "E04",
+        "C06"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-10",
+      "name": "事务恢复",
+      "assertions": "revision 冲突；并发/重复提交；staging、seal 后、DB 提交前后故障；对账孤儿/不完整，不伪称 exactly-once",
+      "parents": [
+        "E03",
+        "C07"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-11",
+      "name": "Python 完整示例",
+      "assertions": "安装插件经真实 DSH 工具计算 12 行 CSV，汇总/绘图数据/PNG、receipt、版本、oracle check；首次 reproduction NOT_RUN",
+      "parents": [
+        "C03",
+        "F02"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-12",
+      "name": "R 完整示例",
+      "assertions": "同 11 但真实 R/IRkernel，不由 Python 代算",
+      "parents": [
+        "C02",
+        "C03",
+        "F02"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-13",
+      "name": "干净复跑",
+      "assertions": "两语言新 kernel 新工作目录；仅登记输入/代码/参数/环境；比较表格与绘图数据及解码 PNG 结构",
+      "parents": [
+        "C03"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-14",
+      "name": "脏状态负例",
+      "assertions": "初始化隐藏变量后交互执行成功；同 recipe 干净失败；补全初始化产生新 recipe，复跑成功，旧失败保持",
+      "parents": [
+        "C04"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-15",
+      "name": "身份与环境",
+      "assertions": "数据/代码/参数/环境各变更生成新标识；实际解释器/包信息登记，与声明分开",
+      "parents": [
+        "C06"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-16",
+      "name": "取消",
+      "assertions": "两语言执行前、排队、运行中取消；中断→最多 5s 宽限→拥有进程终止；terminal 不翻转、旧 kernel 不复用",
+      "parents": [
+        "C05"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-17",
+      "name": "限额与崩溃",
+      "assertions": "两语言超时、日志限额、进程崩溃；输出文件限额；OOM 仅硬内存限额可安全验证时执行否则 NOT_RUN",
+      "parents": [
+        "C05",
+        "E06"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-18",
+      "name": "宿主恢复",
+      "assertions": "执行中宿主/worker 退出；重启恢复持久事实；不自动执行；未完成 unknown；孤儿只按拥有身份清理",
+      "parents": [
+        "C07"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-19",
+      "name": "反伪报",
+      "assertions": "未运行/运行错误/缺输入/缺产物/伪造 receipt 均不能签发成功或 reproduced；模型不能写状态/hash",
+      "parents": [
+        "C08"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-20",
+      "name": "有限隐私",
+      "assertions": "审环境、日志、发行物；外网探针与合成秘密 canary；拒绝富 HTML/SVG/外链；连接密钥/token 不入日志/包",
+      "parents": [
+        "E01",
+        "E05",
+        "E06",
+        "E07"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-21",
+      "name": "浏览器与回放",
+      "assertions": "真实浏览器显示两语言成功/错误/取消/版本/图/复跑；移动原工作文件并重启后历史一致；无隐式重算",
+      "parents": [
+        "A04"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-22",
+      "name": "卸载重装",
+      "assertions": "真实卸载清理注册/worker/kernel/listener/连接文件；保留数据；重装恢复项目和历史",
+      "parents": [
+        "A02",
+        "C07"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-23",
+      "name": "第二 prefix",
+      "assertions": "由环境锁重新安装到独立 prefix；从发行包运行两语言示例与 check；不依赖开发源码/CWD",
+      "parents": [
+        "C03",
+        "F01"
+      ],
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P2-24",
+      "name": "回归与证据",
+      "assertions": "当前包回归 Phase1 三工具及 A01/A02/A04；schema v1/v2 兼容；报告 synthetic/所有 ID；历史 hash 保持",
+      "parents": [
+        "A01",
+        "A02",
+        "A04"
+      ],
+      "result": "NOT_RUN"
+    }
+  ]
+}

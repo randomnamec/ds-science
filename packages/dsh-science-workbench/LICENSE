@@ -1,0 +1,8 @@
+UNLICENSED
+Private development package prepared for the workspace owner. No public redistribution
+license is granted by this file. External dependencies, data and model weights retain
+their original licenses and service terms. No such weights are included.
+
+The restriction above applies to original Workbench code, not to the separately licensed
+third-party files under third_party/kdense. Those files retain their upstream notices,
+license grants and restrictions; see third_party/kdense/LICENSE.md and skill-specific notices.

@@ -1,0 +1,13 @@
+import {mkdir,lstat,realpath,open,readdir,unlink} from 'node:fs/promises';
+import {constants} from 'node:fs';
+import {join,isAbsolute} from 'node:path';
+import {createHash,randomUUID} from 'node:crypto';
+export const digest=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
+const token=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(v);
+/** Dedicated append-only addon records. Lock spans a side effect and its receipt. Stale lock fails closed. */
+export class Journal{
+ constructor(root){if(!isAbsolute(root))throw Error('DOMAIN_STATE_ROOT_INVALID');this.root=root;this.queue=Promise.resolve();}
+ async directory(project){if(!token(project))throw Error('DOMAIN_PROJECT_ID_INVALID');await mkdir(this.root,{recursive:true,mode:0o700});if((await lstat(this.root)).isSymbolicLink()||await realpath(this.root)!==this.root)throw Error('DOMAIN_STATE_UNSAFE');const dir=join(this.root,project);await mkdir(dir,{mode:0o700}).catch(e=>{if(e.code!=='EEXIST')throw e;});if((await lstat(dir)).isSymbolicLink()||await realpath(dir)!==dir)throw Error('DOMAIN_PROJECT_STATE_UNSAFE');return dir;}
+ async all(project){const dir=await this.directory(project),rows=[];for(const f of (await readdir(dir)).filter(x=>/^record-[a-f0-9-]+\.json$/.test(x)).sort()){const fd=await open(join(dir,f),constants.O_RDONLY|constants.O_NOFOLLOW);try{const stat=await fd.stat();if(!stat.isFile()||stat.size>131072)throw Error('DOMAIN_RECORD_UNSAFE');const r=JSON.parse(await fd.readFile('utf8'));const {integrity,...body}=r;if(body.project_id!==project||integrity!==digest(body))throw Error('DOMAIN_RECORD_INTEGRITY');rows.push(r);}finally{await fd.close();}}return rows.sort((a,b)=>a.sequence-b.sequence);}
+ async transact(project,fn){const work=this.queue.then(async()=>{const dir=await this.directory(project),lock=join(dir,'.write-lock');let fd;try{fd=await open(lock,constants.O_WRONLY|constants.O_CREAT|constants.O_EXCL|constants.O_NOFOLLOW,0o600);}catch{throw Error('DOMAIN_CONCURRENT_WRITER_OR_STALE_LOCK');}try{return await fn(await this.all(project),async(type,data)=>{const rows=await this.all(project);const body={schema_version:'4.0',id:'record-'+randomUUID(),project_id:project,sequence:(rows.at(-1)?.sequence??0)+1,type,created_at:new Date().toISOString(),data};const record={...body,integrity:digest(body)};const out=await open(join(dir,body.id+'.json'),constants.O_WRONLY|constants.O_CREAT|constants.O_EXCL|constants.O_NOFOLLOW,0o400);try{await out.writeFile(JSON.stringify(record));await out.sync();}finally{await out.close();}const d=await open(dir,constants.O_RDONLY);try{await d.sync();}finally{await d.close();}return record;});}finally{await fd.close();await unlink(lock);}});this.queue=work.catch(()=>{});return work;}
+}

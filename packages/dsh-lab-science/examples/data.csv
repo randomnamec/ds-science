@@ -1,0 +1,13 @@
+sample_id,group,value
+C01,control,100
+C02,control,105
+C03,control,110
+C04,control,95
+C05,control,90
+C06,control,100
+T01,treated,65
+T02,treated,70
+T03,treated,75
+T04,treated,70
+T05,treated,60
+T06,treated,80

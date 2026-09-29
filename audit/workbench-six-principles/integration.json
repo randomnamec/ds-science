@@ -1,0 +1,141 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "routing lets a small task execute directly",
+      "status": "PASS"
+    },
+    {
+      "name": "complex local work plans without an unnecessary approval",
+      "status": "PASS"
+    },
+    {
+      "name": "costly remote work is explicitly routed to approval",
+      "status": "PASS"
+    },
+    {
+      "name": "evidence preset registers its specific tools and excludes disallowed tools",
+      "status": "PASS"
+    },
+    {
+      "name": "evidence shares the same 29 skill definitions",
+      "status": "PASS"
+    },
+    {
+      "name": "analysis preset registers its specific tools and excludes disallowed tools",
+      "status": "PASS"
+    },
+    {
+      "name": "analysis shares the same 29 skill definitions",
+      "status": "PASS"
+    },
+    {
+      "name": "review preset registers its specific tools and excludes disallowed tools",
+      "status": "PASS"
+    },
+    {
+      "name": "review shares the same 29 skill definitions",
+      "status": "PASS"
+    },
+    {
+      "name": "inspection does not start an unused kernel",
+      "status": "PASS"
+    },
+    {
+      "name": "analysis produces recorded deliverables",
+      "status": "PASS"
+    },
+    {
+      "name": "artifact context carries pinned inputs and real generating code",
+      "status": "PASS"
+    },
+    {
+      "name": "last-cell Python namespace is inspectable",
+      "status": "PASS"
+    },
+    {
+      "name": "artifact evidence context appears in the actual browser",
+      "status": "PASS"
+    },
+    {
+      "name": "continuation from the artifact is persisted",
+      "status": "PASS"
+    },
+    {
+      "name": "variables are visible in the browser",
+      "status": "PASS"
+    },
+    {
+      "name": "human takeover is stored",
+      "status": "PASS"
+    },
+    {
+      "name": "human ownership blocks science_run",
+      "status": "PASS"
+    },
+    {
+      "name": "human ownership blocks science_kernel_reset",
+      "status": "PASS"
+    },
+    {
+      "name": "human ownership blocks science_kernel_interrupt",
+      "status": "PASS"
+    },
+    {
+      "name": "human code uses the same persistent namespace and records its author",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit release restores agent control",
+      "status": "PASS"
+    },
+    {
+      "name": "approved grant rejects another language",
+      "status": "PASS"
+    },
+    {
+      "name": "approved grant rejects an undeclared output",
+      "status": "PASS"
+    },
+    {
+      "name": "approved operation runs once",
+      "status": "PASS"
+    },
+    {
+      "name": "approved grant cannot be reused after exhaustion",
+      "status": "PASS"
+    },
+    {
+      "name": "continuation creates a real native session fork",
+      "status": "PASS"
+    },
+    {
+      "name": "fork starts with a cold independent kernel",
+      "status": "PASS"
+    },
+    {
+      "name": "parent grant does not transfer to the new session",
+      "status": "PASS"
+    },
+    {
+      "name": "fork carries pinned research focus",
+      "status": "PASS"
+    },
+    {
+      "name": "ledger turns failed work into a concrete recovery action",
+      "status": "PASS"
+    },
+    {
+      "name": "expanded controls fit the mobile viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "browser has no JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "externalModel": "NOT_RUN",
+  "fixtureProvider": "science-fixture",
+  "session": "session-4e41b30a-0872-40a2-9937-fdaa4a898ab2",
+  "child": "session-27ec5cc4-a7e8-472b-869c-f13fe3ef7cb6"
+}

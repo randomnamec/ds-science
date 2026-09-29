@@ -1,0 +1,20 @@
+test_csv_quoted_paths_optional_mates_and_lane_repeats_are_preserved (__main__.NfcoreContracts) ... ok
+test_execute_flag_is_required (__main__.NfcoreContracts) ... ok
+test_existing_owner_lock_is_not_deleted_or_reused (__main__.NfcoreContracts) ... ok
+test_frozen_plan_guards_parameter_input_schema_and_helper_changes (__main__.NfcoreContracts) ... ok
+test_inspection_pins_official_paths_and_refuses_mutable_branch (__main__.NfcoreContracts) ... ok
+test_ordered_configs_and_literal_paths_reach_argv_without_shell_interpolation (__main__.NfcoreContracts) ... ok
+test_remote_paths_remain_unverified_and_need_explicit_scope (__main__.NfcoreContracts) ... ok
+test_resume_rejects_missing_cache (__main__.NfcoreContracts) ... ok
+test_resume_uses_explicit_recorded_run_and_preserves_old_attempt (__main__.NfcoreContracts) ... ok
+test_samplesheet_rejects_missing_files_duplicate_rows_and_column_mismatch (__main__.NfcoreContracts) ... ok
+test_schema_failure_prevents_nextflow_launch (__main__.NfcoreContracts) ... ok
+test_successful_exit_without_declared_output_is_incomplete (__main__.NfcoreContracts) ... ok
+test_successful_exit_without_execution_trace_is_incomplete (__main__.NfcoreContracts) ... ok
+test_timeout_remains_unknown_until_explicit_stopped_evidence (__main__.NfcoreContracts) ... ok
+test_tsv_preparation_keeps_delimiter_and_matching_extension (__main__.NfcoreContracts) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 7.907s
+
+OK

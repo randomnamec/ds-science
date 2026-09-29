@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "version": "0.8.0",
+  "archiveSha256": "8f75b4884b8e1b942964cd83a68a88d94b1627cd21c2b974eefe7323792cab89",
+  "comparedFiles": 71,
+  "installedPath": "/Volumes/d/dsh-science-workbench-qxv1hc2m/dsh-home/profiles/workbench/node_modules/dsh-science-workbench",
+  "credentials": "NONE",
+  "externalModel": "DISABLED_IN_TEST_PROFILE"
+}

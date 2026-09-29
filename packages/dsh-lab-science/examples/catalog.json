@@ -1,0 +1,306 @@
+{
+  "python:analysis": {
+    "language": "python",
+    "name": "analysis",
+    "file": "python-analysis.py",
+    "sha256": "70184a9eec14626f0d5b824e575538431fabf12ef09016fae2fc4fa92ef5469b",
+    "expected_outputs": [
+      "summary.csv",
+      "plotdata.csv",
+      "plot.png"
+    ],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "python:set_variable": {
+    "language": "python",
+    "name": "set_variable",
+    "file": "python-set_variable.py",
+    "sha256": "49e561113a0b27c952267a798050c8e5740b563ca59f2ff1d837382263116556",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "python:get_variable": {
+    "language": "python",
+    "name": "get_variable",
+    "file": "python-get_variable.py",
+    "sha256": "2ac8fada49e62393122f8247923310ac5485911800dda36ccff015490ded1743",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "python:hidden_setup": {
+    "language": "python",
+    "name": "hidden_setup",
+    "file": "python-hidden_setup.py",
+    "sha256": "176739dca9e5e200fc58346259d8960b51950513e760e479ca8de8f506b66727",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "python:error": {
+    "language": "python",
+    "name": "error",
+    "file": "python-error.py",
+    "sha256": "0b061577850cea5e03b8413a2752591d0e72c2540fbfcb5105a0e7cc2c478d95",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "python:warning": {
+    "language": "python",
+    "name": "warning",
+    "file": "python-warning.py",
+    "sha256": "c9d78b2ac1d0d9466fe7400b20268e0116c6feeb84698225fb097c519ecdcd1b",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "python:forged": {
+    "language": "python",
+    "name": "forged",
+    "file": "python-forged.py",
+    "sha256": "2f9f0e43b8691b6c213b5f1781c592447086a98f085d22bec929458d865627d9",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "python:sleep": {
+    "language": "python",
+    "name": "sleep",
+    "file": "python-sleep.py",
+    "sha256": "2a94cbef640a9b690e55ff5d3eda1785e063a2cb14f731eb9b2ee535de3e758d",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "python:flood": {
+    "language": "python",
+    "name": "flood",
+    "file": "python-flood.py",
+    "sha256": "3e1ba4173f96bb9b03a1fce88e1ea9b5c14180f43a538ecdb674fa4056a494db",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "python:crash": {
+    "language": "python",
+    "name": "crash",
+    "file": "python-crash.py",
+    "sha256": "7970fa8b3a0ad0b418d896b9bea48e337a15269285d88ec0e535d6ce73241962",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "python:missing_output": {
+    "language": "python",
+    "name": "missing_output",
+    "file": "python-missing_output.py",
+    "sha256": "98f6c2b795a244fd8b7a58b5783eddb69bc2529f44f42f95811652f8dcb644e6",
+    "expected_outputs": [
+      "summary.csv",
+      "plotdata.csv",
+      "plot.png"
+    ],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "python:late": {
+    "language": "python",
+    "name": "late",
+    "file": "python-late.py",
+    "sha256": "cbf41de56bea2e2da1e0010203b46f67d4f30f571a1a8a412d542fdf0dc881b5",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "python:network": {
+    "language": "python",
+    "name": "network",
+    "file": "python-network.py",
+    "sha256": "5155c32475962925edc428cf05c361790fb94b958eeb2d637fede0d08c7538a6",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "python:file_probe": {
+    "language": "python",
+    "name": "file_probe",
+    "file": "python-file_probe.py",
+    "sha256": "7ce7ac7885667e4cb31cc23890c9c654b5f1b5338512fbfb56e92e1f58afeed0",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "python:rich": {
+    "language": "python",
+    "name": "rich",
+    "file": "python-rich.py",
+    "sha256": "86d4b7bc2dae8e8071866f50aeb261e32ee64389fd9475856c589be053612440",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "python:dirty": {
+    "language": "python",
+    "name": "dirty",
+    "file": "python-dirty.py",
+    "sha256": "3e11a43ed9cbf146fb5a0917dde4c1062b747568ff80669c3e39732e3d1c03ef",
+    "expected_outputs": [
+      "summary.csv",
+      "plotdata.csv",
+      "plot.png"
+    ],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "python:fixed": {
+    "language": "python",
+    "name": "fixed",
+    "file": "python-fixed.py",
+    "sha256": "638703d11a7527d90c7912a8c5278bf4fa3bb4dfe6c143877ab2201dc45ac7b4",
+    "expected_outputs": [
+      "summary.csv",
+      "plotdata.csv",
+      "plot.png"
+    ],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "r:analysis": {
+    "language": "r",
+    "name": "analysis",
+    "file": "r-analysis.R",
+    "sha256": "e64fab5986131491a18bd78a348bfc8209231b4cc333f8a85daa322d2f5e9e02",
+    "expected_outputs": [
+      "summary.csv",
+      "plotdata.csv",
+      "plot.png"
+    ],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "r:set_variable": {
+    "language": "r",
+    "name": "set_variable",
+    "file": "r-set_variable.R",
+    "sha256": "ccc4766a5e75cea6b6b0ecc46f50d8c7c6c8247c1783623db440ef4ae40d0d9a",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "r:get_variable": {
+    "language": "r",
+    "name": "get_variable",
+    "file": "r-get_variable.R",
+    "sha256": "6d061d5255dfdbfaea4d2077703e0fa5919b51d323eb10a828a9f9553a2f8023",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "r:hidden_setup": {
+    "language": "r",
+    "name": "hidden_setup",
+    "file": "r-hidden_setup.R",
+    "sha256": "e16d514b8365331eba48f556de60bd962f371c0f27d0a625c27d2f7e6c0cb30c",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "r:error": {
+    "language": "r",
+    "name": "error",
+    "file": "r-error.R",
+    "sha256": "ed09f6f143b1cdfdebacb2a9cf96f85139873aa2b73bd3297d47b526d03db64e",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "r:warning": {
+    "language": "r",
+    "name": "warning",
+    "file": "r-warning.R",
+    "sha256": "3789ec2dc615e319d49436b504fc3839beb0c7b4bc6b46dc92a5e79c496aa3ce",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "r:forged": {
+    "language": "r",
+    "name": "forged",
+    "file": "r-forged.R",
+    "sha256": "67038cfbea024f0bbd69d2222af115236dd5921106ecb18f6e55926af434a288",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "r:sleep": {
+    "language": "r",
+    "name": "sleep",
+    "file": "r-sleep.R",
+    "sha256": "8b87009de0cd7474e19606f03e9e1c87f5bd84cb121461d0ca8b08d633d6780c",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "r:flood": {
+    "language": "r",
+    "name": "flood",
+    "file": "r-flood.R",
+    "sha256": "89c18c0468bfdbc2b4acb84703609103727333f244f918334688f2b3020aedad",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "r:crash": {
+    "language": "r",
+    "name": "crash",
+    "file": "r-crash.R",
+    "sha256": "20bd2cffeb212bff8389679c88e54c48bccca21598c68a454ac21501e24677ff",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "r:missing_output": {
+    "language": "r",
+    "name": "missing_output",
+    "file": "r-missing_output.R",
+    "sha256": "ed2b57c649bdd48ccd27fad2f441c0c35d5b3d94e799a396b9959dd72ce1196a",
+    "expected_outputs": [
+      "summary.csv",
+      "plotdata.csv",
+      "plot.png"
+    ],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "r:network": {
+    "language": "r",
+    "name": "network",
+    "file": "r-network.R",
+    "sha256": "729177f1f39cb5a97c87cb14c8e11a6143efab9adfaa7f482a5e6e5ee7058d53",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "r:file_probe": {
+    "language": "r",
+    "name": "file_probe",
+    "file": "r-file_probe.R",
+    "sha256": "5d5f4be878cb82ff71501e9512a31f1d7ed956245149100cfe39bd9ba228b301",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "r:dirty": {
+    "language": "r",
+    "name": "dirty",
+    "file": "r-dirty.R",
+    "sha256": "5084c9cd1f1f961b267706fcca0742dd818c81b8f5034fd40b9846e07ce9c124",
+    "expected_outputs": [
+      "summary.csv",
+      "plotdata.csv",
+      "plot.png"
+    ],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "r:fixed": {
+    "language": "r",
+    "name": "fixed",
+    "file": "r-fixed.R",
+    "sha256": "38f669adb2aeb50b3210a4635437a0768677f9eb05e091691f90d4f37530525a",
+    "expected_outputs": [
+      "summary.csv",
+      "plotdata.csv",
+      "plot.png"
+    ],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_PROJECT_FIXTURE"
+  },
+  "python:file_limit": {
+    "language": "python",
+    "name": "file_limit",
+    "file": "python-file_limit.py",
+    "sha256": "cef78a536d57c6408c61e541d9eb1a3443c8cc1f4f2e7f99fe9284f3b7ddf644",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_SPARSE_FILE_LIMIT_FIXTURE"
+  },
+  "r:file_limit": {
+    "language": "r",
+    "name": "file_limit",
+    "file": "r-file_limit.R",
+    "sha256": "29637d4702bf6392e13d68792b3865d700c4157b2701406e49da35d6f6ed76fd",
+    "expected_outputs": [],
+    "review": "SYNTHETIC_DEV_ONLY_REVIEWED_SPARSE_FILE_LIMIT_FIXTURE"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "status": "ENGINEERING_PASS_NFCORE_PIPELINE_NOT_RUN",
+  "version": "0.7.0",
+  "verifiedAt": "2026-09-28T14:42:40.517944+00:00",
+  "package": {
+    "archive": "dist/dsh-science-workbench-0.7.0.tgz",
+    "sha256": "1663423a33ef3a7f9aa39bfeb5e2e243fb4e683fc828ea63af55a7f9f4a9bea5",
+    "bytes": 99347,
+    "fileCount": 66
+  },
+  "checks": {
+    "helperContracts": {
+      "status": "PASS",
+      "count": 15,
+      "runtime": "EXPLICIT_SYNTHETIC_COMMAND_FIXTURES",
+      "evidence": "helper-tests.txt"
+    },
+    "coreUnit": {
+      "status": "PASS",
+      "count": 15,
+      "evidence": "core-regression.txt"
+    },
+    "nativeHost": {
+      "status": "PASS",
+      "count": 31,
+      "evidence": "../workbench/native-host.json"
+    },
+    "nfcoreNativeHost": {
+      "status": "PASS",
+      "count": 13,
+      "data": "SYNTHETIC_NOT_FASTQ",
+      "evidence": "native-host.json"
+    },
+    "totalEngineeringChecks": 74,
+    "skillFormat": {
+      "status": "PASS",
+      "count": 4,
+      "validator": "skill-creator/scripts/quick_validate.py",
+      "skills": [
+        "science-nfcore",
+        "science-nfcore-prepare",
+        "science-nfcore-run",
+        "science-nfcore-results"
+      ]
+    },
+    "installedReleaseFiles": {
+      "status": "PASS",
+      "count": 66,
+      "evidence": "release-install.json"
+    }
+  },
+  "officialMetadata": {
+    "status": "LIVE_READ_PASS",
+    "pipeline": "nf-core/rnaseq",
+    "release": "3.27.0",
+    "commit": "a1fcdddd3b826fe46eb46f0479f2ff8a7815af05",
+    "files": 5,
+    "retrievedAt": "2026-09-28T14:24:32.728922+00:00",
+    "evidence": "rnaseq-inspection/inspection.json"
+  },
+  "localRuntime": {
+    "status": "RUNTIME_NOT_READY",
+    "tools": {
+      "nextflow": {
+        "status": "MISSING"
+      },
+      "nf-core": {
+        "status": "MISSING"
+      }
+    },
+    "runtimePaths": {
+      "java": "/usr/bin/java",
+      "docker": "/usr/local/bin/docker",
+      "apptainer": null,
+      "singularity": null,
+      "podman": null,
+      "sbatch": null
+    },
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "python": "3.9.6",
+    "pipelineExecution": "NOT_RUN",
+    "note": "Presence/version checks do not test container daemon, Java compatibility, executor, quota, data mounts or network."
+  },
+  "realNfcoreSchemaCliValidation": "NOT_RUN",
+  "pipelineExecution": "NOT_RUN",
+  "scientificValidation": "NOT_RUN",
+  "realDeepSeekValidation": "NOT_RUN",
+  "remoteExecutorValidation": "NOT_RUN",
+  "paidModelCalls": 0,
+  "skillCount": 33,
+  "connectorGroups": 24,
+  "connectorOperations": 52,
+  "priorUiAndRestartEvidence": {
+    "version": "0.6.0",
+    "status": "HISTORICAL_NOT_RERUN",
+    "evidence": "../workbench-history/0.6.0/verification.json"
+  },
+  "testHost": {
+    "state": "STOPPED",
+    "port": 19021,
+    "portClosed": true,
+    "ownerLock": "RELEASED"
+  },
+  "phase3bHistory": "PRESERVED_NOT_USED",
+  "priorReleases": "PRESERVED_IMMUTABLE_0.6.0_AND_0.5.1"
+}

@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0",
+  "plugin_version": "0.1.0-phase1.2",
+  "host_version": "0.1.7-rc.2",
+  "tools": {
+    "science_doctor": {
+      "description": "Inspect the local science plugin without installing, reading file contents or calling any model. Unprobed capabilities are explicitly NOT_RUN.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1.0"
+          },
+          "status": {
+            "type": "string",
+            "const": "ok"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "plugin_version": {
+                "type": "string"
+              },
+              "host_version": {
+                "type": "string"
+              },
+              "checked_at": {
+                "type": "string"
+              },
+              "project_id": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "storage": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string"
+                  },
+                  "method": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "filesystem": {
+                "type": "string"
+              },
+              "policy": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string"
+                  },
+                  "network": {
+                    "type": "string"
+                  },
+                  "isolation": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "mode",
+                  "network",
+                  "isolation"
+                ],
+                "additionalProperties": false
+              },
+              "capabilities": {
+                "type": "object",
+                "properties": {
+                  "model_live": {
+                    "type": "string"
+                  },
+                  "python": {
+                    "type": "string"
+                  },
+                  "r": {
+                    "type": "string"
+                  },
+                  "connectors": {
+                    "type": "string"
+                  },
+                  "reviewer": {
+                    "type": "string"
+                  },
+                  "remote_compute": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "model_live",
+                  "python",
+                  "r",
+                  "connectors",
+                  "reviewer",
+                  "remote_compute"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "plugin_version",
+              "host_version",
+              "checked_at",
+              "project_id",
+              "storage",
+              "filesystem",
+              "policy",
+              "capabilities"
+            ],
+            "additionalProperties": false
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "schema_version",
+          "status",
+          "data",
+          "warnings"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "science_project_open": {
+      "description": "Bind this session to one startup-authorized project alias matching its workspace. Model input cannot grant a new directory.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1.0"
+          },
+          "status": {
+            "type": "string",
+            "const": "ok"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "project_id": {
+                "type": "string"
+              },
+              "project": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "integer"
+              },
+              "bound_to_session": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "project_id",
+              "project",
+              "revision",
+              "bound_to_session"
+            ],
+            "additionalProperties": false
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "schema_version",
+          "status",
+          "data",
+          "warnings"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "science_file_fingerprint": {
+      "description": "Compute SHA-256 from one ordinary file in the bound project, up to 16 MiB by default. Reject links, traversal and changing files. Returns no contents. A fingerprint is not scientific reproduction.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string"
+          },
+          "relative_path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "relative_path"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1.0"
+          },
+          "status": {
+            "type": "string",
+            "const": "ok"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "project_id": {
+                "type": "string"
+              },
+              "relative_path": {
+                "type": "string"
+              },
+              "bytes": {
+                "type": "integer"
+              },
+              "algorithm": {
+                "type": "string",
+                "const": "SHA-256"
+              },
+              "sha256": {
+                "type": "string"
+              },
+              "started_at": {
+                "type": "string"
+              },
+              "finished_at": {
+                "type": "string"
+              },
+              "duration_ms": {
+                "type": "integer"
+              },
+              "stability": {
+                "type": "string",
+                "const": "METADATA_CHECKED_NOT_SNAPSHOT"
+              }
+            },
+            "required": [
+              "project_id",
+              "relative_path",
+              "bytes",
+              "algorithm",
+              "sha256",
+              "started_at",
+              "finished_at",
+              "duration_ms",
+              "stability"
+            ],
+            "additionalProperties": false
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "schema_version",
+          "status",
+          "data",
+          "warnings"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

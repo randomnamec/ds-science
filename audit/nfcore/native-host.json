@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "date": "2026-09-29T08:36:02.734Z",
+  "version": "0.8.0",
+  "checks": [
+    {
+      "name": "isolated host has only the offline fixture provider",
+      "status": "PASS"
+    },
+    {
+      "name": "33 native science skills include all four nf-core skills",
+      "status": "PASS"
+    },
+    {
+      "name": "nf-core discovery returns the four stage skills",
+      "status": "PASS"
+    },
+    {
+      "name": "science-nfcore loads its instructions and native resource directory",
+      "status": "PASS"
+    },
+    {
+      "name": "science-nfcore-prepare loads its instructions and native resource directory",
+      "status": "PASS"
+    },
+    {
+      "name": "science-nfcore-run loads its instructions and native resource directory",
+      "status": "PASS"
+    },
+    {
+      "name": "science-nfcore-results loads its instructions and native resource directory",
+      "status": "PASS"
+    },
+    {
+      "name": "native Python invokes installed helper and captures six artifacts",
+      "status": "PASS",
+      "runId": "run-89727ad4-d0bb-4109-84c7-bb800492403d"
+    },
+    {
+      "name": "native preparation pins the observed official commit and plan bytes",
+      "status": "PASS",
+      "pipeline": "nf-core/rnaseq",
+      "revision": "a1fcdddd3b826fe46eb46f0479f2ff8a7815af05"
+    },
+    {
+      "name": "parameters, sample sheet, schema and executable helper are frozen",
+      "status": "PASS"
+    },
+    {
+      "name": "prepared plan is a versioned artifact linked to inputs and actual code",
+      "status": "PASS"
+    },
+    {
+      "name": "isolated environment reports missing CLIs without claiming pipeline execution",
+      "status": "PASS"
+    },
+    {
+      "name": "missing runtime refuses launch before creating an attempt",
+      "status": "PASS"
+    }
+  ],
+  "session": "session-e509174e-0db4-4e54-ac0c-ed2d68a3d80e",
+  "project": "/Volumes/d/dsh-science-workbench-qxv1hc2m/project/nfcore-1790670961618",
+  "skillHelper": "/Volumes/d/dsh-science-workbench-qxv1hc2m/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+codex+ds_science+dist+dsh-science-workbench-0.8._4f99f7c8213ed37b474ec6e416588d65/node_modules/dsh-science-workbench/skills/science-nfcore/scripts/nfcore.py",
+  "preparedPlanSha256": "b182c789212987bd456a13a26bdcc05b5e5e9fe4c419df77d64498d5b1165ab0",
+  "officialMetadata": {
+    "pipeline": "nf-core/rnaseq",
+    "release": "3.27.0",
+    "commit": "a1fcdddd3b826fe46eb46f0479f2ff8a7815af05"
+  },
+  "inputData": "SYNTHETIC_NOT_REAL_SEQUENCING_DATA",
+  "pipelineExecution": "NOT_RUN",
+  "realNfcoreSchemaValidation": "NOT_RUN",
+  "externalModel": "NOT_RUN"
+}

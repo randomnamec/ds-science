@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "host restart does not invent retained variables",
+      "status": "PASS"
+    },
+    {
+      "name": "user kernel ownership survives host restart",
+      "status": "PASS"
+    },
+    {
+      "name": "research continuation survives host restart",
+      "status": "PASS"
+    },
+    {
+      "name": "version and generating code survive restart",
+      "status": "PASS"
+    },
+    {
+      "name": "recovery ledger keeps failed work and does not automatically replay",
+      "status": "PASS"
+    },
+    {
+      "name": "native child session opens after host restart",
+      "status": "PASS"
+    },
+    {
+      "name": "restored browser has no JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "externalModel": "NOT_RUN"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "dsh-lab-science-domains",
+  "version": "0.4.0-alpha.3",
+  "description": "Optional native DSH synthetic study-design checks and disabled-by-default remote job interface",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24",
+    "dsh": "0.1.7-rc.2"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./tools": "./src/tools.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "domains",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "dsh-lab-science": "0.3.1-phase3b.14",
+    "@deepseek-ai/cordis": "4.0.4",
+    "@deepseek-ai/dsh-llm": "0.1.7-rc.2",
+    "@deepseek-ai/dsh-tools": "0.1.7-rc.2",
+    "@deepseek-ai/dsh-agent-preset": "0.1.7-rc.2"
+  }
+}

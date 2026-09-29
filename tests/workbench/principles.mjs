@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {setTimeout as pause} from 'node:timers/promises';
+import {chromium} from '/Users/sam/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+const layout=JSON.parse(readFileSync('.science-workbench-test.json'));const base=`http://127.0.0.1:${layout.port}`;
+const audit=resolve('audit/workbench-six-principles');mkdirSync(audit,{recursive:true});
+const checks=[];const check=(name,ok)=>{assert.ok(ok,name);checks.push({name,status:'PASS'});};
+const request=async data=>{const r=await fetch(base+'/science-test',{method:'POST',headers:{'x-science-test':'owned-isolated-fixture'},body:JSON.stringify(data)});const value=await r.json();if(!r.ok)throw Error(JSON.stringify(value));return value;};
+const raw=(session,name,args={})=>request({op:'call',session,name,args});
+const call=async(session,name,args={})=>{const v=await raw(session,name,args);if(v.isError)throw Error(JSON.stringify(v));return JSON.parse(v.content.filter(x=>x.type==='text').map(x=>x.text).join('\n')).data;};
+const wait=async(session,id)=>{for(let n=0;n<100;n++){const r=await call(session,'science_record',{id});if(!['QUEUED','RUNNING'].includes(r.status))return r;await pause(150);}throw Error('COMPUTATION_TIMEOUT');};
+const run=async(session,args)=>wait(session,(await call(session,'science_run',args)).id);
+const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args:['--disable-background-networking']});
+const page=await browser.newPage({viewport:{width:1440,height:1080},locale:'zh-CN'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+const open=async(session,extra='')=>{const {url}=await request({op:'browser',session,port:layout.port});const auth=new URL(url);auth.pathname='/';auth.searchParams.delete('session');await page.goto(auth.href);await page.goto(`${base}/science?session=${session}${extra}`);};
+const postButton=async(button)=>{const response=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().includes('/science'));await button.click();const r=await response;if(r.status()!==303)throw Error('POST '+r.status()+': '+await r.text());await page.waitForLoadState('networkidle');};
+const openKernels=async()=>{const d=page.locator('#kernels');if(!await d.evaluate(x=>x.open))await d.locator(':scope > summary').click();return page.locator('.kernel[data-language="python"]');};
+let session;
+try{
+ if(process.argv.includes('--resume')){
+  const state=JSON.parse(readFileSync(join(audit,'state.json')));session=state.session;await open(session,'#kernels');
+  const kernel=await call(session,'science_kernel_inspect',{language:'python'});check('host restart does not invent retained variables',kernel.status==='COLD'&&kernel.namespace===null);check('user kernel ownership survives host restart',kernel.owner==='user');
+  const status=await call(session,'science_status');check('research continuation survives host restart',status.researchFocus.some(x=>x.artifactId===state.artifactId));
+  const context=await call(session,'science_artifact_context',{id:state.artifactId});check('version and generating code survive restart',context.artifact.sha256===state.sha256&&context.generatingRun.codePreview.includes('persistentMark'));
+  const recovery=await call(session,'science_recover');check('recovery ledger keeps failed work and does not automatically replay',!recovery.automaticReplay&&recovery.items.some(x=>x.id===state.failedRun));
+  await open(state.child);check('native child session opens after host restart',(await call(state.child,'science_status')).researchFocus.some(x=>x.artifactId===state.artifactId));
+  check('restored browser has no JavaScript errors',errors.length===0);
+  writeFileSync(join(audit,'restart.json'),JSON.stringify({status:'PASS',checks,externalModel:'NOT_RUN'},null,2));
+ }else{
+  const folder=join(layout.area,'project','six-principles-'+Date.now());mkdirSync(folder);writeFileSync(join(folder,'synthetic.csv'),'group,value\ncontrol,1\ncontrol,2\ntreated,3\ntreated,4\n');
+  session=(await request({op:'create',path:folder})).sessionId;
+  check('routing lets a small task execute directly',(await call(session,'science_route',{question:'summarize local CSV'})).mode==='DIRECT');
+  check('complex local work plans without an unnecessary approval',(await call(session,'science_route',{question:'compare methods',stages:3})).requiresApproval===false);
+  check('costly remote work is explicitly routed to approval',(await call(session,'science_route',{question:'remote model',remote:true,paid:true})).requiresApproval===true);
+  for(const [expert,allowed,denied] of [['evidence','science_query','science_run'],['analysis','science_run','science_endpoint'],['review','science_artifact_read','science_claim_repair']]){
+   const s=(await request({op:'create',path:folder,preset:'science-'+expert})).sessionId;const schemas=await request({op:'schemas',session:s});
+   check(expert+' preset registers its specific tools and excludes disallowed tools',schemas.some(x=>x.name===allowed)&&!schemas.some(x=>x.name===denied));
+   check(expert+' shares the same 33 skill definitions',(await request({op:'skills',session:s})).filter(x=>x.name.startsWith('science-')).length===33);
+  }
+  check('inspection does not start an unused kernel',(await call(session,'science_kernel_inspect',{language:'python'})).status==='COLD');
+  const input=await call(session,'science_artifact',{path:'synthetic.csv'});
+  const computation=await run(session,{language:'python',inputs:[input.id],outputs:['result.md','plot.png'],code:'import csv\nimport matplotlib.pyplot as plt\nrows=list(csv.DictReader(open("synthetic.csv")))\nvalues=[float(r["value"]) for r in rows]\npersistentMark=41\nopen("result.md","w").write("Synthetic fixture only. Mean = "+str(sum(values)/len(values)))\nplt.plot(values,marker="o");plt.title("Synthetic fixture only");plt.savefig("plot.png");plt.close()\nprint(persistentMark)'});
+  check('analysis produces recorded deliverables',computation.status==='COMPLETED'&&computation.outputs.length===2);
+  const artifactId=computation.outputs[0];const artifact=await call(session,'science_record',{id:artifactId});
+  const context=await call(session,'science_artifact_context',{id:artifactId});check('artifact context carries pinned inputs and real generating code',context.inputs[0].id===input.id&&context.generatingRun.codePreview.includes('persistentMark'));
+  check('last-cell Python namespace is inspectable',(await call(session,'science_kernel_inspect',{language:'python'})).namespace.items.some(x=>x.name==='persistentMark'&&x.preview==='41'));
+  await open(session,'&focus='+artifactId);check('artifact evidence context appears in the actual browser',await page.locator('#focus').isVisible());
+  const artifactCard=page.locator(`article[id="${artifactId}"]`);await artifactCard.locator('summary').filter({hasText:'从此版本继续研究'}).click();await artifactCard.locator('[name="question"]').fill('检查合成数据结果对方法选择的敏感性');
+  await postButton(artifactCard.getByRole('button',{name:'建立研究续接'}));check('continuation from the artifact is persisted',(await call(session,'science_status')).researchFocus.some(x=>x.artifactId===artifactId));
+  let py=await openKernels();check('variables are visible in the browser',(await py.innerText()).includes('persistentMark'));
+  await postButton(py.getByRole('button',{name:'接管此内核',exact:true}));check('human takeover is stored',(await call(session,'science_kernel_inspect',{language:'python'})).owner==='user');
+  for(const name of ['science_run','science_kernel_reset','science_kernel_interrupt'])check('human ownership blocks '+name,(await raw(session,name,{language:'python',...(name==='science_run'?{code:'print(0)'}:{})})).isError===true);
+  py=await openKernels();await py.locator('[name="code"]').fill('persistentMark += 1\nopen("human.txt","w").write(str(persistentMark))\nprint(persistentMark)');await py.locator('[name="outputs"]').fill('human.txt');await postButton(py.getByRole('button',{name:'运行我的代码'}));
+  const snapshot=await request({op:'snapshot',session});const userRun=snapshot.find(x=>x.kind==='run'&&x.actor==='user');const completed=await wait(session,userRun.id);
+  check('human code uses the same persistent namespace and records its author',completed.status==='COMPLETED'&&completed.stdout.includes('42')&&completed.actor==='user'&&completed.outputs.length===1);
+  await page.reload();py=await openKernels();await postButton(py.getByRole('button',{name:'交还助手',exact:true}));check('explicit release restores agent control',(await call(session,'science_kernel_inspect',{language:'python'})).owner==='agent');
+  const plan=await call(session,'science_plan',{title:'One bounded Python attempt',steps:['Write approved output'],checks:['Inspect recorded bytes'],stopConditions:'Stop after one attempt',authorization:{action:'run',resource:'python',inputs:[input.id],outputs:['approved.txt'],maxCalls:1,maxRuntimeMs:120000,expiresAt:new Date(Date.now()+3600000).toISOString()}});
+  await page.reload();await postButton(page.locator(`article[id="${plan.id}"]`).getByRole('button',{name:'批准计划'}));
+  check('approved grant rejects another language',(await raw(session,'science_run',{language:'r',code:'print(1)',planId:plan.id})).isError===true);
+  check('approved grant rejects an undeclared output',(await raw(session,'science_run',{language:'python',code:'print(1)',outputs:['outside-scope.txt'],planId:plan.id})).isError===true);
+  check('approved operation runs once',(await run(session,{language:'python',code:'open("approved.txt","w").write("fixture")',outputs:['approved.txt'],planId:plan.id})).status==='COMPLETED');
+  check('approved grant cannot be reused after exhaustion',(await raw(session,'science_run',{language:'python',code:'print(1)',planId:plan.id})).isError===true);
+  await request({op:'seed',session});await pause(500);
+  const fork=await call(session,'science_continue',{artifactId,question:'Alternative method from this exact result',mode:'fork'});const child=fork.record.targetSession;
+  check('continuation creates a real native session fork',child!==session&&fork.record.sha256===artifact.sha256&&fork.record.modelRequest==='NOT_SENT');
+  check('fork starts with a cold independent kernel',(await call(child,'science_kernel_inspect',{language:'python'})).status==='COLD');
+  check('parent grant does not transfer to the new session',(await raw(child,'science_run',{language:'python',code:'print(1)',planId:plan.id})).isError===true);
+  check('fork carries pinned research focus',(await call(child,'science_status')).researchFocus.some(x=>x.artifactId===artifactId));
+  const failed=await run(session,{language:'python',code:'raise ValueError("owned synthetic recovery fixture")'});check('ledger turns failed work into a concrete recovery action',(await call(session,'science_recover')).items.some(x=>x.id===failed.id&&x.next==='INSPECT_CODE_AND_OUTPUTS_BEFORE_REPLAY'));
+  await open(session);py=await openKernels();await postButton(py.getByRole('button',{name:'接管此内核',exact:true}));await openKernels();await page.locator('[data-filter="artifact"]').click();
+  await page.screenshot({path:join(audit,'workbench-desktop.png'),fullPage:true});await page.setViewportSize({width:390,height:844});
+  check('expanded controls fit the mobile viewport',await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));await page.screenshot({path:join(audit,'workbench-mobile.png'),fullPage:true});
+  check('browser has no JavaScript errors',errors.length===0);
+  writeFileSync(join(audit,'state.json'),JSON.stringify({session,child,artifactId,sha256:artifact.sha256,failedRun:failed.id,folder},null,2));
+  writeFileSync(join(audit,'integration.json'),JSON.stringify({status:'PASS',checks,externalModel:'NOT_RUN',fixtureProvider:'science-fixture',session,child},null,2));
+ }
+ console.log(JSON.stringify({status:'PASS',checks:checks.length,phase:process.argv.includes('--resume')?'restart':'six-principles',audit}));
+}catch(error){writeFileSync(join(audit,`failure-${Date.now()}.json`),JSON.stringify({status:'FAIL',checks,session,error:error.stack},null,2));throw error;}finally{await browser.close();}

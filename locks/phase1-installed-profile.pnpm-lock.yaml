@@ -1,0 +1,43 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: false
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      dsh-lab-science:
+        specifier: file:/Volumes/d/codex/ds_science/dist/dsh-lab-science-0.1.0-phase1.2.tgz
+        version: file:../../../../dist/dsh-lab-science-0.1.0-phase1.2.tgz
+      phase1-test-driver:
+        specifier: file:/Volumes/d/codex/ds_science/dist/phase1-test-driver-0.0.5.tgz
+        version: file:../../../../dist/phase1-test-driver-0.0.5.tgz
+
+packages:
+
+  dsh-lab-science@file:../../../../dist/dsh-lab-science-0.1.0-phase1.2.tgz:
+    resolution: {integrity: sha512-oC4Ios1JllVbNXHZ/geIW+fbM0xVvrHI75+UyrCpcfzNYnm/5W0dVAEj7JO1pHwFCQZnIfxhLnFNs38rWOYQKA==, tarball: file:../../../../dist/dsh-lab-science-0.1.0-phase1.2.tgz}
+    version: 0.1.0-phase1.2
+    engines: {dsh: 0.1.7-rc.2, node: '>=24'}
+    peerDependencies:
+      '@deepseek-ai/cordis': 4.0.4
+      '@deepseek-ai/dsh-agent-preset': 0.1.7-rc.2
+      '@deepseek-ai/dsh-app-boot': 0.1.7-rc.2
+      '@deepseek-ai/dsh-fs': 0.1.7-rc.2
+      '@deepseek-ai/dsh-llm': 0.1.7-rc.2
+      '@deepseek-ai/dsh-persona': 0.1.7-rc.2
+      '@deepseek-ai/dsh-tools': 0.1.7-rc.2
+
+  phase1-test-driver@file:../../../../dist/phase1-test-driver-0.0.5.tgz:
+    resolution: {integrity: sha512-84HsqNEr9VzAfu/A4BY35XS7v9J0/rTFNxaHMOFARcsV9pYKHJsOcuxg3mtaPRk2nn433+yoybS6Fiky1VN7fw==, tarball: file:../../../../dist/phase1-test-driver-0.0.5.tgz}
+    version: 0.0.5
+    peerDependencies:
+      '@deepseek-ai/dsh-llm': 0.1.7-rc.2
+
+snapshots:
+
+  dsh-lab-science@file:../../../../dist/dsh-lab-science-0.1.0-phase1.2.tgz: {}
+
+  phase1-test-driver@file:../../../../dist/phase1-test-driver-0.0.5.tgz: {}

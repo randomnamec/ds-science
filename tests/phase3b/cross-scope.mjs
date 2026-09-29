@@ -1,0 +1,13 @@
+import {session,invoke,data,control,sleep} from './client.mjs';import {readFile,writeFile,mkdir} from 'node:fs/promises';import {DatabaseSync} from 'node:sqlite';import {randomUUID} from 'node:crypto';import assert from 'node:assert/strict';
+const root=new URL('../../',import.meta.url),area=JSON.parse(await readFile(new URL('.phase3b/layout.json',root))).area;const out=new URL('audit/phase3b/runs/'+new Date().toISOString().replace(/[:.]/g,'-')+'-cross-scope/',root);await mkdir(out,{recursive:true});const results=[];
+function receipt(key){const d=new DatabaseSync(area+'/dsh-home/science-execution/authority/facts.sqlite',{readOnly:true});try{const x=d.prepare('SELECT payload FROM runs WHERE request_key=?').get(key);return x&&JSON.parse(x.payload);}finally{d.close();}}
+async function running(key){for(let i=0;i<600;i++){const r=receipt(key);if(r?.request_status==='running')return r;await sleep(30);}throw Error('No actual running request');}
+for(const language of ['python','r']){
+ const actors=[];for(const project of ['A','B']){const s=await session(project),ds=data(await invoke(s.session,'science_snapshot_register',{project_id:s.project,relative_path:'data.csv'})),recipe=data(await invoke(s.session,'science_recipe_register',{project_id:s.project,snapshot_id:ds.id,language,code_id:'sleep'}));actors.push({...s,recipe,key:randomUUID(),call:randomUUID()});}
+ const pending=actors.map(a=>control({op:'native-execute',sessionId:a.session,callId:a.call,tool:'science_execute',args:{project_id:a.project,recipe_id:a.recipe.id,request_key:a.key}}));const value={language,actors};
+ try{value.running=await Promise.all(actors.map(a=>running(a.key)));assert.notEqual(value.running[0].kernel_id,value.running[1].kernel_id);assert.notEqual(value.running[0].project_id,value.running[1].project_id);
+  const a=actors[0];value.interrupt=await control({op:'native-execute',sessionId:a.session,callId:randomUUID(),tool:'science_kernel',args:{project_id:a.project,language,action:'interrupt'}});assert.equal(value.interrupt.isError,false);
+  await pending[0];value.afterA=receipt(a.key);value.stillB=receipt(actors[1].key);assert.equal(value.afterA.request_status,'cancelled');assert.equal(value.stillB.request_status,'running');value.status='PASS';
+ }catch(e){value.status='FAIL';value.error=e.stack;process.exitCode=1;}finally{for(const a of actors)await control({op:'native-cancel',callId:a.call});value.results=await Promise.all(pending);value.final=actors.map(a=>receipt(a.key));results.push(value);console.log(language,value.status);}
+}
+await writeFile(new URL('results.json',out),JSON.stringify({status:process.exitCode?'FAIL':'PASS',mode:'REAL_NATIVE_DISPATCH_TWO_CONCURRENT_PROJECT_KERNELS',results},null,2));console.log(out.pathname);

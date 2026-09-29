@@ -1,0 +1,28 @@
+// TEST ONLY, never distributed with the science plugin. No external model adapter.
+import { LlmAdapter } from '@deepseek-ai/dsh-llm';
+import { randomUUID } from 'node:crypto';
+export const inject=['llm','webServer','connection','workspaceController','sessionController','sessions','agents','scienceWorkbench','skills','jobs'];
+let calls=[];
+class Fixture extends LlmAdapter{
+ providerInfo(){return{id:'science-fixture',name:'Test fixture, not DeepSeek'};}
+ async listModels(){return[{provider:'science-fixture',id:'fixture',name:'Fixture'}];}
+ async resolveModel(){return{provider:'science-fixture',id:'fixture',name:'Fixture'};}
+ async *stream(options){calls.push({system:options.system,tools:options.tools,provider:options.provider,messages:options.messages});const text=JSON.stringify({verdict:'PASS',summary:'SCRIPTED PROTOCOL TEST ONLY; scientific validity not assessed',findings:[]});yield{type:'block-start',index:0,blockType:'text'};yield{type:'text-delta',index:0,text};yield{type:'block-end',index:0,block:{type:'text',text}};yield{type:'finish',reason:{kind:'stop'}};}
+}
+export function apply(ctx){ctx.llm.registerAdapter(['science-fixture'],new Fixture());ctx.webServer.register({kind:'exact',path:'/science-test',async handler(req,res){try{
+ if(req.headers['x-science-test']!=='owned-isolated-fixture'){res.writeHead(403).end();return;}const chunks=[];for await(const c of req)chunks.push(c);const input=JSON.parse(Buffer.concat(chunks));let value;const agent=ctx.agents.get(input.session);
+ switch(input.op){
+ case 'ready':value={ready:true,providers:ctx.llm.listProviders()};break;
+ case 'create':{const ws=await ctx.workspaceController.create({path:input.path});value=await ctx.sessionController.create({workspaceId:ws.workspace.workspaceId,agentPreset:input.preset??'science'});break;}
+ case 'seed':value=await ctx.sessionController.prompt({sessionId:input.session,requestId:randomUUID(),mode:'queue',content:[{type:'text',text:'Owned offline protocol fixture. Reply once so this test session has a completed fork boundary.'}]},new AbortController().signal);break;
+ case 'call':if(!agent||(!input.name.startsWith('science_')&&!['skill','mcp__science__science_catalog'].includes(input.name)))throw Error('DENIED');value=await agent.ctx.tools.execute({agent,callId:randomUUID(),name:input.name,arguments:input.args??{},signal:new AbortController().signal});break;
+ case 'skills':value=await ctx.skills.list({cwd:agent.session.header.cwd,scope:agent});break;
+ case 'schemas':value=agent.ctx.tools.schemas(agent);break;
+ case 'browser':value={url:ctx.connection.authenticatedUrl(`http://127.0.0.1:${input.port}/science?session=${input.session}`)};break;
+ case 'calls':value=calls;break;
+ case 'snapshot':value=ctx.scienceWorkbench.store.list(ctx.scienceWorkbench.scope(input.session).project);break;
+ case 'export':value=ctx.scienceWorkbench.export(ctx.scienceWorkbench.scope(input.session),input.runId);break;
+ case 'kill':value=ctx.jobs.kill(input.jobId,input.session);break;
+ default:throw Error('UNKNOWN_OP');}
+ res.setHeader('Content-Type','application/json');res.end(JSON.stringify(value));
+ }catch(e){res.writeHead(500,{'Content-Type':'application/json'}).end(JSON.stringify({error:e.message,stack:e.stack?.split('\n').slice(0,4)}));}}});}

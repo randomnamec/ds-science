@@ -1,0 +1,111 @@
+# 配置与使用
+
+## 宿主与安装
+
+此版针对 DeepSeek Harness `0.1.7-rc.2`，本项目验证的宿主 commit 为 `477b4f420553e8a52c2fbccc464d7561b239c443`。Node.js 至少 24。安装到已有 profile，例如：
+
+```sh
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.2.tgz
+dsh --profile web
+```
+
+如果要创建独立 profile，可先用 `dsh science --from-default-profile web --no-open` 初始化，再安装到 `--profile science`。Science 是新增的 agent preset 名称，与 profile 名称不是同一个概念。不要向旧的预算受控验收 profile 自动写入新配置。
+
+## 服务设置
+
+在自己的 profile `cordis.patch.yml` 覆盖以下条目。将路径换成实际已有环境；不要照抄占位路径。
+
+```yaml
+- id: science-workbench-service
+  config:
+    stateRoot: /absolute/private/science-state
+    python: /absolute/analysis-env/bin/python
+    r: /absolute/analysis-env/bin/Rscript
+    memoryEnabled: true
+    reviewerEnabled: false
+    reviewerProvider: deepseek
+    reviewerModel: deepseek-flash
+    endpoints: []
+```
+
+`stateRoot` 保存研究代码、证据快照与元数据，应放在自己管理的本地目录，每个并行宿主使用独立目录。原始文件仍在工作区。每份成果最多 32 MiB；每次公开响应最多 4 MiB。较大数据集保存清单、摘要与分块成果，不要把整套测序原始数据塞进模型上下文。
+
+`reviewerEnabled: true` 后才可调用独立复核。可以指定 `reviewerReasoningEffort`，但其值必须受当前 provider/model 支持；省略时使用 provider 默认值。审查数据仅包含指定成果、相关运行和待验证的修复，不继承作者完整会话。
+
+`memoryEnabled: false` 停止模型提出与自动使用记忆；用户仍可在 Science 页面查看、编辑和归档已有记录。
+
+## 原生 MCP 与模型端点
+
+Science preset 自动通过 DSH MCP client 启动本包的 stdio MCP 服务，提供 `mcp__science__science_catalog` 和 `mcp__science__science_query`。原生 `science_query` 同时将完整的受限响应保存为成果；MCP 工具仅返回有标记的截取内容，避免把巨量资料直接塞入上下文。
+
+其他科研 MCP 服务由用户通过 DSH 正常配置和授权。例如先配置名为 `protein` 的服务器，再在插件设置登记：
+
+```yaml
+- id: science-workbench-service
+  config:
+    endpoints:
+      - name: protein-predictor
+        tool: mcp__protein__predict
+        description: User-configured protein prediction endpoint
+        inputSchema:
+          type: object
+          properties:
+            sequence:
+              type: string
+          required: [sequence]
+```
+
+该示例是配置结构，不代表服务器已经部署。`science_endpoint list` 展示已登记项；`preview` 返回目标工具与参数的哈希，不发送请求；`call` 要求用户批准的计划绑定同一个哈希、端点名称和输入成果 ID。认证由原生 MCP 服务管理；本插件不复制 token，不替远端服务宣称模型版本或推理成功。
+
+## 按对象授权
+
+小任务可以直接执行。复杂的本地计划无需额外批准时省略 `authorization`；需要批准时，`science_plan` 必须包含以下结构：
+
+```json
+{
+  "title": "对已登记的数据进行一次本地分析",
+  "steps": ["使用固定输入，保存结果表"],
+  "checks": ["检查输出、单位及统计假设"],
+  "stopConditions": "发生错误即停止",
+  "authorization": {
+    "action": "run",
+    "resource": "python",
+    "inputs": ["替换为真实成果ID"],
+    "outputs": ["results/table.csv"],
+    "maxCalls": 1,
+    "maxRuntimeMs": 120000,
+    "expiresAt": "替换为将来的ISO时间"
+  }
+}
+```
+
+用户在对应会话的成果工作区确认范围。`run` 的 resource 是 `python` 或 `r`；`endpoint` 是配置别名，且需加入 preview 返回的 `payloadHash`，运行时限至少容纳其 180000 毫秒调用合同；`remote` 是登记远程任务的 host，登记动作的运行时限为 1000 毫秒。失败尝试仍消耗次数。分支会话不能复用父会话计划。
+
+## 专家与研究续接
+
+默认 Science 可组合全部方法。额外提供 `science-evidence`、`science-analysis`、`science-review` 三个 preset，共用状态库与技能但注册不同工具。选择专家不会自动派生代理。
+
+在成果卡建立研究续接，或调用 `science_continue` 并给出 `artifactId`、`question`、`mode: current | fork`。fork 使用宿主已完成回合的历史边界，新内核不会复制原内存，工作区文件共享。插件不会自动发送提示词。`science_artifact_context` 取回证据关系，`science_recover` 找回未完成事项。
+
+页面的内核面板提供接管、交还、软中断和终止重置；用户接管期间，助手不能提交新单元或重置该内核。用户代码通过同一个原生沙箱与任务服务执行，记录 `actor: user`。`science_kernel_inspect` 最多返回 25 个变量摘要；工作区最多显示 100 个，均来自最近完成的单元。
+
+## 权限、内核与远程任务
+
+文件权限跟随 DSH 会话设置。`workspace-write` 限定写入工作区，`read-only` 禁止普通写入，`danger-full-access` 采用宿主明确选择的放宽策略。默认策略由宿主决定；模型参数不能提升策略。文件沙箱不限制所有网络请求，生成的代码应由研究者在合适环境内执行。
+
+每个会话分别保存 Python 与 R 命名空间。Python 的 `science_kernel_interrupt` 请求软中断并尽量保留变量；长时间的原生库调用可能延迟处理中断。R 此版只有完整取消。原生 job kill、超时或 `science_kernel_reset` 会终止该内核并丢失变量，保留已有记录。宿主重启后，未完成计算标记 `INTERRUPTED`，不会伪装恢复成功。
+
+SSH、Slurm 和 Modal 的执行、查询、取消使用宿主原生终端或配置的 MCP。`science_remote_job` 保存远程 ID、计划与状态证据，不代替调度器，也不把失联视为已停止。远程账号、GPU、模型权重与费用需用户自己的运行环境。
+
+## 复跑
+
+从工作区下载 JSON 复跑包：
+
+```sh
+node /installed/package/bin/science.mjs unpack science-reproduction.json ./new-review-directory
+node /installed/package/bin/science.mjs replay science-reproduction.json ./another-new-directory --execute --python /path/to/python
+```
+
+复跑包含本次内核世代此前实际提交的代码与声明输入。目标目录必须不存在。结果写入 `replay-report.json`：只有实际产物哈希比较全部通过才报告 `PASS_EXACT_OUTPUT_BYTES`。浮点、图形时间戳、GPU 随机性可造成字节差异；这需要进一步容差或科学等价性评估。没有输出时不会报告通过。
+
+复跑包可能包含研究资料与实际代码；由项目所有者决定是否共享。当前实现未自动捕捉未声明文件、数据库动态状态、外部网络读写或所有环境依赖。

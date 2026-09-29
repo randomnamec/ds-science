@@ -1,0 +1,220 @@
+{
+  "testedAt": "2026-09-28T03:23:25.620Z",
+  "scope": "One representative read per family; scientific semantics and unprobed operations NOT_VERIFIED",
+  "results": [
+    {
+      "group": "bio",
+      "operation": "taxonomy_search",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 304,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=taxonomy&term=Escherichia+coli&retmode=json&retmax=1&tool=dsh_science_workbench",
+      "contentType": "application/json",
+      "elapsedMs": 2739
+    },
+    {
+      "group": "cancer_models",
+      "operation": "studies",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 536,
+      "source": "https://www.cbioportal.org/api/studies?pageSize=1&projection=SUMMARY",
+      "contentType": "application/json",
+      "elapsedMs": 2975
+    },
+    {
+      "group": "biomart",
+      "operation": "lookup_symbol",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 426,
+      "source": "https://rest.ensembl.org/lookup/symbol/homo_sapiens/TP53",
+      "contentType": "application/json",
+      "elapsedMs": 3797
+    },
+    {
+      "group": "biorxiv",
+      "operation": "interval",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 69862,
+      "source": "https://api.biorxiv.org/details/biorxiv/2026-01-01/2026-01-01/0",
+      "contentType": "application/json",
+      "elapsedMs": 5041
+    },
+    {
+      "group": "clinical_genomics",
+      "operation": "search",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 297,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=BRCA1&retmode=json&retmax=1&tool=dsh_science_workbench",
+      "contentType": "application/json",
+      "elapsedMs": 385
+    },
+    {
+      "group": "chemistry",
+      "operation": "properties",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 224,
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/aspirin/property/MolecularFormula,MolecularWeight,ConnectivitySMILES/JSON",
+      "contentType": "application/json",
+      "elapsedMs": 2979
+    },
+    {
+      "group": "chembl",
+      "operation": "molecules",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 11680,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?pref_name__icontains=aspirin&limit=1",
+      "contentType": "application/json",
+      "elapsedMs": 4415
+    },
+    {
+      "group": "cellguide",
+      "operation": "collections",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 3158540,
+      "source": "https://api.cellxgene.cziscience.com/curation/v1/collections",
+      "contentType": "application/json",
+      "elapsedMs": 10168
+    },
+    {
+      "group": "clinical_trials",
+      "operation": "search",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 630251,
+      "source": "https://clinicaltrials.gov/api/v2/studies?query.term=type+2+diabetes&pageSize=1&format=json",
+      "contentType": "application/json",
+      "elapsedMs": 3102
+    },
+    {
+      "group": "genes_ontologies",
+      "operation": "gene",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 426,
+      "source": "https://rest.ensembl.org/lookup/symbol/homo_sapiens/TP53",
+      "contentType": "application/json",
+      "elapsedMs": 3123
+    },
+    {
+      "group": "drug_regulatory",
+      "operation": "labels",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 8946,
+      "source": "https://api.fda.gov/drug/label.json?search=openfda.generic_name%3Aaspirin&limit=1",
+      "contentType": "application/json",
+      "elapsedMs": 3451
+    },
+    {
+      "group": "expression",
+      "operation": "search",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 767,
+      "source": "https://www.ebi.ac.uk/biostudies/api/v1/search?query=TP53&pageSize=1",
+      "contentType": "application/json",
+      "elapsedMs": 3479
+    },
+    {
+      "group": "human_genetics",
+      "operation": "studies",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 3792,
+      "source": "https://www.ebi.ac.uk/gwas/rest/api/studies?size=1",
+      "contentType": "application/json",
+      "elapsedMs": 890
+    },
+    {
+      "group": "genomes",
+      "operation": "assembly",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 12640,
+      "source": "https://rest.ensembl.org/info/assembly/homo_sapiens",
+      "contentType": "application/json",
+      "elapsedMs": 979
+    },
+    {
+      "group": "literature",
+      "operation": "search",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 7517,
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TP53&format=json&resultType=core&pageSize=1",
+      "contentType": "application/json",
+      "elapsedMs": 1819
+    },
+    {
+      "group": "omics_archives",
+      "operation": "geo_search",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 336,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=TP53&retmode=json&retmax=1&tool=dsh_science_workbench",
+      "contentType": "application/json",
+      "elapsedMs": 2992
+    },
+    {
+      "group": "pubmed",
+      "operation": "search",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 411,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=TP53&retmode=json&retmax=1&tool=dsh_science_workbench",
+      "contentType": "application/json",
+      "elapsedMs": 461
+    },
+    {
+      "group": "research_resources",
+      "operation": "search",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 293,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=bioproject&term=TP53&retmode=json&retmax=1&tool=dsh_science_workbench",
+      "contentType": "application/json",
+      "elapsedMs": 781
+    },
+    {
+      "group": "regulation",
+      "operation": "search",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 16234,
+      "source": "https://www.encodeproject.org/search/?type=Experiment&searchTerm=TP53&status=released&format=json&limit=1",
+      "contentType": "application/json",
+      "elapsedMs": 3001
+    },
+    {
+      "group": "protein_annotation",
+      "operation": "entry",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 874741,
+      "source": "https://rest.uniprot.org/uniprotkb/P04637.json",
+      "contentType": "application/json",
+      "elapsedMs": 4654
+    },
+    {
+      "group": "structures_interactions",
+      "operation": "structure",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 26010,
+      "source": "https://data.rcsb.org/rest/v1/core/entry/4HHB",
+      "contentType": "application/json",
+      "elapsedMs": 2266
+    },
+    {
+      "group": "zinc",
+      "operation": "substance",
+      "status": "UNAVAILABLE_IN_THIS_PROBE",
+      "error": "fetch failed",
+      "elapsedMs": 2449
+    },
+    {
+      "group": "rna",
+      "operation": "record",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 693,
+      "source": "https://rnacentral.org/api/v1/rna/URS0000000001/?format=json",
+      "contentType": "application/json",
+      "elapsedMs": 3818
+    },
+    {
+      "group": "variants",
+      "operation": "variant",
+      "status": "HTTP_AND_FORMAT_PASS",
+      "bytes": 988,
+      "source": "https://rest.ensembl.org/variation/homo_sapiens/rs699",
+      "contentType": "application/json",
+      "elapsedMs": 4417
+    }
+  ]
+}

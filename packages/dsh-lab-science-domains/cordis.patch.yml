@@ -1,0 +1,16 @@
+- insert:
+    - id: lab-science-domains
+      name: dsh-lab-science-domains
+      config:
+        stateRoot: !!js (process.env.DSH_HOME ?? (process.env.HOME + '/.dsh')) + '/science-domain-state'
+    - id: lab-science-domains-preset
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: research-domains
+        name: Lab Science · 合成研究设计检查
+        description: Optional bounded metadata checks; remote execution blocked.
+        plugins:
+          - name: dsh-lab-science/tools
+          - name: dsh-lab-science/execution-tools
+          - name: dsh-lab-science/research-tools
+          - name: dsh-lab-science-domains/tools

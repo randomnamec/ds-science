@@ -1,0 +1,11 @@
+{
+  "scope": "Curated routing examples, not a complete or live nf-core catalogue. Verify release-specific capabilities before selecting.",
+  "liveCatalogueCommand": ["nf-core", "pipelines", "list", "--json"],
+  "pipelines": [
+    {"pipeline": "nf-core/rnaseq", "assay": "Bulk RNA-seq / 转录组", "decision": "Quantification and RNA quality control; plan downstream inference explicitly.", "url": "https://nf-co.re/rnaseq"},
+    {"pipeline": "nf-core/scrnaseq", "assay": "Single-cell RNA-seq / 单细胞", "decision": "Verify chemistry, barcode/UMI scheme and supported quantification engine; do not route solely by the words single-cell.", "url": "https://nf-co.re/scrnaseq"},
+    {"pipeline": "nf-core/atacseq", "assay": "ATAC-seq / 染色质可及性", "decision": "Check read layout, organism/reference, biological replicates and supported aligner/peak settings.", "url": "https://nf-co.re/atacseq"},
+    {"pipeline": "nf-core/chipseq", "assay": "ChIP-seq / 染色质免疫沉淀", "decision": "Define target, controls, matched libraries and narrow/broad peak question before configuring.", "url": "https://nf-co.re/chipseq"},
+    {"pipeline": "nf-core/sarek", "assay": "WGS/WES variant analysis / 全基因组、外显子组变异", "decision": "Choose germline/somatic and the intended input stage; preserve patient, sample, library and normal/tumour identities.", "url": "https://nf-co.re/sarek"}
+  ]
+}

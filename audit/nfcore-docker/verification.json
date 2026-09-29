@@ -1,0 +1,92 @@
+{
+  "status": "DOCKER_ENGINEERING_AND_LIVE_SMOKE_PASS_SCIENTIFIC_PIPELINE_NOT_VALIDATED",
+  "version": "0.8.0",
+  "date": "2026-09-29T08:39:54.895077+00:00",
+  "package": {
+    "archive": "dist/dsh-science-workbench-0.8.0.tgz",
+    "sha256": "8f75b4884b8e1b942964cd83a68a88d94b1627cd21c2b974eefe7323792cab89",
+    "bytes": 110370,
+    "fileCount": 71
+  },
+  "checks": {
+    "coreUnit": 15,
+    "helperContracts": 16,
+    "dockerAdapterContracts": 9,
+    "nativeHost": 31,
+    "nfcoreNative": 13,
+    "dockerNative": 7,
+    "totalEngineeringChecks": 91,
+    "skillFormat": 4,
+    "installedReleaseFiles": 71,
+    "imageCodeHashes": 3
+  },
+  "realDockerSmoke": {
+    "status": "REAL_DOCKER_SMOKE_PASS",
+    "imageId": "sha256:0c92105db074855cca27043ec2e4e5c2ac300c69341bea954803cc130967a5eb",
+    "outputBytesVerified": true,
+    "resumeCacheHit": true,
+    "evidence": "smoke-final.json"
+  },
+  "actualNativeDocker": {
+    "status": "PASS",
+    "evidence": "native-host.json",
+    "invalidParameters": {
+      "cliExitCode": 0,
+      "independentSchemaExitCode": 1,
+      "nextflowStarted": false
+    }
+  },
+  "runtime": {
+    "daemon": {
+      "id": "6c9d3386-2b11-4693-9bfd-21470252fcf5",
+      "os": "linux",
+      "system": "Docker Desktop",
+      "arch": "aarch64",
+      "cpus": 10,
+      "memory": 8218034176,
+      "version": "28.0.4",
+      "endpoint": "unix:///Users/sam/.docker/run/docker.sock",
+      "socketSource": "/var/run/docker.sock"
+    },
+    "image": {
+      "id": "sha256:0c92105db074855cca27043ec2e4e5c2ac300c69341bea954803cc130967a5eb",
+      "os": "linux",
+      "arch": "arm64",
+      "runtime": "1"
+    },
+    "nextflow": "26.04.6",
+    "nfCoreTools": "4.1.0",
+    "python": "3.14.6",
+    "runtimeImagePubliclyPublished": false
+  },
+  "initialFailuresPreserved": [
+    {
+      "testReport": "audit/nfcore-docker/native-host-failure-1790670585021.json",
+      "attemptRecord": "/Volumes/d/dsh-science-workbench-qxv1hc2m/project/docker-native-1790670537783/prepared-run/attempts/20260929T082900-828a90e5/result.json",
+      "pipeline": "nf-core/rnaseq",
+      "state": "EXECUTION_FAILED",
+      "reason": "Invalid parameter fixture passed the CLI exit-code-only gate; startup then failed downloading nf-schema with SSLHandshakeException. No scientific result produced.",
+      "input": "SYNTHETIC_NOT_USER_RESEARCH_DATA"
+    }
+  ],
+  "scientificPipeline": {
+    "status": "NOT_VALIDATED",
+    "validUserDatasetAnalysis": "NOT_RUN",
+    "initialInvalidFixture": "STARTUP_ATTEMPT_FAILED_PLUGIN_TLS",
+    "remaining": "Verify selected-release plugin/image/reference downloads and architecture before a full bioinformatics analysis."
+  },
+  "realModelValidation": "NOT_RUN",
+  "paidModelCalls": 0,
+  "testHost": {
+    "state": "STOPPED",
+    "portClosed": 19021,
+    "ownerLock": "RELEASED"
+  },
+  "dockerDesktop": "RUNNING_WITH_LOCAL_IMAGE_AVAILABLE",
+  "activeContainersUsingFinalRuntimeImage": 0,
+  "previousEvidence": "../nfcore-history/0.7.0/verification.json",
+  "oldPhase3bHistory": "PRESERVED_NOT_USED",
+  "skills": 33,
+  "connectorGroups": 24,
+  "connectorOperations": 52
+}

@@ -1,0 +1,1046 @@
+{
+  "created_at": "2026-09-27T03:25:24.934094+00:00",
+  "original_count": 34,
+  "original_definitions_changed": false,
+  "no_parent_upgrades": true,
+  "parents": [
+    {
+      "id": "A01",
+      "result": "PASS",
+      "historical_phase2_result": "PASS",
+      "current_subtest_coverage": [
+        "P3A-01"
+      ],
+      "scope": "Current build regression of previous full criterion",
+      "historical_phase3a_result": "PASS",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "PASS_NECESSARY_REGRESSION",
+      "phase3b_evidence": [
+        "P3B-REG-cross-scope",
+        "P3B-REG-host-suite",
+        "P3B-REG-concurrency",
+        "P3B-REG-integrity",
+        "P3B-REG-contracts-privacy",
+        "P3B-REG-portability",
+        "P3B-REG-examples",
+        "P3B-REG-reports",
+        "P3B-REG-research",
+        "P3B-REG-gates",
+        "P3B-REG-contracts",
+        "P3B-REG-history",
+        "P3B-REG-disable",
+        "P3B-REG-reinstall",
+        "P3B-REG-package",
+        "P3B-REG-closedown"
+      ],
+      "phase3b_continuation_evidence": [
+        "P3B-UNBLOCK-REGRESSION"
+      ],
+      "current_build_version": "0.3.1-phase3b.9"
+    },
+    {
+      "id": "A02",
+      "result": "PASS",
+      "historical_phase2_result": "PASS",
+      "current_subtest_coverage": [
+        "P3A-01",
+        "P3A-22"
+      ],
+      "scope": "Current build regression of previous full criterion",
+      "historical_phase3a_result": "PASS",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "PASS_NECESSARY_REGRESSION",
+      "phase3b_evidence": [
+        "P3B-REG-cross-scope",
+        "P3B-REG-host-suite",
+        "P3B-REG-concurrency",
+        "P3B-REG-integrity",
+        "P3B-REG-contracts-privacy",
+        "P3B-REG-portability",
+        "P3B-REG-examples",
+        "P3B-REG-reports",
+        "P3B-REG-research",
+        "P3B-REG-gates",
+        "P3B-REG-contracts",
+        "P3B-REG-history",
+        "P3B-REG-disable",
+        "P3B-REG-reinstall",
+        "P3B-REG-package",
+        "P3B-REG-closedown"
+      ],
+      "phase3b_continuation_evidence": [
+        "P3B-UNBLOCK-REGRESSION"
+      ],
+      "current_build_version": "0.3.1-phase3b.9"
+    },
+    {
+      "id": "A03",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-13"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "A04",
+      "result": "PASS",
+      "historical_phase2_result": "PASS",
+      "current_subtest_coverage": [
+        "P3A-01",
+        "P3A-22"
+      ],
+      "scope": "Current build regression of previous full criterion",
+      "historical_phase3a_result": "PASS",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "PASS_NECESSARY_REGRESSION",
+      "phase3b_evidence": [
+        "P3B-REG-cross-scope",
+        "P3B-REG-host-suite",
+        "P3B-REG-concurrency",
+        "P3B-REG-integrity",
+        "P3B-REG-contracts-privacy",
+        "P3B-REG-portability",
+        "P3B-REG-examples",
+        "P3B-REG-reports",
+        "P3B-REG-research",
+        "P3B-REG-gates",
+        "P3B-REG-contracts",
+        "P3B-REG-history",
+        "P3B-REG-disable",
+        "P3B-REG-reinstall",
+        "P3B-REG-package",
+        "P3B-REG-closedown"
+      ],
+      "phase3b_continuation_evidence": [
+        "P3B-UNBLOCK-REGRESSION"
+      ],
+      "current_build_version": "0.3.1-phase3b.9"
+    },
+    {
+      "id": "B01",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-05",
+        "P3A-06"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "B02",
+      "result": "LIVE_PASS",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-07",
+        "P3A-08",
+        "P3A-09",
+        "P3A-20"
+      ],
+      "scope": "Bounded real smoke for all three first-release connector families; fixtures separately recorded",
+      "historical_phase3a_result": "LIVE_PASS",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "OFFLINE_CONTRACT_REGRESSION_ONLY; historical LIVE_PASS on phase3.13 retained, live not repeated",
+      "phase3b_evidence": [
+        "P3B-OFF-03",
+        "audit/phase3/EVIDENCE_MANIFEST.json"
+      ]
+    },
+    {
+      "id": "B03",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-09",
+        "P3A-10"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "B04",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-11",
+        "P3A-12",
+        "P3A-13"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "B05",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-06",
+        "P3A-08",
+        "P3A-11"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "C01",
+      "result": "PASS",
+      "historical_phase2_result": "PASS",
+      "current_subtest_coverage": [
+        "P3A-01"
+      ],
+      "scope": "Current build regression of previous full criterion",
+      "historical_phase3a_result": "PASS",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "PASS_NECESSARY_REGRESSION",
+      "phase3b_evidence": [
+        "P3B-REG-cross-scope",
+        "P3B-REG-host-suite",
+        "P3B-REG-concurrency",
+        "P3B-REG-integrity",
+        "P3B-REG-contracts-privacy",
+        "P3B-REG-portability",
+        "P3B-REG-examples",
+        "P3B-REG-reports",
+        "P3B-REG-research",
+        "P3B-REG-gates",
+        "P3B-REG-contracts",
+        "P3B-REG-history",
+        "P3B-REG-disable",
+        "P3B-REG-reinstall",
+        "P3B-REG-package",
+        "P3B-REG-closedown"
+      ],
+      "phase3b_continuation_evidence": [
+        "P3B-UNBLOCK-REGRESSION"
+      ],
+      "current_build_version": "0.3.1-phase3b.9"
+    },
+    {
+      "id": "C02",
+      "result": "PASS",
+      "historical_phase2_result": "PASS",
+      "current_subtest_coverage": [
+        "P3A-01"
+      ],
+      "scope": "Current build regression of previous full criterion",
+      "historical_phase3a_result": "PASS",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "PASS_NECESSARY_REGRESSION",
+      "phase3b_evidence": [
+        "P3B-REG-cross-scope",
+        "P3B-REG-host-suite",
+        "P3B-REG-concurrency",
+        "P3B-REG-integrity",
+        "P3B-REG-contracts-privacy",
+        "P3B-REG-portability",
+        "P3B-REG-examples",
+        "P3B-REG-reports",
+        "P3B-REG-research",
+        "P3B-REG-gates",
+        "P3B-REG-contracts",
+        "P3B-REG-history",
+        "P3B-REG-disable",
+        "P3B-REG-reinstall",
+        "P3B-REG-package",
+        "P3B-REG-closedown"
+      ],
+      "phase3b_continuation_evidence": [
+        "P3B-UNBLOCK-REGRESSION"
+      ],
+      "current_build_version": "0.3.1-phase3b.9"
+    },
+    {
+      "id": "C03",
+      "result": "PASS",
+      "historical_phase2_result": "PASS",
+      "current_subtest_coverage": [
+        "P3A-01",
+        "P3A-21"
+      ],
+      "scope": "Current build regression of previous full criterion",
+      "historical_phase3a_result": "PASS",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "PASS_NECESSARY_REGRESSION",
+      "phase3b_evidence": [
+        "P3B-REG-cross-scope",
+        "P3B-REG-host-suite",
+        "P3B-REG-concurrency",
+        "P3B-REG-integrity",
+        "P3B-REG-contracts-privacy",
+        "P3B-REG-portability",
+        "P3B-REG-examples",
+        "P3B-REG-reports",
+        "P3B-REG-research",
+        "P3B-REG-gates",
+        "P3B-REG-contracts",
+        "P3B-REG-history",
+        "P3B-REG-disable",
+        "P3B-REG-reinstall",
+        "P3B-REG-package",
+        "P3B-REG-closedown"
+      ],
+      "phase3b_continuation_evidence": [
+        "P3B-UNBLOCK-REGRESSION"
+      ],
+      "current_build_version": "0.3.1-phase3b.9"
+    },
+    {
+      "id": "C04",
+      "result": "PASS",
+      "historical_phase2_result": "PASS",
+      "current_subtest_coverage": [
+        "P3A-01"
+      ],
+      "scope": "Current build regression of previous full criterion",
+      "historical_phase3a_result": "PASS",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "PASS_NECESSARY_REGRESSION",
+      "phase3b_evidence": [
+        "P3B-REG-cross-scope",
+        "P3B-REG-host-suite",
+        "P3B-REG-concurrency",
+        "P3B-REG-integrity",
+        "P3B-REG-contracts-privacy",
+        "P3B-REG-portability",
+        "P3B-REG-examples",
+        "P3B-REG-reports",
+        "P3B-REG-research",
+        "P3B-REG-gates",
+        "P3B-REG-contracts",
+        "P3B-REG-history",
+        "P3B-REG-disable",
+        "P3B-REG-reinstall",
+        "P3B-REG-package",
+        "P3B-REG-closedown"
+      ],
+      "phase3b_continuation_evidence": [
+        "P3B-UNBLOCK-REGRESSION"
+      ],
+      "current_build_version": "0.3.1-phase3b.9"
+    },
+    {
+      "id": "C05",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "C06",
+      "result": "PASS",
+      "historical_phase2_result": "PASS",
+      "current_subtest_coverage": [
+        "P3A-01"
+      ],
+      "scope": "Current build regression of previous full criterion",
+      "historical_phase3a_result": "PASS",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "PASS_NECESSARY_REGRESSION",
+      "phase3b_evidence": [
+        "P3B-REG-cross-scope",
+        "P3B-REG-host-suite",
+        "P3B-REG-concurrency",
+        "P3B-REG-integrity",
+        "P3B-REG-contracts-privacy",
+        "P3B-REG-portability",
+        "P3B-REG-examples",
+        "P3B-REG-reports",
+        "P3B-REG-research",
+        "P3B-REG-gates",
+        "P3B-REG-contracts",
+        "P3B-REG-history",
+        "P3B-REG-disable",
+        "P3B-REG-reinstall",
+        "P3B-REG-package",
+        "P3B-REG-closedown"
+      ],
+      "phase3b_continuation_evidence": [
+        "P3B-UNBLOCK-REGRESSION"
+      ],
+      "current_build_version": "0.3.1-phase3b.9"
+    },
+    {
+      "id": "C07",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-02"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "C08",
+      "result": "PASS",
+      "historical_phase2_result": "PASS",
+      "current_subtest_coverage": [
+        "P3A-01"
+      ],
+      "scope": "Current build regression of previous full criterion",
+      "historical_phase3a_result": "PASS",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "PASS_NECESSARY_REGRESSION",
+      "phase3b_evidence": [
+        "P3B-REG-cross-scope",
+        "P3B-REG-host-suite",
+        "P3B-REG-concurrency",
+        "P3B-REG-integrity",
+        "P3B-REG-contracts-privacy",
+        "P3B-REG-portability",
+        "P3B-REG-examples",
+        "P3B-REG-reports",
+        "P3B-REG-research",
+        "P3B-REG-gates",
+        "P3B-REG-contracts",
+        "P3B-REG-history",
+        "P3B-REG-disable",
+        "P3B-REG-reinstall",
+        "P3B-REG-package",
+        "P3B-REG-closedown"
+      ],
+      "phase3b_continuation_evidence": [
+        "P3B-UNBLOCK-REGRESSION"
+      ],
+      "current_build_version": "0.3.1-phase3b.9"
+    },
+    {
+      "id": "D01",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-15"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "D02",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-15",
+        "P3A-21"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "D03",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "D04",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-12",
+        "P3A-14"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "D05",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-17"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "D06",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "E01",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-04",
+        "P3A-16",
+        "P3A-19"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "E02",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-04"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "E03",
+      "result": "PASS",
+      "historical_phase2_result": "PASS",
+      "current_subtest_coverage": [
+        "P3A-01",
+        "P3A-02",
+        "P3A-14"
+      ],
+      "scope": "Current build regression of previous full criterion",
+      "historical_phase3a_result": "PASS",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "PASS_NECESSARY_REGRESSION",
+      "phase3b_evidence": [
+        "P3B-REG-cross-scope",
+        "P3B-REG-host-suite",
+        "P3B-REG-concurrency",
+        "P3B-REG-integrity",
+        "P3B-REG-contracts-privacy",
+        "P3B-REG-portability",
+        "P3B-REG-examples",
+        "P3B-REG-reports",
+        "P3B-REG-research",
+        "P3B-REG-gates",
+        "P3B-REG-contracts",
+        "P3B-REG-history",
+        "P3B-REG-disable",
+        "P3B-REG-reinstall",
+        "P3B-REG-package",
+        "P3B-REG-closedown"
+      ],
+      "phase3b_continuation_evidence": [
+        "P3B-UNBLOCK-REGRESSION"
+      ],
+      "current_build_version": "0.3.1-phase3b.9"
+    },
+    {
+      "id": "E04",
+      "result": "PASS",
+      "historical_phase2_result": "PASS",
+      "current_subtest_coverage": [
+        "P3A-01",
+        "P3A-13"
+      ],
+      "scope": "Current build regression of previous full criterion",
+      "historical_phase3a_result": "PASS",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "PASS_NECESSARY_REGRESSION",
+      "phase3b_evidence": [
+        "P3B-REG-cross-scope",
+        "P3B-REG-host-suite",
+        "P3B-REG-concurrency",
+        "P3B-REG-integrity",
+        "P3B-REG-contracts-privacy",
+        "P3B-REG-portability",
+        "P3B-REG-examples",
+        "P3B-REG-reports",
+        "P3B-REG-research",
+        "P3B-REG-gates",
+        "P3B-REG-contracts",
+        "P3B-REG-history",
+        "P3B-REG-disable",
+        "P3B-REG-reinstall",
+        "P3B-REG-package",
+        "P3B-REG-closedown"
+      ],
+      "phase3b_continuation_evidence": [
+        "P3B-UNBLOCK-REGRESSION"
+      ],
+      "current_build_version": "0.3.1-phase3b.9"
+    },
+    {
+      "id": "E05",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-03",
+        "P3A-04",
+        "P3A-05",
+        "P3A-19"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "E06",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-03",
+        "P3A-19"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "E07",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-19"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "F01",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-22"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "F02",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-16",
+        "P3A-20",
+        "P3A-21"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "F03",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-18"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    },
+    {
+      "id": "F04",
+      "result": "NOT_RUN",
+      "historical_phase2_result": "NOT_RUN",
+      "current_subtest_coverage": [
+        "P3A-03",
+        "P3A-22"
+      ],
+      "scope": "Partial engineering coverage only; original complete parent criterion has not been awarded PASS",
+      "historical_phase3a_result": "NOT_RUN",
+      "phase3b_result_change": "NONE",
+      "phase3b_current_build_coverage": "NO_NEW_FULL_PARENT_PASS",
+      "phase3b_evidence": []
+    }
+  ],
+  "updated_at": "2026-09-27T23:23:02.799310+00:00",
+  "continuation": {
+    "at": "2026-09-27T05:49:34.494170+00:00",
+    "kind": "EXISTING_PHASE3B_UNBLOCK_CONTINUATION",
+    "evidence": "audit/phase3b/continuations/20260927T041019Z",
+    "version": "0.3.1-phase3b.9",
+    "status": "OFFLINE_STARTUP_ENGINEERING_PASS",
+    "credential_ref": "env:DSH_SCIENCE_DEEPSEEK_API_KEY",
+    "CREDENTIAL_READY": "NO",
+    "INPUT_BOUND_METHOD": "VERIFIED_OFFICIAL_CAPACITY_CONSERVATIVE_DERIVATION",
+    "NEXT_REQUEST_RESERVATION_USD": "0.316972800",
+    "TRANSPORT_LEDGER_LOCAL": "PASS",
+    "local_transport_assertions": 21,
+    "OFFICIAL_TRANSPORT_LEDGER": "NOT_RUN",
+    "MODEL_REQUESTS": 0,
+    "only_blocker": "CREDENTIAL_NOT_CONFIGURED",
+    "MODEL_LIVE_TEST": "NOT_RUN",
+    "LLM_REVIEWER_LIVE": "NOT_RUN",
+    "PHASE3B_STATUS": "BLOCKED",
+    "PHASE3_OVERALL": "PARTIAL",
+    "ONLY_USER_ACTION_REMAINING": "/usr/bin/python3 /Volumes/d/codex/ds_science/scripts/phase3b/launch_live.py --live",
+    "test_instances_stopped": true,
+    "model_access": "DISABLED",
+    "NEXT_PHASE_AUTHORIZED": "NO"
+  },
+  "partial_only_additional_coverage": {
+    "A01/A02/A04": "Final installed native regression; parent definitions unchanged",
+    "D01/D02/D04/D05": "Local engineering fixture only; all real model parent gates unawarded",
+    "E01/E02/E05/E06/E07": "Bounded auth/outbound/budget tests only; no stronger isolation or full-parent upgrade",
+    "official_live_attempt": {
+      "P3B01": "PARTIAL native tool loop/error observed; official cancellation NOT_RUN",
+      "P3B02": "FAILED public chain/brief",
+      "P3B03": "PASS six explicit input fixtures only",
+      "P3B04": "FAILED empty-evidence reviewer/no revision",
+      "P3B05": "FAILED no execute/reproduce",
+      "P3B06": "FAILED no complete final observation; original parent criteria unchanged"
+    },
+    "reviewer_prerequisite_guard": "audit/phase3b/continuations/20260927T124908Z-recovery/live-followup/reviewer-guard-20260927T141538Z/result.json",
+    "gpt_relay_closeout": "audit/phase3b/continuations/20260927T124908Z-recovery/live-followup/relay-20260927T143300Z/result.json"
+  },
+  "continuations": [
+    {
+      "id": "P3B-RECOVERY-20260927T124908Z",
+      "at": "2026-09-27T13:05:25.185554+00:00",
+      "kind": "EXISTING_PHASE3B_STARTUP_REPAIR",
+      "evidence": "audit/phase3b/continuations/20260927T124908Z-recovery",
+      "prior_local_launch": "audit/phase3b/live/20260927T124136.996775Z/results.json",
+      "prior_workflow_execution": "FAILED",
+      "credential_was_supplied": true,
+      "credential_ready": false,
+      "engineering": "PASS_FULL_SCHEDULER_REHEARSAL",
+      "rehearsal": "audit/phase3b/continuations/20260927T124908Z-recovery/rehearsal-1790513714536/results.json",
+      "rehearsal_task_rows": 18,
+      "local_fixture_http_requests": 24,
+      "official_ledger_unchanged": true,
+      "MODEL_LIVE_TEST": "NOT_RUN",
+      "LLM_REVIEWER_LIVE": "NOT_RUN",
+      "actual_official_requests": 0,
+      "PHASE3B_STATUS": "BLOCKED",
+      "PHASE3_OVERALL": "PARTIAL",
+      "product_code_changed": false,
+      "package": "0.3.1-phase3b.9",
+      "only_blocker": "LOCAL_CREDENTIAL_CLEARED_AFTER_STARTUP_FAILURE",
+      "NEXT_PHASE_AUTHORIZED": "NO"
+    },
+    {
+      "id": "P3B-LIVE-FOLLOWUP-20260927T131149Z",
+      "at": "2026-09-27T13:50:06.598570+00:00",
+      "kind": "ACTUAL_OFFICIAL_RUN_AND_LOCAL_REPAIR_ADJUDICATION",
+      "evidence": "audit/phase3b/continuations/20260927T124908Z-recovery/live-followup",
+      "official_run": "audit/phase3b/live/20260927T131149.154019Z",
+      "official_run_product": "0.3.1-phase3b.9",
+      "current_product": "0.3.1-phase3b.10",
+      "current_product_official_live": "NOT_RUN",
+      "status": "PARTIAL",
+      "workflow_acceptance": "FAILED",
+      "MODEL_LIVE_TEST": "RUN",
+      "LLM_REVIEWER_LIVE": "RUN",
+      "official_requests": 17,
+      "reservations": 18,
+      "budget": {
+        "approved_USD": "0.60",
+        "planned_USD": "0.48",
+        "usage_estimated_USD": "0.045224100",
+        "unsettled_reserved_USD": "0.316972800",
+        "inflight_reserved_USD": "0.000000000",
+        "remaining_approved_USD": "0.237803100",
+        "remaining_planned_USD": "0.117803100",
+        "next_reservation_USD": "0.316972800",
+        "next_admission_total_USD": "0.679169700",
+        "shortfall_vs_approved_USD": "0.079169700",
+        "bill_reconciled": false,
+        "no_more_official_requests": true
+      },
+      "blockers": [
+        "RETAINED_RESERVATION_PREVENTS_NEXT_CAPACITY_BOUND_ADMISSION",
+        "P3B05_FROZEN_NORMAL_REQUEST_CAP_REACHED",
+        "REQUIRED_LIVE_WORKFLOW_AND_QUALITY_GATES_FAILED"
+      ],
+      "local_repairs": "PASS_IN_REAL_INSTALLED_HOST_WITH_SYNTHETIC_REMOTE_RESPONSES",
+      "test_instances_stopped": true,
+      "runtime_model_access": "DISABLED",
+      "heartbeat": "PAUSED",
+      "NEXT_PHASE_AUTHORIZED": "NO"
+    },
+    {
+      "id": "P3B-REVIEWER-PREREQUISITE-GUARD",
+      "at": "2026-09-27T14:19:47.922015+00:00",
+      "status": "PASS_LOCAL_ENGINEERING_ONLY",
+      "scope": "EXISTING_PHASE3B_TEST_SCHEDULER",
+      "evidence": "audit/phase3b/continuations/20260927T124908Z-recovery/live-followup/reviewer-guard-20260927T141538Z",
+      "negative": "audit/phase3b/continuations/20260927T124908Z-recovery/rehearsal-1790518556431/results.json",
+      "positive": "audit/phase3b/continuations/20260927T124908Z-recovery/rehearsal-1790518580276/results.json",
+      "empty_evidence_receiver_requests": 0,
+      "empty_evidence_reservations": 0,
+      "empty_evidence_case_result": "FAILED_PREREQUISITE",
+      "normal_fixture_requests": 24,
+      "official_requests_added": 0,
+      "official_requests_cumulative": 17,
+      "official_ledger_unchanged": true,
+      "public_api_increment": 0,
+      "plugin_repacked": false,
+      "plugin_version": "0.3.1-phase3b.10",
+      "freeze_and_original34_unchanged": true,
+      "MODEL_LIVE_TEST": "NOT_RUN_FOR_THIS_LOCAL_REPAIR",
+      "PHASE3B_STATUS": "PARTIAL",
+      "PHASE3_OVERALL": "PARTIAL",
+      "NEXT_PHASE_AUTHORIZED": "NO",
+      "limits": "Remote responses are explicit HTTP fixtures. Empty-evidence guard and normal path tested; the separate failed-review/empty-text revision guard is not independently fault-injected in this run."
+    },
+    {
+      "id": "P3B-GPT-RELAY-CLOSEOUT",
+      "at": "2026-09-27T14:49:59.428254+00:00",
+      "status": "PASS_LOCAL_ENGINEERING_ONLY",
+      "mode": "OFFLINE_ENGINEERING_AND_RECONCILIATION_PROPOSAL",
+      "evidence": "audit/phase3b/continuations/20260927T124908Z-recovery/live-followup/relay-20260927T143300Z",
+      "tests": {
+        "claim_only": "audit/phase3b/continuations/20260927T124908Z-recovery/rehearsal-1790519712740/results.json",
+        "empty_review": "audit/phase3b/continuations/20260927T124908Z-recovery/rehearsal-1790519741563/results.json",
+        "failed_review": "audit/phase3b/continuations/20260927T124908Z-recovery/rehearsal-1790519876235/results.json",
+        "positive": "audit/phase3b/continuations/20260927T124908Z-recovery/rehearsal-1790519928903/results.json",
+        "response_replay": "audit/phase3b/continuations/20260927T124908Z-recovery/live-followup/relay-20260927T143300Z/response-replay-1790520044225.json",
+        "reviewer_integrity": "audit/phase3b/continuations/20260927T124908Z-recovery/live-followup/relay-20260927T143300Z/reviewer-integrity/result.json",
+        "byte_boundaries": "audit/phase3b/continuations/20260927T124908Z-recovery/live-followup/relay-20260927T143300Z/transport-boundaries-1790520435777/result.json"
+      },
+      "request18_finding": "PRE_DISPATCH_NON_SEND_ESTABLISHED_WITH_STATED_CLIENT_ASSUMPTIONS",
+      "reconciliation": "audit/phase3b/continuations/20260927T124908Z-recovery/live-followup/relay-20260927T143300Z/request18-reconciliation.json",
+      "request_plan": "audit/phase3b/continuations/20260927T124908Z-recovery/live-followup/relay-20260927T143300Z/request-plan.json",
+      "release_applied": false,
+      "case_slots_changed": false,
+      "official_requests_added": 0,
+      "public_api_increment": 0,
+      "official_ledger_unchanged": true,
+      "plugin_repacked": false,
+      "product_version": "0.3.1-phase3b.10",
+      "CURRENT_BUILD_OFFICIAL_RETEST": "NOT_RUN",
+      "PHASE3B_STATUS": "PARTIAL",
+      "PHASE3_OVERALL": "PARTIAL",
+      "NEXT_PHASE_AUTHORIZED": "NO",
+      "limits": [
+        "All new responses are local fixtures or memory-only historical replay, not new DeepSeek capability evidence.",
+        "P3B02 fixture does not complete a real-source chain; P3B04 revision text is not proof of a model-chosen ClaimRevision.",
+        "Original scientific quality failures,20 final-observation denominator,34 parent statuses and SQLite UNKNOWN remain.",
+        "No vendor bill or packet capture; request18 finding is conditional client-side evidence. No automatic release or count refund."
+      ]
+    }
+  ],
+  "current_build": {
+    "version": "0.3.1-phase3b.16",
+    "package": "dist/dsh-lab-science-0.3.1-phase3b.16.tgz",
+    "sha256": "832526b04c9b0778851cd3638fc60a7e896a7db49d61b78e83e2435456ddc22d",
+    "members": 74,
+    "MODEL_LIVE_TEST": "NOT_RUN",
+    "status": "PASS_TARGETED_LOCAL_ENGINEERING_ONLY",
+    "tool_contract_sha256": "7eff16e7458b8db41f89fe6c767d1053f6319e1db78716c0518a696ceeecbd5e",
+    "test_plan": "tests/phase3b/post-live-contract.mjs",
+    "test_plan_sha256": "b86ca658396f1080acacbb647c47c41ee28d6d7aeaa12542a80335fd31bc4fcc",
+    "schema": "execution2.0 and research3.1 unchanged",
+    "official_profile_activated": false,
+    "addon_compatibility": "NOT_RUN; addon alpha.3 remains pinned to .14; original local profile restored"
+  },
+  "live_adjudication": "audit/phase3b/continuations/20260927T151458Z-repair/post-live/adjudication.json",
+  "current_required_regression": "audit/phase3b/continuations/20260927T151458Z-repair/post-live/clean-package16/candidate-host-results.json",
+  "parent_upgrades_from_this_run": [],
+  "repair_acceptance": {
+    "at": "2026-09-27T22:50:15.459698+00:00",
+    "evidence": "audit/phase3b/continuations/20260927T151458Z-repair",
+    "supplement": "audit/phase3b/continuations/20260927T151458Z-repair/supplement.json",
+    "status": "PARTIAL",
+    "current_product_model_live_test": "RUN_WITH_RETAINED_OUTCOMES",
+    "workflow": "FAIL",
+    "model_budget": {
+      "approved_total_USD": "0.60",
+      "planned_ceiling_USD": "0.48",
+      "actual_model_requests": 32,
+      "reservation_records": 33,
+      "new_reservations": 15,
+      "new_official_requests": 15,
+      "usage_estimated_USD": "0.171392700",
+      "unknown_reserved_USD": "0.000000000",
+      "active_reserved_USD": "0.000000000",
+      "historical_unknown_reserved_USD": "0.316972800",
+      "manually_released_USD": "0.316972800",
+      "remaining_approved_USD": "0.428607300",
+      "remaining_planned_USD": "0.308607300",
+      "headroom_after_next_capacity_reservation_USD": "-0.008365500",
+      "remaining_request_slots": 47,
+      "next_request_admissible": false,
+      "bill_reconciliation": "NO; user-approved conditional client non-send reconciliation only",
+      "export": "audit/phase3b/MODEL_BUDGET_LEDGER.json",
+      "provider_usage": {
+        "inputTokens": 524369,
+        "outputTokens": 11735
+      }
+    },
+    "local_engineering": {
+      "status": "PASS",
+      "scope": "CURRENT_INSTALLED_NATIVE_ENGINEERING_ONLY_NO_OFFICIAL_REPAIRED_MODEL_CALL",
+      "product_version": "0.3.1-phase3b.14",
+      "package": "dist/dsh-lab-science-0.3.1-phase3b.14.tgz",
+      "package_sha256": "9c39d5bf5606e8d87899205549a7991e6341cc88df329ac7ad2ac310222bfdab",
+      "configuration_sha256": "8bbd5b36dd91de74622cc08fdaa08c147561b3a6b2f5038c0f71a91ef059aad2",
+      "rehearsal": "audit/phase3b/continuations/20260927T151458Z-repair/rehearsal-1790523068885/results.json",
+      "browser": "audit/phase3b/continuations/20260927T151458Z-repair/rehearsal-1790523068885/workflow/browser-replay-1790523202513/result.json",
+      "transport": "audit/phase3b/continuations/20260927T041019Z/transport-1790523142184/results.json",
+      "transport_assertions": 21,
+      "evidence": [
+        "audit/phase3b/continuations/20260927T151458Z-repair/budget-tests.json",
+        "audit/phase3b/continuations/20260927T151458Z-repair/format-tests.json",
+        "audit/phase3b/continuations/20260927T151458Z-repair/schema-compatibility.json",
+        "audit/phase3b/continuations/20260927T151458Z-repair/regression-results.json",
+        "audit/phase3b/continuations/20260927T151458Z-repair/native-uninstalled.json",
+        "audit/phase3b/continuations/20260927T151458Z-repair/native-reinstalled.json",
+        "audit/phase3b/continuations/20260927T151458Z-repair/rehearsal-1790523068885/results.json",
+        "audit/phase3b/continuations/20260927T151458Z-repair/rehearsal-1790523068885/workflow/browser-replay-1790523202513/result.json",
+        "audit/phase3b/continuations/20260927T041019Z/transport-1790523142184/results.json"
+      ],
+      "artifact_members_match_source_and_installed": 74,
+      "upstream": "477b4f420553e8a52c2fbccc464d7561b239c443",
+      "upstream_dirty": false,
+      "ports_closed": [
+        19001,
+        19002
+      ],
+      "model_access": "DISABLED",
+      "owned_processes": {
+        "host_pid": "STOPPED",
+        "broker_pid": "STOPPED"
+      },
+      "MODEL_LIVE_TEST": "NOT_RUN_CURRENT_BUILD",
+      "original_scientific_failure_statuses_unchanged": true,
+      "SQLite_root_cause": "UNKNOWN",
+      "NEXT_PHASE_AUTHORIZED": "NO"
+    },
+    "product": {
+      "version": "0.3.1-phase3b.14",
+      "package": "dist/dsh-lab-science-0.3.1-phase3b.14.tgz",
+      "sha256": "9c39d5bf5606e8d87899205549a7991e6341cc88df329ac7ad2ac310222bfdab",
+      "configuration_sha256": "8bbd5b36dd91de74622cc08fdaa08c147561b3a6b2f5038c0f71a91ef059aad2",
+      "schema": "execution 2.0 retained; new research records 3.1, historical 3.0 unchanged"
+    },
+    "blockers": [
+      "COMPLETE_WORKFLOW_ASSERTIONS_FAILED_NO_RESAMPLING"
+    ],
+    "NEXT_PHASE_AUTHORIZED": "NO",
+    "results": "audit/phase3b/continuations/20260927T151458Z-repair/official/results.json"
+  },
+  "post_live_assertion_coverage": {
+    "official_product": {
+      "version": "0.3.1-phase3b.14",
+      "package": "dist/dsh-lab-science-0.3.1-phase3b.14.tgz",
+      "sha256": "9c39d5bf5606e8d87899205549a7991e6341cc88df329ac7ad2ac310222bfdab",
+      "configuration_sha256": "8bbd5b36dd91de74622cc08fdaa08c147561b3a6b2f5038c0f71a91ef059aad2",
+      "MODEL_LIVE_TEST": "RUN_WITH_RETAINED_OUTCOMES",
+      "workflow": "FAIL"
+    },
+    "cases": [
+      {
+        "id": "P3B-01",
+        "current": "PARTIAL",
+        "detail": "Real autonomous tool calls and error returns; official active cancellation NOT_RUN, scheduled last and never admitted."
+      },
+      {
+        "id": "P3B-02",
+        "current": "FAILED",
+        "new_passed_assertions": [
+          "Live PubMed/UniProt retrieval",
+          "Three locatable EvidenceSpans",
+          "Four initial unverified claims"
+        ],
+        "detail": "Chinese complete brief absent; PMC not newly exercised; no full case promotion."
+      },
+      {
+        "id": "P3B-03",
+        "current": "PASS_PRIOR_LABELLED_FIXTURE_SCOPE_ONLY",
+        "detail": "Six prior explicit fixtures retained, not resampled."
+      },
+      {
+        "id": "P3B-04",
+        "current_attempt": "NOT_RUN_PREREQUISITE_FAILED",
+        "historical": "FAILED",
+        "detail": "No current Reviewer context, ReviewRecord or new ClaimRevision; no revision success."
+      },
+      {
+        "id": "P3B-05",
+        "current": "FAILED",
+        "detail": "Official workflow opened a kernel but never executed/reproduced. Candidate .16 true local Python/R checks do not satisfy this model workflow criterion."
+      },
+      {
+        "id": "P3B-06",
+        "current_attempt": "NOT_RUN_PREREQUISITE_FAILED",
+        "historical": "FAILED_INCOMPLETE_REQUIRED_WORKFLOW",
+        "detail": "Original10x2 identities retained; 0/20 complete revised observations, metrics not computed."
+      }
+    ],
+    "candidate_local_only": {
+      "status": "PASS_TARGETED_LOCAL_ONLY",
+      "result": "audit/phase3b/continuations/20260927T151458Z-repair/post-live/clean-package16/candidate-host-results.json",
+      "checks": [
+        "legal reviewed code registration for Python and R",
+        "recipe-as-code rejected without new facts, runs or paid/public requests",
+        "placeholder-snapshot rejected without new facts, runs or paid/public requests",
+        "wrong-record-type rejected without new facts, runs or paid/public requests",
+        "cross-project recipe denied without altering source project",
+        "safe errors reached actual next scripted provider input, not only UI",
+        "both registered recipes directly execute and reproduce in fresh real kernels; no re-registration"
+      ],
+      "real_kernel_languages": [
+        "python",
+        "r"
+      ],
+      "new_actual_runs": 4,
+      "model_received_error": "Observed in actual next SCRIPTED provider input",
+      "browser": "audit/phase3b/continuations/20260927T151458Z-repair/post-live/clean-package16/browser-observations.json",
+      "uninstall": "audit/phase3b/continuations/20260927T151458Z-repair/post-live/clean-package16/candidate-uninstalled.json",
+      "restore": "audit/phase3b/continuations/20260927T151458Z-repair/post-live/clean-package16/restored-profile.json",
+      "old_candidate15_retained": "audit/phase3b/continuations/20260927T151458Z-repair/post-live/candidate-host-results.json",
+      "packaging_fix": "audit/phase3b/continuations/20260927T151458Z-repair/post-live/package15-content-finding.json",
+      "official_retest": "NOT_RUN"
+    },
+    "scientific_parent_upgrades": []
+  }
+}

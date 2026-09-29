@@ -1,0 +1,336 @@
+{
+  "at": "2026-09-27T16:27:42.222050+00:00",
+  "original_34_preserved": {
+    "A01": "PASS",
+    "A02": "PASS",
+    "A03": "NOT_RUN",
+    "A04": "PASS",
+    "B01": "NOT_RUN",
+    "B02": "LIVE_PASS",
+    "B03": "NOT_RUN",
+    "B04": "NOT_RUN",
+    "B05": "NOT_RUN",
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "NOT_RUN",
+    "C06": "PASS",
+    "C07": "NOT_RUN",
+    "C08": "PASS",
+    "D01": "NOT_RUN",
+    "D02": "NOT_RUN",
+    "D03": "NOT_RUN",
+    "D04": "NOT_RUN",
+    "D05": "NOT_RUN",
+    "D06": "NOT_RUN",
+    "E01": "NOT_RUN",
+    "E02": "NOT_RUN",
+    "E03": "PASS",
+    "E04": "PASS",
+    "E05": "NOT_RUN",
+    "E06": "NOT_RUN",
+    "E07": "NOT_RUN",
+    "F01": "NOT_RUN",
+    "F02": "NOT_RUN",
+    "F03": "NOT_RUN",
+    "F04": "NOT_RUN"
+  },
+  "original_parent_status_upgraded": false,
+  "supplemental_tests": [
+    {
+      "id": "P4-01",
+      "assertion": "Catalog three optional domains and source/version provenance",
+      "mapping": [
+        "D03",
+        "E07"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "/Volumes/d/codex/ds_science/audit/phase4/unit-1790525788369/results.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P4-02",
+      "assertion": "Missing group, biological unit, species and unit explicitly flagged, no inference",
+      "mapping": [
+        "D03"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "/Volumes/d/codex/ds_science/audit/phase4/unit-1790525788369/results.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P4-03",
+      "assertion": "Technical wells/cells cannot become independent biological replicates",
+      "mapping": [
+        "D03"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "/Volumes/d/codex/ds_science/audit/phase4/unit-1790525788369/results.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P4-04",
+      "assertion": "Paired design completeness and independent unpaired unit consistency",
+      "mapping": [
+        "D03"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "/Volumes/d/codex/ds_science/audit/phase4/unit-1790525788369/results.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P4-05",
+      "assertion": "Condition/batch confounding and mixed unit/schema errors",
+      "mapping": [
+        "D03"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "/Volumes/d/codex/ds_science/audit/phase4/unit-1790525788369/results.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P4-06",
+      "assertion": "RNA raw count units and single-cell sample annotation guard",
+      "mapping": [
+        "D03"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "/Volumes/d/codex/ds_science/audit/phase4/unit-1790525788369/results.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P4-07",
+      "assertion": "Confirmatory missing declared parameters blocked; changes are amendments not retrospective preregistration",
+      "mapping": [
+        "D04"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "/Volumes/d/codex/ds_science/audit/phase4/unit-1790525788369/results.json",
+        "/Volumes/d/codex/ds_science/audit/phase4/host-1790525166947/results.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P4-08",
+      "assertion": "Method promotion only for passing deterministic check and reviewed bounded method; no code execution",
+      "mapping": [
+        "E07"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "/Volumes/d/codex/ds_science/audit/phase4/host-1790525166947/results.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P4-09",
+      "assertion": "Project/session binding and field/size/path/authority injection denied",
+      "mapping": [
+        "A03",
+        "E01",
+        "E02",
+        "E05"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "/Volumes/d/codex/ds_science/audit/phase4/unit-1790525788369/results.json",
+        "/Volumes/d/codex/ds_science/audit/phase4/host-1790525166947/results.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P4-10",
+      "assertion": "Immutable old bytes, concurrent serialized append and revision conflict",
+      "mapping": [
+        "E03",
+        "E04"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "/Volumes/d/codex/ds_science/audit/phase4/unit-1790525788369/results.json",
+        "/Volumes/d/codex/ds_science/audit/phase4/host-1790525166947/results.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P4-11",
+      "assertion": "Remote disabled by default; input cannot enable it; no SSH/network spawned",
+      "mapping": [
+        "C07",
+        "E06"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "/Volumes/d/codex/ds_science/audit/phase4/unit-1790525788369/results.json",
+        "/Volumes/d/codex/ds_science/audit/phase4/host-1790525166947/results.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P4-12",
+      "assertion": "Simulated submission idempotent, changed payload conflicts and resource bounds",
+      "mapping": [
+        "C07"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "/Volumes/d/codex/ds_science/audit/phase4/unit-1790525788369/results.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P4-13",
+      "assertion": "Submission response lost => UNKNOWN; reconcile finds existing job; zero duplicate submissions",
+      "mapping": [
+        "C07"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "/Volumes/d/codex/ds_science/audit/phase4/unit-1790525788369/results.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P4-14",
+      "assertion": "Unknown absent/inconclusive reconciliation stays unknown; never blind retry",
+      "mapping": [
+        "C07"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "/Volumes/d/codex/ds_science/audit/phase4/unit-1790525788369/results.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P4-15",
+      "assertion": "Simulated cancellation, terminal receipt and failure separate; no scientific artifact created",
+      "mapping": [
+        "C05",
+        "C08"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "/Volumes/d/codex/ds_science/audit/phase4/unit-1790525788369/results.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P4-16",
+      "assertion": "Installed native DSH actual tools persisted, addon uninstall/reinstall and restart",
+      "mapping": [
+        "A01",
+        "A02"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "/Volumes/d/codex/ds_science/audit/phase4/host-1790525166947/results.json",
+        "audit/phase4/lifecycle-v2-uninstall.json",
+        "audit/phase4/lifecycle-v2-closedown.json",
+        "audit/phase4/package-verification.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P4-17",
+      "assertion": "Browser actual card and history replay with no execution increments",
+      "mapping": [
+        "A04"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "audit/phase4/browser-observations.json",
+        "audit/phase4/lifecycle-v2-after.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P5-01",
+      "assertion": "Fresh isolated install from tarballs outside repository, exact versions and both real kernels/reproduction",
+      "mapping": [
+        "A01",
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "audit/phase4/host-lock.json",
+        "audit/phase5/examples/results.json",
+        "audit/phase4/package-verification.json",
+        "audit/phase4/lifecycle-v2-uninstall.json"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P5-02",
+      "assertion": "Local distribution manifest/SBOM/NOTICE/source matching, no secrets or dev fixtures in addon",
+      "mapping": [
+        "E05",
+        "E07"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "audit/phase5/SBOM.cdx.json",
+        "audit/phase5/package-privacy.json",
+        "audit/phase4/package-verification.json",
+        "packages/dsh-lab-science-domains/NOTICE",
+        "audit/phase5/locks/pnpm-lock.yaml"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    },
+    {
+      "id": "P5-03",
+      "assertion": "Chinese usage/uninstall limitations and unrun evaluations remain visible",
+      "mapping": [
+        "F01",
+        "F04"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "PASS_LOCAL_SCOPE",
+      "evidence": [
+        "docs/PHASE45_GETTING_STARTED.md",
+        "docs/PHASE45_COMPATIBILITY.md",
+        "docs/PHASE5_EVALUATION_PLAN.md"
+      ],
+      "limitations": "No model, domain expert, live remote, independent researcher or general scientific PASS inferred"
+    }
+  ],
+  "full_domain_methods": "NOT_IMPLEMENTED; bounded metadata methods only",
+  "three_arm_and_human_trial": "NOT_RUN",
+  "phase3b_current_official_retest": "RUN .14 workflow FAILED/PARTIAL; latest .16 candidate official test NOT_RUN",
+  "post_live_evidence": "audit/phase3b/continuations/20260927T151458Z-repair/post-live/adjudication.json"
+}

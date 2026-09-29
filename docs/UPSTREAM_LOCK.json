@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.1",
+  "source": "https://github.com/deepseek-ai/deepseek-harness",
+  "commit": "477b4f420553e8a52c2fbccc464d7561b239c443",
+  "reported_version": "0.1.7-rc.2",
+  "status": "SOURCE_BUILD_CLI_VERIFIED",
+  "source_dirty": false,
+  "actual_cli": "/Volumes/d/dsh-science-phase2-jk64pmrh/host/.packages/d5208b8b70885425/lib/bin.js",
+  "method": "Exact Phase1 pinned source-build bytes in independent declared dependency closure; no floating resolution, no upstream modifications",
+  "production_version": "0.1.1-rc.2",
+  "production_compatibility": "NOT_RUN",
+  "source_directory": "/Volumes/d/codex/ds_science/.phase1/upstream",
+  "version": "0.1.7-rc.2",
+  "node": "v26.5.0",
+  "package_manager": "pnpm@11.7.0",
+  "dependency_lock": "locks/upstream.pnpm-lock.yaml",
+  "dependency_lock_sha256": "5d3980bcd2a0113101815aabfeb4f8a875d556a333521539b7f11d790f4a50aa",
+  "cli_sha256": "935e95d05f4dc70a8a013eea59da80028946b5c139e45c6351dcaf2810ca00a1",
+  "build_log": "audit/phase1/logs/20260926T125725.log",
+  "build_method": "pnpm install --frozen-lockfile --ignore-scripts; pnpm run build",
+  "cli_reported_version": "0.1.7-rc.2",
+  "client_build_record": ".phase1/upstream/.dsh-build/client-build-environment.json",
+  "source_package_version": "0.1.7-rc.2",
+  "cli_package_version": "0.1.7-rc.2",
+  "host_artifact_manifest": "audit/phase1/host-build-integrity.json",
+  "host_artifact_manifest_sha256": "05deccbc3cf60b29a84c95cda005a613330593e4c07abbd3133d871779c1f415",
+  "host_artifact_count": 10741,
+  "verified_at": "2026-09-26T16:33:09.950161+00:00",
+  "test_homes": [
+    "/Volumes/d/dsh-science-phase2-jk64pmrh/dsh-home",
+    "/Volumes/d/dsh-science-phase2-jk64pmrh/second/dsh-home"
+  ],
+  "test_ports": [
+    18981,
+    18982
+  ],
+  "compatibility_exemptions_used": false,
+  "phase1_history": {
+    "schema_version": "1.0",
+    "source": "https://github.com/deepseek-ai/deepseek-harness",
+    "commit": "477b4f420553e8a52c2fbccc464d7561b239c443",
+    "reported_version": "0.1.7-rc.2",
+    "status": "SOURCE_BUILD_CLI_VERIFIED",
+    "source_dirty": false,
+    "actual_cli": "/Volumes/d/codex/ds_science/.phase1/upstream/apps/cli/lib/bin.js",
+    "method": "build exact pinned source; no floating tag",
+    "production_version": "0.1.1-rc.2",
+    "production_compatibility": "NOT_RUN",
+    "source_directory": "/Volumes/d/codex/ds_science/.phase1/upstream",
+    "version": "0.1.7-rc.2",
+    "node": "v26.5.0",
+    "package_manager": "pnpm@11.7.0",
+    "dependency_lock": "locks/upstream.pnpm-lock.yaml",
+    "dependency_lock_sha256": "5d3980bcd2a0113101815aabfeb4f8a875d556a333521539b7f11d790f4a50aa",
+    "cli_sha256": "935e95d05f4dc70a8a013eea59da80028946b5c139e45c6351dcaf2810ca00a1",
+    "build_log": "audit/phase1/logs/20260926T125725.log",
+    "build_method": "pnpm install --frozen-lockfile --ignore-scripts; pnpm run build",
+    "cli_reported_version": "0.1.7-rc.2",
+    "client_build_record": ".phase1/upstream/.dsh-build/client-build-environment.json",
+    "source_package_version": "0.1.7-rc.2",
+    "cli_package_version": "0.1.7-rc.2",
+    "host_artifact_manifest": "audit/phase1/host-build-integrity.json",
+    "host_artifact_manifest_sha256": "05deccbc3cf60b29a84c95cda005a613330593e4c07abbd3133d871779c1f415",
+    "host_artifact_count": 10741,
+    "verified_at": "2026-09-26T13:40:33.660546+00:00",
+    "test_homes": [
+      "/Volumes/d/codex/ds_science/.phase1/dsh-home",
+      "/Volumes/d/codex/ds_science/.phase1/clean-dsh-home"
+    ],
+    "test_ports": [
+      18971,
+      18972
+    ],
+    "compatibility_exemptions_used": false
+  },
+  "phase2": {
+    "status": "PASS",
+    "scope": "macOS arm64 Node 26.5.0; SYNTHETIC_DEV_ONLY",
+    "portable_entry": "/Volumes/d/dsh-science-phase2-jk64pmrh/host/cli/lib/bin.js",
+    "host_archive": "dist/dsh-host-0.1.7-rc.2-477b4f4-osx-arm64.tgz",
+    "host_archive_sha256": "796ed9396b5e48182187275491ea7538e30156516da0ac122eede41ea30dc426",
+    "closure_manifest": "audit/phase2/host-closure.json",
+    "closure_packages": 591,
+    "module_resolution": "docs/ADR-021-MODULE-RESOLUTION.md",
+    "root_manifest_retained": true,
+    "compatibility_exemptions_used": false,
+    "final_inspection": "audit/phase2/final-inspection.json",
+    "instances_stopped": true
+  },
+  "phase3": {
+    "status": "PASS_ENGINEERING_ONLY",
+    "scope": "PUBLIC_KNOWLEDGE + SYNTHETIC_COMPUTE; MODEL_LIVE_TEST NOT_RUN",
+    "actual_cli": "/Volumes/d/dsh-science-phase3-vhyxufjp/host/.packages/d5208b8b70885425/lib/bin.js",
+    "cli_sha256": "935e95d05f4dc70a8a013eea59da80028946b5c139e45c6351dcaf2810ca00a1",
+    "version": "0.1.7-rc.2",
+    "commit": "477b4f420553e8a52c2fbccc464d7561b239c443",
+    "dsh_home": "/Volumes/d/dsh-science-phase3-vhyxufjp/dsh-home",
+    "ports": [
+      18991,
+      18992
+    ],
+    "compatibility_exemptions_used": false,
+    "root_manifest_retained": true,
+    "final_inspection": "audit/phase3/final-inspection.json",
+    "instances_stopped": true
+  },
+  "phase3b": {
+    "status": "EXACT_SOURCE_CLI_BYTES_REVERIFIED",
+    "commit": "477b4f420553e8a52c2fbccc464d7561b239c443",
+    "version": "0.1.7-rc.2",
+    "cli": "/Volumes/d/dsh-science-phase3b-psvhmt_0/host/.packages/d5208b8b70885425/lib/bin.js",
+    "cli_sha256": "935e95d05f4dc70a8a013eea59da80028946b5c139e45c6351dcaf2810ca00a1",
+    "dsh_home": "/Volumes/d/dsh-science-phase3b-psvhmt_0/dsh-home",
+    "ports": [
+      19001,
+      19002
+    ],
+    "model_access": "DISABLED",
+    "instances_stopped": true,
+    "evidence": "audit/phase3b/final-inspection.json",
+    "production_changed": false,
+    "continuation_verification": {
+      "version": "0.1.7-rc.2",
+      "commit": "477b4f420553e8a52c2fbccc464d7561b239c443",
+      "cli_sha256": "935e95d05f4dc70a8a013eea59da80028946b5c139e45c6351dcaf2810ca00a1",
+      "source_dirty": false,
+      "evidence": "audit/phase3b/continuations/20260927T041019Z/final-inspection.json",
+      "instances_stopped": true,
+      "production_changed": false,
+      "model_access": "DISABLED"
+    }
+  }
+}

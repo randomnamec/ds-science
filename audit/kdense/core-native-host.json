@@ -1,0 +1,144 @@
+{
+  "status": "PASS",
+  "date": "2026-09-29T12:03:30.687Z",
+  "session": "session-7123d1a3-3d42-42f4-920f-d1d9cf2ddb1d",
+  "area": "/Volumes/d/dsh-science-workbench-qxv1hc2m",
+  "results": [
+    {
+      "name": "only fixture provider enabled",
+      "status": "PASS"
+    },
+    {
+      "name": "native science and MCP tools registered",
+      "status": "PASS",
+      "count": 47
+    },
+    {
+      "name": "native registry contains 33 science skills",
+      "status": "PASS"
+    },
+    {
+      "name": "native skill body loads",
+      "status": "PASS"
+    },
+    {
+      "name": "native MCP client completes stdio tool roundtrip",
+      "status": "PASS"
+    },
+    {
+      "name": "native file policy resolved",
+      "status": "PASS"
+    },
+    {
+      "name": "scoped native filesystem snapshot",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace traversal denied",
+      "status": "PASS"
+    },
+    {
+      "name": "other project cannot read artifact record",
+      "status": "PASS"
+    },
+    {
+      "name": "real Python execution and output capture",
+      "status": "COMPLETED",
+      "runId": "run-85cc19d8-d7ca-435f-a7fe-4ee6aaa9b139",
+      "error": null,
+      "captureErrors": []
+    },
+    {
+      "name": "persistent Python namespace",
+      "status": "PASS"
+    },
+    {
+      "name": "real R execution and output capture",
+      "status": "COMPLETED",
+      "runId": "run-d06b3be5-2032-4a64-914c-db12406025b2",
+      "error": null
+    },
+    {
+      "name": "persistent R namespace",
+      "status": "PASS"
+    },
+    {
+      "name": "failed code does not become success",
+      "status": "PASS"
+    },
+    {
+      "name": "missing output fails captured run",
+      "status": "PASS"
+    },
+    {
+      "name": "OS sandbox denies outside-workspace write",
+      "status": "PASS",
+      "enforcement": "full",
+      "error": "Traceback (most recent call last):\n  File \"/Volumes/d/dsh-science-workbench-qxv1hc2m/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+codex+ds_science+dist+dsh-science-workbench-0.9._c9b8981dd76b89ebb03bf7d25ca0801d/node_modules/dsh-science-workbench/workers/python.py\", line 42, in <module>\n    try: exec(compile(req[\"code\"], \"<science-cell>\", \"exec\"), namespace, namespace)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<science-cell>\", line 1, in <module>\nPermissionError: [Errno 1] Operation not permitted: '/Volumes/d/dsh-science-workbench-qxv1hc2m/outside-workspace.txt'\n"
+    },
+    {
+      "name": "unapproved declared plan rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "authenticated workbench renders real artifacts",
+      "status": "PASS"
+    },
+    {
+      "name": "approval form has CSRF token",
+      "status": "PASS"
+    },
+    {
+      "name": "forged approval rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "user plan decision accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "approved plan executes",
+      "status": "PASS"
+    },
+    {
+      "name": "native reviewer protocol completes",
+      "status": "PASS"
+    },
+    {
+      "name": "reviewer separate context without tools",
+      "status": "PASS"
+    },
+    {
+      "name": "version-pinned annotation saved",
+      "status": "PASS"
+    },
+    {
+      "name": "memory is proposed, not silently confirmed",
+      "status": "PASS"
+    },
+    {
+      "name": "Python soft interrupt settles current cell",
+      "status": "PASS"
+    },
+    {
+      "name": "soft interrupt preserves Python variables",
+      "status": "PASS"
+    },
+    {
+      "name": "native job cancellation settles",
+      "status": "PASS"
+    },
+    {
+      "name": "cancelled kernel restarts without stale variables",
+      "status": "PASS"
+    },
+    {
+      "name": "clean-directory replay matches output bytes",
+      "status": "PASS",
+      "stdout": "{\n  \"status\": \"PASS_EXACT_OUTPUT_BYTES\",\n  \"directory\": \"/Volumes/d/dsh-science-workbench-qxv1hc2m/replay-1790683410592\",\n  \"report\": \"/Volumes/d/dsh-science-workbench-qxv1hc2m/replay-1790683410592/replay-report.json\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "externalModel": "NOT_RUN",
+  "scientificValidation": "NOT_RUN"
+}

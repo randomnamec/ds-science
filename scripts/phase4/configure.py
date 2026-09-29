@@ -1,0 +1,9 @@
+"""Explicit owned test profile. Never load/copy an authentication file."""
+import json,pathlib
+R=pathlib.Path(__file__).resolve().parents[2];L=json.loads((R/'.phase4/layout.json').read_text());A=pathlib.Path(L['area'])
+D=['llm-deepseek','llm-deepseek-account','llm-pi-ai','session-log-deepseek','session-telemetry-otel','session-title-llm','plugin-package-inventory-deepseek','deepseek-account','command-feedback','message-feedback','open-in-app','directory-picker','account-controller','workspace-changes','ui-deliverables']
+patch=[{'id':x,'disabled':True} for x in D]+[{'id':'agent-default-model','config':{'provider':'phase3-scripted','model':'scripted-no-model'}},{'id':'agent-preset-registry','config':{'default':'research'}},{'id':'lab-science-reviewer','config':{'offlineProvider':'phase3-scripted'}},{'id':'lab-science-model','config':{'socket':''}},{'id':'lab-science-projects','config':{'stateRoot':str(A/'dsh-home/science-state'),'projects':[{'alias':x,'root':str(A/'projects'/x)} for x in ['A','B']],'maxBytes':16777216,'timeoutMs':5000,'networkPolicy':'HOST_LOOPBACK_ONLY_PUBLIC_DISABLED','isolation':'SYNTHETIC_DEV_ONLY'}},{'id':'preset-standard','config':{'id':'standard','name':'Standard (isolated control)','plugins':[]}},{'id':'preset-cordis','disabled':True},{'insert':[{'id':'directory-picker-browse','name':'@deepseek-ai/dsh-host-directory-picker-browse'},{'id':'ui-directory-picker-browse','name':'@deepseek-ai/dsh-client-ui-directory-picker-browse'}]}]
+(A/'dsh-home/profiles/science/cordis.patch.yml').write_text(json.dumps(patch,indent=2)+'\n')
+p=A/'dsh-home/profiles/science/package.json'
+if not p.exists():p.write_text(json.dumps({'name':'dsh-profile-science-phase4','private':True,'dsh':{'profile':{'bundles':['@deepseek-ai/dsh-base','@deepseek-ai/dsh-web-app']}}},indent=2)+'\n')
+print('PASS explicit isolated configuration; phase3b installation unchanged')

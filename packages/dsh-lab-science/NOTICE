@@ -1,0 +1,7 @@
+This package is an independent project, not an official DeepSeek, Anthropic or OpenAI science product.
+Phase 1 implementation is original. No third-party proprietary prompts, skills or source are included.
+The required DeepSeek Harness host is separately licensed MIT; its Cordis framework is MIT.
+The package imports host peer APIs; it does not bundle the host or its dependencies.
+Supported host baseline: deepseek-ai/deepseek-harness commit 477b4f420553e8a52c2fbccc464d7561b239c443.
+
+Phase 2 adds original executor, storage, launcher, examples and UI implementation. No proprietary Claude Science/OpenAI/Rosalind code, prompts or assets are copied. Python/R environments are separate explicit installations, not bundled interpreter binaries. Their complete package versions, source URLs, declared licenses and integrity values are recorded in locks/science-osx-arm64-lock.json. Jupyter client/ipykernel/IRkernel protocols and APIs are used through those installed libraries. DSH source and private host closure remain pinned separately; upstream files are not modified by this plugin.

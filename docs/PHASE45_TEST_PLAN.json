@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0",
+  "frozen_at": "2026-09-27T15:55:48.649111+00:00",
+  "authority": "Latest direct user instruction authorizes continuing later phases, with existing budget/data/publication constraints retained",
+  "core": "0.3.1-phase3b.14",
+  "upstream": "477b4f420553e8a52c2fbccc464d7561b239c443",
+  "scope": [
+    "Optional native oncology/single-cell/transcriptomics metadata and method packs",
+    "Append-only versioned design checks and method decisions",
+    "Remote job adapter with persistent unknown/reconciliation semantics; local scheduler fixture only",
+    "Local Phase5 packaging, fresh isolated profile, kernel regressions, browser replay, SBOM, Chinese handoff"
+  ],
+  "limitations": [
+    "Phase3B current repaired model run still requires local private credential",
+    "Remote hosts and resources not approved; remote live BLOCKED",
+    "Same-model three-arm evaluation has no extra budget or completed Phase3B baseline; NOT_RUN",
+    "Independent researcher trial cannot be replaced by this developer run",
+    "No publication/push/production change; no extra connectors or arbitrary code"
+  ],
+  "tests": [
+    {
+      "id": "P4-01",
+      "assertion": "Catalog three optional domains and source/version provenance",
+      "mapping": [
+        "D03",
+        "E07"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P4-02",
+      "assertion": "Missing group, biological unit, species and unit explicitly flagged, no inference",
+      "mapping": [
+        "D03"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P4-03",
+      "assertion": "Technical wells/cells cannot become independent biological replicates",
+      "mapping": [
+        "D03"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P4-04",
+      "assertion": "Paired design completeness and independent unpaired unit consistency",
+      "mapping": [
+        "D03"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P4-05",
+      "assertion": "Condition/batch confounding and mixed unit/schema errors",
+      "mapping": [
+        "D03"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P4-06",
+      "assertion": "RNA raw count units and single-cell sample annotation guard",
+      "mapping": [
+        "D03"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P4-07",
+      "assertion": "Confirmatory missing declared parameters blocked; changes are amendments not retrospective preregistration",
+      "mapping": [
+        "D04"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P4-08",
+      "assertion": "Method promotion only for passing deterministic check and reviewed bounded method; no code execution",
+      "mapping": [
+        "E07"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P4-09",
+      "assertion": "Project/session binding and field/size/path/authority injection denied",
+      "mapping": [
+        "A03",
+        "E01",
+        "E02",
+        "E05"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P4-10",
+      "assertion": "Immutable old bytes, concurrent serialized append and revision conflict",
+      "mapping": [
+        "E03",
+        "E04"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P4-11",
+      "assertion": "Remote disabled by default; input cannot enable it; no SSH/network spawned",
+      "mapping": [
+        "C07",
+        "E06"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P4-12",
+      "assertion": "Simulated submission idempotent, changed payload conflicts and resource bounds",
+      "mapping": [
+        "C07"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P4-13",
+      "assertion": "Submission response lost => UNKNOWN; reconcile finds existing job; zero duplicate submissions",
+      "mapping": [
+        "C07"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P4-14",
+      "assertion": "Unknown absent/inconclusive reconciliation stays unknown; never blind retry",
+      "mapping": [
+        "C07"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P4-15",
+      "assertion": "Simulated cancellation, terminal receipt and failure separate; no scientific artifact created",
+      "mapping": [
+        "C05",
+        "C08"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P4-16",
+      "assertion": "Installed native DSH actual tools persisted, addon uninstall/reinstall and restart",
+      "mapping": [
+        "A01",
+        "A02"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P4-17",
+      "assertion": "Browser actual card and history replay with no execution increments",
+      "mapping": [
+        "A04"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P5-01",
+      "assertion": "Fresh isolated install from tarballs outside repository, exact versions and both real kernels/reproduction",
+      "mapping": [
+        "A01",
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P5-02",
+      "assertion": "Local distribution manifest/SBOM/NOTICE/source matching, no secrets or dev fixtures in addon",
+      "mapping": [
+        "E05",
+        "E07"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "P5-03",
+      "assertion": "Chinese usage/uninstall limitations and unrun evaluations remain visible",
+      "mapping": [
+        "F01",
+        "F04"
+      ],
+      "expected": "all required assertions; no numeric tolerance except exact output identities",
+      "result": "NOT_RUN"
+    }
+  ]
+}

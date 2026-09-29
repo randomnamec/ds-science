@@ -1,0 +1,31 @@
+✔ 195 unique names preserve all 33 original methods and 162 pinned K-Dense skills (29.848083ms)
+✔ all imported bodies load with their real resources, provenance and workbench contract (422.583875ms)
+✔ selected methods are discoverable in Chinese and by exact original or namespaced names (1381.02075ms)
+✔ provider lists metadata lazily, then refuses a changed body when it is loaded (8.699875ms)
+✔ 1887 pinned resource files verify; dependency readiness is explicitly not implied (96.824666ms)
+✔ resource corruption is reported separately from skill body availability (9.167917ms)
+✔ integrity verification detects lost executable permissions (8.805209ms)
+✔ provider refuses path escape, symlink escape, duplicate aliases and cancelled loads (9.681ms)
+✔ artifact versions preserve bytes, dependencies, project fences and pinned annotations (5.635292ms)
+✔ blob corruption is detected, not silently accepted as evidence (2.31025ms)
+✔ concurrent hosts cannot recover or modify another live host's store (1.92575ms)
+✔ crash recovery marks incomplete work interrupted and keeps exact submitted code (2.503125ms)
+✔ approval and repair state cannot be confused with completion (3.924834ms)
+✔ review rejects fabricated evidence, invalid verdict and contradictory pass (0.14875ms)
+✔ all 33 skills are loadable, uniquely discoverable and contain method-specific contracts (330.825208ms)
+✔ all 24 connector groups expose concrete operations and fixed HTTPS origins (0.968458ms)
+✔ public API provenance preserves raw response and refuses failures/oversize responses (804.043917ms)
+✔ workbench escapes hostile artifact and comment text, protects prior version context (0.602625ms)
+✔ independent reviewer must explicitly verify a repair before resolving it (5.321791ms)
+✔ simple tasks remain direct while complexity adds only relevant decisions (0.100458ms)
+✔ scoped grants bind session, resource, exact endpoint payload, objects, expiry and attempts (4.582625ms)
+✔ artifact context links real code, exact versions and unresolved repairs; old findings do not silently migrate (3.620041ms)
+✔ recovery preserves human ownership and reports interrupted work without automatic replay (4.05375ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2007.233667

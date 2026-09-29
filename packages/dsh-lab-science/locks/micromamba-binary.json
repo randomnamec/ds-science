@@ -1,0 +1,13 @@
+{
+  "url": "https://conda.anaconda.org/conda-forge/osx-arm64/micromamba-2.3.3-0.tar.bz2",
+  "metadata_url": "https://api.anaconda.org/package/conda-forge/micromamba",
+  "sha256": "bd5b8d3f151c3ad2d92f0fb918806543d713c7f67895c020db4041097a7f004d",
+  "version": "2.3.3",
+  "license": "BSD-3-Clause AND MIT AND OpenSSL",
+  "lifecycle_scripts": [],
+  "extracted": [
+    "bin/micromamba"
+  ],
+  "bytes": 6340022,
+  "binary_sha256": "aa23d0e01d6f492f43aa86720c0f4c8db91978b81f8af46a852f6c4fcf6737d5"
+}

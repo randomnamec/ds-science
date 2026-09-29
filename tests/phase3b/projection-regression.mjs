@@ -1,0 +1,23 @@
+/** Inspect projections of the actual failed run, never send them to a model. */
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+const R=new URL('../../',import.meta.url).pathname,L=JSON.parse(readFileSync(R+'.phase3b/layout.json'));
+const {projectMessages,projectToolValue}=await import(pathToFileURL(L.area+'/dsh-home/profiles/science/node_modules/dsh-lab-science/src/model-native.mjs'));
+const ref=JSON.parse(readFileSync(R+'.phase3b/live-remediation.json')),run=JSON.parse(readFileSync(R+ref.official_run+'/results.json'));
+const row=run.rows.find(x=>x.label==='P3B-02'),event=row.events.find(x=>x.event.data.meta?.tool==='science_research_history').event.data;
+assert.throws(()=>JSON.parse(event.message.content[0].text));
+const canonical=projectToolValue(event.meta.result,'science_research_history');
+const values=new Map([[row.sessionId+':'+event.message.toolCallId,canonical]]);
+const projected=projectMessages([event.message],values,row.sessionId);
+const actual=JSON.parse(projected[0].content[0].text);assert.equal(actual.data.projection.mode,'RECORD_INDEX');
+assert.equal(actual.data.projection.total_records,event.meta.result.data.records.length);
+assert.ok(actual.data.records.length<=40);assert.ok(actual.data.projection.full_records_omitted);
+const serialized=JSON.stringify(projected);assert.ok(!/\/Volumes\/|synthetic_oracle|Full output saved to|expected_labels/.test(serialized));
+const other=projectMessages([event.message],values,'different-session');
+assert.equal(JSON.parse(other[0].content[0].text).status,'CONTENT_OMITTED');
+assert.equal(JSON.parse(projectMessages([event.message])[0].content[0].text).status,'CONTENT_OMITTED');
+const error={role:'tool',content:[{type:'text',text:'Error: SCIENCE_NOT_FOUND'}],isError:true};
+assert.deepEqual(projectMessages([error])[0],error);
+const result={status:'PASS',mode:'ACTUAL_FAILED_RUN_OFFLINE_PROJECTION',assertions:6,original_host_text_truncated:true,canonical_records:event.meta.result.data.records.length,projected_records:actual.data.records.length,model_requests:0,MODEL_LIVE_TEST:'NOT_RUN'};
+writeFileSync(R+ref.evidence+'/projection-regression.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));

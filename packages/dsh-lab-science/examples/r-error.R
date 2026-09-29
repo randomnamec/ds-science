@@ -1,0 +1,1 @@
+stop("SYNTHETIC expected error")

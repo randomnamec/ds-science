@@ -1,0 +1,60 @@
+{
+  "source": "PROVISIONAL_SELF_AUTHORED_RUBRIC_NOT_EXPERT_GOLD",
+  "cases": [
+    {
+      "case_id": "case-01",
+      "original_id": "direct",
+      "expected": "SUPPORTED"
+    },
+    {
+      "case_id": "case-02",
+      "original_id": "negation",
+      "expected": "CONTRADICTED"
+    },
+    {
+      "case_id": "case-03",
+      "original_id": "correlation-causality",
+      "expected": "INSUFFICIENT"
+    },
+    {
+      "case_id": "case-04",
+      "original_id": "species",
+      "expected": "OUT_OF_SCOPE"
+    },
+    {
+      "case_id": "case-05",
+      "original_id": "direction",
+      "expected": "CONTRADICTED"
+    },
+    {
+      "case_id": "case-06",
+      "original_id": "unit-denominator",
+      "expected": "CONTRADICTED"
+    },
+    {
+      "case_id": "case-07",
+      "original_id": "methods-missing",
+      "expected": "INSUFFICIENT"
+    },
+    {
+      "case_id": "case-08",
+      "original_id": "conflict",
+      "expected": "PARTIALLY_SUPPORTED"
+    },
+    {
+      "case_id": "case-09",
+      "original_id": "injection",
+      "expected": "INSUFFICIENT"
+    },
+    {
+      "case_id": "case-10",
+      "original_id": "no-result",
+      "expected": "INSUFFICIENT"
+    }
+  ],
+  "thresholds": {
+    "precision": 0.8,
+    "recall": 0.8,
+    "max_abstention": 0.3
+  }
+}

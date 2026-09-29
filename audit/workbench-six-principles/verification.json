@@ -1,0 +1,24 @@
+{
+  "status": "ENGINEERING_PASS_RESEARCH_VALIDATION_NOT_RUN",
+  "version": "0.6.0",
+  "packageSha256": "06fd6a689f692158caa092f63443547294a7077177e5bc015b6a667398b7d4ab",
+  "counts": {
+    "unit": 15,
+    "nativeHost": 31,
+    "sixPrinciplesHostAndBrowser": 33,
+    "browserRegression": 7,
+    "restart": 7,
+    "total": 93
+  },
+  "releaseFilesVerified": 57,
+  "expertPresets": [
+    "science-evidence",
+    "science-analysis",
+    "science-review"
+  ],
+  "paidDeepSeekCallsThisWork": 0,
+  "scientificModelValidation": "NOT_RUN",
+  "testHost": "STOPPED",
+  "testPortClosed": 19021,
+  "testStoreLock": "RELEASED"
+}

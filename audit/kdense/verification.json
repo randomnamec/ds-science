@@ -1,0 +1,91 @@
+{
+  "status": "ENGINEERING_PASS_SCIENTIFIC_WORKFLOWS_NOT_VALIDATED",
+  "date": "2026-09-29T12:05:56.743399+00:00",
+  "version": "0.9.2",
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "065b734670d7d990627dbc06a05b5a99be33f1f1",
+  "installation": {
+    "profile": "owned isolated DSH workbench profile",
+    "installedRoot": "/Volumes/d/dsh-science-workbench-qxv1hc2m/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+codex+ds_science+dist+dsh-science-workbench-0.9._c9b8981dd76b89ebb03bf7d25ca0801d/node_modules/dsh-science-workbench",
+    "testHost": "STOPPED",
+    "port19021": "CLOSED",
+    "dailyUserProfiles": "NOT_MODIFIED"
+  },
+  "skills": {
+    "original": 33,
+    "kdense": 162,
+    "total": 195,
+    "upstreamTotal": 166,
+    "excluded": [
+      {
+        "name": "docx",
+        "reason": "Separate license restricts copying and redistribution; use independently installed host document tools.",
+        "licenseUrl": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/065b734670d7d990627dbc06a05b5a99be33f1f1/skills/docx/LICENSE.txt"
+      },
+      {
+        "name": "pdf",
+        "reason": "Separate license restricts copying and redistribution; use independently installed host document tools.",
+        "licenseUrl": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/065b734670d7d990627dbc06a05b5a99be33f1f1/skills/pdf/LICENSE.txt"
+      },
+      {
+        "name": "pptx",
+        "reason": "Separate license restricts copying and redistribution; use independently installed host document tools.",
+        "licenseUrl": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/065b734670d7d990627dbc06a05b5a99be33f1f1/skills/pptx/LICENSE.txt"
+      },
+      {
+        "name": "xlsx",
+        "reason": "Separate license restricts copying and redistribution; use independently installed host document tools.",
+        "licenseUrl": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/065b734670d7d990627dbc06a05b5a99be33f1f1/skills/xlsx/LICENSE.txt"
+      }
+    ]
+  },
+  "checks": {
+    "coreAndLibraryUnit": 23,
+    "kdenseNative": 17,
+    "coreNative": 31,
+    "total": 71,
+    "allImportedBodiesLoadedInDSH": 162,
+    "sourceFilesVerifiedAgainstGitTree": 1887,
+    "installedFilesCompared": 1962,
+    "upstreamExecutableFilesPreserved": 43
+  },
+  "execution": {
+    "upstreamScript": "exploratory-data-analysis/scripts/tabular_profile.py",
+    "data": "SYNTHETIC_LOCAL_CSV",
+    "rows": 6,
+    "columns": 2,
+    "mean": 3.5,
+    "outputs": [
+      "kdense-profile.json",
+      "execution.json"
+    ],
+    "runId": "run-2ec26ef9-e309-4cbd-953b-2abf996a7f9e",
+    "localFixtureModelCalls": 1,
+    "externalModels": "NOT_RUN",
+    "scientificDependencies": "NOT_PROBED_LIBRARY_WIDE",
+    "nfcoreFullWorkflow": "NOT_RUN_THIS_DELIVERY"
+  },
+  "archive": {
+    "archive": "dist/dsh-science-workbench-0.9.2.tgz",
+    "sha256": "42bdff652e4fb8f34d372ea0583196974836a41d524c1d658c7fca640a283a68",
+    "bytes": 7293792,
+    "fileCount": 1962
+  },
+  "evidence": {
+    "unit": "audit/kdense/engineering-tests.txt",
+    "native": "audit/kdense/native-host.json",
+    "coreNative": "audit/kdense/core-native-host.json",
+    "installed": "audit/kdense/release-install.json",
+    "package": "audit/kdense/package.json",
+    "prior080": "audit/workbench-history/0.8.0"
+  },
+  "limitations": [
+    "One standard-library upstream script was executed on synthetic data. The other scientific workflows, third-party environments and service connections were not executed.",
+    "Skill instructions and allowed-tools metadata do not install new MCP services or grant host tools.",
+    "A local fixture response to a native job completion is not a DeepSeek model validation."
+  ],
+  "preflightNotes": [
+    "Initial native test incorrectly expected zero fixture calls; DSH generated a local job-completion response. The final assertion verifies that every model call is fixture-only.",
+    "Intermediate packages 0.9.0 and 0.9.1 are superseded; final 0.9.2 preserves upstream executable modes and consistent version metadata."
+  ]
+}

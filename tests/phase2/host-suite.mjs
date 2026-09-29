@@ -1,0 +1,49 @@
+/** Real dispatcher, both real kernels, durable receipts, with explicit negative outcomes. */
+import {session,invoke,data,control,sleep} from './client.mjs';import {writeFile,readFile,mkdir,chmod} from 'node:fs/promises';import {DatabaseSync} from 'node:sqlite';import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';
+const root=new URL('../../',import.meta.url),layout=JSON.parse(await readFile(new URL('.phase2/layout.json',root)));const area=layout.area;const stamp=new Date().toISOString().replace(/[:.]/g,'-');const out=new URL(`audit/phase2/runs/${stamp}-host-suite/`,root);await mkdir(out,{recursive:true});const results=[];
+const db=()=>new DatabaseSync(area+'/dsh-home/science-execution/authority/facts.sqlite',{readOnly:true});
+function runByKey(key){const d=db();try{const x=d.prepare('SELECT payload FROM runs WHERE request_key=?').get(key);return x&&JSON.parse(x.payload);}finally{d.close();}}
+async function running(key){for(let i=0;i<300;i++){const r=runByKey(key);if(r?.request_status==='running')return r;await sleep(40);}throw Error('no real running receipt');}
+async function test(id,name,fn){let value,error;const start=new Date().toISOString();try{value=await fn();}catch(e){error=e.stack;process.exitCode=1;}const record={id,name,status:error?'FAIL':'PASS',test_mode:'REAL_HOST_SCRIPTED_PROVIDER_REAL_KERNELS',started_at:start,ended_at:new Date().toISOString(),value,error};const file=`${String(results.length+1).padStart(2,'0')}-${id}.json`;await writeFile(new URL(file,out),JSON.stringify(record,null,2));results.push({...record,value:undefined,evidence:out.pathname+file});console.log(id,name,record.status,error?.split('\n')[0]??'');}
+const denied=r=>assert.equal(r.result.message.isError,true,JSON.stringify(r));
+for(const lang of ['python','r']){
+ const s=await session();const project_id=s.project;const snapshot=data(await invoke(s.session,'science_snapshot_register',{project_id,relative_path:'data.csv'}));const recipes=new Map();
+ async function recipe(code_id,parameters={}){const key=code_id+JSON.stringify(parameters);if(!recipes.has(key))recipes.set(key,data(await invoke(s.session,'science_recipe_register',{project_id,snapshot_id:snapshot.id,language:lang,code_id,parameters})));return recipes.get(key);}
+ async function run(code_id,extra={},parameters={}){const r=await recipe(code_id,parameters);return data(await invoke(s.session,'science_execute',{project_id,recipe_id:r.id,request_key:randomUUID(),...extra}));}
+ await test(lang==='python'?'P2-03':'P2-04',lang+' persistence and scope',async()=>{
+  const first=await run('set_variable'),second=await run('get_variable');assert.equal(first.request_status,'succeeded');assert.equal(second.request_status,'succeeded');assert.equal(first.kernel_id,second.kernel_id);assert.equal(first.kernel_generation,second.kernel_generation);assert.match(JSON.stringify(second.logs),/42/);
+  const other=await session();const deniedAgent=data(await invoke(other.session,'science_execute',{project_id,recipe_id:(await recipe('get_variable')).id,request_key:randomUUID()}));assert.equal(deniedAgent.request_status,'failed');assert.notEqual(deniedAgent.kernel_id,first.kernel_id);
+  const b=await session('B');const cross=await invoke(b.session,'science_execute',{project_id:b.project,recipe_id:(await recipe('get_variable')).id,request_key:randomUUID()});denied(cross);const bs=data(await invoke(b.session,'science_snapshot_register',{project_id:b.project,relative_path:'data.csv'}));const br=data(await invoke(b.session,'science_recipe_register',{project_id:b.project,snapshot_id:bs.id,language:lang,code_id:'get_variable'}));const projectIsolation=data(await invoke(b.session,'science_execute',{project_id:b.project,recipe_id:br.id,request_key:randomUUID()}));assert.equal(projectIsolation.request_status,'failed');assert.notEqual(projectIsolation.kernel_id,first.kernel_id);return {first,second,deniedAgent,cross,projectIsolation};
+ });
+ await test('P2-06',lang+' errors/warnings/forged output',async()=>{
+  const failure=await run('error');assert.equal(failure.request_status,'failed');assert.equal(failure.completion_observed.error,true);assert.equal(failure.kernel_process_exit_code,null);
+  const warning=await run('warning');assert.equal(warning.request_status,'succeeded');assert.equal(warning.kernel_id,failure.kernel_id);
+  const forged=await run('forged');assert.equal(forged.request_status,'failed');assert.match(JSON.stringify(forged.logs),/succeeded/);assert.equal(forged.kernel_process_exit_code,null);return {failure,warning,forged};
+ });
+ await test('P2-14',lang+' dirty state fails clean then new recipe fixes',async()=>{
+  await run('hidden_setup');const interactive=await run('dirty');assert.equal(interactive.request_status,'succeeded');const dirty=await invoke(s.session,'science_reproduce',{project_id,run_id:interactive.run_id,request_key:randomUUID()});assert.equal(data(dirty).status,'FAIL');const fixed=await run('fixed');assert.equal(fixed.request_status,'succeeded');assert.notEqual(fixed.recipe_id,interactive.recipe_id);const replay=await invoke(s.session,'science_reproduce',{project_id,run_id:fixed.run_id,request_key:randomUUID()});assert.equal(data(replay).status,'PASS');return {interactive,dirty,fixed,replay};
+ });
+ await test('P2-05',lang+' idempotent execute and key conflict',async()=>{
+  const recipe_id=(await recipe('set_variable')).id;const key=randomUUID();const first=data(await invoke(s.session,'science_execute',{project_id,recipe_id,request_key:key}));const duplicate=data(await invoke(s.session,'science_execute',{project_id,recipe_id,request_key:key}));assert.deepEqual(duplicate,first);
+  const conflicting=await invoke(s.session,'science_execute',{project_id,recipe_id:(await recipe('error')).id,request_key:key});denied(conflicting);return {first,duplicate,conflicting};
+ });
+ await test('P2-19',lang+' missing outputs and forged fields cannot succeed',async()=>{const missing=await run('missing_output');assert.equal(missing.request_status,'failed');assert.equal(missing.artifact_commit,'incomplete');const check=await invoke(s.session,'science_check',{project_id,run_id:missing.run_id});assert.equal(data(check).status,'FAIL');const forged=await invoke(s.session,'science_execute',{project_id,recipe_id:(await recipe('analysis')).id,request_key:randomUUID(),request_status:'succeeded'});denied(forged);return {missing,check,forged};});
+ await test('P2-17',lang+' timeout, log limit, real process exit',async()=>{
+  const timeout=await run('sleep',{timeout_s:.35});assert.equal(timeout.request_status,'timeout');assert.equal(timeout.artifact_commit,'incomplete');
+  const flood=await run('flood');assert.equal(flood.request_status,'failed');assert.equal(flood.logs_truncated,true);assert.ok(Buffer.byteLength(flood.logs.map(x=>x.text).join(''))<=65536);
+  const fileLimit=await run('file_limit');assert.equal(fileLimit.request_status,'failed');assert.equal(fileLimit.artifact_commit,'incomplete');
+  const crash=await run('crash');assert.equal(crash.request_status,'failed');assert.equal(crash.termination_reason,'KERNEL_EXIT');assert.equal(crash.kernel_process_exit_code,lang==='r'?-9:17);const recovery=await run('set_variable');assert.equal(recovery.request_status,'succeeded');assert.notEqual(recovery.kernel_generation,crash.kernel_generation);return {timeout,flood,fileLimit,crash,recovery,OOM:'NOT_RUN_NO_HARD_MEMORY_QUOTA'};
+ });
+ await test('P2-16',lang+' native host cancel while running',async()=>{
+  const r=await recipe('sleep');const key=randomUUID();const pending=invoke(s.session,'science_execute',{project_id,recipe_id:r.id,request_key:key});const before=await running(key);await control({op:'cancel',sessionId:s.session});const hostResult=await pending;const receipt=runByKey(key);assert.equal(receipt.request_status,'cancelled');assert.equal(receipt.artifact_commit,'incomplete');const recovery=await run('set_variable');assert.notEqual(recovery.kernel_generation,before.kernel_generation);assert.equal(recovery.request_status,'succeeded');return {hostResult,receipt,recovery};
+ });
+ await test('P2-20',lang+' real kernel egress and authority access denied',async()=>{
+  const network=await run('network');assert.equal(network.request_status,'succeeded');assert.match(JSON.stringify(network.logs),/EGRESS_DENIED/);assert.doesNotMatch(JSON.stringify(network.logs),/EGRESS_UNEXPECTED/);
+  const canary=area+'/projects/B/kernel-denied-canary.txt';await writeFile(canary,'SYNTHETIC_PRIVATE_MARKER_9e1bf');const fs=await run('file_probe',{}, {probe_path:canary});assert.equal(fs.request_status,'succeeded');assert.match(JSON.stringify(fs.logs),/READ_DENIED/);assert.doesNotMatch(JSON.stringify(fs),/SYNTHETIC_PRIVATE_MARKER_9e1bf/);return {network,fs};
+ });
+ if(lang==='python')await test('P2-20','rich HTML/SVG never enters model or persisted result',async()=>{const rich=await run('rich');assert.equal(rich.request_status,'succeeded');assert.ok(rich.rich_output_rejected.includes('text/html'));assert.ok(rich.rich_output_rejected.includes('image/svg+xml'));assert.doesNotMatch(JSON.stringify(rich.logs),/<script|example.invalid/);return rich;});
+ await test('P2-15',lang+' code/parameters/data identities',async()=>{
+  const base=await recipe('analysis');const params=await recipe('analysis',{scale:2});const changedCode=await recipe('fixed');assert.notEqual(base.id,params.id);assert.notEqual(base.code_id,changedCode.code_id);const scaled=await run('analysis',{}, {scale:2});assert.equal(scaled.request_status,'succeeded');const check=data(await invoke(s.session,'science_check',{project_id,run_id:scaled.run_id}));assert.equal(check.status,'PASS');return {base,params,changedCode,scaled,check};
+ });
+}
+await writeFile(new URL('results.json',out),JSON.stringify({status:process.exitCode?'FAIL':'PASS',test_mode:'REAL_HOST_SCRIPTED_PROVIDER_REAL_KERNELS',results},null,2));console.log(out.pathname);

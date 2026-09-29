@@ -1,0 +1,99 @@
+/** TEST ONLY: deterministic provider and observation/control surface over the real DSH host. */
+import { LlmAdapter } from '@deepseek-ai/dsh-llm';
+import { randomUUID } from 'node:crypto';
+import { appendFileSync } from 'node:fs';
+import { privacyProbes } from './privacy-probes.mjs';
+
+export const name = 'phase1-test-driver';
+export const inject = ['llm', 'webServer', 'connection', 'sessionController', 'workspaceController', 'agents', 'sessions', 'tools', 'agentPresets', 'pluginManager'];
+const PROVIDER = 'phase1-scripted';
+const MODEL = 'scripted-no-model';
+const textOf = message => (message?.content ?? []).filter(x => x.type === 'text').map(x => x.text).join('\n');
+
+class ScriptedAdapter extends LlmAdapter {
+  providerInfo() { return { id: PROVIDER, name: 'TEST ONLY · Scripted provider · no external model' }; }
+  async listModels() { return [{ provider: PROVIDER, id: MODEL, name: 'Scripted fixture (NOT DeepSeek tested)' }]; }
+  async resolveModel() { return { provider: PROVIDER, id: MODEL, name: 'Scripted fixture' }; }
+  async *stream(options) {
+    options.signal?.throwIfAborted();
+    const last = options.messages.at(-1);
+    appendFileSync(process.env.PHASE1_REQUEST_LOG, JSON.stringify({ at: new Date().toISOString(), test_mode: 'REAL_HOST_SCRIPTED_PROVIDER', tools: options.tools, provider: options.provider, model: options.model })+'\n');
+    if (last?.role === 'tool') {
+      const text = 'SCRIPTED_PROVIDER_DONE — real host tool settled; MODEL_LIVE_TEST: NOT_RUN';
+      yield { type: 'block-start', index: 0, blockType: 'text' };
+      yield { type: 'text-delta', index: 0, text };
+      yield { type: 'block-end', index: 0, block: { type: 'text', text } };
+      yield { type: 'finish', reason: { kind: 'stop' } };
+      return;
+    }
+    const user = [...options.messages].reverse().find(x => x.role === 'user' && textOf(x).includes('P1_CALL '));
+    const text = textOf(user);
+    const marker = text.indexOf('P1_CALL ');
+    if (marker < 0) throw new Error('SCRIPTED_PROVIDER_REQUIRES_P1_CALL');
+    const task = JSON.parse(text.slice(marker + 8));
+    if (!['science_doctor','science_project_open','science_file_fingerprint'].includes(task.tool)) throw new Error('SCRIPTED_TOOL_DENIED');
+    const id = `p1-${randomUUID()}`;
+    const args = JSON.stringify(task.args);
+    yield { type: 'block-start', index: 0, blockType: 'tool-call' };
+    yield { type: 'tool-call-delta', index: 0, id, name: task.tool, argumentsDelta: args };
+    yield { type: 'block-end', index: 0, block: { type: 'tool-call', id, name: task.tool, arguments: args } };
+    yield { type: 'finish', reason: { kind: 'tool-calls' } };
+  }
+}
+
+export function apply(ctx) {
+  ctx.llm.registerAdapter([PROVIDER], new ScriptedAdapter());
+  const calls = [];
+  const events = [];
+  ctx.on('session/event', (session, event) => {
+    const record = { session: session.id, event };
+    events.push(record);
+    appendFileSync(process.env.PHASE1_EVENT_LOG, JSON.stringify(record)+'\n');
+  });
+  ctx.on('tools/result', (exec, result) => { calls.push({ callId: exec.callId, name: exec.name, result }); });
+  ctx.tools.guard(exec => exec.name.startsWith('science_') ? undefined : 'PHASE1_NONSCIENCE_EXECUTION_DENIED');
+  ctx.effect(() => () => { appendFileSync(process.env.PHASE1_EVENT_LOG, JSON.stringify({ lifecycle: 'TEST_DRIVER_DISPOSED' })+'\n'); });
+  ctx.webServer.register({ kind: 'exact', path: '/phase1-control', async handler(req, res) {
+    try {
+      if (req.headers['x-phase1-test'] !== 'synthetic-local-only') { res.writeHead(403).end(); return; }
+      let body = '';
+      for await (const chunk of req) { body += chunk; if (body.length > 16384) throw new Error('TOO_LARGE'); }
+      const input = body ? JSON.parse(body) : { op: 'snapshot' };
+      let value;
+      const agent = input.sessionId ? ctx.agents.get(input.sessionId) : undefined;
+      switch (input.op) {
+        case 'snapshot':
+          value = { ready: true, scienceServicePresent: Boolean(ctx.get('scienceProjects')), providers: ctx.llm.listProviders(), agents: ctx.agents.list().map(a => ({ id: a.id, status: a.status, tools: a.ctx.tools.schemas(a) })), calls, events,
+            streams: globalThis.__phase1Streams ?? [], network: globalThis.__phase1Network ?? [] };
+          break;
+        case 'create': {
+          if (!['A','B'].includes(input.project)) throw new Error('TEST_PROJECT_DENIED');
+          const path = process.env[`PHASE1_PROJECT_${input.project}`];
+          const ws = await ctx.workspaceController.create({ path });
+          value = await ctx.sessionController.create({ workspaceId: ws.workspace.workspaceId, agentPreset: input.preset ?? 'research', ...(input.sessionId ? { sessionId: input.sessionId } : {}) });
+          value.workspace = ws;
+          break;
+        }
+        case 'prompt':
+          value = await ctx.sessionController.prompt({ sessionId: input.sessionId, requestId: randomUUID(), mode: 'queue', content: [{ type: 'text', text: `P1_CALL ${JSON.stringify({ tool: input.tool, args: input.args })}` }] }, new AbortController().signal);
+          break;
+        case 'cancel': value = ctx.sessionController.cancel({ sessionId: input.sessionId }); break;
+        case 'browser': value = { url: ctx.connection.authenticatedUrl('http://127.0.0.1:18971/') }; break;
+        case 'preabort': {
+          if (!agent) throw new Error('TEST_AGENT_MISSING');
+          const abort = new AbortController(); abort.abort();
+          value = await agent.ctx.tools.execute({ agent, callId: `preabort-${randomUUID()}`, name: 'science_file_fingerprint', arguments: input.args, signal: abort.signal });
+          break;
+        }
+        case 'history': {
+          const page = await ctx.sessionController.page({ sessionId: input.sessionId }, new AbortController().signal);
+          value = page; break;
+        }
+        case 'privacy-probe': value=await privacyProbes(); break;
+        case 'disable-science': value=await ctx.pluginManager.setBundleEnabled('dsh-lab-science',false);break;
+        default: throw new Error('UNKNOWN_TEST_OP');
+      }
+      res.setHeader('Content-Type','application/json'); res.end(JSON.stringify(value));
+    } catch (error) { res.writeHead(500, {'Content-Type':'application/json'}).end(JSON.stringify({ error: String(error?.message ?? error) })); }
+  }});
+}

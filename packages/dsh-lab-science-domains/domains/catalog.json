@@ -1,0 +1,15 @@
+{
+  "schema_version": "4.0",
+  "version": "2026-09-27.1",
+  "mode": "SYNTHETIC_DEV_ONLY",
+  "domains": [
+    {"id":"oncology","name":"肿瘤实验设计元数据","methods":["oncology-design-audit"],"limits":["不推断癌种机制或治疗效果","未执行真实肿瘤数据分析"],"sources":["https://arriveguidelines.org/arrive-guidelines/study-design/1a/explanation"]},
+    {"id":"single-cell","name":"单细胞生物学重复与样本设计","methods":["single-cell-design-audit"],"limits":["细胞数量不代替供体/样本层面的生物学重复","没有安装或执行单细胞分析领域依赖"],"sources":["https://bioconductor.org/books/release/OSCA.multisample/multi-sample-comparisons.html"]},
+    {"id":"transcriptomics","name":"转录组设计与计数单位","methods":["transcriptomics-design-audit"],"limits":["检查声明的计数单位，不校验完整计数矩阵","没有安装或执行DESeq2"],"sources":["https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html"]}
+  ],
+  "methods": [
+    {"id":"oncology-design-audit","domain":"oncology","version":"1.0","review":"DEVELOPER_REVIEWED_BOUNDED_METADATA_ONLY","execution":"NONE","permission":"NO_NETWORK_NO_CODE"},
+    {"id":"single-cell-design-audit","domain":"single-cell","version":"1.0","review":"DEVELOPER_REVIEWED_BOUNDED_METADATA_ONLY","execution":"NONE","permission":"NO_NETWORK_NO_CODE"},
+    {"id":"transcriptomics-design-audit","domain":"transcriptomics","version":"1.0","review":"DEVELOPER_REVIEWED_BOUNDED_METADATA_ONLY","execution":"NONE","permission":"NO_NETWORK_NO_CODE"}
+  ]
+}

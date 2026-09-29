@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "version": "0.9.2",
+  "installedRoot": "/Volumes/d/dsh-science-workbench-qxv1hc2m/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+codex+ds_science+dist+dsh-science-workbench-0.9._c9b8981dd76b89ebb03bf7d25ca0801d/node_modules/dsh-science-workbench",
+  "filesCompared": 1962,
+  "failures": [],
+  "upstreamVerification": {
+    "status": "PASS",
+    "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+    "commit": "065b734670d7d990627dbc06a05b5a99be33f1f1",
+    "skills": 162,
+    "files": 1887,
+    "failures": [],
+    "excluded": [
+      {
+        "name": "docx",
+        "reason": "Separate license restricts copying and redistribution; use independently installed host document tools.",
+        "licenseUrl": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/065b734670d7d990627dbc06a05b5a99be33f1f1/skills/docx/LICENSE.txt"
+      },
+      {
+        "name": "pdf",
+        "reason": "Separate license restricts copying and redistribution; use independently installed host document tools.",
+        "licenseUrl": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/065b734670d7d990627dbc06a05b5a99be33f1f1/skills/pdf/LICENSE.txt"
+      },
+      {
+        "name": "pptx",
+        "reason": "Separate license restricts copying and redistribution; use independently installed host document tools.",
+        "licenseUrl": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/065b734670d7d990627dbc06a05b5a99be33f1f1/skills/pptx/LICENSE.txt"
+      },
+      {
+        "name": "xlsx",
+        "reason": "Separate license restricts copying and redistribution; use independently installed host document tools.",
+        "licenseUrl": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/065b734670d7d990627dbc06a05b5a99be33f1f1/skills/xlsx/LICENSE.txt"
+      }
+    ],
+    "dependencyReadiness": "NOT_PROBED",
+    "scientificExecution": "NOT_RUN"
+  },
+  "archive": "dist/dsh-science-workbench-0.9.2.tgz",
+  "archiveSha256": "42bdff652e4fb8f34d372ea0583196974836a41d524c1d658c7fca640a283a68"
+}

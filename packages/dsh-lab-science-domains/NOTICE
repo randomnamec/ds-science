@@ -1,0 +1,6 @@
+dsh-lab-science-domains 0.4.0-alpha.3
+Original optional native addon for DeepSeek Harness; not affiliated with Claude Science, OpenAI or Rosalind.
+No third-party executable source or proprietary prompts are copied into this package.
+Peer dependencies use the separately audited pinned DeepSeek Harness closure and dsh-lab-science 0.3.1-phase3b.14.
+Domain references are public documentation URLs in domains/catalog.json. Rules and Chinese messages were independently authored.
+Slurm command and accounting formats reference https://slurm.schedmd.com/sbatch.html and https://slurm.schedmd.com/sacct.html (accessed 2026-09-27). No Slurm client or SSH implementation is bundled.

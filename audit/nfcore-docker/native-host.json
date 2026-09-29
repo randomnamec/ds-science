@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "date": "2026-09-29T08:36:07.404Z",
+  "checks": [
+    {
+      "name": "native host keeps real model providers disabled",
+      "status": "PASS"
+    },
+    {
+      "name": "native skill exposes the Docker route",
+      "status": "PASS"
+    },
+    {
+      "name": "native Python performs real Docker calls and captures four artifacts",
+      "status": "PASS"
+    },
+    {
+      "name": "plan freezes the actually built image and native workspace",
+      "status": "PASS"
+    },
+    {
+      "name": "Nextflow and nf-core versions are observed inside Docker",
+      "status": "PASS"
+    },
+    {
+      "name": "real nf-core validation blocks invalid params before Nextflow starts",
+      "status": "PASS"
+    },
+    {
+      "name": "Docker plan remains linked to input artifacts and actual code",
+      "status": "PASS"
+    }
+  ],
+  "session": "session-ea5265c1-7805-4736-b0fb-cfc07e77a577",
+  "project": "/Volumes/d/dsh-science-workbench-qxv1hc2m/project/docker-native-1790670961612",
+  "runId": "run-e49efb2b-1f0c-48c8-8be1-70322e314713",
+  "imageId": "sha256:0c92105db074855cca27043ec2e4e5c2ac300c69341bea954803cc130967a5eb",
+  "skillHelper": "/Volumes/d/dsh-science-workbench-qxv1hc2m/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+codex+ds_science+dist+dsh-science-workbench-0.8._4f99f7c8213ed37b474ec6e416588d65/node_modules/dsh-science-workbench/skills/science-nfcore/scripts/nfcore.py",
+  "fullNfcorePipeline": "NOT_RUN",
+  "realSchemaValidation": "OBSERVED_INVALID_PARAMETERS_REJECTED",
+  "externalModel": "NOT_RUN"
+}

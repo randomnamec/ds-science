@@ -1,0 +1,23 @@
+import {readFileSync,writeFileSync,copyFileSync,chmodSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {PersistentModelBudget as B,CAPACITY_BOUND,MODEL_ROUTE} from '../../packages/dsh-lab-science/src/model-budget.mjs';
+const R=new URL('../../',import.meta.url).pathname,D=R+JSON.parse(readFileSync(R+'.phase3b/repair.json')).evidence;
+const proof=JSON.parse(readFileSync(D+'/reconciliation-verified.json')).approval;
+const path=D+'/reconciliation-test.sqlite';copyFileSync(D+'/baseline/model-budget.sqlite',path);chmodSync(path,0o600);const b=new B(path),before=b.snapshot();
+const rows=[];function test(n,f){f();rows.push({assertion:n,status:'PASS'});}
+test('wrong amount rejects before mutation',()=>assert.throws(()=>b.reconcileNonSend({...proof,amount_nanoUSD:1}),/APPROVAL_INVALID/));
+test('wrong request binding rejects before mutation',()=>assert.throws(()=>b.reconcileNonSend({...proof,request_sha256:'f'.repeat(64)}),/CONFLICT/));
+test('vendor confirmation cannot be fabricated',()=>assert.throws(()=>b.reconcileNonSend({...proof,vendor_bill_confirmed:true}),/APPROVAL_INVALID/));
+test('atomic specified release preserves every old row and event',()=>{assert.equal(b.reconcileNonSend(proof).released,true);const s=b.snapshot();assert.deepEqual(s.requests,before.requests);assert.deepEqual(s.events.slice(0,before.events.length),before.events);assert.equal(s.request_count,18);assert.equal(s.usage_estimated_USD,'0.045224100');assert.equal(s.unknown_reserved_USD,'0.000000000');assert.equal(s.manually_released_USD,'0.316972800');assert.equal(s.requests.at(-1).usage,null);});
+test('second reconciliation is idempotent without extra events',()=>{const s=b.snapshot();assert.equal(b.reconcileNonSend(proof).idempotent,true);assert.deepEqual(s,b.snapshot());});
+const repair={authorization_sha256:proof.authorization_sha256,configuration_sha256:'a'.repeat(64),approved_nanoUSD:600000000,planned_nanoUSD:480000000,max_requests:80,refund_request_slots:false};b.activateRepair(repair);
+const regression={authorization_sha256:repair.authorization_sha256,configuration_sha256:repair.configuration_sha256,purpose:'REPAIR_ACCEPTANCE',task_id:'budget-negative',sample_ids:[],repetition:1};
+const req={caseId:'P3B-05',logicalId:'repair-budget-1',inputTokens:CAPACITY_BOUND.inputTokens,outputTokens:2000,requestSha256:'a'.repeat(64),...MODEL_ROUTE};
+test('old exhausted case still rejects untagged requests',()=>assert.throws(()=>b.reserve(req),/CASE_LIMIT/));
+test('wrong supplement/config rejects',()=>assert.throws(()=>b.reserve({...req,regression:{...regression,configuration_sha256:'b'.repeat(64)}}),/CONTEXT_INVALID/));
+let permit;test('tagged new regression passes old case cap but consumes original cumulative slot',()=>{permit=b.reserve({...req,regression});assert.equal(b.snapshot().request_count,19);assert.equal(permit.reserved_nanoUSD,316972800);});
+test('concurrent request is rejected',()=>assert.throws(()=>b.reserve({...req,logicalId:'repair-budget-2',regression}),/CONCURRENCY_LIMIT/));
+b.settle(permit.id,{outcome:'CANCELLED'});
+test('new unknown cancellation retains full reservation and prevents further admission',()=>{assert.equal(b.snapshot().unknown_reserved_USD,'0.316972800');assert.throws(()=>b.reserve({...req,logicalId:'repair-budget-2',regression}),/BUDGET_EXHAUSTED/);});
+test('supplement cannot mutate budget or reset slots',()=>assert.throws(()=>b.activateRepair({...repair,max_requests:81}),/PROOF_INVALID/));
+b.close();writeFileSync(D+'/budget-tests.json',JSON.stringify({status:'PASS',mode:'COPY_OF_LEDGER_ONLY_NO_NETWORK',tests:rows},null,2));console.log('PASS',rows.length,'append-only accounting and repair admission assertions');

@@ -1,0 +1,24 @@
+{
+  "status": "DOCKER_ENGINEERING_AND_LIVE_SMOKE_PASS_SCIENTIFIC_PIPELINE_NOT_VALIDATED",
+  "version": "0.8.0",
+  "packageSha256": "8f75b4884b8e1b942964cd83a68a88d94b1627cd21c2b974eefe7323792cab89",
+  "verificationSource": "../nfcore-docker/verification.json",
+  "counts": {
+    "coreUnit": 15,
+    "helperContracts": 16,
+    "dockerAdapterContracts": 9,
+    "nativeHost": 31,
+    "nfcoreNative": 13,
+    "dockerNative": 7,
+    "totalEngineeringChecks": 91,
+    "skillFormat": 4,
+    "installedReleaseFiles": 71,
+    "imageCodeHashes": 3
+  },
+  "testHost": "STOPPED",
+  "testPortClosed": 19021,
+  "testStoreLock": "RELEASED",
+  "paidDeepSeekCallsThisWork": 0,
+  "scientificPipeline": "NOT_VALIDATED",
+  "priorVerification": "../workbench-history/0.7.0/verification.json"
+}

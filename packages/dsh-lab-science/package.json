@@ -1,0 +1,53 @@
+{
+  "name": "dsh-lab-science",
+  "version": "0.3.1-phase3b.16",
+  "description": "Native DSH bounded public research, immutable evidence and synthetic Python/R execution",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=24",
+    "dsh": "0.1.7-rc.2"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./tools": "./src/tools.mjs",
+    "./contracts": "./src/contracts.mjs",
+    "./package.json": "./package.json",
+    "./executor": "./src/executor.mjs",
+    "./execution-tools": "./src/scientific-tools.mjs",
+    "./ui": "./src/ui.mjs",
+    "./research-tools": "./src/research-tools.mjs",
+    "./reviewer": "./src/reviewer.mjs",
+    "./model-native": "./src/model-native.mjs"
+  },
+  "files": [
+    "src",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "worker",
+    "examples",
+    "schemas",
+    "runtime",
+    "locks"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.4",
+    "@deepseek-ai/dsh-fs": "0.1.7-rc.2",
+    "@deepseek-ai/dsh-app-boot": "0.1.7-rc.2",
+    "@deepseek-ai/dsh-tools": "0.1.7-rc.2",
+    "@deepseek-ai/dsh-llm": "0.1.7-rc.2",
+    "@deepseek-ai/dsh-agent-preset": "0.1.7-rc.2",
+    "@deepseek-ai/dsh-persona": "0.1.7-rc.2",
+    "@deepseek-ai/dsh-llm-deepseek": "0.1.7-rc.2"
+  }
+}

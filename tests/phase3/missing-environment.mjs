@@ -1,0 +1,5 @@
+import {session,invoke,data,control,sleep} from './client.mjs';import {readFile,writeFile,access} from 'node:fs/promises';import assert from 'node:assert/strict';
+const root=new URL('../../',import.meta.url),area=JSON.parse(await readFile(new URL('.phase3/layout.json',root))).area;
+for(let i=0;i<100;i++){try{if((await control({op:'snapshot'})).scienceServicePresent)break;}catch{}await sleep(100);}
+const s=await session(),doctor=await invoke(s.session,'science_doctor',{}),d=data(doctor);assert.equal(d.capabilities.python,'UNAVAILABLE');assert.equal(d.capabilities.r,'UNAVAILABLE');const executionEnvironment=await invoke(s.session,'science_environment',{});assert.equal(executionEnvironment.result.message.isError,true);let installed=false;try{await access(area+'/deliberately-missing-prefix');installed=true;}catch{}assert.equal(installed,false);
+await writeFile(new URL('audit/phase3/missing-environment.json',root),JSON.stringify({status:'PASS',mode:'REAL_INSTALLED_HOST_WITH_EXPLICIT_ABSENT_PREFIX',doctor,executionEnvironment,automatic_installation:false,prefix_still_absent:true},null,2));console.log('PASS missing dependency is UNAVAILABLE; no automatic install');

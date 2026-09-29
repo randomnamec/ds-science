@@ -1,0 +1,23 @@
+{
+  "name": "dsh-lab-science-development",
+  "version": "0.3.1-phase3b.10",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test:workbench": "node --test tests/workbench/unit.test.mjs tests/workbench/kdense.test.mjs",
+    "test:workbench-host": "node tests/workbench/native.mjs",
+    "test:kdense-host": "node tests/workbench/kdense-native.mjs",
+    "pack:workbench": "python3 scripts/workbench/package.py",
+    "build": "python3 scripts/phase3/build.py",
+    "pack": "python3 scripts/phase3/pack.py",
+    "start:isolated": "python3 scripts/phase3/host.py start manual",
+    "stop:isolated": "python3 scripts/phase3/host.py stop",
+    "test:host": "python3 scripts/phase3/current-regression.py manual",
+    "test:research": "python3 tests/phase3/offline.py"
+  }
+}

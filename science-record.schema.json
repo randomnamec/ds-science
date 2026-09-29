@@ -1,0 +1,862 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dsh-lab-science:record:1.0",
+  "title": "DSH Lab Science candidate domain record",
+  "description": "Project-proposed schema. Does not represent upstream DSH API and does not enforce runtime trust, cross-record relations, file existence, hashes, scientific truth or permissions.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Source"
+    },
+    {
+      "$ref": "#/$defs/Dataset"
+    },
+    {
+      "$ref": "#/$defs/AnalysisRun"
+    },
+    {
+      "$ref": "#/$defs/Artifact"
+    },
+    {
+      "$ref": "#/$defs/Evidence"
+    },
+    {
+      "$ref": "#/$defs/Claim"
+    },
+    {
+      "$ref": "#/$defs/HypothesisDecision"
+    }
+  ],
+  "$defs": {
+    "Source": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "entity_type": {
+          "const": "Source"
+        },
+        "canonical_uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fetched_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "access_level": {
+          "enum": [
+            "metadata",
+            "abstract",
+            "fulltext",
+            "database_record",
+            "user_file",
+            "synthetic_fixture"
+          ]
+        },
+        "license_status": {
+          "enum": [
+            "verified",
+            "restricted",
+            "unknown",
+            "synthetic"
+          ]
+        },
+        "support_locator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_id",
+        "project_id",
+        "created_at",
+        "synthetic",
+        "revision",
+        "entity_type",
+        "canonical_uri",
+        "provider",
+        "query",
+        "fetched_at",
+        "source_version",
+        "access_level",
+        "license_status",
+        "support_locator",
+        "content_sha256",
+        "truncated"
+      ],
+      "additionalProperties": false
+    },
+    "Dataset": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "entity_type": {
+          "const": "Dataset"
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "data_classification": {
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "RESTRICTED",
+            "SYNTHETIC"
+          ]
+        },
+        "role": {
+          "enum": [
+            "exploratory",
+            "confirmatory",
+            "holdout",
+            "reference",
+            "fixture"
+          ]
+        },
+        "format": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "metadata_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_id",
+        "project_id",
+        "created_at",
+        "synthetic",
+        "revision",
+        "entity_type",
+        "uri",
+        "source_refs",
+        "data_classification",
+        "role",
+        "format",
+        "sha256",
+        "metadata_refs"
+      ],
+      "additionalProperties": false
+    },
+    "AnalysisRun": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "entity_type": {
+          "const": "AnalysisRun"
+        },
+        "status": {
+          "enum": [
+            "not_run",
+            "queued",
+            "running",
+            "succeeded",
+            "failed",
+            "timeout",
+            "cancelled",
+            "unknown"
+          ]
+        },
+        "executor_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tool_call_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "code_uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "input_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "environment_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "started_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "exit_code": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "logs_uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "output_files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "uri": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "uri",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "receipt_origin": {
+          "enum": [
+            "executor",
+            "synthetic_fixture"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_id",
+        "project_id",
+        "created_at",
+        "synthetic",
+        "revision",
+        "entity_type",
+        "status",
+        "executor_id",
+        "session_id",
+        "tool_call_id",
+        "code_uri",
+        "code_sha256",
+        "input_refs",
+        "environment_ref",
+        "parameters",
+        "seed",
+        "started_at",
+        "finished_at",
+        "exit_code",
+        "logs_uri",
+        "output_files",
+        "receipt_origin"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "succeeded"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exit_code": {
+                "const": 0
+              },
+              "started_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "finished_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "synthetic": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "receipt_origin": {
+                "const": "executor"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Artifact": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "entity_type": {
+          "const": "Artifact"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "enum": [
+            "execution",
+            "imported",
+            "synthetic_fixture"
+          ]
+        },
+        "run_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "uri": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "uri",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "incomplete"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reproduction_status": {
+          "enum": [
+            "not_run",
+            "passed",
+            "failed",
+            "limited",
+            "not_applicable"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_id",
+        "project_id",
+        "created_at",
+        "synthetic",
+        "revision",
+        "entity_type",
+        "name",
+        "origin",
+        "run_ref",
+        "files",
+        "status",
+        "description",
+        "reproduction_status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "execution"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "run_ref": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Evidence": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "entity_type": {
+          "const": "Evidence"
+        },
+        "evidence_type": {
+          "enum": [
+            "OBSERVED",
+            "COMPUTED",
+            "LITERATURE",
+            "USER_SUPPLIED",
+            "SYNTHETIC_FIXTURE"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "run_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "artifact_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "review_status": {
+          "enum": [
+            "pending",
+            "checked",
+            "limited",
+            "rejected"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_id",
+        "project_id",
+        "created_at",
+        "synthetic",
+        "revision",
+        "entity_type",
+        "evidence_type",
+        "source_refs",
+        "run_refs",
+        "artifact_refs",
+        "summary",
+        "locator",
+        "limitations",
+        "review_status"
+      ],
+      "additionalProperties": false
+    },
+    "Claim": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "entity_type": {
+          "const": "Claim"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "epistemic_type": {
+          "enum": [
+            "OBSERVED",
+            "COMPUTED",
+            "LITERATURE",
+            "INFERENCE",
+            "HYPOTHESIS",
+            "USER_SUPPLIED"
+          ]
+        },
+        "evidence_relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "evidence_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relation": {
+                "enum": [
+                  "supports",
+                  "contradicts",
+                  "limits"
+                ]
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "evidence_ref",
+              "relation",
+              "scope"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "review_status": {
+          "enum": [
+            "pending",
+            "checked",
+            "limited",
+            "rejected"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_id",
+        "project_id",
+        "created_at",
+        "synthetic",
+        "revision",
+        "entity_type",
+        "text",
+        "epistemic_type",
+        "evidence_relations",
+        "review_status",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "HypothesisDecision": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "entity_type": {
+          "const": "HypothesisDecision"
+        },
+        "hypothesis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "testing",
+            "supported",
+            "refuted",
+            "inconclusive"
+          ]
+        },
+        "claim_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "next_test": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "supersedes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_id",
+        "project_id",
+        "created_at",
+        "synthetic",
+        "revision",
+        "entity_type",
+        "hypothesis",
+        "status",
+        "claim_refs",
+        "rationale",
+        "next_test",
+        "supersedes"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

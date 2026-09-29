@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dsh-lab-science:execution:2.0",
+  "title": "Executor RunReceipt v2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "project_id",
+    "request_id",
+    "execution_backend",
+    "request_status",
+    "kernel_process_exit_code",
+    "completion_observed",
+    "artifact_commit",
+    "reproduction",
+    "artifacts",
+    "test_mode"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "execution_backend": {
+      "enum": [
+        "JUPYTER_KERNEL",
+        "SUBPROCESS"
+      ]
+    },
+    "request_status": {
+      "enum": [
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "timeout",
+        "unknown"
+      ]
+    },
+    "kernel_process_exit_code": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "completion_observed": {
+      "type": "object",
+      "required": [
+        "reply_ok",
+        "idle",
+        "error"
+      ],
+      "properties": {
+        "reply_ok": {
+          "type": "boolean"
+        },
+        "idle": {
+          "type": "boolean"
+        },
+        "error": {
+          "type": "boolean"
+        }
+      }
+    },
+    "artifact_commit": {
+      "enum": [
+        "NOT_RUN",
+        "committed",
+        "incomplete",
+        "orphan"
+      ]
+    },
+    "reproduction": {
+      "const": "NOT_RUN"
+    },
+    "artifacts": {
+      "type": "array"
+    },
+    "test_mode": {
+      "const": "SYNTHETIC_DEV_ONLY"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "request_status": {
+            "const": "succeeded"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "artifact_commit": {
+            "const": "committed"
+          },
+          "completion_observed": {
+            "properties": {
+              "reply_ok": {
+                "const": true
+              },
+              "idle": {
+                "const": true
+              },
+              "error": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_backend": {
+            "const": "SUBPROCESS"
+          },
+          "request_status": {
+            "const": "succeeded"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kernel_process_exit_code": {
+            "const": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_backend": {
+            "const": "JUPYTER_KERNEL"
+          },
+          "request_status": {
+            "const": "succeeded"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "msg_id",
+          "kernel_id",
+          "kernel_generation",
+          "process_identity",
+          "snapshot_id",
+          "code_id",
+          "recipe_id",
+          "environment_id",
+          "started_at",
+          "ended_at"
+        ],
+        "properties": {
+          "kernel_process_exit_code": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

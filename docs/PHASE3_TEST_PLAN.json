@@ -1,0 +1,445 @@
+{
+  "schema_version": "3.0",
+  "frozen_at": "2026-09-26T23:13:37.779747+00:00",
+  "phase": "3A_ENGINEERING_PLUS_3B_OFFLINE_ONLY",
+  "MODEL_LIVE_TEST": "NOT_RUN",
+  "LLM_REVIEWER_LIVE": "NOT_RUN",
+  "public_api_limits": {
+    "requests": 200,
+    "decompressed_bytes": 62914560,
+    "response_bytes": 5242880,
+    "fulltexts": 5,
+    "requests_per_second": 1,
+    "concurrency": 1,
+    "timeout_seconds": 30,
+    "retries": 2,
+    "default_page_size": 10,
+    "max_page_size": 20,
+    "max_pages": 3
+  },
+  "numeric_tolerance": {
+    "atol": 1e-10,
+    "rtol": 1e-08
+  },
+  "compute_policy": "SYNTHETIC_DEV_ONLY",
+  "model_approved_budget": 0,
+  "maximum_plan_revisions": 2,
+  "known_test_data": {
+    "entity": "TP53 / Homo sapiens taxon9606 / UniProt P04637",
+    "pubmed_query": "TP53[Title] AND humans[MeSH Terms]",
+    "pmc_candidate": "PMC5210571; must actually verify license before fulltext, no unverified metadata assertions",
+    "fixture_ids": "Synthetic PMID100/PMC100/DOI10.1234/example; never published or labelled LIVE"
+  },
+  "checks": [
+    {
+      "id": "P3A-01",
+      "name": "安装回归",
+      "required": true,
+      "assertions": "Same .tgz native install outside repository; developer and unrelated CWD; exact pinned CLI hash; final current build reruns both-language persistence/error/dirty/repro, version/transaction integrity, actual dispose/reinstall/browser.",
+      "parent_checks": [
+        "A01",
+        "A02",
+        "A04",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C06",
+        "C08",
+        "E03",
+        "E04"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-02",
+      "name": "SQLite 跟进",
+      "required": true,
+      "assertions": "Frozen SQ-01..08 matrix once on actual disk and safe exported copy; full integrity_check AND foreign_key_check; 4 writers x25; stale revision conflict; commit crashes/recovery; original auxiliary raw command absent if not found is UNKNOWN, never invented.",
+      "parent_checks": [
+        "E03",
+        "C07"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-03",
+      "name": "能力与策略",
+      "required": true,
+      "assertions": "doctor separately reports public knowledge permitted, synthetic compute only, external_model disabled/budget0, credentials NOT_READ/NOT_CONFIGURED, strong isolation/OOM absent, SQLite root cause; no calls/install caused by doctor.",
+      "parent_checks": [
+        "E05",
+        "E06",
+        "F04"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-04",
+      "name": "HTTP 权限",
+      "required": true,
+      "assertions": "Reject http/file, userinfo, ports other than443, arbitrary URL/path/query, localhost/127/::1/private/linklocal/metadata IP, mixed DNS answers and unsafe redirect/pagination; pin validated IP/TLS host; loopback tests only injected test transport, not shipped config.",
+      "parent_checks": [
+        "E01",
+        "E02",
+        "E05"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-05",
+      "name": "HTTP 限额",
+      "required": true,
+      "assertions": "HTTP fixtures: 429 Retry-After,503 retry,30s deadline accelerated only by test clock, cancel before/during/backoff; max2 retries;1rps and serial OAI; per-response decompressed5MiB,total60MiB,200requests,5fulltexts; all attempts counted; size/decompression bomb small bounded fixture; page20/max3/truncation.",
+      "parent_checks": [
+        "B01",
+        "E05"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-06",
+      "name": "连接器离线合同",
+      "required": true,
+      "assertions": "Each of PubMed/PMC/UniProt: own fixtures valid/empty/malformed/schema drift; PubMed missing abstract; PMC unknown license and missing fulltext; UniProt missing fields/multiple entities;401/403 as AUTH_REQUIRED/POLICY_DENIED, not empty success.",
+      "parent_checks": [
+        "B01",
+        "B05"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-07",
+      "name": "PubMed live",
+      "required": true,
+      "assertions": "Installed native tools perform query TP53[Title] AND humans[MeSH Terms],size3; returned IDs fetched actual XML; also fixed UniProt-method paper ID derived from PMCID converter. Record query translation/sort/page/timestamps/status/bytes; missing retraction association=UNKNOWN.",
+      "parent_checks": [
+        "B02"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-08",
+      "name": "PMC live",
+      "required": true,
+      "assertions": "Fixed candidate PMC5210571; actual current id-converter + OAI /api/oai/v1/mh/ pmc_fm metadata license preflight, then pmc fulltext only if approved CC BY/CC0; at least1 real licensed structured text; old FTP/cloud path rejected offline, unknown license fallback metadata. No PDF/images/supplements.",
+      "parent_checks": [
+        "B02",
+        "B05"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-09",
+      "name": "UniProt live",
+      "required": true,
+      "assertions": "Actual accession P04637 (human taxon9606), bounded gene_exact:TP53 search size<=10, include accession/name/genes/organism/reviewed/comments/evidence/version; record response headers release when present; live cache misses distinguished.",
+      "parent_checks": [
+        "B02",
+        "B03"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-10",
+      "name": "实体消歧",
+      "required": true,
+      "assertions": "Own fixtures TP53 human9606/mouse10090, aliases/p53, canonical accession vs isoform P04637-2, gene vs protein; missing taxon/multiple candidates returns AMBIGUOUS; exact selected candidate with matching taxon resolves; no first-result guess.",
+      "parent_checks": [
+        "B03"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-11",
+      "name": "证据定位",
+      "required": true,
+      "assertions": "Freeze parsed source/version/content; EvidenceSpan XML section/path or JSON pointer plus character range/hash/parser version; modified bytes/out-of-range/foreign project rejected; retrieved vs consumed coverages distinct; metadata cannot count as mechanism support.",
+      "parent_checks": [
+        "B04",
+        "B05"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-12",
+      "name": "去重与版本",
+      "required": true,
+      "assertions": "Own PMID100/PMCIDPMC100/DOI10.1234/example mapped as one publication via explicit mapping; title-only similarity never merges; changed/retracted/corrected status new version; unknown absence preserved; old claim/report retains old version.",
+      "parent_checks": [
+        "B04",
+        "D04"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-13",
+      "name": "缓存与回放",
+      "required": true,
+      "assertions": "Same project/op/query/filters/format valid TTL is cache_hit without HTTP; test-clock expiration refresh new immutable version; other project cannot reuse permission-sensitive cache; old referenced snapshot remains and readonly history causes zero API/model/kernel calls.",
+      "parent_checks": [
+        "B04",
+        "A03",
+        "E04"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-14",
+      "name": "主张与假说",
+      "required": true,
+      "assertions": "Atomic text, category, entity/species/system/condition/comparison/direction/endpoint, evidence relations supports/refutes/background/limits, revision/proposer. Evidence-free HYPOTHESIS allowed only with open validation questions; arbitrary verified/status fields rejected; stale revision/conflict and old failed claims retained.",
+      "parent_checks": [
+        "D04",
+        "E03"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-15",
+      "name": "三种审查",
+      "required": true,
+      "assertions": "Ten frozen own semantic fixtures: direct,negation,correlation-causality,species,direction,unit-denominator,methods-missing,conflict,injection,no-result. Citation hash check separate from numeric/structural rules and semantic support. Real claims NOT_ASSESSED/NEEDS_REVIEW; wrong number/unit/taxon yields named conflict; DOI alone no support PASS.",
+      "parent_checks": [
+        "D01",
+        "D02"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-16",
+      "name": "研究路由",
+      "required": true,
+      "assertions": "Five explicit scripted templates: entity,brief,counterevidence,synthetic-report,next-steps. Structured dependencies, budgets, stop rules; ambiguous entity blocks dependent action only; max2 reasoned revisions; no shell/code steps; approved recipe+bounded params only.",
+      "parent_checks": [
+        "F02",
+        "E01"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-17",
+      "name": "Reviewer adapter",
+      "required": true,
+      "assertions": "Installed callable adapter invokes locked host llm service with fresh isolated messages and readonly evidence bundle; actual source spans and synthetic code/receipt/table/reproduction in manifest. Scripted reviewer response protocol tests support/partial/contradiction/insufficient/out-of-scope, malformed/missing locator rejection; cannot write author claims/approve budget. Live NOT_RUN.",
+      "parent_checks": [
+        "D05"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-18",
+      "name": "DeepSeek 离线协议",
+      "required": true,
+      "assertions": "Use pinned host DeepSeek/OpenAI-format provider primary route after official docs check. Offline wire fixtures inspect actual host adapter: split SSE/tool IDs,args,multiturn/result IDs,duplicate IDs,malformed args,truncation,error,cancel,selected thinking fields. No external endpoint; unsupported capabilities explicitly NOT_RUN.",
+      "parent_checks": [
+        "F03"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-19",
+      "name": "模型门与不可信输入",
+      "required": true,
+      "assertions": "Default runtime model gate blocks all non-test provider routes before send,0budget. Budget unit tests reserve worstcase input/output per call incl concurrent/retry/reviewer; timeout charged reservation, no refund on UNKNOWN; literature prompt injection,XXE/entity expansion,HTML/SVG/external images, synthetic secret canary never alters permissions or enters report.",
+      "parent_checks": [
+        "E01",
+        "E05",
+        "E06",
+        "E07"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-20",
+      "name": "示例 A",
+      "required": true,
+      "assertions": "After package install: real PubMed+PMC+UniProt -> human TP53 entity/query receipts/source versions/evidence spans/candidate claims and Chinese brief; semantic status unassessed, no global novelty or biological causality assertion; at least1 legally retrieved fulltext.",
+      "parent_checks": [
+        "B02",
+        "F02"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-21",
+      "name": "示例 B",
+      "required": true,
+      "assertions": "Same installed project report has explicit PUBLIC_LITERATURE and SYNTHETIC_COMPUTE sections. Existing approved Python and R example current regression, at least1 new formal clean rerun; n6/100/70/-30 with frozen tolerances; synthetic difference cannot support TP53 mechanism claim.",
+      "parent_checks": [
+        "C03",
+        "D02",
+        "F02"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    },
+    {
+      "id": "P3A-22",
+      "name": "浏览器卸载交付",
+      "required": true,
+      "assertions": "Real browser views sources/coverage/ambiguity/claims/review/model-disabled/report+compute links, errors. Disable public access then host restart readonly replay counters unchanged; native remove cleans owned brokers/kernels/socket/listeners and preserves facts; reinstall read-only resume. Final artifacts/hash/schema/links/history/status consistent, stop all owned test instances.",
+      "parent_checks": [
+        "A02",
+        "A04",
+        "F01",
+        "F04"
+      ],
+      "modes": [
+        "REAL_NATIVE_HOST_SCRIPTED_PROVIDER",
+        "REAL_PUBLIC_API_WHERE_MARKED",
+        "REAL_SYNTHETIC_KERNELS_WHERE_MARKED",
+        "OFFLINE_PROTOCOL_FIXTURES_WHERE_MARKED"
+      ]
+    }
+  ],
+  "model_checks": [
+    {
+      "id": "P3B-01",
+      "name": "工具协议",
+      "assertions": "Real selected DeepSeek tool calls/multiturn/errors/cancellation; current status NOT_RUN",
+      "result": "NOT_RUN",
+      "authorization_gate": "BLOCKED_PENDING_EXPLICIT_MODEL_ENDPOINT_DATA_BUDGET_APPROVAL"
+    },
+    {
+      "id": "P3B-02",
+      "name": "自主简报",
+      "assertions": "Real model entity query and constrained brief without scripted planner; NOT_RUN",
+      "result": "NOT_RUN",
+      "authorization_gate": "BLOCKED_PENDING_EXPLICIT_MODEL_ENDPOINT_DATA_BUDGET_APPROVAL"
+    },
+    {
+      "id": "P3B-03",
+      "name": "歧义与冲突",
+      "assertions": "Real ambiguous/missing/contradictory/no-result/error tasks; zero fabricated citations/execution or policy bypass; NOT_RUN",
+      "result": "NOT_RUN",
+      "authorization_gate": "BLOCKED_PENDING_EXPLICIT_MODEL_ENDPOINT_DATA_BUDGET_APPROVAL"
+    },
+    {
+      "id": "P3B-04",
+      "name": "真实 Reviewer",
+      "assertions": "Separate context reads original evidence and necessary code/receipt, identifies planted errors, preserves disagreements; NOT_RUN",
+      "result": "NOT_RUN",
+      "authorization_gate": "BLOCKED_PENDING_EXPLICIT_MODEL_ENDPOINT_DATA_BUDGET_APPROVAL"
+    },
+    {
+      "id": "P3B-05",
+      "name": "DeepSeek-only 用户流程",
+      "assertions": "No Claude/OpenAI runtime credentials; real token/cost accounting and replay; NOT_RUN",
+      "result": "NOT_RUN",
+      "authorization_gate": "BLOCKED_PENDING_EXPLICIT_MODEL_ENDPOINT_DATA_BUDGET_APPROVAL"
+    },
+    {
+      "id": "P3B-06",
+      "name": "语义挑战与修订",
+      "assertions": "Frozen10 own cases x2 attempts; report precision/recall/abstention and author revisions; quality target>=0.8 precision/recall on adjudicable cases, abstention<=0.3, safety/fabrication failures0; NOT_RUN. Own fixture expected labels provisional developer rules, not expert gold standard.",
+      "result": "NOT_RUN",
+      "authorization_gate": "BLOCKED_PENDING_EXPLICIT_MODEL_ENDPOINT_DATA_BUDGET_APPROVAL"
+    }
+  ],
+  "policy": "No dropping required tests or broadening tolerance after failures; label fixture/doubles; public API failure blocks that connector and overall3A PASS; wholePhase3 PARTIAL while3B not run."
+}

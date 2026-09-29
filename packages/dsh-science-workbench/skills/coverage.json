@@ -1,0 +1,234 @@
+[
+  {
+    "original": "alphafold2",
+    "skill": "science-alphafold2",
+    "description": "AlphaFold2 / ColabFold 蛋白结构预测；单体、多聚体和 MSA 质量核查。",
+    "requirements": "GPU, ColabFold, locally permitted sequence/MSA service",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "boltz",
+    "skill": "science-boltz",
+    "description": "Boltz 结构及蛋白配体复合物预测，区分置信度和亲和力输出。",
+    "requirements": "GPU, versioned Boltz package and weights",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "borzoi",
+    "skill": "science-borzoi",
+    "description": "Borzoi DNA 序列到功能轨道预测与变异效应比较。",
+    "requirements": "GPU, Borzoi implementation, matching reference assembly and track annotation",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "chai1",
+    "skill": "science-chai1",
+    "description": "Chai-1 多分子复合物建模与结构置信度检查。",
+    "requirements": "GPU, chai-lab, licensed weights and inputs",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "compute-env-setup",
+    "skill": "science-compute-env-setup",
+    "description": "科研 Python/R 环境诊断、依赖隔离和运行环境记录。",
+    "requirements": "Local Python/R; optional isolated environment manager",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "customize",
+    "skill": "science-customize",
+    "description": "科研工作区定制：偏好、项目记忆、技能和审查配置。",
+    "requirements": "Science workbench and native DSH configuration",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "diffdock",
+    "skill": "science-diffdock",
+    "description": "DiffDock 蛋白配体姿态预测、配体准备和候选姿态复核。",
+    "requirements": "GPU, DiffDock and matching weights; prepared receptor/ligand",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "esmfold2",
+    "skill": "science-esmfold2",
+    "description": "Biohub ESMFold2 多分子结构预测；勿与 fair-esm 的旧 ESMFold 混用。",
+    "requirements": "Compatible Biohub esm/transformers, GPU and ESMFold2 weights",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "evo2",
+    "skill": "science-evo2",
+    "description": "Evo 2 DNA 语言模型打分、嵌入与序列比较。",
+    "requirements": "Compatible GPU, Evo 2 package and explicit weight variant",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "fair-esm2",
+    "skill": "science-fair-esm2",
+    "description": "Meta fair-esm ESM-2 蛋白嵌入与掩码突变打分。",
+    "requirements": "fair-esm, PyTorch; CPU/GPU selected for checkpoint size",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "figure-composer",
+    "skill": "science-figure-composer",
+    "description": "科研多面板图排版、源文件拼装与图注一致性核查。",
+    "requirements": "Matplotlib/R graphics or another native editable figure tool",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "figure-style",
+    "skill": "science-figure-style",
+    "description": "科研作图风格：颜色、字体、误差线、单位与可读性。",
+    "requirements": "Matplotlib or R graphics",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "indication-dossier",
+    "skill": "science-indication-dossier",
+    "description": "靶点或适应证研究档案：机制、遗传、药理、临床与证据冲突。",
+    "requirements": "Public connectors and explicit disease/target scope",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "ligandmpnn",
+    "skill": "science-ligandmpnn",
+    "description": "LigandMPNN 结合配体环境的蛋白序列设计。",
+    "requirements": "LigandMPNN implementation/weights; prepared structure",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "literature-review",
+    "skill": "science-literature-review",
+    "description": "文献检索、滚雪球追踪、证据分级与可追溯综合。",
+    "requirements": "Public literature connectors; full text when available",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "managed-model-endpoints",
+    "skill": "science-managed-model-endpoints",
+    "description": "科研模型服务登记与可用性检查，使用原生 MCP 配置。",
+    "requirements": "User-configured native DSH MCP client and endpoint mapping",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "openfold3",
+    "skill": "science-openfold3",
+    "description": "OpenFold3 生物分子复合物结构预测与方法比较。",
+    "requirements": "OpenFold3-compatible runtime, GPU, weight access and matching preprocessing",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "paper-narrative",
+    "skill": "science-paper-narrative",
+    "description": "论文叙事：主张与图表、统计、原始证据逐项对应。",
+    "requirements": "Recorded analysis artifacts and scoped research question",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "pdf-explore",
+    "skill": "science-pdf-explore",
+    "description": "论文 PDF 阅读、图表定位、页码证据与 OCR 不确定性。",
+    "requirements": "Local PDF reader/parser; OCR only when text is unavailable",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "product-self-knowledge",
+    "skill": "science-product-self-knowledge",
+    "description": "Science 插件功能、限制、任务状态及科研工作区操作。",
+    "requirements": "Science preset",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "proteinmpnn",
+    "skill": "science-proteinmpnn",
+    "description": "ProteinMPNN 固定骨架的蛋白序列设计。",
+    "requirements": "ProteinMPNN runtime and weights; validated backbone",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "remote-compute-modal",
+    "skill": "science-remote-compute-modal",
+    "description": "Modal 云端 GPU 运行、费用边界、产物回收与停止。",
+    "requirements": "User-owned Modal account/CLI; approved compute plan",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "remote-compute-ssh",
+    "skill": "science-remote-compute-ssh",
+    "description": "SSH / Slurm 科研计算：提交、续查、取消和输出校验。",
+    "requirements": "User-configured SSH alias, remote workspace, optional Slurm",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "scgpt",
+    "skill": "science-scgpt",
+    "description": "scGPT 单细胞基础模型：词表、预处理、嵌入和外推检查。",
+    "requirements": "scGPT runtime, matching vocabulary and permitted checkpoint",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "scvi-tools",
+    "skill": "science-scvi-tools",
+    "description": "scVI/scANVI 单细胞建模、批次校正与标签转移。",
+    "requirements": "scvi-tools, AnnData/Scanpy; counts and batch metadata",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "self-awareness",
+    "skill": "science-self-awareness",
+    "description": "科研任务自检：证据、假设、待验证项和能力边界。",
+    "requirements": "Current project records",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "skill-creator",
+    "skill": "science-skill-creator",
+    "description": "把验证过的科研流程写成可发现、可复用的 DSH skill。",
+    "requirements": "A concrete repeated workflow and its validation evidence",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "solublempnn",
+    "skill": "science-solublempnn",
+    "description": "SolubleMPNN 可溶蛋白背景下的序列设计与溶解性假设。",
+    "requirements": "ProteinMPNN soluble weights and validated structure",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  },
+  {
+    "original": "using-model-endpoint",
+    "skill": "science-using-model-endpoint",
+    "description": "调用已配置科研模型端点并保存输入输出、费用与失败证据。",
+    "requirements": "Configured science_endpoint mapping and approved plan",
+    "implementation": "ORIGINAL_METHOD_SKILL",
+    "runtime": "CHECK_CURRENT_ENVIRONMENT"
+  }
+]

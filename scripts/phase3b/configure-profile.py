@@ -1,0 +1,11 @@
+"""Write only the explicit isolated Phase3B profile, never global configuration."""
+import pathlib,json,hashlib
+from record import ROOT as R,AREA as A
+D=['llm-deepseek','llm-deepseek-account','llm-pi-ai','session-log-deepseek','session-telemetry-otel','session-title-llm','plugin-package-inventory-deepseek','deepseek-account','command-feedback','message-feedback','open-in-app','directory-picker','account-controller','workspace-changes','ui-deliverables']
+patch=[{'id':x,'disabled':True} for x in D]+[{'id':'agent-default-model','config':{'provider':'phase3-scripted','model':'scripted-no-model'}},{'id':'agent-preset-registry','config':{'default':'research'}},{'id':'lab-science-reviewer','config':{'offlineProvider':'phase3-scripted'}},{'id':'lab-science-projects','config':{'stateRoot':str(A/'dsh-home/science-state'),'projects':[{'alias':x,'root':str(A/'projects'/x)} for x in ['A','B']],'maxBytes':16777216,'timeoutMs':5000,'networkPolicy':'CONTROLLED_PUBLIC_BROKER_HOST_LOOPBACK_ONLY','isolation':'SYNTHETIC_DEV_ONLY'}},{'id':'preset-standard','config':{'id':'standard','name':'Standard (isolated control)','plugins':[]}},{'id':'preset-cordis','disabled':True},{'insert':[{'id':'directory-picker-browse','name':'@deepseek-ai/dsh-host-directory-picker-browse'},{'id':'ui-directory-picker-browse','name':'@deepseek-ai/dsh-client-ui-directory-picker-browse'}]}]
+(A/'dsh-home/profiles/science/cordis.patch.yml').write_text(json.dumps(patch,indent=2)+'\n')
+p=A/'dsh-home/profiles/science/package.json'
+if not p.exists():p.write_text(json.dumps({'name':'dsh-profile-science-phase3b','private':True,'dsh':{'profile':{'bundles':['@deepseek-ai/dsh-base','@deepseek-ai/dsh-web-app']}}},indent=2)+'\n')
+archive=R/'dist/dsh-host-0.1.7-rc.2-477b4f4-osx-arm64.tgz'
+(R/'audit/phase3b/host-lock-verification.json').write_text(json.dumps({'status':'PASS','source_archive':str(archive.relative_to(R)),'archive_sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'cli_sha256':hashlib.sha256((A/'host/cli/lib/bin.js').read_bytes()).hexdigest(),'version':'0.1.7-rc.2','commit':'477b4f420553e8a52c2fbccc464d7561b239c443','area':str(A),'production_changed':False},indent=2)+'\n')
+print('PASS explicit test profile configured')

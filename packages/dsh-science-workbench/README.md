@@ -1,0 +1,78 @@
+# Science Workbench for DeepSeek Harness
+
+面向科研人员的原生 DSH 插件：在同一研究工作区中检索证据、运行 Python/R、保存成果版本、批注、复核和复跑。
+
+## 安装
+
+需要 Node.js ≥24 和 DeepSeek Harness **0.1.7-rc.2**。在自己的 DSH profile 安装发布包：
+
+```sh
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.2.tgz
+```
+
+选择 **Science · 科研工作区** agent preset。在会话里提出研究问题，助手通过 `science_status` 返回成果工作区链接。模型使用 DSH 已配置的原生 provider；插件不收集或保存模型密钥。
+
+先运行安装目录中的 `node bin/science.mjs doctor`。Python 默认 `python3`；R 默认 `Rscript` 且需要 `jsonlite`。可在 profile 的 `science-workbench-service` 配置项设置 `python`、`r` 为现有环境中的可执行文件绝对路径。Python/R 环境和模型权重不随包分发。
+
+## 用法
+
+1. 提出具体交付，例如“检索某靶点的干预证据，输出带来源的证据表”或“分析工作区的 CSV，输出图表、脚本和方法说明”。
+2. 助手发现并加载有关技能。小任务直接完成，多阶段工作登记计划；远程或付费操作使用绑定对象和次数的范围授权。
+3. 输入与输出作为不可变成果版本保存。Python/R 在每个会话中保留变量；长任务出现在 DSH 原生任务服务中。
+4. 从成果卡查看研究关系，建立基于固定版本的下一步问题与会话分支。在「计算状态与用户接管」中查看变量、接管内核并执行自己的代码。作者声明修复后，发现仍保持待复核状态。
+5. 下载复跑包后，用 `node bin/science.mjs replay bundle.json NEW_DIRECTORY --execute` 在新目录复跑，比较输出字节。它运行包中实际代码，请使用自己确认过的研究包。
+
+也可选择 **Science · 证据检索 / 数据分析 / 方法审查**，使用共用运行时下的不同工具范围。恢复工作时打开「任务账本」，核对未完成事项；重启后的内核明确显示 COLD。
+
+六项原则的具体行为、状态和边界见 [设计合同](docs/SIX_PRINCIPLES.zh-CN.md)。
+
+## 内容
+
+- 195 个可发现技能：33 项工作台方法与 nf-core 技能，加上固定版本的 162 项 K-Dense 科研技能；正文按需加载。
+- 24 类公开科研数据适配器；`science_connector_catalog` 返回每项操作与参数。它们不是原应用全部私有 MCP 工具的逐函数复制。
+- 标准 stdio MCP 服务：`node mcp/server.mjs`。`node bin/science.mjs mcp-config` 输出 DSH 原生 MCP client 配置。
+- SQLite 研究记录和内容寻址成果库；版本、声明的依赖、运行、计划、批注、研究分支、记忆与审查通过 ID 关联。
+- Python/R 持久内核、原生任务取消、重启中断标记、精确代码导出与复跑比较。
+- 经过 DSH 登录认证的 `/science` 工作区。公开 API 原始响应、模型响应都作为资料处理。
+
+## K-Dense 科研技能
+
+0.9.2 集成 [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills)，使用 `kdense-*` 命名空间保留来源，避免覆盖原有方法。可直接说“用 kdense-scanpy 检查单细胞数据的质控条件”或“用 kdense-statistical-analysis 检查这个统计设计”。`science_discover` 同时支持中文检索和 `source: kdense` 筛选，选定后由原生 `skill` 工具加载正文与资源位置。
+
+```sh
+science-workbench skills search '单细胞 质控 聚类'
+science-workbench skills info kdense-scanpy
+science-workbench skills verify
+```
+
+技能安装包括脚本、参考资料和许可证；Python 包、模型权重、账号及外部 MCP 服务在具体任务中另行检查。上游四项 `docx/pdf/pptx/xlsx` 因单独许可限制未纳入，使用宿主已有文档工具。见 [集成、依赖与来源说明](docs/KDENSE.zh-CN.md)。
+
+## nf-core 生物信息学流程
+
+告诉 Science：“用 nf-core 处理这些 RNA-seq 数据，先检查样本设计与运行条件。”它会按需加载新增的 4 个 skills，并可通过 Nextflow 调用选定 pipeline。入口包括 rnaseq、scrnaseq、atacseq、chipseq、sarek；完整目录由 nf-core/tools 动态发现，不限于这些例子。
+
+```sh
+science-workbench nfcore doctor
+science-workbench nfcore catalog
+science-workbench nfcore list
+```
+
+辅助脚本提供固定 commit 的元数据检查、样本表校验、运行包准备、显式执行、状态收集和精确 resume。每次尝试保存命令、参数、配置、日志、trace、report 与 timeline。Nextflow、nf-core/tools 和 Java 可由下面的 Docker 镜像提供；Docker 引擎、参考数据和资源配置仍需在实际执行环境准备。详见 [nf-core 使用说明](docs/NFCORE.zh-CN.md)。
+
+0.8.0 提供 [Docker 简化运行方式](docs/NFCORE_DOCKER.zh-CN.md)：一次构建把 Java、Nextflow 和 nf-core/tools 封装到运行镜像，宿主机使用 Docker 与 Python 3.9+。`science-workbench nfcore docker build --execute` 构建后，可用 `docker smoke` 检查真实容器任务与缓存，再用 `docker run --project PROJECT -- prepare/launch/resume ...` 处理研究。这里的 `docker ...` 子命令均接在 `science-workbench nfcore` 后面。项目、缓存和日志留在磁盘；流程各步骤使用自己的镜像。
+
+## 独立复核与外部模型
+
+默认 `reviewerEnabled: false`。启用时，在 profile 配置 `reviewerEnabled: true`、`reviewerProvider` 和 `reviewerModel`。独立复核通过 `ctx.llm.stream` 调用已配置 provider，使用独立上下文且不提供工具；这会产生该 provider 的正常调用费用。每个首要成果版本至多两轮复核。
+
+大型科研模型通过自备环境、SSH/Modal，或用户配置的原生 MCP 服务运行。`endpoints` 可将一个名称映射至已注册的 `mcp__server__tool`；`science_endpoint` 记录响应。它不替用户部署模型或自动下载权重。远程任务登记仅保存提交与状态证据；任务控制由原生终端、调度器或 MCP 服务负责。
+
+## 边界
+
+权限来自 DSH 会话的原生文件策略。默认只读策略下，代码写文件会被系统限制；需要保存研究结果时，由用户在 DSH 设置所需工作区权限。插件不会由模型参数提升权限。操作系统文件沙箱不等于网络或敌意代码隔离。
+
+输入依赖仅覆盖显式登记部分，环境记录不是完整锁文件。哈希相同只证明字节相同。计算完成、传输成功、模型审查与科学有效性分别记录。GPU 模型、第三方公开服务、远程账号和真实 DeepSeek 研究质量需要在使用环境单独验证。
+
+详细说明见 [架构与对应关系](docs/DESIGN.md)、[配置](docs/CONFIGURATION.md) 和 [覆盖矩阵](docs/COVERAGE.md)。
+
+本插件依据用户提供的 Claude Science 0.1.53 静态分析借鉴设计，独立实现。参考 [DSH bundle](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/bundle)、[原生 skills](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill) 和 [原生 MCP](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/mcp) 接口。
