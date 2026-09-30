@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { resolve, join } from 'node:path';
+import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { setTimeout as pause } from 'node:timers/promises';
 const layout=JSON.parse(readFileSync('.science-workbench-test.json'));const base=`http://127.0.0.1:${layout.port}`;
@@ -9,7 +9,7 @@ const request=async input=>{const response=await fetch(base+'/science-test',{met
 const call=async(session,name,args={})=>{const response=await request({op:'call',session,name,args});if(response.isError)throw Error(JSON.stringify(response));return JSON.parse(response.content.filter(c=>c.type==='text').map(c=>c.text).join('\n')).data;};
 const waitRun=async(session,id)=>{for(let i=0;i<150;i++){const record=await call(session,'science_record',{id});if(!['QUEUED','RUNNING'].includes(record.status))return record;await pause(200);}throw Error('RUN_TIMEOUT');};
 const run=async(session,args)=>{const started=await call(session,'science_run',args);return waitRun(session,started.id);};
-const audit=resolve('audit/workbench');mkdirSync(audit,{recursive:true});
+const audit=join(layout.auditRoot,'core-native');mkdirSync(audit,{recursive:true});
 let session;
 try{
  const ready=await request({op:'ready'});check('only fixture provider enabled',ready.providers.length===1&&ready.providers[0].id==='science-fixture');
@@ -48,7 +48,7 @@ try{
  const pending=await call(session,'science_run',{language:'python',code:'import time\ntime.sleep(30)'});await pause(300);await request({op:'kill',session,jobId:pending.jobId});const cancelled=await waitRun(session,pending.id);check('native job cancellation settles',cancelled.status==='CANCELLED');
  const fresh=await run(session,{language:'python',code:'print("mean" in globals())'});check('cancelled kernel restarts without stale variables',fresh.stdout.includes('False'));
  const bundle=await request({op:'export',session,runId:py.id});const bundlePath=join(layout.area,'reproduction.json');writeFileSync(bundlePath,JSON.stringify(bundle));
- const destination=join(layout.area,'replay-'+Date.now());const replay=spawnSync(layout.node,['packages/dsh-science-workbench/bin/science.mjs','replay',bundlePath,destination,'--execute','--python','/Volumes/d/dsh-science-phase2-jk64pmrh/env1/bin/python'],{encoding:'utf8',timeout:30000});check('clean-directory replay matches output bytes',replay.status===0&&replay.stdout.includes('PASS_EXACT_OUTPUT_BYTES'),{stdout:replay.stdout,stderr:replay.stderr});
+ const destination=join(layout.area,'replay-'+Date.now());const replay=spawnSync(layout.node,['packages/dsh-science-workbench/bin/science.mjs','replay',bundlePath,destination,'--execute','--python',layout.python],{encoding:'utf8',timeout:30000});check('clean-directory replay matches output bytes',replay.status===0&&replay.stdout.includes('PASS_EXACT_OUTPUT_BYTES'),{stdout:replay.stdout,stderr:replay.stderr});
  writeFileSync(join(audit,'native-host.json'),JSON.stringify({status:'PASS',date:new Date().toISOString(),session,area:layout.area,results,externalModel:'NOT_RUN',scientificValidation:'NOT_RUN'},null,2));
  writeFileSync(join(layout.area,'ui-session.json'),JSON.stringify({session,port:layout.port}));console.log(JSON.stringify({status:'PASS',checks:results.length,session,evidence:join(audit,'native-host.json')}));
 }catch(error){writeFileSync(join(audit,'native-host-failure-'+Date.now()+'.json'),JSON.stringify({session,results,error:error.stack},null,2));console.error(error.stack);process.exitCode=1;}

@@ -8,7 +8,7 @@ import { setTimeout as pause } from 'node:timers/promises';
 const layout=JSON.parse(readFileSync('.science-workbench-test.json'));
 const base=`http://127.0.0.1:${layout.port}`;
 const project=join(layout.area,'project',`nfcore-${Date.now()}`);
-const audit=resolve('audit/nfcore');
+const audit=join(layout.auditRoot,'nfcore-native');
 const checks=[];
 const check=(name,condition,detail={})=>{assert.ok(condition,name+': '+JSON.stringify(detail));checks.push({name,status:'PASS',...detail});};
 const request=async data=>{
@@ -31,7 +31,7 @@ const run=async(session,code,inputs,outputs)=>{
 let session;
 try{
  mkdirSync(project,{recursive:true});mkdirSync(audit,{recursive:true});
- cpSync(join(audit,'rnaseq-inspection'),join(project,'inspection'),{recursive:true});
+ cpSync(layout.nfcoreInspection,join(project,'inspection'),{recursive:true});
  writeFileSync(join(project,'synthetic-input.txt'),'SYNTHETIC CONTRACT INPUT ONLY. NOT A FASTQ FILE.\n');
  writeFileSync(join(project,'samples.csv'),'sample,fastq_1,fastq_2,strandedness\nsynthetic,synthetic-input.txt,,auto\n');
  writeFileSync(join(project,'params-source.json'),'{}\n');
@@ -42,7 +42,7 @@ try{
  const skills=await request({op:'skills',session});
  const names=['science-nfcore','science-nfcore-prepare','science-nfcore-run','science-nfcore-results'];
  check('33 native science skills include all four nf-core skills',skills.filter(s=>s.name.startsWith('science-')).length===33&&names.every(n=>skills.some(s=>s.name===n)));
- const discovered=await call(session,'science_discover',{query:'nf-core',limit:4});
+ const discovered=await call(session,'science_discover',{query:'nf-core',source:'workbench',limit:4});
  check('nf-core discovery returns the four stage skills',names.every(n=>discovered.skills.some(s=>s.name===n)));
  for(const name of names){
   const loaded=await request({op:'call',session,name:'skill',args:{name}});

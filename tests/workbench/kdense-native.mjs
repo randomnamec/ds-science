@@ -8,7 +8,8 @@ import { setTimeout as pause } from 'node:timers/promises';
 
 const layout = JSON.parse(readFileSync('.science-workbench-test.json'));
 const expectedVersion = JSON.parse(readFileSync('packages/dsh-science-workbench/package.json')).version;
-const audit = resolve('audit/kdense'), project = join(layout.area, 'project', 'kdense-' + Date.now());
+const audit = join(layout.auditRoot, 'kdense-native'), project = join(layout.area, 'project', 'kdense-' + Date.now());
+mkdirSync(audit, { recursive: true });
 mkdirSync(project, { recursive: true });
 writeFileSync(join(project, 'data.csv'), 'group,value\ncontrol,1\ncontrol,2\ncontrol,3\ntreated,4\ntreated,5\ntreated,6\n');
 const checks = []; let session;

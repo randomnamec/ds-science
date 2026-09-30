@@ -12,7 +12,7 @@ class Fixture extends LlmAdapter{
 export function apply(ctx){ctx.llm.registerAdapter(['science-fixture'],new Fixture());ctx.webServer.register({kind:'exact',path:'/science-test',async handler(req,res){try{
  if(req.headers['x-science-test']!=='owned-isolated-fixture'){res.writeHead(403).end();return;}const chunks=[];for await(const c of req)chunks.push(c);const input=JSON.parse(Buffer.concat(chunks));let value;const agent=ctx.agents.get(input.session);
  switch(input.op){
- case 'ready':value={ready:true,providers:ctx.llm.listProviders()};break;
+ case 'ready':value={ready:true,providers:ctx.llm.listProviders(),readinessNonce:process.env.SCIENCE_TEST_NONCE??null};break;
  case 'create':{const ws=await ctx.workspaceController.create({path:input.path});value=await ctx.sessionController.create({workspaceId:ws.workspace.workspaceId,agentPreset:input.preset??'science'});break;}
  case 'seed':value=await ctx.sessionController.prompt({sessionId:input.session,requestId:randomUUID(),mode:'queue',content:[{type:'text',text:'Owned offline protocol fixture. Reply once so this test session has a completed fork boundary.'}]},new AbortController().signal);break;
  case 'call':if(!agent||(!input.name.startsWith('science_')&&!['skill','mcp__science__science_catalog'].includes(input.name)))throw Error('DENIED');value=await agent.ctx.tools.execute({agent,callId:randomUUID(),name:input.name,arguments:input.args??{},signal:new AbortController().signal});break;

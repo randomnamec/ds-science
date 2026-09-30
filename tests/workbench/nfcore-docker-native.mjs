@@ -1,19 +1,19 @@
 // Actual Docker invocation through native DSH. Intentionally invalid params must stop before a scientific pipeline starts.
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync,cpSync} from 'node:fs';
-import {join,resolve} from 'node:path';
+import {join} from 'node:path';
 import {setTimeout as pause} from 'node:timers/promises';
 const layout=JSON.parse(readFileSync('.science-workbench-test.json'));
-const readiness=JSON.parse(readFileSync('audit/nfcore-docker/docker-readiness.json'));
-const build=JSON.parse(readFileSync('audit/nfcore-docker/image-build-final.json'));
 const project=join(layout.area,'project','docker-native-'+Date.now());mkdirSync(project,{recursive:true});
-const audit=resolve('audit/nfcore-docker');const checks=[];
+const audit=join(layout.auditRoot,'nfcore-docker-native');mkdirSync(audit,{recursive:true});const checks=[];
 const check=(name,ok)=>{assert.ok(ok,name);checks.push({name,status:'PASS'});};
 const request=async value=>{const r=await fetch(`http://127.0.0.1:${layout.port}/science-test`,{method:'POST',headers:{'x-science-test':'owned-isolated-fixture'},body:JSON.stringify(value)});const data=await r.json();if(!r.ok)throw Error(JSON.stringify(data));return data;};
 const call=async(session,name,args={})=>{const r=await request({op:'call',session,name,args});if(r.isError)throw Error(JSON.stringify(r));return JSON.parse(r.content.filter(x=>x.type==='text').map(x=>x.text).join('\n')).data;};
 let session;
 try{
- cpSync('audit/nfcore/rnaseq-inspection',join(project,'inspection'),{recursive:true});
+ const readiness=JSON.parse(readFileSync(layout.dockerReadiness));
+ const build=JSON.parse(readFileSync(layout.dockerBuild));
+ cpSync(layout.nfcoreInspection,join(project,'inspection'),{recursive:true});
  writeFileSync(join(project,'synthetic.txt'),'SYNTHETIC CONTRACT INPUT. NOT FASTQ.\n');
  writeFileSync(join(project,'samples.csv'),'sample,fastq_1,fastq_2,strandedness\nfixture,synthetic.txt,,auto\n');
  writeFileSync(join(project,'params.json'),JSON.stringify({aligner:'INVALID_SCHEMA_CONTRACT_FIXTURE'}));
