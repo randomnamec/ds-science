@@ -4,6 +4,8 @@
 
 Git 收录内容、保留在本机的材料和克隆后的验证方式见 [仓库说明](docs/GIT_SYNC.zh-CN.md)。
 
+迁移到服务器继续测试时，使用 [服务器交接文本](docs/SERVER_HANDOFF.zh-CN.md)，其中列出当前基线、未入库环境、宿主脚本迁移问题及后续验收顺序。
+
 当前 **Phase3B BLOCKED，Phase3整体PARTIAL**。凭证 resolver、无回显启动入口、官方容量费用上界和已安装原生 provider 到本地 HTTP 的账本绑定已实现并实测通过；唯一剩余启动条件是本地测试密钥。真实DeepSeek/Reviewer尚未运行，沿用原USD0.60累计预算，费用与未结预留均为0。
 
 - [本轮总结](docs/PHASE3B_SUMMARY.md) · [逐项结果](docs/PHASE3B_TEST_RESULTS.json) · [证据清单](audit/phase3b/EVIDENCE_MANIFEST.json)
