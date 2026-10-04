@@ -5,7 +5,7 @@
 此版针对 DeepSeek Harness `0.1.7-rc.2`，本项目验证的宿主 commit 为 `477b4f420553e8a52c2fbccc464d7561b239c443`。Node.js 至少 24。安装到已有 profile，例如：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.2.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.3.tgz
 dsh --profile web
 ```
 

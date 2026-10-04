@@ -4,8 +4,9 @@ import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync } from 'node
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { setTimeout as pause } from 'node:timers/promises';
+import { pollRecord, readRecord } from './native_poll.mjs';
 
-const layout=JSON.parse(readFileSync('.science-workbench-test.json'));
+const layout=JSON.parse(readFileSync(process.env.SCIENCE_WORKBENCH_TEST_LAYOUT??'.science-workbench-test.json'));
 const base=`http://127.0.0.1:${layout.port}`;
 const project=join(layout.area,'project',`nfcore-${Date.now()}`);
 const audit=join(layout.auditRoot,'nfcore-native');
@@ -21,12 +22,9 @@ const call=async(session,name,args={})=>{
 };
 const run=async(session,code,inputs,outputs)=>{
  const start=await call(session,'science_run',{language:'python',label:'nf-core preparation integration; synthetic data; no pipeline execution',code,inputs,outputs,timeoutMs:30000});
- for(let i=0;i<150;i++){
-  const record=await call(session,'science_record',{id:start.id});
-  if(!['QUEUED','RUNNING'].includes(record.status)){assert.equal(record.status,'COMPLETED',JSON.stringify({status:record.status,error:record.error,captureErrors:record.captureErrors}));return record;}
-  await pause(200);
- }
- throw Error('NATIVE_PREPARATION_TIMEOUT');
+ const record=await pollRecord({read:()=>call(session,'science_record',{id:start.id}),maxPolls:150,pause,timeoutError:'NATIVE_PREPARATION_TIMEOUT'});
+ assert.equal(record.status,'COMPLETED',JSON.stringify({status:record.status,error:record.error,captureErrors:record.captureErrors}));
+ return record;
 };
 let session;
 try{
@@ -65,7 +63,7 @@ try{
  check('native preparation pins the observed official commit and plan bytes',plan.revision===inspection.commit&&createHash('sha256').update(planBytes).digest('hex')===prepared.planSha256,{pipeline:plan.pipeline,revision:plan.revision});
  const allFrozen=Object.entries(plan.frozenFiles).every(([path,hash])=>createHash('sha256').update(readFileSync(join(project,'prepared-run',path))).digest('hex')===hash);
  check('parameters, sample sheet, schema and executable helper are frozen',allFrozen&&Boolean(plan.frozenFiles['nfcore-helper.py'])&&plan.inputIdentities[0].verification==='SIZE_MTIME_ONLY_NOT_CONTENT_HASHED');
- const artifact=await call(session,'science_record',{id:computed.outputs[3]});
+ const artifact=await readRecord({read:()=>call(session,'science_record',{id:computed.outputs[3]}),pause});
  const context=await call(session,'science_artifact_context',{id:artifact.id});
  check('prepared plan is a versioned artifact linked to inputs and actual code',artifact.runId===computed.id&&inputs.every(id=>artifact.inputs.includes(id))&&JSON.stringify(context).includes('invoke_helper'));
  const ready=JSON.parse(readFileSync(join(project,'readiness.json')));

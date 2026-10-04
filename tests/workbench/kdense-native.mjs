@@ -5,8 +5,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { setTimeout as pause } from 'node:timers/promises';
+import { pollRecord } from './native_poll.mjs';
 
-const layout = JSON.parse(readFileSync('.science-workbench-test.json'));
+const layout = JSON.parse(readFileSync(process.env.SCIENCE_WORKBENCH_TEST_LAYOUT ?? '.science-workbench-test.json'));
 const expectedVersion = JSON.parse(readFileSync('packages/dsh-science-workbench/package.json')).version;
 const audit = join(layout.auditRoot, 'kdense-native'), project = join(layout.area, 'project', 'kdense-' + Date.now());
 mkdirSync(audit, { recursive: true });
@@ -23,6 +24,12 @@ const call = async (session, name, args = {}) => {
   if (response.isError) throw Error(JSON.stringify(response));
   return JSON.parse(response.content.filter(x => x.type === 'text').map(x => x.text).join('\n')).data;
 };
+const waitRun = (session, id) => pollRecord({
+  read: () => call(session, 'science_record', { id }),
+  maxPolls: 150,
+  pause,
+  timeoutError: 'RUN_TIMEOUT'
+});
 
 try {
   const ready = await request({ op: 'ready' });
@@ -50,8 +57,7 @@ try {
   const input = await call(session, 'science_artifact', { path: 'data.csv' });
   const code = `import subprocess,sys,json,hashlib\nfrom pathlib import Path\nscript=Path(${JSON.stringify(script)})\nassert hashlib.sha256(script.read_bytes()).hexdigest()==${JSON.stringify(expectedScriptHash)}\ncompleted=subprocess.run([sys.executable,str(script),"data.csv","--root",str(Path.cwd()),"--max-rows","100","--output","kdense-profile.json"],capture_output=True,text=True,timeout=30)\nassert completed.returncode==0,completed.stderr\nprofile=json.loads(Path("kdense-profile.json").read_text())\nassert profile["analysis"]["rows_scanned"]==6\nassert profile["analysis"]["column_count"]==2\nPath("execution.json").write_text(json.dumps({"skill":"kdense-exploratory-data-analysis","commit":${JSON.stringify(status.skills.commit)},"script_sha256":${JSON.stringify(expectedScriptHash)},"rows":profile["analysis"]["rows_scanned"],"data":"SYNTHETIC_TEST_ONLY"},indent=2))\nprint("KDENSE_CSV_PROFILE_PASS")`;
   const started = await call(session, 'science_run', { language: 'python', code, inputs: [input.id], outputs: ['kdense-profile.json', 'execution.json'] });
-  let run;
-  for (let i = 0; i < 150; i++) { run = await call(session, 'science_record', { id: started.id }); if (!['QUEUED', 'RUNNING'].includes(run.status)) break; await pause(200); }
+  const run = await waitRun(session, started.id);
   check('real upstream script executes in native Python and captures two outputs', run.status === 'COMPLETED' && run.outputs.length === 2 && run.stdout.includes('KDENSE_CSV_PROFILE_PASS'), { runId: run.id, error: run.error, stderr: run.stderr });
   const profile = JSON.parse(readFileSync(join(project, 'kdense-profile.json')));
   check('synthetic CSV report has six rows, two columns, mean 3.5 and no truncation', profile.analysis.rows_scanned === 6 && profile.analysis.column_count === 2 && profile.analysis.columns[1].numeric_aggregates.mean === 3.5 && !profile.analysis.row_limit_reached);

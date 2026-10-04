@@ -1,0 +1,119 @@
+{
+  "format": "science-workbench-install-verifier-security-addendum/2",
+  "createdAt": "2026-10-04T20:18:19+08:00",
+  "repository": "/home/crafy/media/sdb/dsh/ds-science-server",
+  "branch": "codex/server-migration-20260930",
+  "head": "b8a26969e3be6423aa180080b020d89aff361cb2",
+  "release": {
+    "version": "0.9.3",
+    "archive": "dist/dsh-science-workbench-0.9.3.tgz",
+    "archiveSha256": "bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc",
+    "filesCompared": 1962,
+    "baseManifestSha256": "289b50b3504795096e40fc7110572adbf64abb35d4284ea1a77f72ac96ca46d6",
+    "historicalVerificationSha256": "4663eff2966e282da503743217b385302677c9f3bdcf0754113be57bed01fac8",
+    "historicalBytesChanged": false
+  },
+  "verifier": {
+    "scriptSha256": "9bcfbbee5c7b247a2cb9bfafa2743bf9c5cc42d237483cbc450ce0f9bb26592c",
+    "testSha256": "89f622595669124558adb00e2a46d9ddaf69af4136f39b0d631f26ca7d653854",
+    "packageScriptSha256": "59cff7730323b5a063761a2a1da1e0ef6ec8c084af7ee2b178a308583bff8941",
+    "securityManifest": "audit/workbench-history/0.9.3/package-security-v2.json",
+    "securityManifestSha256": "ad4bf6712bffc659ae63b71e55abeff21775563068aba7dd2a608540370353e9",
+    "tests": {
+      "passed": 52,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "independentReviews": {
+      "specification": "APPROVED",
+      "codeQualityAndSecurity": "APPROVED",
+      "openCritical": 0,
+      "openImportant": 0,
+      "openMinor": 0
+    }
+  },
+  "integrityScope": {
+    "releaseFiles": "FULL_SHA256_MANIFEST",
+    "installerPeerIntegrityCoverage": "selected-direct-entrypoints",
+    "selectedDirectEntrypointsVerified": true,
+    "fullRuntimeClosureVerified": false,
+    "registryIntegrityVerifiesInstalledBytes": false,
+    "limitations": [
+      "transitive-dependencies",
+      "cwd-dependent-dynamic-resolution",
+      "configuration-loaded-plugins",
+      "native-binaries"
+    ],
+    "staticAssumption": "release manifests, installation and pnpm trees, and the output directory and path remain static during verification"
+  },
+  "formalInstallations": [
+    {
+      "name": "persistent-workbench-server",
+      "status": "PASS",
+      "filesCompared": 1962,
+      "failures": 0,
+      "extraFiles": 0,
+      "unexpectedSymlinks": 0,
+      "report": "/home/crafy/media/sdb/dsh/runtime/deepseek-loopback-20261004/evidence/workbench-server-install-verification-security-v2-final.json",
+      "reportSha256": "cf280f8833146d09fccab839aac0dcc9e8bd8a873a4723bcf80afa5b46bd65b1"
+    },
+    {
+      "name": "original-final-var-tmp",
+      "status": "PASS",
+      "filesCompared": 1962,
+      "failures": 0,
+      "extraFiles": 0,
+      "unexpectedSymlinks": 0,
+      "report": "/home/crafy/media/sdb/dsh/runtime/deepseek-loopback-20261004/evidence/original-final-install-verification-security-v2-final.json",
+      "reportSha256": "7cd3bf39eff1253175d708814d776ce90be489a939feb6f909b1d21a8e56694e"
+    }
+  ],
+  "offlineRegression": {
+    "status": "PASS",
+    "passed": 104,
+    "failed": 0,
+    "suites": {
+      "workbenchAndKdense": 26,
+      "nfcoreHelpers": 17,
+      "dockerContracts": 9,
+      "installVerifier": 52
+    },
+    "realNextflowExecutionInThisRegression": false,
+    "realDockerExecutionInThisRegression": false,
+    "externalNetworkRequests": 0,
+    "externalModelRequests": 0,
+    "downloads": 0
+  },
+  "evidenceChain": [
+    {
+      "path": "audit/workbench-history/0.9.3/install-verifier-addendum-20261004.json",
+      "sha256": "9c2948ae8d115dafda3c2d2ab830d058cd05a91696a17b71fa3ee889539de4c2",
+      "status": "PRESERVED_SUPERSEDED_FOR_CURRENT_SECURITY_CONCLUSIONS"
+    },
+    {
+      "path": "audit/workbench-history/0.9.3/install-verifier-security-tdd-20261004.json",
+      "sha256": "741f79b74bdc8fc6233edb2f158aa0a2c1f921843fd59f08c71209136e3562f9"
+    },
+    {
+      "path": "audit/workbench-history/0.9.3/install-verifier-security-tdd-v2-20261004.json",
+      "sha256": "ffcf4c8d9914baf4d1f48adf3f45f32e59b797198518aabd1b066fa1c315f1a1"
+    },
+    {
+      "path": "audit/workbench-history/0.9.3/install-verifier-security-tdd-v3-20261004.json",
+      "sha256": "885dc656d5cf2a51a65a556c7ec09164a7f39e1ff4e8522e30cc505bbfbd0bf2"
+    },
+    {
+      "path": "audit/workbench-history/0.9.3/install-verifier-security-tdd-v4-20261004.json",
+      "sha256": "b239a6a7a7fc6c269106cc4f9b7dbae53b8591738dc7cb558a78876fb0690915"
+    },
+    {
+      "path": "audit/workbench-history/0.9.3/install-verifier-security-tdd-v5-20261004.json",
+      "sha256": "b5d4baf2c9dd03d973808131660dbbfffeef6dcc9a95dae59a22e4309cdce7e3"
+    }
+  ],
+  "supersession": {
+    "currentSecurityConclusion": "THIS_RECORD",
+    "olderRecordsRetained": true,
+    "olderPassClaimsReusedWithoutServerRerun": false
+  }
+}

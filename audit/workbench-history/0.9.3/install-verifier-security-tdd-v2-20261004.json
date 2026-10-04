@@ -1,0 +1,128 @@
+{
+  "schema": "dsh-science-workbench-install-verifier-security-tdd-v2",
+  "date": "2026-10-04",
+  "claimStatus": {
+    "integrityCoverage": "selected-direct-entrypoints",
+    "selectedDirectEntrypointsVerified": true,
+    "fullRuntimeClosureVerified": false,
+    "registryIntegrityVerifiesInstalledBytes": false,
+    "limitations": [
+      "transitive-dependencies",
+      "cwd-dependent-dynamic-resolution",
+      "configuration-loaded-plugins",
+      "native-binaries"
+    ],
+    "explanation": "Cordis, plugin-loader, and plugin-include package manifests and selected direct entrypoint files are hashed. pnpm lock integrity metadata is compared to pinned metadata, but this does not prove the installed bytes of a full dependency closure."
+  },
+  "supersededEvidence": [
+    {
+      "path": "audit/workbench-history/0.9.3/package-security.json",
+      "sha256": "d00fd337c6fc3658a3e25e578dd8d2f615fa55115f7e1b51f4e51f11fba90d63",
+      "supersededForClaims": true,
+      "reason": "v1 described selected files as a runtime closure; the current verifier rejects this schema"
+    },
+    {
+      "path": "audit/workbench-history/0.9.3/install-verifier-security-tdd-20261004.json",
+      "sha256": "741f79b74bdc8fc6233edb2f158aa0a2c1f921843fd59f08c71209136e3562f9",
+      "supersededForClaims": true,
+      "reason": "v1 evidence repeated the full-closure claim; it is retained byte-for-byte only as historical evidence"
+    },
+    {
+      "path": "audit/workbench-history/0.9.3/package.json",
+      "sha256": "289b50b3504795096e40fc7110572adbf64abb35d4284ea1a77f72ac96ca46d6",
+      "supersededForInstallerClosureClaims": true,
+      "releaseFileHashesRemainAuthoritative": true,
+      "reason": "the immutable base release manifest contains a historical closure check label; v2 replaces, rather than appends to, its checks when verification reports are constructed"
+    }
+  ],
+  "redGreen": [
+    {
+      "case": "scope correction, v1 rejection, manifest traversal/schema, structured failures, and immutable publisher",
+      "red": {
+        "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_report_records_static_tree_assumption_and_post_hash_recheck tests.workbench.verify_install_test.VerifyInstallTests.test_v1_security_manifest_is_rejected_as_superseded tests.workbench.verify_install_test.VerifyInstallTests.test_manifest_parent_traversal_is_rejected_without_touching_victim tests.workbench.verify_install_test.VerifyInstallTests.test_manifest_files_schema_is_validated_before_scanning tests.workbench.verify_install_test.VerifyInstallTests.test_missing_installed_root_is_structured_and_has_no_output tests.workbench.verify_install_test.VerifyInstallTests.test_empty_manifest_is_structured_and_has_no_output tests.workbench.verify_install_test.VerifyInstallTests.test_invalid_installed_package_is_structured_and_has_no_output tests.workbench.verify_install_test.VerifyInstallTests.test_publish_immutable_uses_no_overwrite_and_rejects_symlink",
+        "result": "Ran 8 top-level tests in 5.682s; FAILED (failures=16, errors=1)",
+        "observations": [
+          "v1 returned PASS instead of being rejected",
+          "../../victim was accepted as a manifest file path and a report was written",
+          "files as a list raised AttributeError traceback",
+          "missing installed root, empty manifest, and broken installed package.json emitted tracebacks",
+          "report scope omitted output-path stability and full-closure limitations",
+          "publish_immutable helper was absent"
+        ]
+      },
+      "green": {
+        "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_report_records_static_tree_assumption_and_post_hash_recheck tests.workbench.verify_install_test.VerifyInstallTests.test_v1_security_manifest_is_rejected_as_superseded tests.workbench.verify_install_test.VerifyInstallTests.test_manifest_parent_traversal_is_rejected_without_touching_victim tests.workbench.verify_install_test.VerifyInstallTests.test_manifest_files_schema_is_validated_before_scanning tests.workbench.verify_install_test.VerifyInstallTests.test_missing_installed_root_is_structured_and_has_no_output tests.workbench.verify_install_test.VerifyInstallTests.test_empty_manifest_is_structured_and_has_no_output tests.workbench.verify_install_test.VerifyInstallTests.test_invalid_installed_package_is_structured_and_has_no_output tests.workbench.verify_install_test.VerifyInstallTests.test_publish_immutable_uses_no_overwrite_and_rejects_symlink",
+        "result": "Ran 8 tests in 1.920s; OK"
+      }
+    },
+    {
+      "case": "control characters in otherwise relative manifest file paths",
+      "red": {
+        "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_manifest_files_schema_is_validated_before_scanning",
+        "result": "Ran 1 test in 0.877s; FAILED (failures=1): NUL-containing path reached filesystem APIs and emitted a traceback"
+      },
+      "green": {
+        "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_manifest_files_schema_is_validated_before_scanning",
+        "result": "Ran 1 test in 0.808s; OK"
+      }
+    },
+    {
+      "case": "Cordis own selected direct entrypoint diagnostic wording",
+      "red": {
+        "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_modified_cordis_library_entry_fails_closed",
+        "result": "Ran 1 test in 0.779s; FAILED (failures=1): diagnostic still described a generic pinned peer file"
+      },
+      "green": {
+        "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_modified_cordis_library_entry_fails_closed tests.workbench.verify_install_test.VerifyInstallTests.test_derived_security_manifest_uses_hash_bound_base_manifest",
+        "result": "Ran 2 tests in 1.625s; OK"
+      }
+    }
+  ],
+  "finalVerification": {
+    "verifierTests": {
+      "command": "python3 -m unittest -v tests/workbench/verify_install_test.py",
+      "result": "Ran 44 tests in 18.732s; OK"
+    },
+    "packageIdempotency": {
+      "commands": [
+        "python3 scripts/workbench/package.py > /var/tmp/dsh-package-v2-first.json",
+        "python3 scripts/workbench/package.py > /var/tmp/dsh-package-v2-second.json",
+        "cmp /var/tmp/dsh-package-v2-first.json /var/tmp/dsh-package-v2-second.json"
+      ],
+      "result": "Both runs exited 0; stdout matched; package-security-v2.json retained the same SHA-256, inode, size, and mtime"
+    },
+    "currentReleaseInstall": {
+      "manifest": "audit/workbench-history/0.9.3/package-security-v2.json",
+      "output": "/var/tmp/dsh-workbench-verify-security-v2-pass.json",
+      "exitCode": 0,
+      "status": "PASS",
+      "filesCompared": 1962,
+      "failures": 0
+    },
+    "olderInstallNegativeControl": {
+      "manifest": "audit/workbench-history/0.9.3/package-security-v2.json",
+      "output": "/var/tmp/dsh-workbench-verify-security-v2-fail.json",
+      "exitCode": 1,
+      "status": "FAIL",
+      "filesCompared": 1962,
+      "failures": {
+        "HASH_MISMATCH": 9,
+        "VERSION_MISMATCH": 1
+      }
+    }
+  },
+  "finalFileSha256": {
+    "scripts/workbench/verify_install.py": "9306b5a3bb7e06ca59687e24332c0d111e3157d7206500ad95bf12a4da598858",
+    "tests/workbench/verify_install_test.py": "ec52d07270308292960895170d73361e2124912f8b4d0d7c3005aa2e510d4e09",
+    "scripts/workbench/package.py": "3bf2bccfdac58795d087e33748b79ed810de936971f9aba8ca05f6d668699e6d",
+    ".gitignore": "65f8960b50b4e30577f02e3351cdb18070f0322e651b72ec6dc5cd5ccbf9423e",
+    "audit/workbench-history/0.9.3/package-security-v2.json": "ad4bf6712bffc659ae63b71e55abeff21775563068aba7dd2a608540370353e9"
+  },
+  "unchangedHistoricalFileSha256": {
+    "audit/workbench-history/0.9.3/package-security.json": "d00fd337c6fc3658a3e25e578dd8d2f615fa55115f7e1b51f4e51f11fba90d63",
+    "audit/workbench-history/0.9.3/install-verifier-security-tdd-20261004.json": "741f79b74bdc8fc6233edb2f158aa0a2c1f921843fd59f08c71209136e3562f9",
+    "audit/workbench-history/0.9.3/package.json": "289b50b3504795096e40fc7110572adbf64abb35d4284ea1a77f72ac96ca46d6",
+    "audit/workbench-history/0.9.3/verification.json": "4663eff2966e282da503743217b385302677c9f3bdcf0754113be57bed01fac8",
+    "dist/dsh-science-workbench-0.9.3.tgz": "bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc"
+  }
+}

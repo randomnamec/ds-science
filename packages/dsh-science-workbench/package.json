@@ -1,6 +1,6 @@
 {
   "name": "dsh-science-workbench",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "description": "A native DeepSeek Harness research workspace with provenance, persistent computation, scientific skills and MCP connectors",
   "type": "module",
   "license": "UNLICENSED",

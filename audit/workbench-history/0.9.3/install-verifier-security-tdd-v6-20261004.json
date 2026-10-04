@@ -1,0 +1,76 @@
+{
+  "schema": "dsh-science-workbench-install-verifier-security-tdd-v6",
+  "date": "2026-10-04",
+  "scope": "derived v2 compatibility with legacy base manifests that predate installerPeers",
+  "red": {
+    "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_derived_v2_allows_legacy_base_without_installer_peers",
+    "result": "Ran 1 test in 0.088s; FAILED (failures=1)",
+    "failure": {
+      "status": "FAIL",
+      "issue": "INVALID_MANIFEST",
+      "detail": "release manifest fields do not match the required schema"
+    }
+  },
+  "green": {
+    "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_derived_v2_allows_legacy_base_without_installer_peers tests.workbench.verify_install_test.VerifyInstallTests.test_derived_security_manifest_uses_hash_bound_base_manifest",
+    "result": "Ran 2 tests in 0.287s; OK",
+    "strictSchemaGuardCommand": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_derived_v2_allows_legacy_base_without_installer_peers tests.workbench.verify_install_test.VerifyInstallTests.test_legacy_base_exception_does_not_relax_final_manifest_schema tests.workbench.verify_install_test.VerifyInstallTests.test_derived_security_manifest_uses_hash_bound_base_manifest",
+    "strictSchemaGuardResult": "Ran 3 tests in 0.257s; OK",
+    "behavior": [
+      "require_scope=False accepts exactly the legacy core fields plus optional installerPeers",
+      "securityScope and arbitrary extra fields remain forbidden in the legacy base",
+      "the derived v2 installerPeers overlay replaces any absent or legacy peer metadata",
+      "the merged final manifest is revalidated with require_scope=True"
+    ]
+  },
+  "finalVerification": {
+    "tests": {
+      "command": "python3 -m unittest -v tests.workbench.verify_install_test",
+      "result": "Ran 54 tests in 5.972s; OK"
+    },
+    "realInstallations": [
+      {
+        "version": "0.9.3",
+        "manifest": "audit/workbench-history/0.9.3/package-security-v2.json",
+        "manifestSha256": "ad4bf6712bffc659ae63b71e55abeff21775563068aba7dd2a608540370353e9",
+        "installedRoot": "/var/tmp/dsh-science-workbench-upgrade-rollback.20261004T122035Z/area/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+..+..+home+crafy+media+sdb+dsh+ds-science-ser_e2aafe37752bdc1b3dfde26e68e4defc/node_modules/dsh-science-workbench",
+        "output": "/var/tmp/install-verifier-v6-real-0.9.3.json",
+        "command": "python3 scripts/workbench/verify_install.py --manifest audit/workbench-history/0.9.3/package-security-v2.json --installed-root /var/tmp/dsh-science-workbench-upgrade-rollback.20261004T122035Z/area/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+..+..+home+crafy+media+sdb+dsh+ds-science-ser_e2aafe37752bdc1b3dfde26e68e4defc/node_modules/dsh-science-workbench --output /var/tmp/install-verifier-v6-real-0.9.3.json",
+        "result": "PASS; filesCompared=1962; failures=0; extraFiles=0",
+        "outputSha256": "ae182d41dcc3f1dc30003e4237367c65cae770401f55e83d5c6207c5ffdf13a3"
+      },
+      {
+        "version": "0.9.2",
+        "baseManifest": "audit/workbench/package.json",
+        "baseManifestSha256": "bc472e8741465f9872d602fa7aace554d98d6544ab5613c14fa8cae59dc5cc35",
+        "ephemeralDerivedManifest": "audit/workbench/package-security-v2-v6-runtime.json",
+        "ephemeralDerivedManifestSha256": "07591cacc2f6e82939fff166bca9d6127f6409a43135270f20350180b585cba4",
+        "overlaySource": "audit/workbench-history/0.9.3/package-security-v2.json",
+        "overlayFields": [
+          "installerPeers",
+          "checks",
+          "securityScope"
+        ],
+        "installedRoot": "/var/tmp/dsh-science-workbench-upgrade-rollback.20261004T122035Z/area/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+..+..+home+crafy+media+sdb+dsh+ds-science-ser_c6cc7ab17a418cbfbb6a5852d5faeaf5/node_modules/dsh-science-workbench",
+        "output": "/var/tmp/install-verifier-v6-real-0.9.2.json",
+        "command": "python3 scripts/workbench/verify_install.py --manifest audit/workbench/package-security-v2-v6-runtime.json --installed-root /var/tmp/dsh-science-workbench-upgrade-rollback.20261004T122035Z/area/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+..+..+home+crafy+media+sdb+dsh+ds-science-ser_c6cc7ab17a418cbfbb6a5852d5faeaf5/node_modules/dsh-science-workbench --output /var/tmp/install-verifier-v6-real-0.9.2.json",
+        "result": "PASS; filesCompared=1962; failures=0; extraFiles=0",
+        "outputSha256": "9d3d12ccfbd3c5744341a76a44ee093908b5414023691e84d66dc22e7fa5d3d6",
+        "note": "The derived manifest was removed after validation; its overlay metadata was byte-for-byte equivalent as JSON values to the immutable v2 source fields."
+      }
+    ]
+  },
+  "finalFileSha256": {
+    "scripts/workbench/verify_install.py": "63510965f8d9376f58037c20adb062bffa8ed2dc0b4c90d7cfffa675fe1a8d6f",
+    "tests/workbench/verify_install_test.py": "b44c6a4023e817e1b867ac8837b2d3824d7beac2f0f68309cb37622455b63891",
+    "scripts/workbench/package.py": "59cff7730323b5a063761a2a1da1e0ef6ec8c084af7ee2b178a308583bff8941",
+    ".gitignore": "ea96b3405483436df3b4693751d7c5579eaba83b1d04afbb9ef97faffb18938d"
+  },
+  "unchangedEvidenceSha256": {
+    "audit/workbench-history/0.9.3/install-verifier-security-tdd-20261004.json": "741f79b74bdc8fc6233edb2f158aa0a2c1f921843fd59f08c71209136e3562f9",
+    "audit/workbench-history/0.9.3/install-verifier-security-tdd-v2-20261004.json": "ffcf4c8d9914baf4d1f48adf3f45f32e59b797198518aabd1b066fa1c315f1a1",
+    "audit/workbench-history/0.9.3/install-verifier-security-tdd-v3-20261004.json": "885dc656d5cf2a51a65a556c7ec09164a7f39e1ff4e8522e30cc505bbfbd0bf2",
+    "audit/workbench-history/0.9.3/install-verifier-security-tdd-v4-20261004.json": "b239a6a7a7fc6c269106cc4f9b7dbae53b8591738dc7cb558a78876fb0690915",
+    "audit/workbench-history/0.9.3/install-verifier-security-tdd-v5-20261004.json": "b5d4baf2c9dd03d973808131660dbbfffeef6dcc9a95dae59a22e4309cdce7e3"
+  }
+}

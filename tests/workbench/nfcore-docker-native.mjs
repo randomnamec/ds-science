@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync,cpSync} from 'node:fs';
 import {join} from 'node:path';
 import {setTimeout as pause} from 'node:timers/promises';
-const layout=JSON.parse(readFileSync('.science-workbench-test.json'));
+import {pollRecord,readRecord} from './native_poll.mjs';
+const layout=JSON.parse(readFileSync(process.env.SCIENCE_WORKBENCH_TEST_LAYOUT??'.science-workbench-test.json'));
 const project=join(layout.area,'project','docker-native-'+Date.now());mkdirSync(project,{recursive:true});
 const audit=join(layout.auditRoot,'nfcore-docker-native');mkdirSync(audit,{recursive:true});const checks=[];
 const check=(name,ok)=>{assert.ok(ok,name);checks.push({name,status:'PASS'});};
@@ -26,8 +27,7 @@ try{
  const inputs=[];for(const path of ['inspection/inspection.json','inspection/nextflow_schema.json','samples.csv','params.json'])inputs.push((await call(session,'science_artifact',{path})).id);
  const code=`import json,subprocess,sys,os\nfrom pathlib import Path\nhelper=${JSON.stringify(helper)}\nproject=str(Path.cwd())\nenv=dict(os.environ)\nenv.pop("DOCKER_CONTEXT",None)\nenv["DOCKER_HOST"]=${JSON.stringify(readiness.daemon.endpoint)}\nenv["PATH"]="/usr/local/bin:"+env.get("PATH","")\ndef container_call(args):\n    r=subprocess.run([sys.executable,helper,"docker","run","--project",project,"--",*args],env=env,capture_output=True,text=True,timeout=45)\n    try: value=json.loads(r.stdout)\n    except Exception: raise RuntimeError(r.stderr[-2000:]+r.stdout[-2000:])\n    return r.returncode,value\nrc,doctor=container_call(["doctor"])\nassert rc==0,doctor\nPath("container-doctor.json").write_text(json.dumps(doctor,indent=2))\nrc,prepared=container_call(["prepare","--inspection","inspection/inspection.json","--params","params.json","--samplesheet","samples.csv","--required-columns","sample,fastq_1,strandedness","--path-columns","fastq_1,fastq_2","--profile","docker","--run-dir","prepared-run","--expect","NOT_RUN.tsv"])\nassert rc==0,prepared\nPath("docker-prepare.json").write_text(json.dumps(prepared,indent=2))\nrc,failed=container_call(["launch","--run-dir","prepared-run","--expected-plan-sha256",prepared["planSha256"],"--execute"])\nassert rc==2,failed\nassert failed["state"]=="PARAMETER_VALIDATION_FAILED" and not failed["nextflowStarted"],failed\nPath("schema-rejection.json").write_text(json.dumps(failed,indent=2))\nprint("REAL_DOCKER_SCHEMA_GUARD_PASS")`;
  const started=await call(session,'science_run',{language:'python',label:'Actual Docker integration; invalid schema blocks pipeline',code,inputs,outputs:['container-doctor.json','docker-prepare.json','prepared-run/plan.json','schema-rejection.json'],timeoutMs:120000});
- let run;
- for(let i=0;i<500;i++){run=await call(session,'science_record',{id:started.id});if(!['QUEUED','RUNNING'].includes(run.status))break;await pause(200);}
+ const run=await pollRecord({read:()=>call(session,'science_record',{id:started.id}),maxPolls:500,pause,timeoutError:'NATIVE_DOCKER_TIMEOUT'});
  assert.equal(run.status,'COMPLETED',JSON.stringify({error:run.error,stderr:run.stderr,captureErrors:run.captureErrors}));
  check('native Python performs real Docker calls and captures four artifacts',run.outputs.length===4&&run.stdout.includes('REAL_DOCKER_SCHEMA_GUARD_PASS'));
  const plan=JSON.parse(readFileSync(join(project,'prepared-run/plan.json')));
@@ -36,7 +36,7 @@ try{
  check('Nextflow and nf-core versions are observed inside Docker',Object.values(doctor.tools).every(x=>x.status==='VERSION_OBSERVED'));
  const rejection=JSON.parse(readFileSync(join(project,'schema-rejection.json')));
  check('real nf-core validation blocks invalid params before Nextflow starts',rejection.state==='PARAMETER_VALIDATION_FAILED'&&rejection.nextflowStarted===false&&rejection.validation.exitCode!==0);
- const artifact=await call(session,'science_record',{id:run.outputs[2]});check('Docker plan remains linked to input artifacts and actual code',artifact.runId===run.id&&inputs.every(id=>artifact.inputs.includes(id)));
+ const artifact=await readRecord({read:()=>call(session,'science_record',{id:run.outputs[2]}),pause});check('Docker plan remains linked to input artifacts and actual code',artifact.runId===run.id&&inputs.every(id=>artifact.inputs.includes(id)));
  writeFileSync(join(audit,'native-host.json'),JSON.stringify({status:'PASS',date:new Date().toISOString(),checks,session,project,runId:run.id,imageId:plan.dockerRuntime.imageId,skillHelper:helper,fullNfcorePipeline:'NOT_RUN',realSchemaValidation:'OBSERVED_INVALID_PARAMETERS_REJECTED',externalModel:'NOT_RUN'},null,2)+'\n');
  console.log(JSON.stringify({status:'PASS',checks:checks.length,fullNfcorePipeline:'NOT_RUN'}));
 }catch(error){writeFileSync(join(audit,'native-host-failure-'+Date.now()+'.json'),JSON.stringify({session,project,checks,error:error.stack},null,2));console.error(error.stack);process.exitCode=1;}

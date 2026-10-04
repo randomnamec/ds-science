@@ -1,8 +1,8 @@
-# Science Workbench 0.9.2 · K-Dense 科研技能集成
+# Science Workbench 0.9.3 · K-Dense 科研技能集成
 
 已将 [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills/tree/065b734670d7d990627dbc06a05b5a99be33f1f1) 的 162 项技能接入工作台，保留原有 33 项方法，总共 195 项。安装、检索、原生加载、资源路径、成果关联和原有功能回归已验证。
 
-- [安装包 0.9.2](../dist/dsh-science-workbench-0.9.2.tgz)
+- [安装包 0.9.3](../dist/dsh-science-workbench-0.9.3.tgz) · [不可变的上一版 0.9.2](../dist/dsh-science-workbench-0.9.2.tgz)
 - [使用、依赖与许可说明](../packages/dsh-science-workbench/docs/KDENSE.zh-CN.md)
 - [完整验证记录](../audit/kdense/verification.json) · [DSH 实测](../audit/kdense/native-host.json)
 - [安装文件核对](../audit/kdense/release-install.json) · [源文件索引](../packages/dsh-science-workbench/third_party/kdense/index.json)
@@ -12,7 +12,7 @@
 本机已将最终包安装到自有隔离的 DSH `workbench` 测试 profile。测试宿主已关闭，日常用户 profile 未改动。科研使用时在自己的 DSH profile 安装：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.2.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.3.tgz
 ```
 
 打开新的 **Science · 科研工作区** 会话，可以直接说：
@@ -39,14 +39,14 @@ nf-core 继续沿用现有 Docker 与冻结运行包、显式执行、精确恢�
 
 |范围|结果|
 |---|---|
-|核心与新技能库单元检查|23 项通过|
+|0.9.2 历史核心与新技能库单元检查|23 项通过|
 |K-Dense 原生 DSH 集成|17 项通过，包含全部 162 个正文加载|
 |原有 DSH 功能回归|31 项通过，覆盖 Python/R、MCP、复核、成果、权限和恢复|
 |上游来源|1,887 个文件与固定 Git tree 的原始字节一致|
 |最终安装|1,962 个发布文件哈希一致，保留 43 个上游可执行文件的执行权限|
 |真实脚本小任务|上游 tabular_profile.py 分析 6 行、2 列合成 CSV，均值 3.5；两个输出进入成果库并关联输入、代码及脚本哈希|
 
-总计 **71 项工程与宿主检查通过**，另有文件完整性核对。执行的是合成数据测试，不等同于所有科研流程的科学有效性验收。宿主任务完成通知产生了本地 fixture 响应，没有调用真实 DeepSeek 或付费模型。
+以上 **71 项工程与宿主检查** 是 0.9.2 历史证据，另有文件完整性核对。0.9.3 服务器候选另完成 26 项 JavaScript 基线、17 项 nf-core helper、9 项 Docker 合同、27 项宿主迁移检查，以及 31/17/13/7 项四组已安装原生宿主检查；计数存在复用，不应简单相加。服务器还用 12 个本地真实 FASTQ 跑通 6 个样本的完整 nf-core/rnaseq，并完成脚本化下游分析和干净复跑；计算验收带有限制，真实 DeepSeek 仍为 `NOT_RUN`。
 
 ## 安装范围与许可
 
@@ -56,10 +56,10 @@ nf-core 继续沿用现有 Docker 与冻结运行包、显式执行、精确恢�
 
 技能安装不代表 Scanpy 等科学软件包、模型权重、远程账号和外部 API 已就绪；这些依赖在选定任务和环境后检查。其余上游脚本没有逐一执行，完整 nf-core 生信流程与真实模型科研质量也未在本次验证。
 
-包大小 7,293,792 字节，SHA-256：
+0.9.3 包大小 7,294,119 字节，SHA-256：
 
 ```text
-42bdff652e4fb8f34d372ea0583196974836a41d524c1d658c7fca640a283a68
+bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc
 ```
 
-0.8.0 发布包和相关验收快照保留。开发过程中的 0.9.0/0.9.1 包已由 0.9.2 替代，使用上方最终安装包。
+0.8.0 与 0.9.2 发布包和相关验收快照保留。0.9.2 包仍为 7,293,792 字节、SHA-256 `42bdff652e4fb8f34d372ea0583196974836a41d524c1d658c7fca640a283a68`。开发过程中的 0.9.0/0.9.1 包已由 0.9.2 替代；服务器修复使用上方 0.9.3 候选包。

@@ -23,7 +23,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_LAYOUT = ROOT / ".science-workbench-test.json"
 LOOPBACK_HOST = "127.0.0.1"
 LOCKED_RELEASE_SHA256 = {
-    "0.9.2": "42bdff652e4fb8f34d372ea0583196974836a41d524c1d658c7fca640a283a68"
+    "0.9.2": "42bdff652e4fb8f34d372ea0583196974836a41d524c1d658c7fca640a283a68",
+    "0.9.3": "bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc",
 }
 
 
@@ -543,7 +544,7 @@ def ready(layout, readiness_nonce):
     )
 
 
-def terminate_owned(record, timeout=10):
+def terminate_owned(record, timeout=30):
     process_group = record.get("processGroup")
     session = record.get("session")
     pid = record.get("pid")
@@ -576,7 +577,9 @@ def terminate_owned(record, timeout=10):
         if not process_group_members(process_group):
             return
         time.sleep(0.1)
-    raise ConfigurationError("owned host process group did not stop within 10 seconds")
+    raise ConfigurationError(
+        f"owned host process group did not stop within {timeout:g} seconds"
+    )
 
 
 def fail_started_process(record, pid_path, process):
@@ -604,8 +607,8 @@ def start(layout, ready_timeout=30):
     area = Path(layout["area"])
     write_profile_config(layout)
     pid_path = area / "host-process.json"
-    if not 0.1 <= ready_timeout <= 120:
-        raise ConfigurationError("readiness timeout must be between 0.1 and 120 seconds")
+    if not 0.1 <= ready_timeout <= 600:
+        raise ConfigurationError("readiness timeout must be between 0.1 and 600 seconds")
     start_lock = area / "host-start.lock"
     try:
         lock_descriptor = os.open(start_lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)

@@ -1,0 +1,194 @@
+{
+  "schema": "dsh-science-workbench-install-verifier-security-tdd-v1",
+  "date": "2026-10-04",
+  "method": "Regression tests were first run against the vulnerable implementation, then rerun after the smallest corresponding fix. Historical release evidence was read and hashed but not overwritten.",
+  "redGreen": [
+    {
+      "case": "fixed and Cordis shim shell-expansion targets",
+      "red": [
+        {
+          "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_shell_expansion_in_fixed_shim_exec_target_fails_closed",
+          "result": "Ran 1 test; FAILED (failures=1): vulnerable verifier returned 0 instead of 1"
+        },
+        {
+          "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_shell_expansion_in_cordis_shim_exec_target_fails_closed",
+          "result": "Ran 1 test; FAILED (failures=1): vulnerable verifier returned 0 instead of 1"
+        }
+      ],
+      "green": {
+        "commandRef": "finalFullSuite",
+        "tests": 37,
+        "result": "OK"
+      }
+    },
+    {
+      "case": "external canonical package root reached through a calling-profile entry symlink",
+      "red": [
+        {
+          "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_symlinked_package_root_outside_profile_pnpm_tree_fails_closed",
+          "result": "Ran 1 test; FAILED (failures=1): vulnerable verifier returned 0 instead of 1"
+        }
+      ],
+      "green": {
+        "commandRef": "finalFullSuite",
+        "tests": 37,
+        "result": "OK"
+      }
+    },
+    {
+      "case": "absolute Cordis target and lexical profile ancestor symlinks",
+      "red": [
+        {
+          "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_absolute_cordis_exec_target_fails_closed",
+          "result": "Ran 1 test; FAILED (failures=1): vulnerable verifier returned 0 instead of 1"
+        },
+        {
+          "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_symlinked_profile_node_modules_fails_closed",
+          "result": "Ran 1 test; FAILED (failures=1): vulnerable verifier returned 0 instead of 1"
+        }
+      ],
+      "green": {
+        "commandRef": "finalFullSuite",
+        "tests": 37,
+        "result": "OK"
+      }
+    },
+    {
+      "case": "output overlap and output symlink overwrite",
+      "red": [
+        {
+          "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_output_inside_installed_root_fails_before_scanning_or_writing tests.workbench.verify_install_test.VerifyInstallTests.test_output_equal_to_manifest_fails_before_scanning_or_writing tests.workbench.verify_install_test.VerifyInstallTests.test_output_equal_to_peer_lock_fails_before_scanning_or_writing tests.workbench.verify_install_test.VerifyInstallTests.test_output_symlink_fails_without_following_it",
+          "result": "Ran 4 tests; FAILED (failures=4): vulnerable verifier returned 0 instead of 1"
+        }
+      ],
+      "green": {
+        "commandRef": "finalFullSuite",
+        "tests": 37,
+        "result": "OK"
+      }
+    },
+    {
+      "case": "strict UTF-8 shim bytes and carriage-return rejection",
+      "red": [
+        {
+          "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_carriage_return_in_shim_fails_closed",
+          "result": "Ran 1 test; FAILED (failures=1): vulnerable verifier returned 0 instead of 1"
+        }
+      ],
+      "green": {
+        "commandRef": "finalFullSuite",
+        "tests": 37,
+        "result": "OK"
+      }
+    },
+    {
+      "case": "Cordis runtime closure hashes for lib/index.js, plugin-loader, and plugin-include",
+      "red": [
+        {
+          "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_modified_cordis_library_entry_fails_closed tests.workbench.verify_install_test.VerifyInstallTests.test_modified_cordis_plugin_loader_entry_fails_closed tests.workbench.verify_install_test.VerifyInstallTests.test_modified_cordis_plugin_include_entry_fails_closed",
+          "result": "Ran 3 tests; FAILED (failures=3): vulnerable verifier returned 0 instead of 1"
+        }
+      ],
+      "green": {
+        "commandRef": "finalFullSuite",
+        "tests": 37,
+        "result": "OK"
+      }
+    },
+    {
+      "case": "runtime package shadowing through the actual Node resolution path",
+      "red": [
+        {
+          "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_shadowed_cordis_plugin_loader_entry_fails_closed",
+          "result": "Ran 1 test; FAILED (failures=1): naive sibling-only resolver returned 0 instead of 1"
+        }
+      ],
+      "green": {
+        "commandRef": "finalFullSuite",
+        "tests": 37,
+        "result": "OK"
+      }
+    },
+    {
+      "case": "derived security manifest and hash-bound base release manifest",
+      "red": [
+        {
+          "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_derived_security_manifest_uses_hash_bound_base_manifest",
+          "result": "Ran 1 test; FAILED with KeyError 'files' before derived-manifest support"
+        },
+        {
+          "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_derived_security_manifest_rejects_modified_base_structurally",
+          "result": "Ran 1 test; FAILED because the verifier emitted a traceback and no structured stdout report"
+        }
+      ],
+      "green": {
+        "commandRef": "finalFullSuite",
+        "tests": 37,
+        "result": "OK"
+      }
+    },
+    {
+      "case": "static-tree scope declaration and post-hash metadata recheck",
+      "red": [
+        {
+          "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_report_records_static_tree_assumption_and_post_hash_recheck",
+          "result": "Ran 1 test; FAILED because the report had no scope field"
+        }
+      ],
+      "green": {
+        "commandRef": "finalFullSuite",
+        "tests": 37,
+        "result": "OK"
+      }
+    },
+    {
+      "case": "cross-profile invalid root combined with output set to the calling profile lock",
+      "red": [
+        {
+          "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_invalid_cross_profile_root_cannot_overwrite_calling_profile_lock",
+          "result": "Ran 1 test; FAILED (failures=1): the vulnerable verifier replaced the calling profile lock with its FAIL report"
+        }
+      ],
+      "green": {
+        "commandRef": "finalFullSuite",
+        "tests": 37,
+        "result": "OK; INVALID_INSTALL_ROOT is returned on stdout with filesCompared=0 and the lock bytes remain unchanged"
+      }
+    }
+  ],
+  "verificationRuns": {
+    "finalFullSuite": {
+      "command": "python3 -m unittest -v tests/workbench/verify_install_test.py",
+      "result": "Ran 37 tests in 3.968s; OK"
+    },
+    "currentReleaseInstall": {
+      "command": "python3 scripts/workbench/verify_install.py --manifest audit/workbench-history/0.9.3/package-security.json --installed-root /home/crafy/media/sdb/dsh/runtime/workbench-server/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+ds-science-server+dist+dsh-science-workbench-_8a9db6aabd757462d6b274dfce764919/node_modules/dsh-science-workbench --output /var/tmp/dsh-workbench-verify-security-final-pass.json",
+      "exitCode": 0,
+      "status": "PASS",
+      "filesCompared": 1962,
+      "failures": 0
+    },
+    "olderInstallNegativeControl": {
+      "command": "python3 scripts/workbench/verify_install.py --manifest audit/workbench-history/0.9.3/package-security.json --installed-root /home/crafy/media/sdb/dsh/runtime/workbench-server/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+ds-science-server+dist+dsh-science-workbench-_6d29163b036cca5086a5afb3274e718a/node_modules/dsh-science-workbench --output /var/tmp/dsh-workbench-verify-security-final-fail.json",
+      "exitCode": 1,
+      "status": "FAIL",
+      "filesCompared": 1962,
+      "failures": {
+        "HASH_MISMATCH": 9,
+        "VERSION_MISMATCH": 1
+      }
+    }
+  },
+  "finalFileSha256": {
+    "scripts/workbench/verify_install.py": "6af3ad99e2b52a49e6dece590f039dcfa645c3ad87072f452455c1872011b53e",
+    "tests/workbench/verify_install_test.py": "e77743fe1c91f07e4a8f39bbd0b705f2601111085c14d2b8bb6bf6b4ad1fddc7",
+    "scripts/workbench/package.py": "d688c36abca87a3c2a21b81953c03b4142e7096f78dc0d5a670743fc7148417d",
+    ".gitignore": "acdd6a4b7709cd6f1c33ec9d4ece42bd789197e0daecbdbb993d6c48ec40c9d7",
+    "audit/workbench-history/0.9.3/package-security.json": "d00fd337c6fc3658a3e25e578dd8d2f615fa55115f7e1b51f4e51f11fba90d63"
+  },
+  "historicalArtifactsUnchangedSha256": {
+    "audit/workbench-history/0.9.3/package.json": "289b50b3504795096e40fc7110572adbf64abb35d4284ea1a77f72ac96ca46d6",
+    "audit/workbench-history/0.9.3/verification.json": "4663eff2966e282da503743217b385302677c9f3bdcf0754113be57bed01fac8",
+    "dist/dsh-science-workbench-0.9.3.tgz": "bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc"
+  }
+}

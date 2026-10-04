@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "version": "0.9.3",
+  "installedRoot": "/home/crafy/media/sdb/dsh/runtime/workbench-server/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+ds-science-server+dist+dsh-science-workbench-_8a9db6aabd757462d6b274dfce764919/node_modules/dsh-science-workbench",
+  "manifest": "audit/workbench-history/0.9.3/package.json",
+  "archive": "dist/dsh-science-workbench-0.9.3.tgz",
+  "archiveSha256": "bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc",
+  "filesCompared": 1962,
+  "failures": [],
+  "extraFiles": [],
+  "installerGeneratedFiles": [
+    "node_modules/.bin/cordis",
+    "node_modules/.bin/science-mcp",
+    "node_modules/.bin/science-workbench"
+  ],
+  "installSymlinks": []
+}

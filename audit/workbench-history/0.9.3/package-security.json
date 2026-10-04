@@ -1,0 +1,42 @@
+{
+  "schema": "dsh-science-workbench-security-manifest-v1",
+  "baseManifest": "package.json",
+  "baseManifestSha256": "289b50b3504795096e40fc7110572adbf64abb35d4284ea1a77f72ac96ca46d6",
+  "installerPeers": {
+    "@deepseek-ai/cordis": {
+      "version": "4.0.4",
+      "integrity": "sha512-obgyxqWAmFn3Re8kvsuUnyW+ihrz6eJCnJO4fh1cQzDtmPYz/zzVeUkH9R94I0OwSVOocK67Kgakm04j/oQXzg==",
+      "bin": {
+        "cordis": "bin.js"
+      },
+      "files": {
+        "package.json": "41c9dee4715a89ef94f227384460c8445857c8faf33493eb545604a948828649",
+        "bin.js": "cf84978c7e4165bf090b0d50c34c1986d06577f2ada27c902660783a142c3f81",
+        "lib/index.js": "6a9394c0877ff45218818c6e815edd038f8057e1a1deb390a8d43ec81c57691e"
+      },
+      "runtimePackages": {
+        "@deepseek-ai/cordis-plugin-loader": {
+          "version": "1.0.5",
+          "integrity": "sha512-200huL2ttWcjyeYllvPYn+qMR7I89qy8MhZasbHltPzB/KMrSfsyoCYKdCGc5KqPGj5iJugcmibQzjINMO9I+Q==",
+          "main": "lib/index.js",
+          "files": {
+            "package.json": "c2afb78d0ae8968184dc1d1377b60726339337e24ea8193bebb27f2ce3e4073a",
+            "lib/index.js": "b57c5075e881b4ceb3a15382f506ce549bcbdcd2a0f5bae292f67e6a83a45b1f"
+          }
+        },
+        "@deepseek-ai/cordis-plugin-include": {
+          "version": "1.0.9",
+          "integrity": "sha512-Xmekm7u5Kpeym6nABL4T1/Mg6aQYFZxsipB0WycmCctvX1DqAv8nCFwRmg2XMx/f7EbZgNEbXQwJfabcMu8zxQ==",
+          "main": "lib/index.js",
+          "files": {
+            "package.json": "d4040e962a18e7e6ee8fe3cf63082320224a1390e3491c6ad98eb24fd6423aba",
+            "lib/index.js": "ad5eaf3b80a8fd9945466486493a0d1a8e9590895bcde01e5673f3d07b4fd306"
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    "pinned installer peer registry integrity, executable and runtime closure hashes"
+  ]
+}

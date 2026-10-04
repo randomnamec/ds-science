@@ -1,6 +1,6 @@
 # dsh-lab-science
 
-当前交付为 **Science Workbench 0.9.2**，新增 162 项固定版本的 K-Dense 科研技能，与原有 33 项方法统一发现和按需加载，共 195 项，保留现有 nf-core Docker 运行路径。见 [当前交付入口](docs/DELIVERY_INDEX.md)、[K-Dense 集成说明](docs/KDENSE_SKILLS_DELIVERY.zh-CN.md) 和 [安装包](dist/dsh-science-workbench-0.9.2.tgz)。以下保留早期 Phase 3B 记录，不代表当前状态；Phase 3B 最新归因以交付入口中的历史结果为准。
+当前服务器修复候选为 **Science Workbench 0.9.3**，保留 162 项固定版本的 K-Dense 科研技能和 33 项原生方法，共 195 项，并修正真实 nf-core RNA-seq 结果中嵌套 MultiQC 路径的识别。原 0.9.2 安装包保持不可变。见 [当前交付入口](docs/DELIVERY_INDEX.md)、[K-Dense 集成说明](docs/KDENSE_SKILLS_DELIVERY.zh-CN.md) 和 [0.9.3 安装包](dist/dsh-science-workbench-0.9.3.tgz)。以下保留早期 Phase 3B 记录，不代表当前状态；Phase 3B 最新归因以交付入口中的历史结果为准。
 
 Git 收录内容、保留在本机的材料和克隆后的验证方式见 [仓库说明](docs/GIT_SYNC.zh-CN.md)。
 

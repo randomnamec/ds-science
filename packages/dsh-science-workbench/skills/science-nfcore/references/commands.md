@@ -21,10 +21,10 @@ python3 HELPER inspect --pipeline nf-core/rnaseq --revision SELECTED_RELEASE --o
 
 ```sh
 python3 HELPER sheet --samplesheet samples.csv --required-columns sample,fastq_1,strandedness --path-columns fastq_1,fastq_2
-python3 HELPER prepare --inspection inspection-rnaseq/inspection.json --params selected-params.json --samplesheet samples.csv --required-columns sample,fastq_1,strandedness --path-columns fastq_1,fastq_2 --path-param fasta --path-param gtf --profile docker --config resources.config --run-dir new-rnaseq-run --expect 'multiqc/*report.html' --expect 'SELECTED_RELEASE_OUTPUT_PATTERN' --timeout-seconds 3600 --max-attempts 2
+python3 HELPER prepare --inspection inspection-rnaseq/inspection.json --params selected-params.json --samplesheet samples.csv --required-columns sample,fastq_1,strandedness --path-columns fastq_1,fastq_2 --path-param fasta --path-param gtf --profile docker --config resources.config --run-dir new-rnaseq-run --expect 'multiqc/**/multiqc_report.html' --expect 'SELECTED_RELEASE_OUTPUT_PATTERN' --timeout-seconds 3600 --max-attempts 2
 ```
 
-参数和预期输出必须来自实际选定的流程，不要直接运行含占位输出模式的示例。`--path-param` 可重复，明确哪些顶层参数是输入文件；所有其他相对路径应由调用者改成执行主机上的正确绝对路径。`--samplesheet` 可省略以支持其他 pipeline 输入，此时若 params 含 input，需要用 `--path-param input` 显式声明。
+参数和预期输出必须来自实际选定的流程，不要直接运行含占位输出模式的示例。预期输出支持相对于 `results/` 的 glob；例如近期 nf-core/rnaseq 在启用比对时会把总 MultiQC 报告发布到 `multiqc/<aligner>/multiqc_report.html`，因此示例使用递归的 `**`，而不是假定报告直接位于 `multiqc/`。`--path-param` 可重复，明确哪些顶层参数是输入文件；所有其他相对路径应由调用者改成执行主机上的正确绝对路径。`--samplesheet` 可省略以支持其他 pipeline 输入，此时若 params 含 input，需要用 `--path-param input` 显式声明。
 
 表格支持逗号或 `--delimiter tab`。检查完整重复行、表头/列宽、必填值、本地文件存在性和同一行读段列复用；同名 sample 跨 lane 不会自动被视为重复样本。输出状态仅为结构检查通过，不能代替 release-specific schema 和设计审查。远端输入须显式 `--allow-remote-inputs`，不会自动下载验证。
 

@@ -1,6 +1,6 @@
 # Science Workbench：服务器迁移与继续测试交接
 
-交接日期：2026-09-30。本文是给服务器端接手助手的工作上下文，可整体复制到新对话。服务器尚未在本轮连接、安装或验收。
+原交接日期：2026-09-30；服务器续接更新：2026-10-04。本文最初是服务器端接手上下文，原 0.9.2 状态作为历史基线保留；当前服务器候选、命令和哈希已更新为 0.9.3。服务器历史验收摘要见 [0.9.3 记录](../audit/workbench-history/0.9.3/verification.json)，后续元数据证据等级以 [v2 追加记录](../audit/workbench-history/0.9.3/metadata-evidence-addendum-v2-20261004.json) 为准。
 
 ## 1. 项目目标与当前基线
 
@@ -8,9 +8,9 @@
 
 - 私有仓库：<https://github.com/randomnamec/ds-science>，默认分支 `main`。
 - 已同步的实现基线：`3b0d36306a56a1340c25f9cc98985d08a90e57a2`。后续交接文档提交可位于其后；服务器应记录自己实际检出的完整 commit。
-- 当前产品：`packages/dsh-science-workbench/`，版本 **0.9.2**。
-- 当前安装包：`dist/dsh-science-workbench-0.9.2.tgz`，7,293,792 字节，1,962 个发布文件。
-- 安装包 SHA-256：`42bdff652e4fb8f34d372ea0583196974836a41d524c1d658c7fca640a283a68`。
+- 当前产品：`packages/dsh-science-workbench/`，服务器修复候选版本 **0.9.3**。
+- 当前安装包：`dist/dsh-science-workbench-0.9.3.tgz`，7,294,119 字节，1,962 个发布文件。
+- 当前安装包 SHA-256：`bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc`。不可变的 0.9.2 包及其原哈希继续保留。
 - 已验证的 DSH：`0.1.7-rc.2`，上游 commit `477b4f420553e8a52c2fbccc464d7561b239c443`，来源 <https://github.com/deepseek-ai/deepseek-harness>。
 - Node.js 要求 ≥24，原开发机实际使用 `26.5.0`；原宿主构建使用 `pnpm@11.7.0`。这些是基线，服务器版本需实际记录。
 - K-Dense 来源：<https://github.com/K-Dense-AI/scientific-agent-skills>，固定 commit `065b734670d7d990627dbc06a05b5a99be33f1f1`。
@@ -35,15 +35,16 @@
 | 原生工作台 | 成果版本、输入关联、SQLite 账本、Python/R、权限、用户接管、分支、复核状态和复跑已做工程检查 | 真实模型能稳定完成所有研究任务 |
 | 技能 | 33 项原生方法 + 162 项 K-Dense，共 195 项；支持中文检索、按需加载和资源定位 | 195 套科学环境、账号、权重或 MCP 服务都已经部署 |
 | K-Dense 来源与安装 | 1,887 个原始资源文件核对固定 Git tree；1,962 个安装文件核对哈希；保留 43 个上游可执行文件权限 | 上游全部方法经过科学有效性验证 |
-| 0.9.2 工程验收 | 23 项单元检查 + 17 项技能原生集成 + 31 项核心宿主回归，共 71 项通过 | 71 项真实课题验收通过 |
-| 上游脚本实际执行 | `exploratory-data-analysis/scripts/tabular_profile.py` 分析 6 行、2 列合成 CSV，均值 3.5，输出进入成果库 | 已处理真实研究数据，或其余上游脚本都已执行 |
+| 0.9.2 历史工程验收 | 23 项单元检查 + 17 项技能原生集成 + 31 项核心宿主回归，共 71 项通过 | 71 项真实课题验收通过 |
+| 0.9.3 服务器候选 | 26 项 JavaScript 基线、技能完整性、17 项 nf-core helper、9 项 Docker 合同、27 项迁移检查及四组原生宿主检查通过 | 真实 DeepSeek 已通过，或已有独立科研人员签字 |
+| 0.9.2 历史上游脚本小任务 | `exploratory-data-analysis/scripts/tabular_profile.py` 分析 6 行、2 列合成 CSV，均值 3.5，输出进入成果库 | 已处理真实研究数据，或其余上游脚本都已执行 |
 | 数据连接 | 24 类公开数据库适配器、52 项操作；2026-09-28 代表性探测中 23 类 HTTP/格式通过，ZINC 失败 | 全部操作、分页、实体映射、科学含义或当前可用性均已验证 |
-| nf-core Docker | 0.8.0 已做 91 项相关工程检查，并通过真实 Docker 小任务、参数拒绝和缓存恢复；0.9.2 保留这条路径 | 完整 nf-core 生信流程通过，或服务器 Docker 已验收 |
+| nf-core Docker 与完整流程 | 历史真实 Docker 小任务、参数拒绝和缓存恢复通过；0.9.3 服务器用 12 个本地真实 FASTQ 跑通 6 样本 nf-core/rnaseq，215 个任务中 77 cached、138 completed、0 failed | 生物学分组、重复独立性或结论已经确认，或其他流程/数据集也已验证 |
 | Git 交付 | 从 Git 暂存区导出干净副本，23 项单元检查、技能校验和确定性打包通过，包哈希一致 | 克隆仓库自动安装了 DSH 或恢复了旧运行环境 |
 
 这里的计数存在复用，不要把不同版本的 71、91、23 简单相加作为独立覆盖数。`fixture` 表示模拟模型或可执行程序；其中 Python/R 或 Docker 可能真实运行，但不能把模拟模型算作 DeepSeek 验收。
 
-当前总判定为 `ENGINEERING_PASS_SCIENTIFIC_WORKFLOWS_NOT_VALIDATED`。原开发机测试宿主最后一次交付记录为已停止；这只是旧机器记录。
+当前总判定为 `ENGINEERING_PASS_CONDITIONAL_COMPUTATION_PASS_CONFIRMATORY_BIOLOGY_BLOCKED_MODEL_LIVE_NOT_RUN`。服务器测试宿主已经停止；完整计算链与干净复跑通过，但按文件名前缀形成的分组只允许作为条件性探索。真实条件、剂量单位、化合物、重复独立性和批次缺少一手记录，确认性生物学及科研人员独立稳定使用均未验收。
 
 原设计覆盖矩阵有 44 项：20 项实现、17 项通过宿主适配、6 项部分完成、1 项有意不纳入。部分项包括自动返工调度、子任务技能钩子、R 保留变量的软中断、远端任务自动回收、委派覆盖偏差报告和专用科学对象查看器；后台书签有意未纳入。首轮服务器验收不必把这些全部扩展完。
 
@@ -52,7 +53,8 @@
 - [当前交付索引](DELIVERY_INDEX.md) 和 [K-Dense 交付](KDENSE_SKILLS_DELIVERY.zh-CN.md)。
 - [当前插件 README](../packages/dsh-science-workbench/README.md)、[配置](../packages/dsh-science-workbench/docs/CONFIGURATION.md)、[六项原则](../packages/dsh-science-workbench/docs/SIX_PRINCIPLES.zh-CN.md)。
 - [Docker 使用说明](../packages/dsh-science-workbench/docs/NFCORE_DOCKER.zh-CN.md) 和 [nf-core helper 合同](../packages/dsh-science-workbench/skills/science-nfcore/references/commands.md)。
-- [0.9.2 验证摘要](../audit/kdense/verification.json)、[技能原生集成](../audit/kdense/native-host.json)、[核心原生回归](../audit/kdense/core-native-host.json)、[安装核对](../audit/kdense/release-install.json)。
+- [0.9.3 服务器验收摘要](../audit/workbench-history/0.9.3/verification.json)、[发布清单](../audit/workbench-history/0.9.3/package.json)、[安装核对](../audit/workbench-history/0.9.3/release-install.json)。
+- [0.9.2 历史验证摘要](../audit/kdense/verification.json)、[技能原生集成](../audit/kdense/native-host.json)、[核心原生回归](../audit/kdense/core-native-host.json)、[安装核对](../audit/kdense/release-install.json)。
 - [Docker 历史验收](../audit/nfcore-docker/verification.json)、[真实容器小任务](../audit/nfcore-docker/smoke-final.json)、[Git 干净副本验证](../audit/git-sync/verification.json)。
 - [固定宿主信息](UPSTREAM_LOCK.json)、[Git 收录范围](GIT_SYNC.zh-CN.md)、[设计覆盖矩阵](../packages/dsh-science-workbench/docs/COVERAGE.md)。
 
@@ -90,9 +92,9 @@ git merge-base --is-ancestor 3b0d36306a56a1340c25f9cc98985d08a90e57a2 HEAD
 python3 - <<'PY'
 from pathlib import Path
 import hashlib
-p = Path('dist/dsh-science-workbench-0.9.2.tgz')
+p = Path('dist/dsh-science-workbench-0.9.3.tgz')
 actual = hashlib.sha256(p.read_bytes()).hexdigest()
-assert actual == '42bdff652e4fb8f34d372ea0583196974836a41d524c1d658c7fca640a283a68', actual
+assert actual == 'bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc', actual
 print('PASS release SHA-256:', actual)
 PY
 node --test tests/workbench/unit.test.mjs tests/workbench/kdense.test.mjs
@@ -101,7 +103,7 @@ python3 tests/workbench/nfcore_test.py
 python3 tests/workbench/nfcore_docker_test.py
 ```
 
-预期基线分别是 23 项 JavaScript 检查、技能资源完整性检查、16 项 nf-core helper 合同检查、9 项 Docker 适配器合同检查。后两项使用模拟程序/适配器，不代表真实 Nextflow/Docker 运行。服务器执行结果应另行记录，不能直接抄旧 `PASS`。
+当前预期基线分别是 26 项 JavaScript 检查、技能资源完整性检查、17 项 nf-core helper 合同检查、9 项 Docker 适配器合同检查。后两项使用模拟程序/适配器，不代表真实 Nextflow/Docker 运行。服务器执行结果应另行记录，不能直接抄旧 `PASS`。
 
 随后运行只读环境探测，并逐项检查输出；不要只看进程退出码：
 
@@ -148,7 +150,9 @@ node packages/dsh-science-workbench/bin/science.mjs nfcore docker smoke --projec
 
 已知历史问题：一次 `nf-core/rnaseq` 启动遇到 `nf-schema` 下载的 `SSLHandshakeException`。应核对证书、代理和真实插件下载，不通过禁用 TLS 校验处理。另一个已修复的陷阱是 nf-core/tools 4.1.0 某些参数错误仍返回退出码 0；helper 已加入独立 JSON Schema 校验，不要移除该检查。
 
-完整分析的首个建议用例为 **公开、非敏感的 bulk RNA-seq**，但用户尚未最终选择。先使用选定版本的官方小测试数据验证环境，再使用有参考结果的公开数据验证结果。原元数据基线曾使用 rnaseq `3.27.0` / `a1fcdddd3b826fe46eb46f0479f2ff8a7815af05`；选择其他版本时更新来源和版本记录，不默默追踪 latest。
+本轮按用户后续指示选择 Media 盘中的本地真实测序数据，共 6 个供应商样本标签（`0-1`、`0-2`、`0-3`、`60-1`、`60-2`、`60-3`）、12 个 paired-end FASTQ，并按 bulk RNA-seq 处理。SKOV3、0/60 分组及每组三个生物学重复来自文件名和历史下游材料的候选解释，未被原始实验设计表确认；只能称为每个候选标签集 3 个重复样标签，生物学独立性未知。完整流程固定在 rnaseq commit `a1fcdddd3b826fe46eb46f0479f2ff8a7815af05`，215 个任务中 77 个缓存恢复、138 个新完成、0 个失败，退出码 0。原结果判定因只查找顶层 MultiQC 报告而假阴性；原失败保留，0.9.3 已修复为接受 `multiqc/**/multiqc_report.html`。0.9.3 历史验证 JSON 不覆盖，当前元数据证据等级见 `audit/workbench-history/0.9.3/metadata-evidence-addendum-v2-20261004.json`。
+
+下游 tximport/DESeq2、留一法、探索性 GO、输入哈希、谱系扫描和干净复跑均已完成，但其分组依赖未确认的文件名前缀。当前只能处置为“技术与条件性计算基准通过，确认性生物学阻断”。追加修正包在全新目录重建 5/5 派生产物，23/23 来源和 15/15 核心输出核对通过；两轮被替代尝试及复审失败均保留。当前入口为 `/home/crafy/media/sdb/dsh/runtime/local-czc-20260930T061138Z/scientific-validation/20261001T234120+0800/metadata-correction/20261004T213639+0800/`。精确化合物身份、对照载体、处理时长、批次、重复独立性和具名领域研究者签字仍缺失。
 
 执行保持现有顺序：`inspect → 样本/参数检查 → prepare → 固定计划哈希 → launch --execute → status → 必要时精确 resume`。记录输入校验和、参考资源、流程 commit、配置、镜像、日志、trace/report/timeline、结果清单及实际资源消耗。恢复要求明确的前一次运行身份和保留的 `.nextflow/cache` 与 `work`；失联、取消请求发出和所有任务实际停止是不同状态。
 
@@ -156,11 +160,15 @@ node packages/dsh-science-workbench/bin/science.mjs nfcore docker smoke --projec
 
 ## 9. 第四阶段：真实 DeepSeek 与科研结果验收
 
-0.9.2 尚无真实 DeepSeek 完整科研流程通过记录，Reviewer 默认关闭。先使用普通科研 profile 和用户已有原生 provider 配置；启用 Reviewer 时明确 provider/model，分别记录作者和 Reviewer 的调用与费用。凭证仅在服务器本地安全配置，不写入文档、仓库、终端输出或对话。
+0.9.3 尚无真实 DeepSeek 完整科研流程通过记录，Reviewer 默认关闭。先使用普通科研 profile 和用户已有原生 provider 配置；启用 Reviewer 时明确 provider/model，分别记录作者和 Reviewer 的调用与费用。凭证仅在服务器本地安全配置，不写入文档、仓库、终端输出或对话。
 
-旧 `dsh-lab-science` Phase3B 曾发生真实模型工作流失败；`.16` 是本地工程修复候选，未完成官方复测。旧预算、冻结样例和授权属于旧任务，不能自动挪作 0.9.2 服务器验收。也不要重跑旧 `launch_live.py` 来测试新工作台。
+2026-10-04 已在独立 loopback profile 中通过固定 DSH 主机的 `deepseek-official/deepseek-v4-pro` 路由完成一次本地 mock 闭环：作者请求带 47 个工具，独立复核请求不带工具，成果和复核状态写入 SQLite，两个本地服务随后停止。该验证外部请求、真实模型 token 和费用均为 0，只证明官方适配器路由、作者/复核隔离及成果持久化，不能算真实 DeepSeek 或科学结果验收。完整证据为 `/home/crafy/media/sdb/dsh/runtime/deepseek-loopback-20261004/evidence/loopback-integration.json`。
 
-用户在当前迁移请求中尚未指定新一轮模型预算、数据外发范围、服务器计算额度或具体数据集。接手时结合新对话已有授权，缺项一次性确认；不要反复询问已明确的信息。费用估算使用当时官方模型/价格，旧估价不当作当前费率。
+同轮发现严格安装校验器把 profile 中合法的 pnpm 包入口链接与 `.pnpm` 真实路径直接比较，因而误报两个自有 shim。新增真实布局回归测试后，校验器改为先解析包根；15/15 fail-closed 测试及两套正式安装的 1,962 文件复验均通过，旧失败报告未覆盖。勘误见 `audit/workbench-history/0.9.3/install-verifier-addendum-20261004.json`。复制后重定位的 loopback 目录不作为新安装验收对象。
+
+旧 `dsh-lab-science` Phase3B 曾发生真实模型工作流失败；`.16` 是本地工程修复候选，未完成官方复测。旧预算、冻结样例和授权属于旧任务，不能自动挪作 0.9.3 服务器验收。也不要重跑旧 `launch_live.py` 来测试新工作台。
+
+数据集和本地计算流程已经明确并完成；尚未指定的是新一轮模型预算、允许发送给外部模型的数据/摘要范围、模型与计算费用上限，以及具名独立领域审阅者。接手时结合新对话已有授权一次性确认；不要反复询问已明确的信息。费用估算使用当时官方模型/价格，旧估价不当作当前费率。
 
 选定一个小而完整的真实任务，验证模型能够实际选用技能和工具，读取输入，执行分析，保存图表/代码/方法，提交证据复核，按发现修订，并生成可追溯的中文报告。失败原样保留，不由测试脚本补答案后算模型完成。
 
@@ -177,10 +185,9 @@ node packages/dsh-science-workbench/bin/science.mjs nfcore docker smoke --projec
 
 ## 11. 必要时向用户补齐的最少信息
 
-1. 在哪台服务器、哪个已有工作目录继续；其余硬件/软件信息优先自行探测。
-2. 首个场景和数据：是否采用公开 bulk RNA-seq 验收，还是指定其他领域；若有数据，给路径/公开编号、分组与预期交付。
-3. 是否沿用现有 DeepSeek provider/model；本轮模型与计算费用/资源上限；哪些数据或摘要允许外发。
-4. 首批使用者与结果复核人，先个人使用还是课题组使用。
+1. 是否沿用现有 DeepSeek provider/model；本轮模型与计算费用/资源上限；哪些数据、摘要或结果允许外发。
+2. 具名独立领域审阅者，以及首批 3–5 位非开发者试用者和发布范围。
+3. 精确化合物英文名/货号、对照载体、处理时长和实验批次。
 
 这些待定项不应阻止仓库阅读、只读盘点、无需外部模型的本地检查和迁移问题分析；有依赖的付费调用或实际研究数据处理等待相应信息。
 
@@ -188,7 +195,7 @@ node packages/dsh-science-workbench/bin/science.mjs nfcore docker smoke --projec
 
 新的服务器证据放在独立时间戳目录，保存命令、退出码、必要日志、版本、输入/输出哈希、检查结果、模型调用/费用及仍运行的任务身份。`.gitignore` 默认排除未列入白名单的 `audit/` 内容；同步时只添加审核后的非秘密汇总和必要源码，不放开整个目录。
 
-若修改发布文件，递增插件版本并创建新 tgz，不覆盖已有 0.9.2 的不可变发布包。仅改测试/交接文档无需假称产品已经升级。服务器适配和修复完成后，提交修改、核对远端，保留失败记录；不强制推送覆盖其他机器的修改。
+若修改发布文件，递增插件版本并创建新 tgz，不覆盖已有 0.9.2 或 0.9.3 的不可变发布包。仅改测试/交接文档无需再次递增产品版本。服务器适配和修复完成后，提交修改、核对远端，保留失败记录；不强制推送覆盖其他机器的修改。
 
 接手助手在每轮结束留下以下简短记录，以便下一轮继续：
 

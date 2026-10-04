@@ -1,6 +1,7 @@
 import json
 import importlib.util
 import hashlib
+import inspect
 import os
 from pathlib import Path
 import subprocess
@@ -34,6 +35,17 @@ class NativeHostConfigurationTests(unittest.TestCase):
 
     def tearDown(self):
         self.temporary.cleanup()
+
+    def test_current_release_is_locked_to_the_built_archive_hash(self):
+        module = load_native_host_module()
+        package = json.loads((ROOT / "packages/dsh-science-workbench/package.json").read_text())
+        archive = ROOT / "dist" / f"dsh-science-workbench-{package['version']}.tgz"
+
+        self.assertTrue(archive.is_file())
+        self.assertEqual(
+            module.LOCKED_RELEASE_SHA256.get(package["version"]),
+            hashlib.sha256(archive.read_bytes()).hexdigest(),
+        )
 
     def command(self, extra=None, **overrides):
         values = {
@@ -203,6 +215,42 @@ class NativeHostConfigurationTests(unittest.TestCase):
         self.assertEqual(record["status"], "START_FAILED")
         self.assertIsNotNone(record["exitCode"])
 
+    def test_start_accepts_a_ten_minute_timeout_for_slow_server_storage(self):
+        module = load_native_host_module()
+        area = self.base / "slow-storage-start"
+        for relative in ("project", "dsh-home/profiles/workbench"):
+            (area / relative).mkdir(parents=True, exist_ok=True)
+        layout = {
+            "area": str(area),
+            "cli": str(self.executables["cli"]),
+            "node": str(self.executables["node"]),
+            "python": str(self.executables["python"]),
+            "r": str(self.executables["r"]),
+            "rLibrary": str(area / "r-library"),
+            "pnpm": str(self.executables["pnpm"]),
+            "auditRoot": str(self.base / "slow-storage-audit"),
+            "host": "127.0.0.1",
+            "port": 29129,
+            "profile": "workbench",
+            "externalModel": "DISABLED",
+        }
+
+        with mock.patch.object(module, "port_open", return_value=False), mock.patch.object(
+            module.subprocess, "Popen", side_effect=RuntimeError("spawn reached")
+        ):
+            with self.assertRaisesRegex(RuntimeError, "spawn reached"):
+                module.start(layout, ready_timeout=600)
+
+        self.assertFalse((area / "host-start.lock").exists())
+        with self.assertRaisesRegex(module.ConfigurationError, "between 0.1 and 600"):
+            module.start(layout, ready_timeout=600.01)
+
+    def test_shutdown_grace_covers_slow_server_storage_flush(self):
+        module = load_native_host_module()
+        timeout = inspect.signature(module.terminate_owned).parameters["timeout"].default
+
+        self.assertEqual(timeout, 30)
+
     def test_start_rejects_an_occupied_port_before_spawning(self):
         module = load_native_host_module()
         area = self.base / "occupied-port"
@@ -361,6 +409,15 @@ class NativeHostConfigurationTests(unittest.TestCase):
 class NativeTestSourceContracts(unittest.TestCase):
     def source(self, name):
         return (ROOT / "tests" / "workbench" / name).read_text()
+
+    def test_native_suites_accept_an_explicit_isolated_layout(self):
+        for name in (
+            "native.mjs",
+            "kdense-native.mjs",
+            "nfcore-native.mjs",
+            "nfcore-docker-native.mjs",
+        ):
+            self.assertIn("SCIENCE_WORKBENCH_TEST_LAYOUT", self.source(name), name)
 
     def test_native_core_uses_layout_for_evidence_and_replay_python(self):
         source = self.source("native.mjs")

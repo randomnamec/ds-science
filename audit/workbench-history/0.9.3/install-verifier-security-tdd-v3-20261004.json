@@ -1,0 +1,103 @@
+{
+  "schema": "dsh-science-workbench-install-verifier-security-tdd-v3",
+  "date": "2026-10-04",
+  "method": "Each new behavior was exercised against the preceding implementation before its fix. Existing v1 and v2 evidence and release artifacts were not overwritten.",
+  "redGreen": [
+    {
+      "case": "filesystem-unrepresentable manifest paths, invalid output nodes, package identity, and optimized-mode checks",
+      "red": {
+        "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_manifest_files_schema_is_validated_before_scanning tests.workbench.verify_install_test.VerifyInstallTests.test_output_directory_fails_structurally_before_scanning tests.workbench.verify_install_test.VerifyInstallTests.test_output_parent_file_fails_structurally_before_scanning tests.workbench.verify_install_test.VerifyInstallTests.test_unwritable_output_parent_fails_structurally_before_scanning tests.workbench.verify_install_test.VerifyInstallTests.test_publish_immutable_uses_no_overwrite_and_rejects_symlink tests.workbench.verify_install_test.VerifyInstallTests.test_package_identity_rejects_parent_traversal_before_target_construction tests.workbench.verify_install_test.VerifyInstallTests.test_package_safety_checks_survive_python_optimized_mode",
+        "result": "Ran 7 tests in 1.231s; FAILED (failures=5, errors=2)",
+        "observations": [
+          "a manifest file key containing U+D800 reached filesystem calls and emitted a traceback",
+          "an existing output directory, a file used as output parent, and an unwritable output parent emitted tracebacks",
+          "package identity validation and PackagingError were absent",
+          "package.py still contained optimization-removable assert statements"
+        ]
+      },
+      "green": [
+        {
+          "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_manifest_files_schema_is_validated_before_scanning tests.workbench.verify_install_test.VerifyInstallTests.test_output_directory_fails_structurally_before_scanning tests.workbench.verify_install_test.VerifyInstallTests.test_output_parent_file_fails_structurally_before_scanning tests.workbench.verify_install_test.VerifyInstallTests.test_unwritable_output_parent_fails_structurally_before_scanning",
+          "result": "Ran 4 tests in 1.158s; OK"
+        },
+        {
+          "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_publish_immutable_uses_no_overwrite_and_rejects_symlink tests.workbench.verify_install_test.VerifyInstallTests.test_package_identity_rejects_parent_traversal_before_target_construction tests.workbench.verify_install_test.VerifyInstallTests.test_package_safety_checks_survive_python_optimized_mode",
+          "result": "Ran 3 tests in 0.144s; OK"
+        }
+      ]
+    },
+    {
+      "case": "optimized-mode peer, vendor publication-set, and tar-member negative checks",
+      "red": {
+        "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_package_safety_checks_survive_python_optimized_mode",
+        "result": "Ran 1 test in 0.083s; FAILED (failures=1): validate_peer_pins was absent"
+      },
+      "green": {
+        "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_package_safety_checks_survive_python_optimized_mode",
+        "result": "Ran 1 test in 0.108s; OK"
+      }
+    }
+  ],
+  "finalVerification": {
+    "workbenchVerifierAndPackageTests": {
+      "command": "python3 -m unittest -v tests/workbench/verify_install_test.py",
+      "result": "Ran 49 tests in 5.728s; OK"
+    },
+    "packageIdempotency": {
+      "commands": [
+        "python3 scripts/workbench/package.py > /var/tmp/dsh-package-v3-first.json",
+        "python3 scripts/workbench/package.py > /var/tmp/dsh-package-v3-second.json",
+        "python3 -O scripts/workbench/package.py > /var/tmp/dsh-package-v3-optimized.json",
+        "cmp /var/tmp/dsh-package-v3-first.json /var/tmp/dsh-package-v3-second.json",
+        "cmp /var/tmp/dsh-package-v3-first.json /var/tmp/dsh-package-v3-optimized.json"
+      ],
+      "result": "all commands exited 0; ordinary and optimized output bytes matched; package-security-v2.json remained unchanged",
+      "packageSecurityV2Sha256": "ad4bf6712bffc659ae63b71e55abeff21775563068aba7dd2a608540370353e9"
+    },
+    "optimizedModeNegativeChecks": {
+      "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_package_safety_checks_survive_python_optimized_mode",
+      "result": "OK; python3 -O rejected different immutable bytes, unsafe package metadata, peer-pin mismatch, vendor publication-set mismatch, and tar member-count mismatch"
+    },
+    "currentReleaseInstall": {
+      "command": "python3 scripts/workbench/verify_install.py --manifest audit/workbench-history/0.9.3/package-security-v2.json --installed-root /home/crafy/media/sdb/dsh/runtime/workbench-server/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+ds-science-server+dist+dsh-science-workbench-_8a9db6aabd757462d6b274dfce764919/node_modules/dsh-science-workbench --output /var/tmp/dsh-workbench-verify-security-v3-pass.json",
+      "manifest": "audit/workbench-history/0.9.3/package-security-v2.json",
+      "installedRoot": "/home/crafy/media/sdb/dsh/runtime/workbench-server/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+ds-science-server+dist+dsh-science-workbench-_8a9db6aabd757462d6b274dfce764919/node_modules/dsh-science-workbench",
+      "output": "/var/tmp/dsh-workbench-verify-security-v3-pass.json",
+      "exitCode": 0,
+      "status": "PASS",
+      "filesCompared": 1962,
+      "failureCount": 0,
+      "outputSha256": "cf280f8833146d09fccab839aac0dcc9e8bd8a873a4723bcf80afa5b46bd65b1"
+    },
+    "olderInstallNegativeControl": {
+      "command": "python3 scripts/workbench/verify_install.py --manifest audit/workbench-history/0.9.3/package-security-v2.json --installed-root /home/crafy/media/sdb/dsh/runtime/workbench-server/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+ds-science-server+dist+dsh-science-workbench-_6d29163b036cca5086a5afb3274e718a/node_modules/dsh-science-workbench --output /var/tmp/dsh-workbench-verify-security-v3-fail.json",
+      "manifest": "audit/workbench-history/0.9.3/package-security-v2.json",
+      "installedRoot": "/home/crafy/media/sdb/dsh/runtime/workbench-server/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+ds-science-server+dist+dsh-science-workbench-_6d29163b036cca5086a5afb3274e718a/node_modules/dsh-science-workbench",
+      "output": "/var/tmp/dsh-workbench-verify-security-v3-fail.json",
+      "exitCode": 1,
+      "status": "FAIL",
+      "filesCompared": 1962,
+      "failureCount": 10,
+      "failuresByIssue": {
+        "HASH_MISMATCH": 9,
+        "VERSION_MISMATCH": 1
+      },
+      "outputSha256": "6817eacab74f20fc95134821cdc5a93a452a9de0c63cccb73b5d2f99efefa49f"
+    }
+  },
+  "finalFileSha256": {
+    "scripts/workbench/verify_install.py": "9bcfbbee5c7b247a2cb9bfafa2743bf9c5cc42d237483cbc450ce0f9bb26592c",
+    "tests/workbench/verify_install_test.py": "2c7c37b5aef6e0fabcd670f4c52375cab2967e8d8150b8b17bdb427b31081018",
+    "scripts/workbench/package.py": "7b9f6aa2e878d9e77c1cf8fda94a6070997ec58ab56beedb2b4bdebc02665fe1",
+    ".gitignore": "bfaa21d3775444d1f1aabbeeaf53580ead35460e9aa916a4f9c737b51960701c",
+    "audit/workbench-history/0.9.3/package-security-v2.json": "ad4bf6712bffc659ae63b71e55abeff21775563068aba7dd2a608540370353e9"
+  },
+  "unchangedHistoricalFileSha256": {
+    "audit/workbench-history/0.9.3/install-verifier-security-tdd-v2-20261004.json": "ffcf4c8d9914baf4d1f48adf3f45f32e59b797198518aabd1b066fa1c315f1a1",
+    "audit/workbench-history/0.9.3/package-security.json": "d00fd337c6fc3658a3e25e578dd8d2f615fa55115f7e1b51f4e51f11fba90d63",
+    "audit/workbench-history/0.9.3/install-verifier-security-tdd-20261004.json": "741f79b74bdc8fc6233edb2f158aa0a2c1f921843fd59f08c71209136e3562f9",
+    "audit/workbench-history/0.9.3/package.json": "289b50b3504795096e40fc7110572adbf64abb35d4284ea1a77f72ac96ca46d6",
+    "audit/workbench-history/0.9.3/verification.json": "4663eff2966e282da503743217b385302677c9f3bdcf0754113be57bed01fac8",
+    "dist/dsh-science-workbench-0.9.3.tgz": "bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc"
+  }
+}

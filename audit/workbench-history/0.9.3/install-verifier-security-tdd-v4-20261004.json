@@ -1,0 +1,40 @@
+{
+  "schema": "dsh-science-workbench-install-verifier-security-tdd-v4",
+  "date": "2026-10-04",
+  "scope": "SemVer prerelease numeric identifier leading-zero validation",
+  "red": {
+    "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_package_identity_rejects_parent_traversal_before_target_construction",
+    "result": "Ran 1 test in 0.015s; FAILED (failures=2)",
+    "observations": [
+      "1.0.0-01 was accepted",
+      "1.0.0-alpha.01 was accepted"
+    ]
+  },
+  "green": {
+    "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_package_identity_rejects_parent_traversal_before_target_construction tests.workbench.verify_install_test.VerifyInstallTests.test_package_safety_checks_survive_python_optimized_mode",
+    "result": "Ran 2 tests in 0.111s; OK",
+    "validExamplesRetained": [
+      "1.0.0-0",
+      "1.0.0-alpha.0",
+      "1.0.0+build.01"
+    ]
+  },
+  "finalVerification": {
+    "tests": {
+      "command": "python3 -m unittest -v tests/workbench/verify_install_test.py",
+      "result": "Ran 49 tests in 5.665s; OK"
+    },
+    "packageOrdinary": "python3 scripts/workbench/package.py > /var/tmp/dsh-package-v4-normal.json",
+    "packageOptimized": "python3 -O scripts/workbench/package.py > /var/tmp/dsh-package-v4-optimized.json",
+    "packageResult": "both exited 0 and outputs were byte-identical"
+  },
+  "finalFileSha256": {
+    "scripts/workbench/package.py": "589bbeb4d28c22c9ed51e8b909c7f46fb998a8521307584cd1b31f6dd8493065",
+    "tests/workbench/verify_install_test.py": "91b99fc4c8a198814965441346f2f7f1bbb30423a5c0e4df3dc2fb4f26bf51d2",
+    ".gitignore": "81bf724ca5b7971fca22efc7ede1a9029b3867a3696c33a483aed388c22eb5dd"
+  },
+  "unchangedFileSha256": {
+    "audit/workbench-history/0.9.3/package-security-v2.json": "ad4bf6712bffc659ae63b71e55abeff21775563068aba7dd2a608540370353e9",
+    "audit/workbench-history/0.9.3/install-verifier-security-tdd-v3-20261004.json": "885dc656d5cf2a51a65a556c7ec09164a7f39e1ff4e8522e30cc505bbfbd0bf2"
+  }
+}

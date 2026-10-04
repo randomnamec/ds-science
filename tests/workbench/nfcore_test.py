@@ -185,6 +185,17 @@ class NfcoreContracts(unittest.TestCase):
         code,result=self.execute(self.plan(),'missing-trace')
         self.assertEqual(code,2);self.assertEqual(result['state'],'EXECUTION_EVIDENCE_INCOMPLETE')
 
+    def test_rnaseq_multiqc_example_accepts_aligner_subdirectory(self):
+        commands = (ROOT / 'packages/dsh-science-workbench/skills/science-nfcore/references/commands.md').read_text()
+        self.assertIn("--expect 'multiqc/**/multiqc_report.html'", commands)
+        run = self.directory / 'nested-multiqc-run'
+        report = run / 'results/multiqc/star_salmon/multiqc_report.html'
+        report.parent.mkdir(parents=True)
+        report.write_text('<p>nested report</p>')
+        observed = nf.outputs({'runDirectory': str(run), 'expectedOutputs': ['multiqc/**/multiqc_report.html']})
+        self.assertEqual(observed[0]['count'], 1)
+        self.assertEqual(observed[0]['matches'][0]['path'], 'multiqc/star_salmon/multiqc_report.html')
+
     def test_resume_uses_explicit_recorded_run_and_preserves_old_attempt(self):
         plan=self.plan();code,first=self.execute(plan,'execution-fail');self.assertEqual(code,2)
         code,error=self.execute(plan);self.assertEqual(code,1);self.assertIn('EXISTING_ATTEMPT',error['error'])

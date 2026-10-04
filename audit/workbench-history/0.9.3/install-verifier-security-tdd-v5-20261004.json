@@ -1,0 +1,56 @@
+{
+  "schema": "dsh-science-workbench-install-verifier-security-tdd-v5",
+  "date": "2026-10-04",
+  "scope": "package output-root symlink containment before scanning or publication",
+  "red": {
+    "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_package_rejects_symlinked_dist_root_before_external_write tests.workbench.verify_install_test.VerifyInstallTests.test_package_rejects_symlinked_audit_root_before_external_write tests.workbench.verify_install_test.VerifyInstallTests.test_package_output_plan_accepts_real_roots_and_missing_version_directory",
+    "result": "Ran 3 tests in 0.172s; FAILED (failures=2, errors=1)",
+    "observations": [
+      "both symlink PoCs emitted KeyError tracebacks because no structured package CLI failure boundary existed",
+      "the normal-root positive control failed because no output-target preflight planner existed"
+    ]
+  },
+  "green": {
+    "command": "python3 -m unittest -v tests.workbench.verify_install_test.VerifyInstallTests.test_package_rejects_symlinked_dist_root_before_external_write tests.workbench.verify_install_test.VerifyInstallTests.test_package_rejects_symlinked_audit_root_before_external_write tests.workbench.verify_install_test.VerifyInstallTests.test_package_output_plan_accepts_real_roots_and_missing_version_directory",
+    "result": "Ran 3 tests in 0.170s; OK",
+    "attackCoverage": [
+      "repository dist symlink to an external directory",
+      "repository audit/workbench-history symlink to an external directory"
+    ],
+    "assertions": [
+      "legal package name and version are used",
+      "failure is structured INVALID_OUTPUT_ROOT JSON on stdout with empty stderr",
+      "external directories contain no archive or manifest residue",
+      "the audit-root attack leaves the real dist directory empty",
+      "real output roots and a nonexistent version subdirectory remain valid"
+    ]
+  },
+  "finalVerification": {
+    "tests": {
+      "command": "python3 -m unittest -v tests.workbench.verify_install_test",
+      "result": "Ran 52 tests in 5.727s; OK"
+    },
+    "packageOrdinaryFirst": "python3 scripts/workbench/package.py > /var/tmp/workbench-package-v5-run1.json",
+    "packageOrdinarySecond": "python3 scripts/workbench/package.py > /var/tmp/workbench-package-v5-run2.json",
+    "packageOptimized": "python3 -O scripts/workbench/package.py > /var/tmp/workbench-package-v5-run-optimized.json",
+    "packageResult": "all three exited 0; ordinary repeat and optimized outputs were byte-identical; immutable archive and manifests retained their hashes",
+    "packageOutputSha256": "9f7ee3e4d6cc5384fd223c35e33bde21aaac781c0004dd4c03f9796761c891b8"
+  },
+  "finalFileSha256": {
+    "scripts/workbench/package.py": "59cff7730323b5a063761a2a1da1e0ef6ec8c084af7ee2b178a308583bff8941",
+    "scripts/workbench/verify_install.py": "9bcfbbee5c7b247a2cb9bfafa2743bf9c5cc42d237483cbc450ce0f9bb26592c",
+    "tests/workbench/verify_install_test.py": "89f622595669124558adb00e2a46d9ddaf69af4136f39b0d631f26ca7d653854",
+    ".gitignore": "6b68293aa0b5834db7e4b8889ee139dd24eba2dda4b54fa9bc08cdcb0fdc1a71"
+  },
+  "unchangedFileSha256": {
+    "audit/workbench-history/0.9.3/package.json": "289b50b3504795096e40fc7110572adbf64abb35d4284ea1a77f72ac96ca46d6",
+    "audit/workbench-history/0.9.3/verification.json": "4663eff2966e282da503743217b385302677c9f3bdcf0754113be57bed01fac8",
+    "audit/workbench-history/0.9.3/package-security.json": "d00fd337c6fc3658a3e25e578dd8d2f615fa55115f7e1b51f4e51f11fba90d63",
+    "audit/workbench-history/0.9.3/package-security-v2.json": "ad4bf6712bffc659ae63b71e55abeff21775563068aba7dd2a608540370353e9",
+    "audit/workbench-history/0.9.3/install-verifier-security-tdd-20261004.json": "741f79b74bdc8fc6233edb2f158aa0a2c1f921843fd59f08c71209136e3562f9",
+    "audit/workbench-history/0.9.3/install-verifier-security-tdd-v2-20261004.json": "ffcf4c8d9914baf4d1f48adf3f45f32e59b797198518aabd1b066fa1c315f1a1",
+    "audit/workbench-history/0.9.3/install-verifier-security-tdd-v3-20261004.json": "885dc656d5cf2a51a65a556c7ec09164a7f39e1ff4e8522e30cc505bbfbd0bf2",
+    "audit/workbench-history/0.9.3/install-verifier-security-tdd-v4-20261004.json": "b239a6a7a7fc6c269106cc4f9b7dbae53b8591738dc7cb558a78876fb0690915",
+    "dist/dsh-science-workbench-0.9.3.tgz": "bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc"
+  }
+}

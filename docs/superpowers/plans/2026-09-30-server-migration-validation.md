@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Make the Science Workbench 0.9.2 native-host validation portable to this Linux server, establish isolated server evidence, and progress from offline contracts through real Docker/nf-core validation without overwriting historical records or invoking a paid model without an explicit budget and data scope.
+**Goal:** Make the Science Workbench 0.9.2 native-host baseline portable to this Linux server, establish isolated server evidence, and progress through the 0.9.3 server-fix candidate, real Docker/nf-core and scientific validation without overwriting historical records or invoking a paid model without an explicit budget and data scope.
 
-**Architecture:** Replace the Mac layout import with an explicit `native_host.py init` boundary that validates absolute runtime paths and writes a local ignored layout. Native test programs consume the generated layout for Python, audit output, and fixtures; server evidence lives below a unique `audit/server/<UTC>/` directory while immutable historical audit records remain untouched. Build the exact pinned DSH commit outside the repository, install the immutable 0.9.2 tgz into a credential-free loopback profile, then reuse that isolated host for native, Docker, and nf-core checks.
+**Architecture:** Replace the Mac layout import with an explicit `native_host.py init` boundary that validates absolute runtime paths and writes a local ignored layout. Native test programs consume an explicit layout for Python, audit output, and fixtures; server evidence lives below a unique `audit/server/<UTC>/` directory while immutable historical audit records remain untouched. Build the exact pinned DSH commit outside the repository, first verify immutable 0.9.2, then install the version-bumped immutable 0.9.3 server fix into a credential-free loopback profile. The final isolated runtime is on `/var/tmp` because the Media disk was under unrelated heavy I/O and `/tmp` is hidden by the worker sandbox.
 
 The launcher uses a credential allowlist and npm offline mode during execution; it does **not** claim OS-level egress blocking. A test requiring guaranteed no network must add and verify a separate host/container network policy. The generated layout records this boundary as `CREDENTIAL_ENV_AND_NPM_OFFLINE_ONLY`.
 
@@ -112,6 +112,10 @@ Use explicit Linux paths, an unused loopback port, the current Python and R exec
 
 Run `install-release`. Expected: the tgz hash remains `42bdff...a68`, the isolated profile install succeeds, and normal user profiles are unchanged.
 
+The historical 0.9.2 package remained unchanged. Published MultiQC recognition/docs were fixed in version 0.9.3; its immutable package hash is `bf65385d...02a24bc`, and 1,962/1,962 installed files were subsequently verified in a separate versioned audit directory.
+
+On 2026-10-04, the current strict verifier exposed a symlink/canonical-path false negative against real pnpm package roots. A red regression test reproduced the two shim failures, the package root was canonicalized, and all 15 fail-closed tests plus two formal 1,962-file installation checks passed. Historical failures remain intact; see `audit/workbench-history/0.9.3/install-verifier-addendum-20261004.json`.
+
 ### Task 5: Verify native DSH behavior on Linux
 
 **Files:**
@@ -152,9 +156,11 @@ Expected: real output bytes are verified and the resumed task reports a cache hi
 
 Point the layout at the server-generated readiness/build/inspection files and run `nfcore-docker-native.mjs`. Expected: invalid params are rejected independently before Nextflow starts.
 
-- [ ] **Step 4: Run a bounded real-data nf-core task from NCBI**
+- [x] **Step 4: Run a real-data nf-core task (superseded by later user choice of local Media FASTQ)**
 
 Use public, non-sensitive NCBI SRA reads and the matching pinned NCBI reference, not generated reads or the pipeline's synthetic test fixture. Start with a documented bounded subset for operational validation, then use an adequately replicated public dataset for scientific validation. Keep the version-pinned rnaseq release/commit, bounded CPU/memory/disk configuration, and the existing `inspect → validate → prepare → plan hash → launch → status` order. Before any large transfer, verify that FlClash selects `DIRECT` for the exact NCBI/CDN and container-registry domains, or stage data/images through a local server/NAS. Expected: complete logs, trace/report/timeline, result manifest, accession/reference/input hashes, measured transfer, and a scientifically scoped result check; cancellation/resume is exercised only against the exact retained cache/run identity.
+
+Later user instructions explicitly replaced the NCBI transfer with an existing local Media FASTQ project. The six observed provider sample labels completed the full pinned nf-core/rnaseq STAR/Salmon workflow: 215 tasks, 77 cached, 138 completed, 0 failed, exit 0. Raw FASTQ MD5 was freshly verified 12/12; downstream DESeq2, sensitivity analysis, clean rerun and five-round integrity review are preserved under `/home/crafy/media/sdb/dsh/runtime/local-czc-20260930T061138Z/`. SKOV3, 0/60 uM grouping and biological-replicate independence remain candidate interpretations rather than primary-metadata facts. This is real local study data, not a generated fixture; source authenticity and incomplete experimental metadata remain disclosed limitations.
 
 ### Task 7: Gate the real DeepSeek research workflow and close the round
 
@@ -162,9 +168,13 @@ Use public, non-sensitive NCBI SRA reads and the matching pinned NCBI reference,
 - Create locally (ignored): `audit/server/<UTC>/round-summary.md`
 - Modify only after authorization: server-local DSH provider/profile configuration outside Git
 
-- [ ] **Step 1: Record unresolved authorization inputs once**
+- [x] **Step 1: Record unresolved authorization inputs once**
 
 Obtain the chosen research scenario/data, provider/model, total model budget, allowed data/summary egress, compute ceiling, and named independent result reviewer. Do not print or commit credentials.
+
+Recorded state: scenario and local data are selected; a local DeepSeek credential/configuration exists but no credential value was read or exposed. Total model budget, allowed data/summary egress, compute ceiling, and named independent reviewer remain unspecified, so the live workflow below is `BLOCKED` and was not invoked.
+
+An offline protocol gate was completed on 2026-10-04 using the pinned host's official DeepSeek adapter against a loopback mock. It exercised separate author and tool-free reviewer requests, artifact registration, review completion and SQLite persistence with zero external requests or cost. This is explicitly not the live workflow or scientific acceptance; evidence is `/home/crafy/media/sdb/dsh/runtime/deepseek-loopback-20261004/evidence/loopback-integration.json`.
 
 - [ ] **Step 2: Run a small complete live workflow only after those inputs are explicit**
 

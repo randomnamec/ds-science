@@ -1,0 +1,47 @@
+{
+  "format": "science-verification-addendum/1",
+  "created_at": "2026-10-04T13:54:53+08:00",
+  "applies_to": {
+    "path": "audit/workbench-history/0.9.3/verification.json",
+    "sha256": "4663eff2966e282da503743217b385302677c9f3bdcf0754113be57bed01fac8",
+    "modified_by_this_addendum": false
+  },
+  "reason": "A later read-only inspection of the complete provider ZIP found no primary experimental-design or biological sample sheet. The historical verification design string therefore overstates inferred fields as observed facts.",
+  "correction": {
+    "historical_field": "scientificValidation.design",
+    "historical_value": "SKOV3, 0 uM versus 60 uM, 3 biological replicates per group",
+    "corrected_interpretation": "Six provider sample labels (0-1, 0-2, 0-3, 60-1, 60-2, 60-3) were observed. SKOV3, the 0 versus 60 uM condition mapping, compound identity, and biological-replicate status are candidate interpretations from filenames and historical downstream material, not facts established by primary experimental metadata.",
+    "replicate_wording": "three replicate-like sample labels per candidate group; biological independence unknown",
+    "scientific_validation_status_change": "none; remains APPROVED_WITH_LIMITATIONS_FOR_COMPUTATIONAL_VALIDATION"
+  },
+  "observed": [
+    "Provider contract BN250331HZ02S29N1 and sequencing batch BC2025040064",
+    "Six sample IDs and twelve paired-end 150 bp FASTQ files",
+    "Provider read/QC statistics and MD5 manifest",
+    "Exact identity of three extracted small metadata files to their ZIP members"
+  ],
+  "inferred": [
+    "bulk RNA-seq assay interpretation",
+    "0-* as candidate control and 60-* as candidate treatment",
+    "SKOV3 cell line and 60 uM dose from historical downstream code/reports"
+  ],
+  "unknown_or_conflicted": [
+    "authoritative cell-line identity",
+    "compound English identity and catalog number",
+    "vehicle/control composition",
+    "treatment duration",
+    "biological independence of suffixes 1, 2 and 3",
+    "pairing/blocking and culture/extraction/library batches"
+  ],
+  "evidence": [
+    {
+      "path": "/home/crafy/media/sdb/dsh/runtime/local-czc-20260930T061138Z/run-rnaseq-star-salmon-full/metadata-supplement/20261004T133758+0800/archive-metadata-inspection.json",
+      "sha256": "a1866d2bc24736b4c2b0ce78f569af9325ed6a9b83ceaf77802270498738090f"
+    },
+    {
+      "path": "/home/crafy/media/sdb/dsh/runtime/local-czc-20260930T061138Z/run-rnaseq-star-salmon-full/metadata-supplement/20261004T133758+0800/starting-point-assessment.md",
+      "sha256": "1ac863a4df3521201dcc9dac96d13ace05da5a5fa6987d01903b241cd82c4420"
+    }
+  ],
+  "preservation": "The original verification.json and historical failure records remain byte-for-byte unchanged."
+}

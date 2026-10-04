@@ -9,6 +9,37 @@ import { catalog, query, buildRequest } from '../../packages/dsh-science-workben
 import { skillDefinitions, discover } from '../../packages/dsh-science-workbench/src/skills.mjs';
 import { render } from '../../packages/dsh-science-workbench/src/ui.mjs';
 import { routeTask, payloadHash } from '../../packages/dsh-science-workbench/src/workflow.mjs';
+import { pollRecord, readRecord } from './native_poll.mjs';
+
+test('native record polling caps transient fetch retries across the whole wait', async()=>{
+ let calls=0;
+ const read=async()=>{
+  calls++;
+  if(calls%2===1)throw new TypeError('fetch failed');
+  return {status:'RUNNING'};
+ };
+ await assert.rejects(
+  pollRecord({read,maxPolls:50,retryLimit:5,pause:async()=>{}}),
+  error=>error instanceof TypeError&&error.message==='fetch failed'
+ );
+ assert.equal(calls,11);
+});
+
+test('native record polling tolerates bounded intermittent failures and returns completion', async()=>{
+ const sequence=[new TypeError('fetch failed'),{status:'RUNNING'},new TypeError('fetch failed'),{status:'COMPLETED',id:'run-1'}];
+ const record=await pollRecord({read:async()=>{const value=sequence.shift();if(value instanceof Error)throw value;return value;},maxPolls:10,retryLimit:5,pause:async()=>{}});
+ assert.equal(record.id,'run-1');
+ assert.equal(sequence.length,0);
+});
+
+test('single idempotent record reads retry five transient fetch failures, then stop', async()=>{
+ let calls=0;
+ await assert.rejects(
+  readRecord({read:async()=>{calls++;throw new TypeError('fetch failed');},retryLimit:5,pause:async()=>{}}),
+  error=>error instanceof TypeError&&error.message==='fetch failed'
+ );
+ assert.equal(calls,6);
+});
 
 function fixture(){const root=realpathSync(mkdtempSync(join(tmpdir(),'science-store-')));return{root,store:new Store(root),scope:{project:'a',session:'s'}};}
 test('artifact versions preserve bytes, dependencies, project fences and pinned annotations',()=>{

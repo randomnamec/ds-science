@@ -1,0 +1,95 @@
+{
+  "status": "ENGINEERING_PASS_SCIENTIFIC_VALIDATION_PASS_WITH_LIMITATIONS_MODEL_LIVE_NOT_RUN",
+  "date": "2026-10-02",
+  "version": "0.9.3",
+  "gitBase": "b8a26969e3be6423aa180080b020d89aff361cb2",
+  "branch": "codex/server-migration-20260930",
+  "release": {
+    "archive": "dist/dsh-science-workbench-0.9.3.tgz",
+    "sha256": "bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc",
+    "bytes": 7294119,
+    "files": 1962,
+    "installedFilesCompared": 1962,
+    "installedFilesMatched": true
+  },
+  "environment": {
+    "os": "Ubuntu 22.04.4 LTS",
+    "kernel": "6.8.0-138-generic",
+    "architecture": "x86_64",
+    "cpus": 96,
+    "memoryBytes": 539583746048,
+    "node": "v24.13.0",
+    "pnpmLayout": "11.7.0",
+    "pluginManagerPnpmObserved": "10.28.2",
+    "python": "3.12.10",
+    "r": "4.5.1",
+    "docker": "25.0.3",
+    "javaHost": "11.0.32.1",
+    "dsh": "0.1.7-rc.2",
+    "dshCommit": "477b4f420553e8a52c2fbccc464d7561b239c443"
+  },
+  "checks": {
+    "nodeBaseline": {"status": "PASS", "count": 26},
+    "skillResources": {"status": "PASS", "skills": 162, "files": 1887},
+    "nfcoreHelper": {"status": "PASS", "count": 17},
+    "dockerContracts": {"status": "PASS", "count": 9},
+    "nativeHostPortability": {"status": "PASS", "count": 27},
+    "installedNativeCore": {"status": "PASS", "count": 31},
+    "installedKdense": {"status": "PASS", "count": 17},
+    "installedNfcore": {"status": "PASS", "count": 13},
+    "installedDockerRoute": {"status": "PASS", "count": 7},
+    "installVerifierFailClosed": {"status": "PASS", "count": 14}
+  },
+  "nfcoreFullRun": {
+    "status": "PASS_AFTER_PRESERVED_POST_RUN_ADJUDICATION",
+    "pipeline": "nf-core/rnaseq",
+    "pipelineCommit": "a1fcdddd3b826fe46eb46f0479f2ff8a7815af05",
+    "runtimeImage": "sha256:01eafcd24ef54aa18abd764d86fd101a9303bc6723259fab892d5eb9e704c5a5",
+    "samples": 6,
+    "fastqFiles": 12,
+    "tasks": 215,
+    "cached": 77,
+    "completed": 138,
+    "failed": 0,
+    "exitCode": 0,
+    "originalFalseNegativePreserved": true,
+    "productFix": "Accept multiqc/**/multiqc_report.html"
+  },
+  "scientificValidation": {
+    "status": "APPROVED_WITH_LIMITATIONS_FOR_COMPUTATIONAL_VALIDATION",
+    "design": "SKOV3, 0 uM versus 60 uM, 3 biological replicates per group",
+    "rawFastqMd5": "12/12 MATCH",
+    "genesTested": 16635,
+    "significantFdr": 4932,
+    "significantFdrAndEffect": 958,
+    "cleanRerun": "PASS",
+    "inputHashes": "19/19 MATCH",
+    "integrityHighFindings": 0,
+    "limitations": [
+      "Exact English compound identity conflicts in historical records.",
+      "Control vehicle, treatment duration and experimental batch are unknown.",
+      "Source authenticity and labels were not independently verified.",
+      "No named independent domain reviewer has signed off."
+    ]
+  },
+  "modelLive": {
+    "status": "NOT_RUN",
+    "reason": "No explicit model budget, permitted outbound data scope, compute ceiling or named independent reviewer was supplied.",
+    "externalRequests": 0,
+    "cost": 0
+  },
+  "codeReview": {
+    "status": "PASS",
+    "critical": 0,
+    "important": 0,
+    "scope": "server migration, native host portability, release/install verification and fail-closed supply-chain checks"
+  },
+  "hostState": "STOPPED",
+  "isolatedRuntime": "/var/tmp/dsh-science-workbench-final.qMRcXs",
+  "historicalAuditPreserved": true,
+  "evidenceRoots": {
+    "server": "audit/server/20261001T155100Z/",
+    "nfcore": "/home/crafy/media/sdb/dsh/runtime/local-czc-20260930T061138Z/run-rnaseq-star-salmon-full/",
+    "scientific": "/home/crafy/media/sdb/dsh/runtime/local-czc-20260930T061138Z/scientific-validation/20261001T234120+0800/"
+  }
+}

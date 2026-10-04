@@ -1,0 +1,131 @@
+{
+  "format": "science-workbench-install-verifier-security-addendum/3",
+  "createdAt": "2026-10-04T20:47:07+08:00",
+  "repository": "/home/crafy/media/sdb/dsh/ds-science-server",
+  "branch": "codex/server-migration-20260930",
+  "head": "b8a26969e3be6423aa180080b020d89aff361cb2",
+  "release": {
+    "version": "0.9.3",
+    "archive": "dist/dsh-science-workbench-0.9.3.tgz",
+    "archiveSha256": "bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc",
+    "filesCompared": 1962,
+    "baseManifestSha256": "289b50b3504795096e40fc7110572adbf64abb35d4284ea1a77f72ac96ca46d6",
+    "historicalVerificationSha256": "4663eff2966e282da503743217b385302677c9f3bdcf0754113be57bed01fac8",
+    "historicalBytesChanged": false
+  },
+  "verifier": {
+    "scriptSha256": "63510965f8d9376f58037c20adb062bffa8ed2dc0b4c90d7cfffa675fe1a8d6f",
+    "testSha256": "b44c6a4023e817e1b867ac8837b2d3824d7beac2f0f68309cb37622455b63891",
+    "packageScriptSha256": "59cff7730323b5a063761a2a1da1e0ef6ec8c084af7ee2b178a308583bff8941",
+    "securityManifest": "audit/workbench-history/0.9.3/package-security-v2.json",
+    "securityManifestSha256": "ad4bf6712bffc659ae63b71e55abeff21775563068aba7dd2a608540370353e9",
+    "legacyBaseOverlayCompatibility": true,
+    "tests": {
+      "passed": 54,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "independentReviews": {
+      "specification": "APPROVED",
+      "codeQualityAndSecurity": "APPROVED",
+      "openCritical": 0,
+      "openImportant": 0,
+      "openMinor": 0
+    }
+  },
+  "integrityScope": {
+    "releaseFiles": "FULL_SHA256_MANIFEST",
+    "installerPeerIntegrityCoverage": "selected-direct-entrypoints",
+    "selectedDirectEntrypointsVerified": true,
+    "fullRuntimeClosureVerified": false,
+    "registryIntegrityVerifiesInstalledBytes": false,
+    "limitations": [
+      "transitive-dependencies",
+      "cwd-dependent-dynamic-resolution",
+      "configuration-loaded-plugins",
+      "native-binaries"
+    ],
+    "staticAssumption": "release manifests, installation and pnpm trees, and the output directory and path remain static during verification"
+  },
+  "formalInstallations": [
+    {
+      "name": "persistent-workbench-server",
+      "status": "PASS",
+      "filesCompared": 1962,
+      "failures": 0,
+      "extraFiles": 0,
+      "unexpectedSymlinks": 0,
+      "report": "/home/crafy/media/sdb/dsh/runtime/deepseek-loopback-20261004/evidence/workbench-server-install-verification-security-v2-v6-final.json",
+      "reportSha256": "cf280f8833146d09fccab839aac0dcc9e8bd8a873a4723bcf80afa5b46bd65b1"
+    },
+    {
+      "name": "original-final-var-tmp",
+      "status": "PASS",
+      "filesCompared": 1962,
+      "failures": 0,
+      "extraFiles": 0,
+      "unexpectedSymlinks": 0,
+      "report": "/home/crafy/media/sdb/dsh/runtime/deepseek-loopback-20261004/evidence/original-final-install-verification-security-v2-v6-final.json",
+      "reportSha256": "7cd3bf39eff1253175d708814d776ce90be489a939feb6f909b1d21a8e56694e"
+    }
+  ],
+  "offlineRegression": {
+    "status": "PASS",
+    "passed": 106,
+    "failed": 0,
+    "suites": {
+      "workbenchAndKdense": 26,
+      "nfcoreHelpers": 17,
+      "dockerContracts": 9,
+      "installVerifier": 54
+    },
+    "realNextflowExecutionInThisRegression": false,
+    "realDockerExecutionInThisRegression": false,
+    "externalNetworkRequests": 0,
+    "externalModelRequests": 0,
+    "downloads": 0
+  },
+  "upgradeRollback": {
+    "status": "PASS",
+    "sequence": [
+      "0.9.2",
+      "0.9.3",
+      "0.9.2"
+    ],
+    "isolatedRoot": "/var/tmp/dsh-science-workbench-upgrade-rollback.20261004T122035Z",
+    "evidenceRoot": "/home/crafy/media/sdb/dsh/runtime/upgrade-rollback-20261004/20261004T122035Z",
+    "summarySha256": "38026bbf5d964aa7ac9772050b0a0712de012c009eceb160258598a6bdedb240",
+    "commandsSha256": "f92804675180c9e86190c4bc816657d9773e3a9e6504e760a126769a045b67ed",
+    "evidenceManifestSha256": "3d641ac8c7ea51aba48c7b19e34483ab5f1fcd7a2e850ab613a1dea2f35a72a4",
+    "nativeChecksPerStage": 31,
+    "initialRecords": 20,
+    "recordsAfterUpgrade": 40,
+    "recordsAfterRollback": 60,
+    "initialRecordsPreservedByteExactAfterUpgrade": true,
+    "initialRecordsPreservedByteExactAfterRollback": true,
+    "initialProjectFilesUnchanged": true,
+    "externalNetworkCalls": 0,
+    "modelCalls": 0,
+    "downloads": 0,
+    "costUsd": 0,
+    "ownedHostFinalState": "NOT_RUNNING",
+    "port19035Listening": false,
+    "taskProcesses": 0,
+    "resolvedFailuresPreserved": [
+      "missing-XDG-cache-pnpm-metadata-on-first-offline-install",
+      "legacy-base-installerPeers-verifier-compatibility",
+      "inactive-retained-pnpm-tree-selected-for-one-rollback-check"
+    ]
+  },
+  "latestTddEvidence": {
+    "path": "audit/workbench-history/0.9.3/install-verifier-security-tdd-v6-20261004.json",
+    "sha256": "be3db33a634c5a6b59b623df246dd9d32b333fad72bd4c648e12c140c5826158"
+  },
+  "supersession": {
+    "currentSecurityConclusion": "THIS_RECORD",
+    "preservedSupersededRecord": "audit/workbench-history/0.9.3/install-verifier-security-addendum-v2-20261004.json",
+    "preservedSupersededRecordSha256": "2073b39cc0eef2e43d5018a81ea9175653f7470f621d5aa49c356241e2a940cb",
+    "olderRecordsRetained": true,
+    "olderPassClaimsReusedWithoutServerRerun": false
+  }
+}

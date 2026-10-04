@@ -1,14 +1,14 @@
-# 当前交付入口（2026-09-29）
+# 当前交付入口（2026-10-02）
 
-## 当前：Science Workbench 0.9.2
+## 当前服务器候选：Science Workbench 0.9.3
 
 新增 162 项固定 commit 的 K-Dense 科研技能，与原有 33 项技能合计 195 项。通过 DSH 原生 provider 按需加载，统一检索、资源定位、许可来源和成果记录；nf-core Docker 路径保留。
 
-- [集成交付与用法](KDENSE_SKILLS_DELIVERY.zh-CN.md) · [安装包 0.9.2](../dist/dsh-science-workbench-0.9.2.tgz)
-- [71 项工程与宿主检查](../audit/kdense/verification.json) · [原生技能与真实 CSV 小任务](../audit/kdense/native-host.json)
-- [1,962 文件安装核对](../audit/kdense/release-install.json) · [依赖与许可边界](../packages/dsh-science-workbench/docs/KDENSE.zh-CN.md)
+- [集成交付与用法](KDENSE_SKILLS_DELIVERY.zh-CN.md) · [安装包 0.9.3](../dist/dsh-science-workbench-0.9.3.tgz) · [不可变的上一版 0.9.2](../dist/dsh-science-workbench-0.9.2.tgz)
+- [0.9.3 服务器历史验收摘要](../audit/workbench-history/0.9.3/verification.json) · [元数据证据等级 v2 追加记录](../audit/workbench-history/0.9.3/metadata-evidence-addendum-v2-20261004.json) · [0.9.3 发布清单](../audit/workbench-history/0.9.3/package.json) · [1,962 文件安装核对](../audit/workbench-history/0.9.3/release-install.json)
+- [0.9.2 历史 71 项工程与宿主检查](../audit/kdense/verification.json) · [0.9.2 原生技能与合成 CSV 小任务](../audit/kdense/native-host.json) · [依赖与许可边界](../packages/dsh-science-workbench/docs/KDENSE.zh-CN.md)
 
-已安装到自有隔离 DSH 测试 profile 并完成验证，测试宿主已停止。科学软件依赖、模型权重和远程服务仍按具体任务准备。上游四项文档技能因独立许可限制未纳入。
+0.9.3 已安装到服务器隔离 DSH 测试 profile，完成原生 DSH、技能、MCP、Python/R、Docker 路由、真实本地 FASTQ 的完整 nf-core/rnaseq 及脚本化下游复跑；测试宿主已停止。技术 QC 与条件性计算基准通过，但一手实验设计缺失，文件名前缀分组不能证明处理、剂量或独立生物重复，确认性生物学保持 `BLOCKED`。真实 DeepSeek 流程因未给定模型预算、允许外发的数据范围、计算上限和独立审阅者而保持 `NOT_RUN`，费用为 0。上游四项文档技能因独立许可限制未纳入。
 
 ## 前一版：Science Workbench 0.8.0
 
@@ -20,7 +20,7 @@
 - [DSH 调用实际 Docker](../audit/nfcore-docker/native-host.json) · [71 文件安装核对](../audit/nfcore-docker/release-install.json)
 - [0.7.0 nf-core 技能交付](NFCORE_SKILLS_DELIVERY.zh-CN.md) · [0.6.0 六项原则交付](SCIENCE_WORKBENCH_DELIVERY.zh-CN.md)
 
-真实 Docker 小任务、参数拒绝和缓存恢复已通过。完整 nf-core 生信流程尚未验收；联调曾观察到 pipeline 插件下载 TLS 失败，正式分析前仍需检查插件、任务镜像和参考数据。真实 DeepSeek 科研质量、远程调度和独立研究者试用仍未验证。历史 Phase 3B 结果与预算保持独立。
+在 0.8.0 时点，真实 Docker 小任务、参数拒绝和缓存恢复已通过，但完整 nf-core 生信流程尚未验收；当时联调曾观察到 pipeline 插件下载 TLS 失败。这是历史边界，0.9.3 的服务器完整流程结果以上方当前摘要为准。真实 DeepSeek 科研质量、远程调度和独立研究者试用仍未验证。历史 Phase 3B 结果与预算保持独立。
 
 ## 历史 Phase 3B 验收结果
 
