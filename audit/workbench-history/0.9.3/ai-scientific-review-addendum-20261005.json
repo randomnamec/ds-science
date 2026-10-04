@@ -1,0 +1,90 @@
+{
+  "format": "science-workbench-ai-scientific-review-addendum/1",
+  "reviewDate": "2026-10-05",
+  "repository": "/home/crafy/media/sdb/dsh/ds-science",
+  "branch": "main",
+  "headBeforeAddendum": "a3c095d8cbfc8f45edccdb354b523a29c3ac126e",
+  "release": {
+    "version": "0.9.3",
+    "archive": "dist/dsh-science-workbench-0.9.3.tgz",
+    "archiveSha256": "bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc",
+    "archiveModifiedByThisAddendum": false
+  },
+  "delegation": {
+    "authorizedBy": "current project owner/user",
+    "authorized": true,
+    "requestedModelName": "gpt-6.1-sol",
+    "requestedModelAvailable": false,
+    "actualReviewerModel": "gpt-6-astra",
+    "reasoningEffort": "ultra",
+    "independentContext": true,
+    "finalHumanAcceptanceAfterVerdictRecorded": false
+  },
+  "appliesTo": {
+    "metadataEvidenceAddendum": "audit/workbench-history/0.9.3/metadata-evidence-addendum-v2-20261004.json",
+    "metadataEvidenceAddendumSha256": "b007f9ec55f3823260a331acd88dafcbcd183fe6fb27634caff7f965a76b1a88",
+    "userDecisionRecord": "audit/workbench-history/0.9.3/user-decisions-20261004.json",
+    "userDecisionRecordSha256": "d40a676516c883e0599903160e30e419fc770d91577e119107216a68bf590c82",
+    "historicalFilesModified": false
+  },
+  "runtimeReview": {
+    "root": "/home/crafy/media/sdb/dsh/runtime/local-czc-20260930T061138Z/scientific-validation/20261001T234120+0800/reviewer-disposition/20261005-gpt-astra-review",
+    "reviewMarkdownSha256": "3b10ac43e59f39ab9e953a89369e8f7f56bc058cc673517e24f7597934c6435d",
+    "reviewJsonSha256": "1a993e38f844baeccb9877b386a73158668c2837f7b0ba92c8d3fc6f78aca92f",
+    "manifestSha256": "689abb00b35ca874d1dcee91238903b76e1c762c1a0468e90d08bb1b073c1824"
+  },
+  "verdict": "APPROVE_CONDITIONAL_COMPUTATIONAL_BENCHMARK",
+  "findings": {
+    "critical": 0,
+    "important": 0,
+    "minor": 0
+  },
+  "independentChecks": {
+    "specifiedArtifactsRead": 12,
+    "reviewPacketReferences": "6/6 MATCH",
+    "correctionOutputs": "15/15 MATCH",
+    "correctionSources": "23/23 MATCH",
+    "frozenPlanFiles": "6/6 MATCH",
+    "historicalStatisticalInputs": "19/19 MATCH, including 6 quant.sf files",
+    "historicalCurrentPrimaryOutputs": "36/36 MATCH",
+    "workflowTrace": "215 tasks: 77 CACHED, 138 COMPLETED, 0 failed, 215 exit=0",
+    "differentialExpression": "16642 unique genes; 7 p/padj missing; FDR=4932; FDR+effect=958; original directions 412/546; flag inconsistencies=0",
+    "go": "3785/3497 rows; adjusted p<0.05 counts 180/40"
+  },
+  "approvedScope": [
+    "traceable relationship between saved files and six provider sample labels",
+    "technical execution and provenance of historical computed outputs",
+    "retention of PCA, differential-expression, sensitivity and GO values as conditional observations under historical filename encoding",
+    "freezing the result as a technical and conditional filename-defined computational benchmark"
+  ],
+  "notApprovedScope": [
+    "real control or treatment identity",
+    "dose, unit or exact compound identity",
+    "confirmed cell line or independent biological replicates",
+    "valid treatment-effect inference",
+    "mechanism, efficacy or extrapolated biological conclusion",
+    "biological validity inferred only from p-values or FDR"
+  ],
+  "currentDisposition": {
+    "technicalWorkflowAndQc": "PASS",
+    "conditionalFilenameDefinedComputation": "PASS_WITH_EXPLICIT_CAVEAT",
+    "delegatedAiScientificEvidenceReview": "APPROVED_SCOPED",
+    "independentHumanDomainValidation": "NOT_PERFORMED",
+    "confirmatoryBiology": "BLOCKED_PRIMARY_DESIGN_UNAVAILABLE",
+    "realDeepSeekResearchWorkflow": "NOT_RUN_MODEL_NOT_ONLINE",
+    "independentResearcherTrial": "NOT_RUN"
+  },
+  "modelAndCost": {
+    "deepSeekCalls": 0,
+    "deepSeekTokens": 0,
+    "newResearchDataEgress": 0,
+    "deepSeekCostUsd": 0,
+    "codexPlatformUsageCost": "NOT_MEASURED"
+  },
+  "limitations": [
+    "This is an AI scientific evidence review, not independent human-domain validation or a human expert signature.",
+    "The review does not validate unknown experiment metadata or confirm a biological treatment effect.",
+    "The review does not close real DeepSeek acceptance or independent researcher usability trials."
+  ],
+  "nextAction": "Preserve the scoped approval. Continue independent-researcher trial design after the user selects its scope, and keep real DeepSeek work deferred until deployment, budget and outbound-data authorization exist."
+}

@@ -80,6 +80,7 @@ __pycache__/
 !/audit/workbench-history/0.9.3/metadata-evidence-addendum-20261004.json
 !/audit/workbench-history/0.9.3/metadata-evidence-addendum-v2-20261004.json
 !/audit/workbench-history/0.9.3/user-decisions-20261004.json
+!/audit/workbench-history/0.9.3/ai-scientific-review-addendum-20261005.json
 !/audit/nfcore/
 /audit/nfcore/*
 !/audit/nfcore/verification.json
