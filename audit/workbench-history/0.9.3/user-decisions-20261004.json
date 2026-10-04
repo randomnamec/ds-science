@@ -1,0 +1,59 @@
+{
+  "format": "science-workbench-user-decisions/1",
+  "createdAt": "2026-10-04T22:14:08+08:00",
+  "repository": "/home/crafy/media/sdb/dsh/ds-science-server",
+  "source": "Current project owner/user decisions recorded in the assisted server-migration conversation.",
+  "appliesTo": {
+    "metadataEvidenceAddendum": "audit/workbench-history/0.9.3/metadata-evidence-addendum-v2-20261004.json",
+    "metadataEvidenceAddendumSha256": "b007f9ec55f3823260a331acd88dafcbcd183fe6fb27634caff7f965a76b1a88",
+    "historicalRecordsModified": false
+  },
+  "decisions": {
+    "primaryExperimentalDesignSheet": {
+      "available": false,
+      "confirmedByUser": true,
+      "disposition": "Freeze the current RNA-seq result as a technical and conditional filename-defined computational benchmark. Do not make confirmatory treatment, dose, compound, mechanism or independent-biological-replicate claims."
+    },
+    "deepSeek": {
+      "deployedOrOnline": false,
+      "realWorkflowStatus": "NOT_RUN_MODEL_NOT_ONLINE",
+      "provider": null,
+      "model": null,
+      "approvedBudget": null,
+      "permittedOutboundDataScope": null,
+      "disposition": "Do not attempt paid or external model calls until deployment, provider/model, budget and outbound-data authorization are supplied."
+    },
+    "scientificReviewer": {
+      "designatedReviewer": "current project owner/user",
+      "reviewerSelfDesignationConfirmed": true,
+      "legalNameRecorded": false,
+      "independenceClaimed": false,
+      "formalVerdictRecorded": false,
+      "signOffStatus": "PENDING_REVIEWER_VERDICT",
+      "note": "The reviewer role is established, but this record does not convert the assisted-session agent reviews into external scientific sign-off and does not infer approval."
+    },
+    "gitIntegration": {
+      "localMergeToMainAuthorized": true,
+      "remotePushAuthorized": false,
+      "preserveExistingMainWorktreeChanges": true
+    }
+  },
+  "currentDisposition": {
+    "technicalWorkflowAndQc": "PASS",
+    "conditionalFilenameDefinedComputation": "PASS_WITH_EXPLICIT_CAVEAT",
+    "confirmatoryBiology": "BLOCKED_PRIMARY_DESIGN_UNAVAILABLE",
+    "realDeepSeekResearchWorkflow": "NOT_RUN_MODEL_NOT_ONLINE",
+    "scientificReview": "PENDING_REVIEWER_VERDICT",
+    "independentResearcherTrial": "NOT_RUN"
+  },
+  "costAndEgress": {
+    "modelCalls": 0,
+    "newDataEgress": 0,
+    "costUsd": 0
+  },
+  "nextActions": [
+    "Present the corrected conditional benchmark to the designated reviewer and record an explicit approve, request-changes or reject verdict without upgrading the evidence class.",
+    "Keep real DeepSeek acceptance blocked until the model is online and its budget and outbound-data scope are explicitly authorized.",
+    "Run independent non-developer researcher trials separately from the project-owner scientific review."
+  ]
+}

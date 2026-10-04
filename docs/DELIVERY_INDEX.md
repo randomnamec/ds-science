@@ -5,10 +5,10 @@
 新增 162 项固定 commit 的 K-Dense 科研技能，与原有 33 项技能合计 195 项。通过 DSH 原生 provider 按需加载，统一检索、资源定位、许可来源和成果记录；nf-core Docker 路径保留。
 
 - [集成交付与用法](KDENSE_SKILLS_DELIVERY.zh-CN.md) · [安装包 0.9.3](../dist/dsh-science-workbench-0.9.3.tgz) · [不可变的上一版 0.9.2](../dist/dsh-science-workbench-0.9.2.tgz)
-- [0.9.3 服务器历史验收摘要](../audit/workbench-history/0.9.3/verification.json) · [元数据证据等级 v2 追加记录](../audit/workbench-history/0.9.3/metadata-evidence-addendum-v2-20261004.json) · [0.9.3 发布清单](../audit/workbench-history/0.9.3/package.json) · [1,962 文件安装核对](../audit/workbench-history/0.9.3/release-install.json)
+- [0.9.3 服务器历史验收摘要](../audit/workbench-history/0.9.3/verification.json) · [元数据证据等级 v2 追加记录](../audit/workbench-history/0.9.3/metadata-evidence-addendum-v2-20261004.json) · [用户决定追加记录](../audit/workbench-history/0.9.3/user-decisions-20261004.json) · [0.9.3 发布清单](../audit/workbench-history/0.9.3/package.json) · [1,962 文件安装核对](../audit/workbench-history/0.9.3/release-install.json)
 - [0.9.2 历史 71 项工程与宿主检查](../audit/kdense/verification.json) · [0.9.2 原生技能与合成 CSV 小任务](../audit/kdense/native-host.json) · [依赖与许可边界](../packages/dsh-science-workbench/docs/KDENSE.zh-CN.md)
 
-0.9.3 已安装到服务器隔离 DSH 测试 profile，完成原生 DSH、技能、MCP、Python/R、Docker 路由、真实本地 FASTQ 的完整 nf-core/rnaseq 及脚本化下游复跑；测试宿主已停止。技术 QC 与条件性计算基准通过，但一手实验设计缺失，文件名前缀分组不能证明处理、剂量或独立生物重复，确认性生物学保持 `BLOCKED`。真实 DeepSeek 流程因未给定模型预算、允许外发的数据范围、计算上限和独立审阅者而保持 `NOT_RUN`，费用为 0。上游四项文档技能因独立许可限制未纳入。
+0.9.3 已安装到服务器隔离 DSH 测试 profile，完成原生 DSH、技能、MCP、Python/R、Docker 路由、真实本地 FASTQ 的完整 nf-core/rnaseq 及脚本化下游复跑；测试宿主已停止。技术 QC 与条件性计算基准通过；用户已确认不存在主实验设计表，因此文件名前缀分组不能证明处理、剂量或独立生物重复，确认性生物学保持 `BLOCKED`。用户指定其本人为复核人，但尚未记录正式复核判定；DeepSeek 尚未上线，真实流程保持 `NOT_RUN_MODEL_NOT_ONLINE`，调用、外发与费用均为 0。上游四项文档技能因独立许可限制未纳入。
 
 ## 前一版：Science Workbench 0.8.0
 
