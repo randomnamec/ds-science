@@ -216,7 +216,7 @@ node packages/dsh-science-workbench/bin/science.mjs nfcore docker smoke --projec
 
 ## 13. 2026-10-05 DSH 0.2.0-rc.2 兼容性修复轮次
 
-- 代码：`main` 从 `7e2f1a9205da027a565c411ae11721b90b068c79` 继续；产品升级为 0.9.4，提交和远端哈希在本轮完成后补记。安装包 SHA-256 为 `e03ee20ed76e010486f8b745b01f724ffd4e7e376252cd4d3c7b9f0c5ffb5120`；0.9.3 包仍为 `bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc`，字节未改。
+- 代码：`main` 从 `7e2f1a9205da027a565c411ae11721b90b068c79` 继续；0.9.4 兼容性发布提交为 `1f7f8e8d1fba242bc377285457924b9c0df342ef`。安装包 SHA-256 为 `e03ee20ed76e010486f8b745b01f724ffd4e7e376252cd4d3c7b9f0c5ffb5120`；0.9.3 包仍为 `bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc`，字节未改。
 - 环境：Linux `6.8.0-138-generic` x86_64；官方 DSH `0.2.0-rc.2` npm 产物及 tag commit `639ed015397290b3745d163aafe02ffee4aa3f84`；Node 24.13.0、pnpm 11.7.0、Python 3.12.10、R 4.5.1、Docker 25.0.3。
 - 根因：DSH 0.2 会把插件所有 `@deepseek-ai/dsh-*` peer 与宿主版本比较；0.9.3 精确声明 0.1.7，因此原拒绝是安全预检，不应豁免。官方 0.1.7→0.2.0 中 Workbench 相关的四个运行时入口源码字节一致，故发布独立的 0.9.4 精确兼容版。
 - 已完成：正式包无豁免安装；1,962 个文件一致；Node 30/30、Python/迁移/安装 107/107、原生核心 31/31、技能 17/17；确定性重打包哈希一致。证据入口为 [兼容性记录](../audit/workbench-history/0.9.4/dsh-0.2-compatibility-20261005.json)。
