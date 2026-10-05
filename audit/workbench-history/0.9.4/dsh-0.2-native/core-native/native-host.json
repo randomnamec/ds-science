@@ -1,0 +1,144 @@
+{
+  "status": "PASS",
+  "date": "2026-10-05T05:08:48.818Z",
+  "session": "session-d26132c2-dd56-44a2-988c-474d27dfdf8d",
+  "area": "/home/crafy/media/sdb/dsh/runtime/workbench-dsh-0.2.0-rc.2",
+  "results": [
+    {
+      "name": "only fixture provider enabled",
+      "status": "PASS"
+    },
+    {
+      "name": "native science and MCP tools registered",
+      "status": "PASS",
+      "count": 47
+    },
+    {
+      "name": "native registry contains 33 science skills",
+      "status": "PASS"
+    },
+    {
+      "name": "native skill body loads",
+      "status": "PASS"
+    },
+    {
+      "name": "native MCP client completes stdio tool roundtrip",
+      "status": "PASS"
+    },
+    {
+      "name": "native file policy resolved",
+      "status": "PASS"
+    },
+    {
+      "name": "scoped native filesystem snapshot",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace traversal denied",
+      "status": "PASS"
+    },
+    {
+      "name": "other project cannot read artifact record",
+      "status": "PASS"
+    },
+    {
+      "name": "real Python execution and output capture",
+      "status": "COMPLETED",
+      "runId": "run-9a7e38b6-d16d-4a54-aa87-2c84e47ac076",
+      "error": null,
+      "captureErrors": []
+    },
+    {
+      "name": "persistent Python namespace",
+      "status": "PASS"
+    },
+    {
+      "name": "real R execution and output capture",
+      "status": "COMPLETED",
+      "runId": "run-bc3e7793-3036-4d33-bb33-5e5e8ac24161",
+      "error": null
+    },
+    {
+      "name": "persistent R namespace",
+      "status": "PASS"
+    },
+    {
+      "name": "failed code does not become success",
+      "status": "PASS"
+    },
+    {
+      "name": "missing output fails captured run",
+      "status": "PASS"
+    },
+    {
+      "name": "OS sandbox denies outside-workspace write",
+      "status": "PASS",
+      "enforcement": "full",
+      "error": "Traceback (most recent call last):\n  File \"/home/crafy/media/sdb/dsh/runtime/workbench-dsh-0.2.0-rc.2/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+ds-science+dist+dsh-science-workbench-0.9.4.t_1aae50c3645183f860aac63bafa73461/node_modules/dsh-science-workbench/workers/python.py\", line 42, in <module>\n    try: exec(compile(req[\"code\"], \"<science-cell>\", \"exec\"), namespace, namespace)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<science-cell>\", line 1, in <module>\nOSError: [Errno 30] Read-only file system: '/home/crafy/media/sdb/dsh/runtime/workbench-dsh-0.2.0-rc.2/outside-workspace.txt'\n"
+    },
+    {
+      "name": "unapproved declared plan rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "authenticated workbench renders real artifacts",
+      "status": "PASS"
+    },
+    {
+      "name": "approval form has CSRF token",
+      "status": "PASS"
+    },
+    {
+      "name": "forged approval rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "user plan decision accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "approved plan executes",
+      "status": "PASS"
+    },
+    {
+      "name": "native reviewer protocol completes",
+      "status": "PASS"
+    },
+    {
+      "name": "reviewer separate context without tools",
+      "status": "PASS"
+    },
+    {
+      "name": "version-pinned annotation saved",
+      "status": "PASS"
+    },
+    {
+      "name": "memory is proposed, not silently confirmed",
+      "status": "PASS"
+    },
+    {
+      "name": "Python soft interrupt settles current cell",
+      "status": "PASS"
+    },
+    {
+      "name": "soft interrupt preserves Python variables",
+      "status": "PASS"
+    },
+    {
+      "name": "native job cancellation settles",
+      "status": "PASS"
+    },
+    {
+      "name": "cancelled kernel restarts without stale variables",
+      "status": "PASS"
+    },
+    {
+      "name": "clean-directory replay matches output bytes",
+      "status": "PASS",
+      "stdout": "{\n  \"status\": \"PASS_EXACT_OUTPUT_BYTES\",\n  \"directory\": \"/home/crafy/media/sdb/dsh/runtime/workbench-dsh-0.2.0-rc.2/replay-1791176928652\",\n  \"report\": \"/home/crafy/media/sdb/dsh/runtime/workbench-dsh-0.2.0-rc.2/replay-1791176928652/replay-report.json\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "externalModel": "NOT_RUN",
+  "scientificValidation": "NOT_RUN"
+}

@@ -58,7 +58,7 @@ for(const r of rows)md+=`|${r.id}|${r.reference}|${r.status}|${r.implementation}
 md+='\n## 29 项技能\n\n所有条目都有可加载的 SKILL.md，内容为独立改写的方法与交付约定。模型运行时、GPU、权重和外部账号并未随包安装；这些技能不是 29 个已经部署的推理服务。\n\n|原能力名称|原生技能|运行前提|\n|---|---|---|\n';
 for(const s of skills)md+=`|${s.original}|[${s.skill}](../skills/${s.skill}/SKILL.md)|${s.requirements}|\n`;
 const added=skillDefinitions().filter(s=>!skills.some(original=>original.skill===s.name));
-md+='\n## 新增 nf-core 能力\n\n在上述 29 项参考能力之外，新增 '+added.length+' 个原生 skills，原生方法共 '+skillDefinitions().length+' 个。0.9.3 另接入 162 项 K-Dense 技能，全部可发现技能共 195 个，见 [集成说明](KDENSE.zh-CN.md)。Nextflow、nf-core/tools、Java、执行器和参考数据由运行环境提供。辅助脚本能生成与调用固定版本命令；包内不包含完整生信运行时。\n\n|新增技能|用途|\n|---|---|\n';
+md+='\n## 新增 nf-core 能力\n\n在上述 29 项参考能力之外，新增 '+added.length+' 个原生 skills，原生方法共 '+skillDefinitions().length+' 个。自 0.9.3 起另接入 162 项 K-Dense 技能，全部可发现技能共 195 个，见 [集成说明](KDENSE.zh-CN.md)。Nextflow、nf-core/tools、Java、执行器和参考数据由运行环境提供。辅助脚本能生成与调用固定版本命令；包内不包含完整生信运行时。\n\n|新增技能|用途|\n|---|---|\n';
 for(const s of added)md+=`|[${s.name}](../skills/${s.name}/SKILL.md)|${s.description}|\n`;
 md+='\n## 24 类 MCP / 科研数据连接\n\n独立适配公开接口，共 '+catalog().reduce((n,g)=>n+g.operations.length,0)+' 项操作。每类只进行一次代表性只读在线检查；其它操作只做了 URL 构造与合同测试，不宣称所有数据库内容、分页、实体映射都已经验证。\n\n|参考服务类别|本版连接器与操作|代表性在线探测|官方接口|\n|---|---|---|---|\n';
 for(const g of catalog()){const live=publicTest.results.find(r=>r.group===g.group);md+=`|mcp_${g.group}|${g.title}：${g.operations.map(o=>'`'+o.name+'`').join('、')}|${live?.status??'NOT_RUN'}|[文档](${g.docs})|\n`;}

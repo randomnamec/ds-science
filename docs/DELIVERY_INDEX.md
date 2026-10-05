@@ -1,16 +1,24 @@
 # 当前交付入口（2026-10-02）
 
-## 当前服务器候选：Science Workbench 0.9.3
+## 当前服务器候选：Science Workbench 0.9.4
 
 新增 162 项固定 commit 的 K-Dense 科研技能，与原有 33 项技能合计 195 项。通过 DSH 原生 provider 按需加载，统一检索、资源定位、许可来源和成果记录；nf-core Docker 路径保留。
 
-- [集成交付与用法](KDENSE_SKILLS_DELIVERY.zh-CN.md) · [安装包 0.9.3](../dist/dsh-science-workbench-0.9.3.tgz) · [不可变的上一版 0.9.2](../dist/dsh-science-workbench-0.9.2.tgz)
+- [集成交付与用法](KDENSE_SKILLS_DELIVERY.zh-CN.md) · [安装包 0.9.4](../dist/dsh-science-workbench-0.9.4.tgz) · [不可变的上一版 0.9.3](../dist/dsh-science-workbench-0.9.3.tgz)
+- [DSH 0.2.0-rc.2 兼容性验收](../audit/workbench-history/0.9.4/dsh-0.2-compatibility-20261005.json) · [0.9.4 发布清单](../audit/workbench-history/0.9.4/package.json) · [1,962 文件安装核对](../audit/workbench-history/0.9.4/release-install.json) · [31 项原生宿主回归](../audit/workbench-history/0.9.4/dsh-0.2-native/core-native/native-host.json) · [17 项技能回归](../audit/workbench-history/0.9.4/dsh-0.2-native/kdense-native/native-host.json)
+
+0.9.4 精确面向 DeepSeek Harness `0.2.0-rc.2` / 官方 tag commit `639ed015397290b3745d163aafe02ffee4aa3f84`；无需也未使用兼容性风险豁免。正式包 SHA-256 为 `e03ee20ed76e010486f8b745b01f724ffd4e7e376252cd4d3c7b9f0c5ffb5120`。本轮完成 30 项 Node 基线、107 项 Python/迁移/安装基线、正式包 1,962 文件核对，以及正式包的 31/31 核心原生回归和 17/17 技能回归。隔离宿主已停止，外部模型调用、数据外发和费用均为 0。
+
+版本矩阵：0.9.4 对应 DSH `0.2.0-rc.2`；0.9.3 对应 DSH `0.1.7-rc.2`。DSH 0.2 会在加载插件前检查 `@deepseek-ai/dsh-*` peer，不能把 0.9.3 的拒绝通过 `allow-version` 强行绕过。
+
+## 前一版服务器科研验收：Science Workbench 0.9.3
+
 - [0.9.3 服务器历史验收摘要](../audit/workbench-history/0.9.3/verification.json) · [仓库根组合包修复记录](../audit/workbench-history/0.9.3/root-bundle-management-addendum-20261005.json) · [元数据证据等级 v2 追加记录](../audit/workbench-history/0.9.3/metadata-evidence-addendum-v2-20261004.json) · [用户决定追加记录](../audit/workbench-history/0.9.3/user-decisions-20261004.json) · [AI 科学复核追加记录](../audit/workbench-history/0.9.3/ai-scientific-review-addendum-20261005.json) · [0.9.3 发布清单](../audit/workbench-history/0.9.3/package.json) · [1,962 文件安装核对](../audit/workbench-history/0.9.3/release-install.json)
 - [0.9.2 历史 71 项工程与宿主检查](../audit/kdense/verification.json) · [0.9.2 原生技能与合成 CSV 小任务](../audit/kdense/native-host.json) · [依赖与许可边界](../packages/dsh-science-workbench/docs/KDENSE.zh-CN.md)
 
 0.9.3 已安装到服务器隔离 DSH 测试 profile，完成原生 DSH、技能、MCP、Python/R、Docker 路由、真实本地 FASTQ 的完整 nf-core/rnaseq 及脚本化下游复跑；测试宿主已停止。技术 QC 与条件性计算基准通过；用户已确认不存在主实验设计表，因此文件名前缀分组不能证明处理、剂量或独立生物重复，确认性生物学保持 `BLOCKED`。用户授权的独立上下文 `gpt-6-astra` 高强度 AI 科学证据复核判定为 `APPROVE_CONDITIONAL_COMPUTATIONAL_BENCHMARK`，三档发现均为 0；这不是独立人类领域验证。DeepSeek 尚未上线，真实流程保持 `NOT_RUN_MODEL_NOT_ONLINE`，调用、外发与费用均为 0。上游四项文档技能因独立许可限制未纳入。
 
-2026-10-05 发现从 GitHub 仓库根目录安装时，根 `package.json` 仍是旧开发包身份且没有 `dsh.bundle`，因此插件管理页将其列为普通依赖。仓库根现作为当前产品的薄封装声明相同名称、版本、入口、peer 与组合包 patch；真实 DSH CLI 已验证自动加入 bundle 列表并成功组合配置。不可变的 0.9.3 tgz 原本就有合法声明，本次未覆盖或重打包。
+2026-10-05 发现从 GitHub 仓库根目录安装时，根 `package.json` 仍是旧开发包身份且没有 `dsh.bundle`，因此插件管理页将其列为普通依赖。仓库根现作为当前产品的薄封装声明相同名称、版本、入口、peer 与组合包 patch，并随当前 0.9.4 指向 DSH 0.2.0-rc.2；真实 DSH CLI 已验证自动加入 bundle 列表并成功组合配置。不可变的 0.9.3 tgz 原本就有合法声明，本次未覆盖或重打包。
 
 ## 前一版：Science Workbench 0.8.0
 

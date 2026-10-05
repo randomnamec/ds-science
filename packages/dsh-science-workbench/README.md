@@ -4,11 +4,18 @@
 
 ## 安装
 
-需要 Node.js ≥24 和 DeepSeek Harness **0.1.7-rc.2**。在自己的 DSH profile 安装发布包：
+0.9.4 需要 Node.js ≥24 和 DeepSeek Harness **0.2.0-rc.2**。在自己的 DSH profile 安装发布包：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.3.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.4.tgz
 ```
+
+版本必须与宿主配套；不要使用风险豁免绕过 DSH 的兼容性预检：
+
+| Workbench | DSH | 状态 |
+|---|---|---|
+| 0.9.4 | 0.2.0-rc.2 | 当前支持版本，已完成隔离原生宿主回归 |
+| 0.9.3 | 0.1.7-rc.2 | 不可变历史版本 |
 
 选择 **Science · 科研工作区** agent preset。在会话里提出研究问题，助手通过 `science_status` 返回成果工作区链接。模型使用 DSH 已配置的原生 provider；插件不收集或保存模型密钥。
 
@@ -37,7 +44,7 @@ dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.3.tgz
 
 ## K-Dense 科研技能
 
-0.9.3 集成 [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills)，使用 `kdense-*` 命名空间保留来源，避免覆盖原有方法。可直接说“用 kdense-scanpy 检查单细胞数据的质控条件”或“用 kdense-statistical-analysis 检查这个统计设计”。`science_discover` 同时支持中文检索和 `source: kdense` 筛选，选定后由原生 `skill` 工具加载正文与资源位置。
+自 0.9.3 起集成 [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills)，使用 `kdense-*` 命名空间保留来源，避免覆盖原有方法。可直接说“用 kdense-scanpy 检查单细胞数据的质控条件”或“用 kdense-statistical-analysis 检查这个统计设计”。`science_discover` 同时支持中文检索和 `source: kdense` 筛选，选定后由原生 `skill` 工具加载正文与资源位置。
 
 ```sh
 science-workbench skills search '单细胞 质控 聚类'

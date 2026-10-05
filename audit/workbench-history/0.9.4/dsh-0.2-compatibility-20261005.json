@@ -1,0 +1,132 @@
+{
+  "schema": "dsh-science-workbench-host-compatibility-v1",
+  "createdAt": "2026-10-05T05:10:19Z",
+  "status": "PASS",
+  "workbench": {
+    "version": "0.9.4",
+    "archive": "dist/dsh-science-workbench-0.9.4.tgz",
+    "sha256": "e03ee20ed76e010486f8b745b01f724ffd4e7e376252cd4d3c7b9f0c5ffb5120",
+    "files": 1962
+  },
+  "host": {
+    "version": "0.2.0-rc.2",
+    "officialTag": "dsh-v0.2.0-rc.2",
+    "commit": "639ed015397290b3745d163aafe02ffee4aa3f84",
+    "source": "https://github.com/deepseek-ai/deepseek-harness",
+    "distribution": "@deepseek-ai/dsh@0.2.0-rc.2 from the public npm registry",
+    "cliSha256": "1a03dee18683483ff6a1b27b2a1e650230da6bcca9a0f55f7d81b3308c3f307f"
+  },
+  "environment": {
+    "os": "Linux 6.8.0-138-generic x86_64",
+    "node": "24.13.0",
+    "pnpm": "11.7.0",
+    "python": "3.12.10",
+    "r": "4.5.1",
+    "docker": "25.0.3"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.4",
+    "@deepseek-ai/dsh-agent-preset": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-persona": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-llm": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-mcp-client": "0.2.0-rc.2"
+  },
+  "officialRegistryIntegrity": {
+    "@deepseek-ai/dsh-agent-preset@0.2.0-rc.2": "sha512-hrRWLO0ow0lVWqDL0nWPPZqsjUR+J05JgDoTuz1qJrpvGbXMykayOx+ZkKWy64ErkqW2pMIgT4JGYeOPoH7kmA==",
+    "@deepseek-ai/dsh-persona@0.2.0-rc.2": "sha512-GfOs+GRlYVN4KHmCmAYal7aONmNQ9Z8m5yLwZKVC2c9tG1TsF2+wU+sHUXU1KrStdF5UDOKoE5qMhz2lPkC6xA==",
+    "@deepseek-ai/dsh-llm@0.2.0-rc.2": "sha512-6QFrQn/h0iNqCfPpgQidnHtLSpA99A7ZND/uYKaGSd/4BGP8KBhuRd0w63e9s4u+hfW8jc3j29WKcNLIOeUfcA==",
+    "@deepseek-ai/dsh-mcp-client@0.2.0-rc.2": "sha512-UqP2sY1r6qAhBPFeuclqrXiMBBxPaCNrXlXRqKxAON7uI1wmZZ0B3/1GmBviQ3/WjjTQlOOkj0su2v4e5DMkug=="
+  },
+  "runtimeEntrypointComparison": {
+    "comparison": "dsh-v0.1.7-rc.2..dsh-v0.2.0-rc.2",
+    "result": "The four runtime entrypoint source files used by or composed with Workbench are byte-identical; only package metadata and agent-preset documentation/skills changed in these package directories.",
+    "sha256": {
+      "packages/preset/agent-preset/src/index.ts": "5bb8843f1a8d856ad439637b43ce2105aea5cb60a68786f8280e8bfdedef8279",
+      "packages/preset/persona/src/index.ts": "16dc065551de44f581868b029ef1883aca8b990aa724283466f26edfb736db76",
+      "packages/llm/llm/src/index.ts": "95364943b5c48dba3cb2239981a6ebe89393b55927b4d646ee72a581f23e6914",
+      "packages/mcp/mcp-client/src/index.ts": "f279bd88743ca73b0d9834915d1bb31e455e21c87f4990808cfd55b273db4d1c"
+    }
+  },
+  "checks": [
+    {
+      "name": "compatibility declaration TDD",
+      "status": "PASS",
+      "count": 2,
+      "evidence": "tests/workbench/dsh-0.2-compatibility.test.mjs"
+    },
+    {
+      "name": "release installation without compatibility exemption",
+      "status": "PASS",
+      "evidence": "audit/workbench-history/0.9.4/release-install.json"
+    },
+    {
+      "name": "repository-root bundle installation and composition",
+      "status": "PASS",
+      "detail": "A clean DSH 0.2.0-rc.2 profile added the repository root as dsh-science-workbench, appended it to the bundle list, and composed the science-workbench-service and science-workbench-preset entries without an exemption."
+    },
+    {
+      "name": "native DSH, MCP, Python/R, provenance, permissions, cancellation and rerun",
+      "status": "PASS",
+      "count": 31,
+      "evidence": "audit/workbench-history/0.9.4/dsh-0.2-native/core-native/native-host.json"
+    },
+    {
+      "name": "195-skill native discovery and K-Dense loading",
+      "status": "PASS",
+      "count": 17,
+      "evidence": "audit/workbench-history/0.9.4/dsh-0.2-native/kdense-native/native-host.json"
+    },
+    {
+      "name": "Node Workbench baseline",
+      "status": "PASS",
+      "count": 30
+    },
+    {
+      "name": "Python migration, nf-core adapter and install-verifier baseline",
+      "status": "PASS",
+      "count": 107
+    },
+    {
+      "name": "deterministic release repack",
+      "status": "PASS",
+      "sha256": "e03ee20ed76e010486f8b745b01f724ffd4e7e376252cd4d3c7b9f0c5ffb5120"
+    }
+  ],
+  "failureHistory": [
+    {
+      "stage": "reported installed-plugin preflight",
+      "status": "FAIL_EXPECTED_ROOT_CAUSE",
+      "detail": "DSH 0.2.0-rc.2 correctly rejected Workbench 0.9.3 because its four @deepseek-ai/dsh-* peers were pinned to 0.1.7-rc.2."
+    },
+    {
+      "stage": "compatibility declaration TDD red",
+      "status": "FAIL_EXPECTED",
+      "result": "0/2",
+      "detail": "The new test first observed product 0.9.3 and test-driver dsh-llm 0.1.7-rc.2 before implementation."
+    },
+    {
+      "stage": "pre-package Python baseline",
+      "status": "FAIL_EXPECTED",
+      "result": "106/107",
+      "detail": "The release-lock test failed only because the 0.9.4 archive had not yet been built; after deterministic packaging and hash locking the same suite passed 107/107."
+    }
+  ],
+  "preservedHistory": {
+    "version": "0.9.3",
+    "host": "0.1.7-rc.2",
+    "sha256": "bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc",
+    "unchanged": true
+  },
+  "compatibilityExemption": "NOT_USED",
+  "externalModel": "NOT_RUN_MODEL_NOT_ONLINE",
+  "externalDataEgress": "NONE",
+  "modelCalls": 0,
+  "modelCost": 0,
+  "scientificValidation": "NOT_RERUN; inherited research acceptance remains scoped to the immutable 0.9.3 evidence",
+  "runningTasks": [],
+  "limitations": [
+    "This release changes host compatibility declarations and documentation; it does not add a new scientific result.",
+    "The scripted reviewer in the native suite validates protocol isolation only and is not a live DeepSeek or scientific review.",
+    "Full transitive runtime-closure integrity is not claimed by the package manifest."
+  ]
+}

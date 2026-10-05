@@ -29,6 +29,7 @@ __pycache__/
 !/dist/dsh-science-workbench-0.8.0.tgz
 !/dist/dsh-science-workbench-0.9.2.tgz
 !/dist/dsh-science-workbench-0.9.3.tgz
+!/dist/dsh-science-workbench-0.9.4.tgz
 !/dist/dsh-lab-science-0.3.1-phase3b.14.tgz
 !/dist/dsh-lab-science-0.3.1-phase3b.16.tgz
 !/dist/dsh-lab-science-domains-0.4.0-alpha.3.tgz
@@ -82,6 +83,19 @@ __pycache__/
 !/audit/workbench-history/0.9.3/user-decisions-20261004.json
 !/audit/workbench-history/0.9.3/ai-scientific-review-addendum-20261005.json
 !/audit/workbench-history/0.9.3/root-bundle-management-addendum-20261005.json
+!/audit/workbench-history/0.9.4/
+/audit/workbench-history/0.9.4/*
+!/audit/workbench-history/0.9.4/package.json
+!/audit/workbench-history/0.9.4/dsh-0.2-compatibility-20261005.json
+!/audit/workbench-history/0.9.4/release-install.json
+!/audit/workbench-history/0.9.4/dsh-0.2-native/
+/audit/workbench-history/0.9.4/dsh-0.2-native/*
+!/audit/workbench-history/0.9.4/dsh-0.2-native/core-native/
+/audit/workbench-history/0.9.4/dsh-0.2-native/core-native/*
+!/audit/workbench-history/0.9.4/dsh-0.2-native/core-native/native-host.json
+!/audit/workbench-history/0.9.4/dsh-0.2-native/kdense-native/
+/audit/workbench-history/0.9.4/dsh-0.2-native/kdense-native/*
+!/audit/workbench-history/0.9.4/dsh-0.2-native/kdense-native/native-host.json
 !/audit/nfcore/
 /audit/nfcore/*
 !/audit/nfcore/verification.json

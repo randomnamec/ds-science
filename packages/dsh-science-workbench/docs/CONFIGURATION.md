@@ -2,12 +2,14 @@
 
 ## 宿主与安装
 
-此版针对 DeepSeek Harness `0.1.7-rc.2`，本项目验证的宿主 commit 为 `477b4f420553e8a52c2fbccc464d7561b239c443`。Node.js 至少 24。安装到已有 profile，例如：
+0.9.4 针对 DeepSeek Harness `0.2.0-rc.2`，本项目验证的官方宿主 tag commit 为 `639ed015397290b3745d163aafe02ffee4aa3f84`。Node.js 至少 24。安装到已有 profile，例如：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.3.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.4.tgz
 dsh --profile web
 ```
+
+0.9.3 只对应 DSH `0.1.7-rc.2`。DSH 会在导入插件代码前检查所有 `@deepseek-ai/dsh-*` peer；如果版本不匹配，应安装上表对应的 Workbench，而不是执行 `allow-version` 风险豁免。
 
 如果要创建独立 profile，可先用 `dsh science --from-default-profile web --no-open` 初始化，再安装到 `--profile science`。Science 是新增的 agent preset 名称，与 profile 名称不是同一个概念。不要向旧的预算受控验收 profile 自动写入新配置。
 

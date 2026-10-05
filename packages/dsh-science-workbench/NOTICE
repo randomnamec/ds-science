@@ -1,4 +1,4 @@
-Science Workbench 0.9.3 is an independently implemented research plugin for DeepSeek Harness.
+Science Workbench 0.9.4 is an independently implemented research plugin for DeepSeek Harness.
 The design study used the user-provided Claude Science 0.1.53 application as reference material.
 No Claude application binary, extracted application source, internal prompt, demo dataset,
 bundled MCP implementation or model weights are included in this package.

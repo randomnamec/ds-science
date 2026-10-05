@@ -1,8 +1,8 @@
-# Science Workbench 0.9.3 · K-Dense 科研技能集成
+# Science Workbench 0.9.4 · K-Dense 科研技能集成
 
 已将 [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills/tree/065b734670d7d990627dbc06a05b5a99be33f1f1) 的 162 项技能接入工作台，保留原有 33 项方法，总共 195 项。安装、检索、原生加载、资源路径、成果关联和原有功能回归已验证。
 
-- [安装包 0.9.3](../dist/dsh-science-workbench-0.9.3.tgz) · [不可变的上一版 0.9.2](../dist/dsh-science-workbench-0.9.2.tgz)
+- [安装包 0.9.4](../dist/dsh-science-workbench-0.9.4.tgz) · [不可变的上一版 0.9.3](../dist/dsh-science-workbench-0.9.3.tgz)
 - [使用、依赖与许可说明](../packages/dsh-science-workbench/docs/KDENSE.zh-CN.md)
 - [完整验证记录](../audit/kdense/verification.json) · [DSH 实测](../audit/kdense/native-host.json)
 - [安装文件核对](../audit/kdense/release-install.json) · [源文件索引](../packages/dsh-science-workbench/third_party/kdense/index.json)
@@ -12,7 +12,7 @@
 本机已将最终包安装到自有隔离的 DSH `workbench` 测试 profile。测试宿主已关闭，日常用户 profile 未改动。科研使用时在自己的 DSH profile 安装：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.3.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.4.tgz
 ```
 
 打开新的 **Science · 科研工作区** 会话，可以直接说：
@@ -56,10 +56,10 @@ nf-core 继续沿用现有 Docker 与冻结运行包、显式执行、精确恢�
 
 技能安装不代表 Scanpy 等科学软件包、模型权重、远程账号和外部 API 已就绪；这些依赖在选定任务和环境后检查。其余上游脚本没有逐一执行，完整 nf-core 生信流程与真实模型科研质量也未在本次验证。
 
-0.9.3 包大小 7,294,119 字节，SHA-256：
+0.9.4 包大小 7,294,503 字节，SHA-256：
 
 ```text
-bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc
+e03ee20ed76e010486f8b745b01f724ffd4e7e376252cd4d3c7b9f0c5ffb5120
 ```
 
-0.8.0 与 0.9.2 发布包和相关验收快照保留。0.9.2 包仍为 7,293,792 字节、SHA-256 `42bdff652e4fb8f34d372ea0583196974836a41d524c1d658c7fca640a283a68`。开发过程中的 0.9.0/0.9.1 包已由 0.9.2 替代；服务器修复使用上方 0.9.3 候选包。
+0.9.4 对应 DSH `0.2.0-rc.2`；0.9.3 对应 DSH `0.1.7-rc.2`。0.9.3 包保持 7,294,119 字节、SHA-256 `bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc`，没有覆盖。0.8.0 与 0.9.2 发布包和相关验收快照也继续保留。
