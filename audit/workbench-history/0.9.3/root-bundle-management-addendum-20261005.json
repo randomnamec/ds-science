@@ -1,0 +1,112 @@
+{
+  "schema": "dsh-science-workbench-root-bundle-management-addendum-v1",
+  "date": "2026-10-05",
+  "version": "0.9.3",
+  "issue": {
+    "status": "REPRODUCED",
+    "surface": "GitHub repository root installed through dsh plugin",
+    "message": "dsh-lab-science-development declares no dsh.bundle — installed as a plain dependency, not a profile layer",
+    "uiMessageZh": "这个包没有声明组合包，不能作为插件管理"
+  },
+  "rootCause": {
+    "repositoryManifest": "package.json",
+    "oldName": "dsh-lab-science-development",
+    "oldVersion": "0.3.1-phase3b.10",
+    "missingField": "dsh.bundle.patch",
+    "scope": "repository-root installation only",
+    "releaseArchiveWasAlreadyBundle": true
+  },
+  "repair": {
+    "repositoryPackage": "dsh-science-workbench",
+    "repositoryVersion": "0.9.3",
+    "bundlePatch": "./packages/dsh-science-workbench/cordis.patch.yml",
+    "runtimeEntrypoints": "repository exports and bins delegate to packages/dsh-science-workbench",
+    "releaseArchiveRebuilt": false
+  },
+  "tdd": {
+    "test": "tests/workbench/root-bundle.test.mjs",
+    "red": {
+      "tests": 2,
+      "pass": 0,
+      "fail": 2,
+      "failures": [
+        "root package name was dsh-lab-science-development instead of dsh-science-workbench",
+        "root package did not export the product runtime"
+      ]
+    },
+    "green": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0
+    }
+  },
+  "nativeDshVerification": {
+    "dshVersion": "0.1.7-rc.2",
+    "sourceCommit": "477b4f420553e8a52c2fbccc464d7561b239c443",
+    "cleanProfile": "bundle-green",
+    "installExitCode": 0,
+    "dependency": "dsh-science-workbench",
+    "selectedBundles": [
+      "@deepseek-ai/dsh-base",
+      "dsh-science-workbench"
+    ],
+    "dumpConfigExitCode": 0,
+    "observedRows": [
+      "science-workbench-service",
+      "science-workbench-preset"
+    ],
+    "fullNativeHost": {
+      "status": "PASS",
+      "checks": 31,
+      "profile": "workbench",
+      "installForm": "root-package tarball built from the repository manifest",
+      "covered": [
+        "DSH bundle activation",
+        "skills",
+        "MCP stdio",
+        "Python and R kernels",
+        "artifact provenance",
+        "scoped authorization",
+        "review protocol",
+        "cancellation",
+        "clean-directory replay"
+      ],
+      "hostStopped": true,
+      "externalModel": "NOT_RUN",
+      "scientificValidation": "NOT_RUN"
+    },
+    "environmentFailuresPreserved": [
+      {
+        "status": "FAIL_TEST_LAYOUT",
+        "cause": "The first isolated DSH_HOME was placed below /tmp; the Linux bwrap workspace-write profile mounts an empty /tmp, so the confined Python worker could not see the installed package although the file existed in the archive and host namespace.",
+        "productDefect": false,
+        "hostStopped": true
+      },
+      {
+        "status": "FAIL_MISSING_DEPENDENCY",
+        "cause": "The second isolated R library did not contain the documented jsonlite prerequisite.",
+        "productDefect": false,
+        "hostStopped": true
+      },
+      {
+        "status": "REJECTED_INSTALLATION_FORM",
+        "cause": "Installing file:/absolute/repository-directory made pnpm chmod the checkout's bin targets because the dependency referred directly to the source tree.",
+        "productDefect": false,
+        "sourceModesRestored": true,
+        "documentationResolution": "Use an authenticated Git spec for repository-root installation or the immutable release tgz for a local installation."
+      }
+    ]
+  },
+  "immutableRelease": {
+    "archive": "dist/dsh-science-workbench-0.9.3.tgz",
+    "sha256": "bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc",
+    "changed": false
+  },
+  "network": {
+    "npmRegistryPackagesDownloaded": 68,
+    "researchDataSent": false
+  },
+  "externalModel": "NOT_RUN",
+  "dataEgress": "NO_RESEARCH_DATA",
+  "incrementalCost": 0
+}

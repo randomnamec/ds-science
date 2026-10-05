@@ -1,15 +1,44 @@
 {
-  "name": "dsh-lab-science-development",
-  "version": "0.3.1-phase3b.10",
+  "name": "dsh-science-workbench",
+  "version": "0.9.3",
+  "description": "A native DeepSeek Harness research workspace with provenance, persistent computation, scientific skills and MCP connectors",
   "private": true,
   "type": "module",
   "license": "UNLICENSED",
   "packageManager": "pnpm@11.7.0",
   "engines": {
-    "node": ">=24"
+    "node": ">=24",
+    "dsh": "0.1.7-rc.2"
+  },
+  "exports": {
+    ".": "./packages/dsh-science-workbench/src/index.mjs",
+    "./tools": "./packages/dsh-science-workbench/src/tools.mjs",
+    "./skills": "./packages/dsh-science-workbench/src/skills.mjs",
+    "./ui": "./packages/dsh-science-workbench/src/ui.mjs",
+    "./mcp-client": "./packages/dsh-science-workbench/src/mcp-client.mjs",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "science-workbench": "./packages/dsh-science-workbench/bin/science.mjs",
+    "science-mcp": "./packages/dsh-science-workbench/mcp/server.mjs"
+  },
+  "files": [
+    "packages/dsh-science-workbench"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./packages/dsh-science-workbench/cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.4",
+    "@deepseek-ai/dsh-agent-preset": "0.1.7-rc.2",
+    "@deepseek-ai/dsh-persona": "0.1.7-rc.2",
+    "@deepseek-ai/dsh-llm": "0.1.7-rc.2",
+    "@deepseek-ai/dsh-mcp-client": "0.1.7-rc.2"
   },
   "scripts": {
-    "test:workbench": "node --test tests/workbench/unit.test.mjs tests/workbench/kdense.test.mjs",
+    "test:workbench": "node --test tests/workbench/unit.test.mjs tests/workbench/kdense.test.mjs tests/workbench/root-bundle.test.mjs",
     "test:workbench-host": "node tests/workbench/native.mjs",
     "test:kdense-host": "node tests/workbench/kdense-native.mjs",
     "pack:workbench": "python3 scripts/workbench/package.py",

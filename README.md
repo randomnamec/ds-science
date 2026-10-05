@@ -33,7 +33,21 @@ git clone https://github.com/randomnamec/ds-science.git
 cd ds-science
 ```
 
-核对 0.9.3 安装包：
+仓库根目录本身声明为 `dsh-science-workbench` 组合包，可通过已配置私有仓库认证的 Git spec 交给 DSH 插件管理器；安装后会出现在 profile 的 bundle 列表中：
+
+```sh
+dsh plugin --profile web add "git+https://github.com/randomnamec/ds-science.git#main"
+dsh --profile web
+```
+
+如果此前曾从仓库根安装过旧名称的普通依赖，先移除它再重新安装：
+
+```sh
+dsh plugin --profile web remove dsh-lab-science-development
+dsh plugin --profile web add "git+https://github.com/randomnamec/ds-science.git#main"
+```
+
+需要固定、不可变的发行内容时，使用仓库中的 0.9.3 tgz。先核对安装包：
 
 ```sh
 sha256sum dist/dsh-science-workbench-0.9.3.tgz
@@ -45,7 +59,7 @@ sha256sum dist/dsh-science-workbench-0.9.3.tgz
 bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc
 ```
 
-安装到已有 DSH profile：
+再安装到已有 DSH profile：
 
 ```sh
 dsh plugin --profile web add "$(pwd)/dist/dsh-science-workbench-0.9.3.tgz"
