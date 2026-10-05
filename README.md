@@ -1,20 +1,173 @@
-# dsh-lab-science
+# Science Workbench for DeepSeek Harness
 
-当前服务器修复候选为 **Science Workbench 0.9.3**，保留 162 项固定版本的 K-Dense 科研技能和 33 项原生方法，共 195 项，并修正真实 nf-core RNA-seq 结果中嵌套 MultiQC 路径的识别。原 0.9.2 安装包保持不可变。见 [当前交付入口](docs/DELIVERY_INDEX.md)、[K-Dense 集成说明](docs/KDENSE_SKILLS_DELIVERY.zh-CN.md) 和 [0.9.3 安装包](dist/dsh-science-workbench-0.9.3.tgz)。以下保留早期 Phase 3B 记录，不代表当前状态；Phase 3B 最新归因以交付入口中的历史结果为准。
+Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作台。它把科研技能发现、公开数据检索、Python/R 计算、成果版本、独立复核、复跑和 nf-core 生物信息学流程接入同一个可追溯工作区。
 
-Git 收录内容、保留在本机的材料和克隆后的验证方式见 [仓库说明](docs/GIT_SYNC.zh-CN.md)。
+当前服务器候选版本为 **0.9.3**，包含 **195 项技能**：33 项工作台与 nf-core 方法，以及固定版本的 162 项 K-Dense 科研技能。当前入口是 `packages/dsh-science-workbench/`，不是旧的 `dsh-lab-science` Phase3B 启动器。
 
-迁移到服务器继续测试时，使用 [服务器交接文本](docs/SERVER_HANDOFF.zh-CN.md)，其中列出当前基线、未入库环境、宿主脚本迁移问题及后续验收顺序。
+> 0.9.3 可以开展有人协助的内测，但不是“科研人员无需协助即可稳定用于实际课题”的正式结论。服务器已完成工程基线、原生宿主、Python/R、MCP、成果追溯、真实 Docker 和本地 FASTQ 的完整 nf-core/rnaseq 计算验证；真实 DeepSeek 科研流程和独立研究者试用仍未完成。当前样本缺少主实验设计表，因此现有生物学解释不能作为确认性结论。
 
-当前 **Phase3B BLOCKED，Phase3整体PARTIAL**。凭证 resolver、无回显启动入口、官方容量费用上界和已安装原生 provider 到本地 HTTP 的账本绑定已实现并实测通过；唯一剩余启动条件是本地测试密钥。真实DeepSeek/Reviewer尚未运行，沿用原USD0.60累计预算，费用与未结预留均为0。
+## 快速导航
 
-- [本轮总结](docs/PHASE3B_SUMMARY.md) · [逐项结果](docs/PHASE3B_TEST_RESULTS.json) · [证据清单](audit/phase3b/EVIDENCE_MANIFEST.json)
-- [安装包0.3.1-phase3b.9](dist/dsh-lab-science-0.3.1-phase3b.9.tgz) · [源码说明](packages/dsh-lab-science/README.md) · [冻结计划](docs/PHASE3B_TEST_PLAN.json)
-- [原34项增量映射](docs/PHASE3B_ACCEPTANCE_MAP.json) · [预算账本](audit/phase3b/MODEL_BUDGET_LEDGER.json) · [阻断依据](docs/PHASE3B_PREFLIGHT.md)
-- [Phase3A历史及当前增量](docs/PHASE3_SUMMARY.md) · [Phase2总结](docs/PHASE2_SUMMARY.md) · [固定上游](docs/UPSTREAM_LOCK.json)
+- [产品说明与完整用法](packages/dsh-science-workbench/README.md)
+- [配置、权限、MCP、复核与复跑](packages/dsh-science-workbench/docs/CONFIGURATION.md)
+- [nf-core 分析指南](packages/dsh-science-workbench/docs/NFCORE.zh-CN.md)
+- [nf-core Docker 指南](packages/dsh-science-workbench/docs/NFCORE_DOCKER.zh-CN.md)
+- [当前交付、证据和历史版本索引](docs/DELIVERY_INDEX.md)
+- [服务器迁移与续接记录](docs/SERVER_HANDOFF.zh-CN.md)
 
-固定DSH0.1.7-rc.2 / 477b4f420553e8a52c2fbccc464d7561b239c443，生产未改。MODEL_LIVE_TEST与LLM_REVIEWER_LIVE均NOT_RUN，实际模型费用0。计算仍SYNTHETIC_DEV_ONLY，所有示例和审查fixture有明确标记。测试实例已停止，模型访问关闭，未发布或push，NEXT_PHASE_AUTHORIZED:NO。
+## 安装
 
-本轮脚本在 scripts/phase3b/；已有布局与累计账本不得重置。prepare.py只允许首次建立隔离环境，install.py使用锁定原生CLI和本地包，host.py使用独立profile与loopback端口并保持外部模型关闭，native-package.py提供本地安装/卸载，archive.py只归档本阶段合成数据和非秘密证据。不要把这些脚本视为自动解锁live的入口。
+### 环境要求
 
-明确授权的本地无回显入口为 `scripts/phase3b/launch_live.py --live`；准确命令见本轮总结。它复核原审批、当前价格和安装证据，使用同一账本和冻结测试，不允许从对话传入密钥。无网络/无凭证准备模式为 `--prepare`。
+- Linux 或 macOS
+- Node.js 24 或更高版本
+- DeepSeek Harness `0.1.7-rc.2`
+- Python：默认使用 `python3`
+- R：默认使用 `Rscript`，并需要 `jsonlite`
+- nf-core Docker 分析还需要 Docker；参考数据、磁盘、内存和 CPU 需按流程配置
+
+克隆私有仓库并进入项目：
+
+```sh
+git clone https://github.com/randomnamec/ds-science.git
+cd ds-science
+```
+
+核对 0.9.3 安装包：
+
+```sh
+sha256sum dist/dsh-science-workbench-0.9.3.tgz
+```
+
+期望 SHA-256：
+
+```text
+bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc
+```
+
+安装到已有 DSH profile：
+
+```sh
+dsh plugin --profile web add "$(pwd)/dist/dsh-science-workbench-0.9.3.tgz"
+dsh --profile web
+```
+
+随后选择 **Science · 科研工作区**。如需隔离 profile，可先创建再安装：
+
+```sh
+dsh science --from-default-profile web --no-open
+dsh plugin --profile science add "$(pwd)/dist/dsh-science-workbench-0.9.3.tgz"
+dsh --profile science
+```
+
+安装后，在插件安装目录运行环境检查：
+
+```sh
+node bin/science.mjs doctor
+```
+
+Python、R、状态目录和独立复核模型的配置方法见[配置说明](packages/dsh-science-workbench/docs/CONFIGURATION.md)。插件不收集或保存模型密钥，模型调用使用 DSH 中已配置的原生 provider。
+
+## 使用方法
+
+在 **Science · 科研工作区** 中直接描述研究目标，例如：
+
+```text
+检索某靶点的干预证据，输出带来源的证据表，并登记原始响应和结论。
+
+分析工作区中的 CSV，输出图表、统计结果、实际执行脚本和方法说明。
+
+检查这批双端 bulk RNA-seq 的样本设计，冻结 nf-core/rnaseq 运行方案；先不要执行。
+
+复核指定成果的统计设计、关键数值和结论，列出需要修订的问题。
+```
+
+工作台会按任务加载技能，并把输入、代码、运行、输出、批注和复核状态关联到不可变成果版本。复杂、付费或远程操作仍需按对象和次数授权。
+
+### 技能与 MCP
+
+```sh
+science-workbench skills search '单细胞 质控 聚类'
+science-workbench skills info kdense-scanpy
+science-workbench skills verify
+science-workbench mcp-config
+```
+
+标准 stdio MCP 服务入口为：
+
+```sh
+node mcp/server.mjs
+```
+
+### nf-core
+
+先做只读环境检查和流程发现：
+
+```sh
+science-workbench nfcore doctor
+science-workbench nfcore catalog
+science-workbench nfcore list
+```
+
+使用 Docker 路径时：
+
+```sh
+science-workbench nfcore docker doctor
+science-workbench nfcore docker build --execute
+science-workbench nfcore docker smoke --project /absolute/project --execute
+```
+
+正式运行前必须明确物种、测序类型、单/双端、样本关系、分组、批次、参考资源、流程 release、计算资源和输出验收项。完整准备、执行、恢复及结果解读流程见 [nf-core 指南](packages/dsh-science-workbench/docs/NFCORE.zh-CN.md)。
+
+### 成果复跑
+
+从工作区下载复跑包后，可在新的空目录中执行实际代码并比较产物：
+
+```sh
+node /installed/package/bin/science.mjs replay \
+  science-reproduction.json \
+  ./new-review-directory \
+  --execute \
+  --python /path/to/python
+```
+
+复跑包可能包含研究资料和可执行代码，请只运行自己确认过的包。字节一致只证明产物文件一致，不自动证明统计设计或生物学结论正确。
+
+## 当前验证状态
+
+| 范围 | 当前结论 |
+|---|---|
+| 安装包与隔离安装 | 0.9.3 安装包、清单和 1,962 个安装文件已核对 |
+| DSH、技能、MCP、Python/R、成果追溯与复跑 | 服务器工程验证已完成 |
+| Docker 与 nf-core/rnaseq | 真实本地 FASTQ 完整计算和脚本化下游复跑已完成 |
+| 科学结果 | 技术 QC 与条件性计算基准通过；因缺少主实验设计表，确认性生物学结论保持阻断 |
+| 独立复核 | 已完成独立上下文 AI 科学复核；它不替代独立人类领域验证 |
+| 真实 DeepSeek 流程 | 未运行：模型尚未上线，模型调用、数据外发和费用均为 0 |
+| 独立研究者试用 | 尚未完成 |
+
+详细证据见[当前交付入口](docs/DELIVERY_INDEX.md)。不要将旧机器的 PASS、模拟模型协议通过或合成数据检查换算成服务器科研验收。
+
+## 仓库结构
+
+```text
+packages/dsh-science-workbench/   当前 Science Workbench 源码与产品文档
+dist/                             可安装包；历史版本保持不可变
+tests/workbench/                  工程与原生宿主验证
+scripts/workbench/                打包和服务器验证脚本
+audit/workbench-history/0.9.3/    当前服务器证据与追加记录
+docs/DELIVERY_INDEX.md            当前交付与历史证据索引
+packages/dsh-lab-science/         旧 Phase3B 实现，仅供历史追溯
+audit/phase3b/                    旧失败、预算和证据；不得覆盖
+```
+
+旧 Phase3B 的失败、预算和运行证据全部保留，见 [Phase3B 总结](docs/PHASE3B_SUMMARY.md) 和[交付索引中的历史说明](docs/DELIVERY_INDEX.md#历史-phase-3b-验收结果)。
+
+## 能力边界
+
+- 每份工作台成果当前上限为 32 MiB；大型原始数据通过路径、清单和校验和管理。
+- 输入依赖只覆盖显式登记部分，环境记录还不是完整锁定环境。
+- Docker 降低 Java、Nextflow 和 nf-core/tools 的宿主安装负担，但流程步骤仍使用各自镜像，并依赖参考数据、架构、内存、磁盘和下载环境。
+- 公开数据响应、模型回复和自动复核都属于待验证资料；计算完成、传输成功、模型审查和科学有效性分别记录。
+- 多人集中部署还需要用户隔离、资源配额、备份恢复和持续升级验收。
+
+更细的架构、覆盖与限制见[设计说明](packages/dsh-science-workbench/docs/DESIGN.md)和[覆盖矩阵](packages/dsh-science-workbench/docs/COVERAGE.md)。
