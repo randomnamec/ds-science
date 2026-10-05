@@ -65,6 +65,12 @@
       "detail": "A clean DSH 0.2.0-rc.2 profile added the repository root as dsh-science-workbench, appended it to the bundle list, and composed the science-workbench-service and science-workbench-preset entries without an exemption."
     },
     {
+      "name": "private GitHub main installation after push",
+      "status": "PASS",
+      "remoteCommit": "119c7eeabde0f799ec8b5a11568d039309741112",
+      "detail": "A new DSH 0.2.0-rc.2 profile installed git+https://github.com/randomnamec/ds-science.git#main as Workbench 0.9.4, appended the bundle, and composed the Science service and preset without a compatibility exemption. Existing server Git authentication was used without writing or logging credentials."
+    },
+    {
       "name": "native DSH, MCP, Python/R, provenance, permissions, cancellation and rerun",
       "status": "PASS",
       "count": 31,
@@ -109,6 +115,12 @@
       "status": "FAIL_EXPECTED",
       "result": "106/107",
       "detail": "The release-lock test failed only because the 0.9.4 archive had not yet been built; after deterministic packaging and hash locking the same suite passed 107/107."
+    },
+    {
+      "stage": "private GitHub install in credential-isolated profile",
+      "status": "FAIL_ENVIRONMENT_FIXED",
+      "attempts": 3,
+      "detail": "The clean profile could not authenticate pnpm's SSH fallback, then could not read an HTTPS username after a process-local rewrite. Re-running with the server user's existing Git credential environment and the same process-local HTTPS rewrite succeeded. No credential was copied into the profile, logs, repository, or audit evidence."
     }
   ],
   "preservedHistory": {

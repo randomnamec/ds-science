@@ -7,7 +7,7 @@
 - [集成交付与用法](KDENSE_SKILLS_DELIVERY.zh-CN.md) · [安装包 0.9.4](../dist/dsh-science-workbench-0.9.4.tgz) · [不可变的上一版 0.9.3](../dist/dsh-science-workbench-0.9.3.tgz)
 - [DSH 0.2.0-rc.2 兼容性验收](../audit/workbench-history/0.9.4/dsh-0.2-compatibility-20261005.json) · [0.9.4 发布清单](../audit/workbench-history/0.9.4/package.json) · [1,962 文件安装核对](../audit/workbench-history/0.9.4/release-install.json) · [31 项原生宿主回归](../audit/workbench-history/0.9.4/dsh-0.2-native/core-native/native-host.json) · [17 项技能回归](../audit/workbench-history/0.9.4/dsh-0.2-native/kdense-native/native-host.json)
 
-0.9.4 精确面向 DeepSeek Harness `0.2.0-rc.2` / 官方 tag commit `639ed015397290b3745d163aafe02ffee4aa3f84`；无需也未使用兼容性风险豁免。正式包 SHA-256 为 `e03ee20ed76e010486f8b745b01f724ffd4e7e376252cd4d3c7b9f0c5ffb5120`。本轮完成 30 项 Node 基线、107 项 Python/迁移/安装基线、正式包 1,962 文件核对，以及正式包的 31/31 核心原生回归和 17/17 技能回归。隔离宿主已停止，外部模型调用、数据外发和费用均为 0。
+0.9.4 精确面向 DeepSeek Harness `0.2.0-rc.2` / 官方 tag commit `639ed015397290b3745d163aafe02ffee4aa3f84`；无需也未使用兼容性风险豁免。正式包 SHA-256 为 `e03ee20ed76e010486f8b745b01f724ffd4e7e376252cd4d3c7b9f0c5ffb5120`。本轮完成 30 项 Node 基线、107 项 Python/迁移/安装基线、正式包 1,962 文件核对，以及正式包的 31/31 核心原生回归和 17/17 技能回归；推送后又从私有 GitHub `main` 安装到全新 DSH 0.2 profile 并成功组合 Science 配置。隔离宿主已停止，外部模型调用、数据外发和费用均为 0。
 
 版本矩阵：0.9.4 对应 DSH `0.2.0-rc.2`；0.9.3 对应 DSH `0.1.7-rc.2`。DSH 0.2 会在加载插件前检查 `@deepseek-ai/dsh-*` peer，不能把 0.9.3 的拒绝通过 `allow-version` 强行绕过。
 

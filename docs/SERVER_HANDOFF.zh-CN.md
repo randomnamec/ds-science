@@ -219,8 +219,8 @@ node packages/dsh-science-workbench/bin/science.mjs nfcore docker smoke --projec
 - 代码：`main` 从 `7e2f1a9205da027a565c411ae11721b90b068c79` 继续；0.9.4 兼容性发布提交为 `1f7f8e8d1fba242bc377285457924b9c0df342ef`。安装包 SHA-256 为 `e03ee20ed76e010486f8b745b01f724ffd4e7e376252cd4d3c7b9f0c5ffb5120`；0.9.3 包仍为 `bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc`，字节未改。
 - 环境：Linux `6.8.0-138-generic` x86_64；官方 DSH `0.2.0-rc.2` npm 产物及 tag commit `639ed015397290b3745d163aafe02ffee4aa3f84`；Node 24.13.0、pnpm 11.7.0、Python 3.12.10、R 4.5.1、Docker 25.0.3。
 - 根因：DSH 0.2 会把插件所有 `@deepseek-ai/dsh-*` peer 与宿主版本比较；0.9.3 精确声明 0.1.7，因此原拒绝是安全预检，不应豁免。官方 0.1.7→0.2.0 中 Workbench 相关的四个运行时入口源码字节一致，故发布独立的 0.9.4 精确兼容版。
-- 已完成：正式包无豁免安装；1,962 个文件一致；Node 30/30、Python/迁移/安装 107/107、原生核心 31/31、技能 17/17；确定性重打包哈希一致。证据入口为 [兼容性记录](../audit/workbench-history/0.9.4/dsh-0.2-compatibility-20261005.json)。
-- 历史失败：保留最初不兼容拒绝、TDD RED 0/2、打包前因 0.9.4 tgz 尚不存在而出现的 106/107；均已用对应修复后的同项检查转绿，没有覆盖 0.9.3 验收。
+- 已完成：正式包无豁免安装；1,962 个文件一致；Node 30/30、Python/迁移/安装 107/107、原生核心 31/31、技能 17/17；确定性重打包哈希一致；GitHub `main` 的 `119c7eeabde0f799ec8b5a11568d039309741112` 已在新 DSH 0.2 profile 远端安装并组合配置。证据入口为 [兼容性记录](../audit/workbench-history/0.9.4/dsh-0.2-compatibility-20261005.json)。
+- 历史失败：保留最初不兼容拒绝、TDD RED 0/2、打包前因 0.9.4 tgz 尚不存在而出现的 106/107，以及私有 GitHub 安装因隔离 HOME 无凭证/SSH key 的三次失败；前述检查均已转绿，远端安装使用服务器现有 Git 凭证环境成功，没有复制或记录凭证，也没有覆盖 0.9.3 验收。
 - 未完成：0.9.4 未重新执行真实 Docker/nf-core 大流程；真实 DeepSeek 仍未上线；独立非开发者试用仍未完成。科研结论继续引用 0.9.3 的限定证据，不由兼容性回归升级。
 - 运行中：无；隔离宿主 PID `3551351` 已停止，状态 `NOT_RUNNING`。隔离目录保留在 `/home/crafy/media/sdb/dsh/runtime/workbench-dsh-0.2.0-rc.2` 供复查。
 - 模型与费用：外部模型 `NOT_RUN_MODEL_NOT_ONLINE`，调用 0，数据外发 0，费用 0。
