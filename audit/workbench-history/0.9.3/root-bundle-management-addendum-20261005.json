@@ -75,6 +75,20 @@
       "externalModel": "NOT_RUN",
       "scientificValidation": "NOT_RUN"
     },
+    "remoteGitHubInstall": {
+      "status": "PASS",
+      "spec": "git+https://github.com/randomnamec/ds-science.git#main",
+      "installExitCode": 0,
+      "installedName": "dsh-science-workbench",
+      "installedVersion": "0.9.3",
+      "selectedBundle": true,
+      "dumpConfigExitCode": 0,
+      "observedRows": [
+        "science-workbench-service",
+        "science-workbench-preset"
+      ],
+      "peerWarning": "pnpm reports peers absent from the profile dependency tree; the pinned DSH installation fallback resolved the same peers in the full 31-check native-host verification."
+    },
     "environmentFailuresPreserved": [
       {
         "status": "FAIL_TEST_LAYOUT",
