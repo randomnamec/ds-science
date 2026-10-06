@@ -1,8 +1,10 @@
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { existsSync, readFileSync, mkdtempSync } from 'node:fs';
+import { dirname, resolve, join } from 'node:path';
+import { fileURLToPath,pathToFileURL } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const repository = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
@@ -37,4 +39,17 @@ test('repository bundle exposes the same runtime entrypoints as the release pack
     assert.equal(repository.bin[name], expected, `bin ${name}`);
     assert.ok(existsSync(resolve(root, repository.bin[name])), `bin target ${name}`);
   }
+});
+
+test('both npm publication sets include schemas and executable scientific prompts after extraction',()=>{
+  // npm pack dry-run uses the actual publication rules of each package, never the source tree alone.
+  for(const cwd of [root,productRoot]) {
+    const packed=spawnSync('npm',['pack','--dry-run','--json','--ignore-scripts'],{cwd,encoding:'utf8',timeout:30000});assert.equal(packed.status,0,packed.stderr);
+    const files=JSON.parse(packed.stdout)[0].files.map(f=>f.path);const prefix=cwd===root?'packages/dsh-science-workbench/':'';
+    for(const resource of ['schemas/evidence.schema.json','schemas/claim.schema.json','schemas/source.schema.json','schemas/synthesis.schema.json','schemas/review-v2.schema.json','src/prompts/scientific-contract.mjs','src/prompts/scientific-review.mjs'])assert.ok(files.includes(prefix+resource),resource);
+  }
+  const directory=mkdtempSync(join(tmpdir(),'science-unpacked-'));
+  const packed=spawnSync('npm',['pack','--json','--ignore-scripts','--pack-destination',directory],{cwd:productRoot,encoding:'utf8',timeout:30000});assert.equal(packed.status,0,packed.stderr);
+  const filename=JSON.parse(packed.stdout)[0].filename;const unpack=spawnSync('tar',['-xzf',join(directory,filename),'-C',directory],{encoding:'utf8'});assert.equal(unpack.status,0,unpack.stderr);
+  const test=spawnSync(process.execPath,['--input-type=module','-e',`const {schemas}=await import(${JSON.stringify(pathToFileURL(join(directory,'package/src/contracts.mjs')).href)}); const {textWindow}=await import(${JSON.stringify(pathToFileURL(join(directory,'package/src/evidence.mjs')).href)}); if(!schemas.claim||textWindow('late',{offset:2}).preview!=='te')throw Error('unpacked runtime failed');`],{cwd:directory,encoding:'utf8'});assert.equal(test.status,0,test.stderr);
 });

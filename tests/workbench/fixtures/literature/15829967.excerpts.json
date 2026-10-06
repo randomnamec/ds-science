@@ -1,0 +1,29 @@
+{
+  "source": {
+    "pmid": "15829967",
+    "title": "Targeting the DNA repair defect in BRCA mutant cells as a therapeutic strategy.",
+    "doi": "10.1038/nature03445",
+    "pmcid": null,
+    "metadataUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:15829967%20AND%20SRC:MED&format=json&resultType=core",
+    "metadataSha256": "18f519ae94b005e8306c3e1f5e43116d09f6f98dfa2ae6cc4f37ecbc63ef0cb4",
+    "retrievedAt": "2026-10-06T05:58:22.468990+00:00",
+    "level": "ABSTRACT",
+    "access": "PUBLIC_API",
+    "license": "Metadata/abstract reuse terms not independently verified; minimal evidence excerpts only",
+    "fixtureStatus": "EXCERPTS_VERIFIED_FROM_SOURCE"
+  },
+  "excerpts": [
+    {
+      "quote": "BRCA1 and BRCA2 are important for DNA double-strand break repair by homologous recombination, and mutations in these genes predispose to breast and other cancers.",
+      "locator": "API abstract",
+      "sha256": "3f2487d3306ae3e13e3b1f0235253fd1386164f76f1359223ae443b727377e75",
+      "retrievedLevel": "ABSTRACT"
+    },
+    {
+      "quote": "We show here that BRCA1 or BRCA2 dysfunction unexpectedly and profoundly sensitizes cells to the inhibition of PARP enzymatic activity, resulting in chromosomal instability, cell cycle arrest and subsequent apoptosis.",
+      "locator": "API abstract",
+      "sha256": "70850ca7a5bb9c70df93ce9e46136c20089a268df2a4a0bce5cfe1bbc1c9b895",
+      "retrievedLevel": "ABSTRACT"
+    }
+  ]
+}

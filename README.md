@@ -2,9 +2,9 @@
 
 Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作台。它把科研技能发现、公开数据检索、Python/R 计算、成果版本、独立复核、复跑和 nf-core 生物信息学流程接入同一个可追溯工作区。
 
-当前服务器候选版本为 **0.9.4**，包含 **195 项技能**：33 项工作台与 nf-core 方法，以及固定版本的 162 项 K-Dense 科研技能。当前入口是 `packages/dsh-science-workbench/`，不是旧的 `dsh-lab-science` Phase3B 启动器。
+当前服务器候选版本为 **0.9.6**，包含 **195 项技能**：33 项工作台与 nf-core 方法，以及固定版本的 162 项 K-Dense 科研技能。当前入口是 `packages/dsh-science-workbench/`，不是旧的 `dsh-lab-science` Phase3B 启动器。
 
-> 0.9.4 可以开展有人协助的内测，但不是“科研人员无需协助即可稳定用于实际课题”的正式结论。0.9.4 已在 DSH 0.2.0-rc.2 完成安装与原生回归；真实 Docker、本地 FASTQ 的完整 nf-core/rnaseq 和科学复核证据来自不可变的 0.9.3 验收，未冒充本轮重跑。真实 DeepSeek 科研流程和独立研究者试用仍未完成。当前样本缺少主实验设计表，因此现有生物学解释不能作为确认性结论。
+> 0.9.6 可以开展有人协助的内测，但不是“科研人员无需协助即可稳定用于实际课题”的正式结论。0.9.6 已在 DSH 0.2.0-rc.2 完成安装与原生回归；真实 Docker、本地 FASTQ 的完整 nf-core/rnaseq 和科学复核证据来自不可变的 0.9.3 验收，未冒充本轮重跑。真实 DeepSeek 科研流程和独立研究者试用仍未完成。当前样本缺少主实验设计表，因此现有生物学解释不能作为确认性结论。
 
 ## 快速导航
 
@@ -26,7 +26,7 @@ Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作
 - R：默认使用 `Rscript`，并需要 `jsonlite`
 - nf-core Docker 分析还需要 Docker；参考数据、磁盘、内存和 CPU 需按流程配置
 
-版本配套关系：0.9.4 对应 DSH `0.2.0-rc.2`；不可变的 0.9.3 对应 DSH `0.1.7-rc.2`。遇到兼容性拒绝时应换用配套版本，不要用 `allow-version` 绕过预检。
+版本配套关系：0.9.6 对应 DSH `0.2.0-rc.2`；不可变的 0.9.3 对应 DSH `0.1.7-rc.2`。遇到兼容性拒绝时应换用配套版本，不要用 `allow-version` 绕过预检。
 
 克隆私有仓库并进入项目：
 
@@ -49,10 +49,10 @@ dsh plugin --profile web remove dsh-lab-science-development
 dsh plugin --profile web add "git+https://github.com/randomnamec/ds-science.git#main"
 ```
 
-需要固定、不可变的发行内容时，使用仓库中的 0.9.4 tgz。先核对安装包：
+需要固定、不可变的发行内容时，使用仓库中的 0.9.6 tgz。先核对安装包：
 
 ```sh
-sha256sum dist/dsh-science-workbench-0.9.4.tgz
+sha256sum dist/dsh-science-workbench-0.9.6.tgz
 ```
 
 期望 SHA-256：
@@ -64,7 +64,7 @@ e03ee20ed76e010486f8b745b01f724ffd4e7e376252cd4d3c7b9f0c5ffb5120
 再安装到已有 DSH profile：
 
 ```sh
-dsh plugin --profile web add "$(pwd)/dist/dsh-science-workbench-0.9.4.tgz"
+dsh plugin --profile web add "$(pwd)/dist/dsh-science-workbench-0.9.6.tgz"
 dsh --profile web
 ```
 
@@ -72,7 +72,7 @@ dsh --profile web
 
 ```sh
 dsh science --from-default-profile web --no-open
-dsh plugin --profile science add "$(pwd)/dist/dsh-science-workbench-0.9.4.tgz"
+dsh plugin --profile science add "$(pwd)/dist/dsh-science-workbench-0.9.6.tgz"
 dsh --profile science
 ```
 
@@ -153,9 +153,9 @@ node /installed/package/bin/science.mjs replay \
 
 | 范围 | 当前结论 |
 |---|---|
-| 安装包与隔离安装 | 0.9.4 安装包、清单和 1,962 个安装文件已在 DSH 0.2.0-rc.2 核对 |
-| DSH、技能、MCP、Python/R、成果追溯与复跑 | 0.9.4 原生宿主回归 31/31，技能回归 17/17 |
-| Docker 与 nf-core/rnaseq | 0.9.3 使用真实本地 FASTQ 的完整计算和脚本化下游复跑已完成；0.9.4 未重新计算 |
+| 安装包与隔离安装 | 0.9.6 安装包、清单和 1,962 个安装文件已在 DSH 0.2.0-rc.2 核对 |
+| DSH、技能、MCP、Python/R、成果追溯与复跑 | 0.9.6 原生宿主回归 31/31，技能回归 17/17 |
+| Docker 与 nf-core/rnaseq | 0.9.3 使用真实本地 FASTQ 的完整计算和脚本化下游复跑已完成；0.9.6 未重新计算 |
 | 科学结果 | 技术 QC 与条件性计算基准通过；因缺少主实验设计表，确认性生物学结论保持阻断 |
 | 独立复核 | 已完成独立上下文 AI 科学复核；它不替代独立人类领域验证 |
 | 真实 DeepSeek 流程 | 未运行：模型尚未上线，模型调用、数据外发和费用均为 0 |
@@ -170,7 +170,7 @@ packages/dsh-science-workbench/   当前 Science Workbench 源码与产品文档
 dist/                             可安装包；历史版本保持不可变
 tests/workbench/                  工程与原生宿主验证
 scripts/workbench/                打包和服务器验证脚本
-audit/workbench-history/0.9.4/    当前 DSH 0.2 兼容性与发布证据
+audit/workbench-history/0.9.6/    当前 DSH 0.2 兼容性与发布证据
 audit/workbench-history/0.9.3/    前版服务器科研验收与追加记录
 docs/DELIVERY_INDEX.md            当前交付与历史证据索引
 packages/dsh-lab-science/         旧 Phase3B 实现，仅供历史追溯
@@ -188,3 +188,6 @@ audit/phase3b/                    旧失败、预算和证据；不得覆盖
 - 多人集中部署还需要用户隔离、资源配额、备份恢复和持续升级验收。
 
 更细的架构、覆盖与限制见[设计说明](packages/dsh-science-workbench/docs/DESIGN.md)和[覆盖矩阵](packages/dsh-science-workbench/docs/COVERAGE.md)。
+
+
+0.9.6 科学证据改造：见 [使用说明](packages/dsh-science-workbench/docs/SCIENCE_EVIDENCE.zh-CN.md)、[实施报告](IMPLEMENTATION_REPORT.md)。`npm run test:workbench` 包含新证据/报告/V2/文献资料回归；`npm run benchmark:literature` 默认离线不收费。

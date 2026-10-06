@@ -1,0 +1,28 @@
+{
+  "source": {
+    "pmid": "32427860",
+    "title": "DALRD3 encodes a protein mutated in epileptic encephalopathy that targets arginine tRNAs for 3-methylcytosine modification.",
+    "doi": "10.1038/s41467-020-16321-6",
+    "pmcid": "PMC7237682",
+    "metadataUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:32427860%20AND%20SRC:MED&format=json&resultType=core",
+    "metadataSha256": "e28444e84fb46d6d648ecb1dc1bb4e54f3fdb1cf2ad9277bb795ce6c45d2bdec",
+    "retrievedAt": "2026-10-06T05:58:01.933185+00:00",
+    "level": "ABSTRACT",
+    "access": "PUBLIC_API",
+    "license": "https://creativecommons.org/licenses/by/4.0/Open Access This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons license, and indicate if changes were made. The images or other third party material in this article are included in the article’s Creative Commons license, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons license and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/.",
+    "fixtureStatus": "EXCERPTS_VERIFIED_FROM_SOURCE",
+    "fulltextUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7237682/fullTextXML",
+    "fulltextSha256": "ec00ddcf74145eefee670885cffb39937ae5959a943dc4bd0d276c88ab96054f"
+  },
+  "excerpts": [
+    {
+      "quote": "Here, we demonstrate that METTL2A and 2B interact with DALRD3, a previously uncharacterized protein harboring a putative anticodon-binding domain found in arginyl tRNA synthetases.",
+      "locator": "body paragraph 5",
+      "paragraphStart": 0,
+      "paragraphEnd": 180,
+      "offsetUnit": "UNICODE_CODE_POINT",
+      "sha256": "51fa41692be27196ad1681ba85cb9a0d66498d6c937a7f07a950d8bcce59a94c",
+      "retrievedLevel": "FULLTEXT"
+    }
+  ]
+}

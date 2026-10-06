@@ -315,6 +315,8 @@ def main() -> None:
             else [path]
         )
     files = sorted(set(files))
+    for resource in ['schemas/evidence.schema.json','schemas/claim.schema.json','schemas/source.schema.json','schemas/search-log.schema.json','schemas/synthesis.schema.json','schemas/review-v2.schema.json','src/prompts/scientific-contract.mjs','src/prompts/scientific-review.mjs']:
+        require(PACKAGE_ROOT / resource in files, f"Scientific runtime resource missing from publication set: {resource}")
     for path in files:
         require(not path.is_symlink(), f"Publication member is a symlink: {path}")
         if "third_party" in path.relative_to(PACKAGE_ROOT).parts:

@@ -45,3 +45,10 @@ Reviewer 是单独的原生 LLM 请求，没有作者聊天历史和执行工具
 ## 有意保留的差异
 
 此版没有重做 Claude 的所有专用对象编辑器、Notebook 前端、自动远端守护进程或后台书签系统。原生 DSH 能力承担会话、委派与工具治理；工作区重点实现证据、版本、执行与复核。远程 ledger 记录观察，无法单凭本地记录确认远端进程消失。44 项设计证据、29 项技能、24 类连接器的逐项状态见 COVERAGE.md。
+
+
+## 科学证据 V2（0.9.6）
+
+固定内容保存在 source/evidence-span/claim/search-log/search-gap/synthesis，审查和 finalize 另存流程记录。manifest 的显式依赖用于全量覆盖，不使用最近记录摘要判断完整性。文本来源正规化、精确锚点与语义审查分层；旧分析审查保持 METHOD_V1。
+
+参见 [科学证据说明](SCIENCE_EVIDENCE.zh-CN.md)。

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "science-evidence-v2",
+  "type": "object",
+  "properties": {
+    "sourceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "textArtifactId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "start": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "quote": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "section": {
+      "type": "string",
+      "maxLength": 8000
+    },
+    "locator": {
+      "type": "string",
+      "maxLength": 8000
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "RESULT",
+        "METHOD",
+        "LIMITATION",
+        "DISCUSSION",
+        "METADATA",
+        "SEARCH_BOUNDARY",
+        "OTHER"
+      ]
+    }
+  },
+  "required": [
+    "sourceId",
+    "textArtifactId",
+    "start",
+    "end",
+    "quote"
+  ],
+  "additionalProperties": false
+}

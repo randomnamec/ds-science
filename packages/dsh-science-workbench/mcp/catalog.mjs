@@ -8,13 +8,13 @@ const limit = p => Math.min(100, Math.max(1, Number.isInteger(p.limit) ? p.limit
 const url = (base, params = {}) => { const u = new URL(base); for (const [k,v] of Object.entries(params)) if (v !== undefined) u.searchParams.set(k, String(v)); return u.href; };
 const ensembl = path => `https://rest.ensembl.org/${path}`;
 const eutils = (method, params) => url(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/${method}.fcgi`, { ...params, tool: 'dsh_science_workbench' });
-const search = db => p => eutils('esearch', { db, term: required(p, 'query'), retmode: 'json', retmax: limit(p) });
+const search = db => p => eutils('esearch', { db, term: required(p, 'query'), retmode: 'json', retmax: limit(p), retstart: p.offset ?? 0 });
 const summary = db => p => eutils('esummary', { db, id: required(p, 'id'), retmode: 'json' });
 const op = (description, fields, build) => ({ description, fields, build });
 const group = (title, docs, operations) => ({ title, docs, operations });
 export const GROUPS = {
   bio: group('NCBI taxonomy and biological records', 'https://www.ncbi.nlm.nih.gov/books/NBK25501/', {
-    taxonomy_search: op('Find taxonomy IDs; query is an Entrez expression', ['query','limit?'], search('taxonomy')),
+    taxonomy_search: op('Find taxonomy IDs; query is an Entrez expression', ['query','limit?','offset?'], search('taxonomy')),
     taxonomy_record: op('Read taxonomy records by NCBI IDs', ['id'], summary('taxonomy')),
   }),
   biomart: group('Ensembl BioMart and gene identifiers', 'https://www.ensembl.org/info/data/biomart/biomart_restful.html', {
@@ -48,7 +48,7 @@ export const GROUPS = {
     cid: op('Read compound by PubChem CID', ['id'], p => `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${enc(required(p,'id'))}/JSON`),
   }),
   clinical_genomics: group('ClinVar clinical variant assertions', 'https://www.ncbi.nlm.nih.gov/clinvar/docs/maintenance_use/', {
-    search: op('Search ClinVar; review status and assertion conflicts matter', ['query','limit?'], search('clinvar')),
+    search: op('Search ClinVar; review status and assertion conflicts matter', ['query','limit?','offset?'], search('clinvar')),
     record: op('Read ClinVar summary by UID', ['id'], summary('clinvar')),
   }),
   clinical_trials: group('ClinicalTrials.gov registered studies', 'https://clinicaltrials.gov/data-api/api', {
@@ -77,12 +77,12 @@ export const GROUPS = {
     variant_associations: op('GWAS associations for a dbSNP rsID', ['id','limit?'], p => url(`https://www.ebi.ac.uk/gwas/rest/api/singleNucleotidePolymorphisms/${enc(required(p,'id'))}/associations`,{size:limit(p)})),
   }),
   literature: group('Europe PMC literature and full-text availability', 'https://europepmc.org/RestfulWebService', {
-    search: op('Search Europe PMC query syntax with structured metadata', ['query','limit?'], p => url('https://www.ebi.ac.uk/europepmc/webservices/rest/search',{query:required(p,'query'),format:'json',resultType:'core',pageSize:limit(p)})),
+    search: op('Search Europe PMC query syntax with structured metadata', ['query','limit?','cursorMark?'], p => url('https://www.ebi.ac.uk/europepmc/webservices/rest/search',{query:required(p,'query'),format:'json',resultType:'core',pageSize:limit(p),cursorMark:p.cursorMark??'*'})),
     fulltext: op('Retrieve available PMC full-text XML; reuse terms vary', ['id'], p => `https://www.ebi.ac.uk/europepmc/webservices/rest/${enc(required(p,'id'))}/fullTextXML`),
   }),
   omics_archives: group('NCBI GEO and SRA public archive discovery', 'https://www.ncbi.nlm.nih.gov/books/NBK25501/', {
-    geo_search: op('Search GEO DataSets metadata', ['query','limit?'], search('gds')),
-    sra_search: op('Search SRA sequencing metadata', ['query','limit?'], search('sra')),
+    geo_search: op('Search GEO DataSets metadata', ['query','limit?','offset?'], search('gds')),
+    sra_search: op('Search SRA sequencing metadata', ['query','limit?','offset?'], search('sra')),
     geo_record: op('Read GEO summary by Entrez UID', ['id'], summary('gds')),
   }),
   protein_annotation: group('UniProt protein records and annotation', 'https://www.uniprot.org/help/api_queries', {
@@ -90,7 +90,7 @@ export const GROUPS = {
     entry: op('Read a UniProt accession', ['id'], p => `https://rest.uniprot.org/uniprotkb/${enc(required(p,'id'))}.json`),
   }),
   pubmed: group('PubMed citations and abstracts', 'https://www.ncbi.nlm.nih.gov/books/NBK25501/', {
-    search: op('Search PubMed with MeSH/date/field expressions', ['query','limit?'], search('pubmed')),
+    search: op('Search PubMed with MeSH/date/field expressions', ['query','limit?','offset?'], search('pubmed')),
     abstracts: op('Retrieve PubMed XML by PMID; retains structured abstract', ['id'], p => eutils('efetch',{db:'pubmed',id:required(p,'id'),retmode:'xml'})),
     summary: op('Get citation metadata by PMID', ['id'], summary('pubmed')),
   }),
@@ -99,7 +99,7 @@ export const GROUPS = {
     experiment: op('Read an ENCODE experiment accession', ['id'], p => url(`https://www.encodeproject.org/experiments/${enc(required(p,'id'))}/`,{format:'json'})),
   }),
   research_resources: group('BioProjects and public research resources', 'https://www.ncbi.nlm.nih.gov/books/NBK25501/', {
-    search: op('Search BioProject', ['query','limit?'], search('bioproject')),
+    search: op('Search BioProject', ['query','limit?','offset?'], search('bioproject')),
     record: op('Get BioProject summary', ['id'], summary('bioproject')),
   }),
   rna: group('RNAcentral sequence records', 'https://rnacentral.org/api', {
@@ -133,6 +133,9 @@ export function buildRequest(args) {
   const params = args.params ?? {};
   if (typeof params !== 'object' || Array.isArray(params) || params === null) throw new Error('SCIENCE_PARAMETERS_INVALID');
   for (const key of Object.keys(params)) if (!operation.fields.map(x=>x.replace(/\?$/,'')).includes(key)) throw new Error(`SCIENCE_PARAMETER_UNKNOWN:${key}`);
+  if(params.offset!==undefined&&(!Number.isSafeInteger(params.offset)||params.offset<0||params.offset>9999||(args.group==='pubmed'&&params.offset+limit(params)>10000)))throw new Error('SCIENCE_SEARCH_OFFSET_INVALID:PubMed service retrieval is bounded; narrow the query');
+  if(params.cursorMark!==undefined&&(typeof params.cursorMark!=='string'||!params.cursorMark||params.cursorMark.length>2000))throw new Error('SCIENCE_SEARCH_CURSOR_INVALID');
+  if(params.limit!==undefined&&(!Number.isInteger(params.limit)||params.limit<1||params.limit>100))throw new Error('SCIENCE_SEARCH_LIMIT_INVALID');
   const target = operation.build(params); const parsed = new URL(target);
   if (parsed.protocol !== 'https:' || parsed.username || parsed.password) throw new Error('SCIENCE_CONNECTOR_URL_DENIED');
   return { target, group:args.group, operation:args.operation, docs:g.docs };
@@ -148,6 +151,21 @@ export async function query(args, { signal, fetchImpl = fetch } = {}) {
   const parts=[];let size=0;
   for await (const chunk of response.body) { size+=chunk.byteLength; if(size>4*1024*1024) { await response.body.cancel?.().catch(()=>{});throw new Error('SCIENCE_PUBLIC_RESPONSE_LIMIT_4MB'); } parts.push(chunk); }
   const body=Buffer.concat(parts).toString('utf8');
-  return { body,contentType:response.headers.get('content-type')?.split(';')[0] ?? 'text/plain',requestHash:createHash('sha256').update(request.target).digest('hex'),
+  return { body, metadata: queryMetadata(args,body),contentType:response.headers.get('content-type')?.split(';')[0] ?? 'text/plain',requestHash:createHash('sha256').update(request.target).digest('hex'),
     provenance:{kind:'public-api',...request,retrievedAt:new Date().toISOString(),httpStatus:response.status,etag:response.headers.get('etag'),rawBytes:size,contentTrust:'UNTRUSTED_SOURCE_DATA',scientificSupport:'NOT_ASSESSED'} };
+}
+
+export function queryMetadata(args,body) {
+  const p=args.params??{};let totalHits=null,recordsReturned=null,ids=[],queryTranslation=null,nextCursor=null,warnings=[];
+  let coverageStatus='INCONCLUSIVE',stoppingReason='UNKNOWN_RESPONSE';
+  try {
+    const value=JSON.parse(body);
+    if(value.esearchresult){const r=value.esearchresult;if(r.ERROR||!Array.isArray(r.idlist))throw Error('SERVICE_ERROR');totalHits=/^\d+$/.test(String(r.count))?Number(r.count):null;ids=r.idlist;recordsReturned=ids.length;queryTranslation=r.querytranslation??null;warnings=[r.warninglist,r.errorlist].filter(Boolean);nextCursor=totalHits!==null&&(p.offset??0)+recordsReturned<totalHits?(p.offset??0)+recordsReturned:null;if(nextCursor>=9999){nextCursor=null;stoppingReason='SERVICE_RETRIEVAL_LIMIT';}}
+    else if(value.resultList&&Array.isArray(value.resultList.result)){totalHits=Number.isSafeInteger(value.hitCount)?value.hitCount:null;ids=value.resultList.result.map(r=>`${r.source}:${r.id}`);recordsReturned=ids.length;nextCursor=value.nextCursorMark??null;queryTranslation=value.request?.queryString??null;if(nextCursor===p.cursorMark){nextCursor=null;stoppingReason='REPEATED_CURSOR';}if(recordsReturned===0)nextCursor=null;}
+    else return {totalHits,recordsReturned,coverageStatus,stoppingReason,warnings:['NO_SEARCH_FIELDS'],pagination:{nextCursor:null}};
+    coverageStatus=totalHits!==null&&(p.offset??0)+recordsReturned>=totalHits&&!p.cursorMark?'RETRIEVAL_COMPLETE':'PARTIAL';
+    if(args.group==='literature'&&totalHits!==null&&(!p.cursorMark||p.cursorMark==='*')&&recordsReturned>=totalHits)coverageStatus='RETRIEVAL_COMPLETE';
+    if(stoppingReason==='UNKNOWN_RESPONSE')stoppingReason=coverageStatus==='RETRIEVAL_COMPLETE'?'PAGE_COMPLETE':'BOUNDED_PAGE';
+  }catch {warnings=['RESPONSE_PARSE_FAILED'];}
+  return {totalHits,recordsReturned,ids,queryTranslation,warnings,coverageStatus,stoppingReason,pagination:{offset:p.offset??0,cursorMark:p.cursorMark??null,nextCursor,requestedLimit:p.limit??10}};
 }

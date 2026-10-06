@@ -1,6 +1,6 @@
 # K-Dense Scientific Agent Skills 集成
 
-Science Workbench 0.9.4 保留 33 项原生工作台技能，并增加 162 项 K-Dense 技能，共 195 项。上游固定为 [065b734670d7d990627dbc06a05b5a99be33f1f1](https://github.com/K-Dense-AI/scientific-agent-skills/tree/065b734670d7d990627dbc06a05b5a99be33f1f1)，不在启动或会话中自动更新。
+Science Workbench 0.9.6 保留 33 项原生工作台技能，并增加 162 项 K-Dense 技能，共 195 项。上游固定为 [065b734670d7d990627dbc06a05b5a99be33f1f1](https://github.com/K-Dense-AI/scientific-agent-skills/tree/065b734670d7d990627dbc06a05b5a99be33f1f1)，不在启动或会话中自动更新。
 
 ## 科研人员如何使用
 

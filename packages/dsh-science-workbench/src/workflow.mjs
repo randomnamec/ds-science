@@ -1,18 +1,19 @@
 import { bounded, fail, hash } from './store.mjs';
 
 // Routing describes the work. It never grants permission or spends a budget.
-export function routeTask({ question, stages = 1, estimatedMinutes = 1, remote = false, paid = false, uncertainty = false }) {
+export function routeTask({ question, stages = 1, estimatedMinutes = 1, remote = false, paid = false, uncertainty = false, taskType = 'ANALYSIS_OR_OTHER' }) {
   bounded(question, 4000);
+  if(!['QUICK_FACT','NARRATIVE_REVIEW','TARGET_DOSSIER','SYSTEMATIC_REVIEW','ANALYSIS_OR_OTHER'].includes(taskType))fail('SCIENCE_TASK_TYPE_INVALID');
   if (!Number.isInteger(stages) || stages < 1 || stages > 100 || !Number.isFinite(estimatedMinutes) || estimatedMinutes < 0) fail('SCIENCE_TASK_ESTIMATE_INVALID');
   const reasons = [stages > 1 && 'MULTIPLE_STAGES', estimatedMinutes > 5 && 'LONG_COMPUTATION', remote && 'REMOTE_RESOURCE', paid && 'PAID_RESOURCE', uncertainty && 'UNRESOLVED_METHOD'].filter(Boolean);
-  return { question, mode: reasons.length ? 'PLAN' : 'DIRECT', reasons, requiresApproval: remote || paid,
+  return { question, taskType, mode: reasons.length ? 'PLAN' : 'DIRECT', reasons, requiresApproval: remote || paid,
     next: reasons.length ? 'Record inputs, checks, stopping conditions and any scoped authorization with science_plan.' : 'Complete the task directly and preserve its deliverable.' };
 }
 
-const common = ['science_status','science_discover','science_route','science_record','science_artifact_read','science_artifact_context','science_kernel_inspect','science_recover','science_connector_catalog'];
+const common = ['science_status','science_discover','science_route','science_record','science_artifact_read','science_artifact_context','science_artifact_find','science_kernel_inspect','science_recover','science_connector_catalog'];
 export const experts = {
-  evidence: { name: '证据检索', preset: 'science-evidence', methods: ['source identification','evidence tables','contradictory evidence'], tools: [...common,'science_query','science_annotate'], limitations: 'No computation, endpoint invocation, repair claims or automatic delegation tools.' },
-  analysis: { name: '数据分析', preset: 'science-analysis', methods: ['data quality','statistical design','Python/R analysis','reproduction'], tools: [...common,'science_plan','science_run','science_kernel_reset','science_kernel_interrupt','science_artifact','science_annotate','science_claim_repair','science_branch','science_continue','science_reproduction'], limitations: 'Local analysis tools; no configured endpoint or remote submission tools. Host sandbox controls file and network access.' },
+  evidence: { name: '证据检索', preset: 'science-evidence', methods: ['source identification','evidence tables','contradictory evidence'], tools: [...common,'science_query','science_annotate','science_source_index','science_evidence_span_register','science_claim_register','science_search_screen','science_gap_register','science_synthesis_register','science_synthesis_finalize'], limitations: 'No computation, endpoint invocation, repair claims or automatic delegation tools.' },
+  analysis: { name: '数据分析', preset: 'science-analysis', methods: ['data quality','statistical design','Python/R analysis','reproduction'], tools: [...common,'science_source_index','science_evidence_span_register','science_claim_register','science_search_screen','science_gap_register','science_synthesis_register','science_synthesis_finalize','science_plan','science_run','science_kernel_reset','science_kernel_interrupt','science_artifact','science_annotate','science_claim_repair','science_branch','science_continue','science_reproduction'], limitations: 'Local analysis tools; no configured endpoint or remote submission tools. Host sandbox controls file and network access.' },
   review: { name: '方法审查', preset: 'science-review', methods: ['assumption audit','claim-evidence checks','repair verification'], tools: [...common,'science_annotate'], limitations: 'Reads existing evidence and adds annotations. It cannot execute code, claim repairs, resolve findings, or launch another reviewer.' },
 };
 export function expertProfile(id = 'general') {

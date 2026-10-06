@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_LAYOUT = ROOT / ".science-workbench-test.json"
 LOOPBACK_HOST = "127.0.0.1"
 LOCKED_RELEASE_SHA256 = {
+    "0.9.6": "314d04f8d4b2adcf0fc2c87a35785f0f9d2cbabb504fb79fe9105a5c586b1832",
     "0.9.2": "42bdff652e4fb8f34d372ea0583196974836a41d524c1d658c7fca640a283a68",
     "0.9.3": "bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc",
     "0.9.4": "e03ee20ed76e010486f8b745b01f724ffd4e7e376252cd4d3c7b9f0c5ffb5120",

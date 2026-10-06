@@ -1,3 +1,4 @@
+import { schemas } from './contracts.mjs';
 import { HarnessError } from '@deepseek-ai/dsh-llm';
 import { bounded, fail } from './store.mjs';
 import { catalog } from '../mcp/catalog.mjs';
@@ -10,10 +11,18 @@ const str = { type: 'string' }; const strs = { type: 'array', items: str, maxIte
 const obj = (properties, required = Object.keys(properties)) => ({ type: 'object', properties, required, additionalProperties: false });
 const choice = values => ({ type: 'string', enum: values });
 const authorization=obj({action:choice(['run','endpoint','remote']),resource:str,inputs:strs,outputs:strs,maxCalls:{type:'integer',minimum:1,maximum:100},maxRuntimeMs:{type:'integer',minimum:1000,maximum:3600000},expiresAt:str,payloadHash:str},['action','resource','inputs','outputs','maxCalls','maxRuntimeMs','expiresAt']);
-const contracts = {
+export const contracts = {
+  science_synthesis_finalize: ['Locally validate and deliver exact report; no model call. Semantic NOT_RUN remains deliverable.', obj({synthesisId:str,reviewIds:{type:'array',items:str,maxItems:100}},['synthesisId'])],
+  science_synthesis_register: ['Create or reuse a fixed report and manifest; blocks link exact claim versions. New content creates a revision.', schemas.synthesis],
+  science_search_screen: ['Record screening of indexed search sources; counts derive from actual decisions.', obj({searchLogId:str,decisions:{type:'array',maxItems:100,items:obj({sourceId:str,decision:choice(['INCLUDE','EXCLUDE','UNCERTAIN']),inspectedLevel:choice(['METADATA','ABSTRACT','FULLTEXT']),reason:str})}})],
+  science_gap_register: ['Register a proposed bounded gap linked to real search logs and prior work; no independent certification.', schemas.gap],
+  science_claim_register: ['Register one scoped FACT/INFERENCE/HYPOTHESIS/SEARCH_GAP; author cannot set review state.', schemas.claim],
+  science_evidence_span_register: ['Bind an exact UTF16_CODE_UNIT source quote; validates anchors, not semantic support.', schemas.evidence],
+  science_source_index: ['Index archived literature into immutable per-article sources. artifactId must be an artifact ID; paginate returned metadata.', obj({artifactId:str,cursor:{type:'integer',minimum:0},limit:{type:'integer',minimum:1,maximum:100}},['artifactId'])],
+  science_artifact_find: ['Find literal original text with bounded context and cursor; never executes regex.', obj({id:str,needle:str,cursor:{type:'integer',minimum:0},maxMatches:{type:'integer',minimum:1,maximum:100},contextUnits:{type:'integer',minimum:0,maximum:2000},caseSensitive:{type:'boolean'}},['id','needle'])],
   science_status: ['Show workspace, execution policy, recorded work and onboarding tasks. No model/API call.', obj({})],
   science_discover: ['Search built-in methods and the pinned K-Dense library; return up to four by default. Load selected bodies with the native skill tool. Skill installation does not establish dependency readiness.', obj({ query: str, limit: {type:'integer',minimum:1,maximum:8},source:choice(['all','workbench','kdense']) }, ['query'])],
-  science_route: ['Choose DIRECT or PLAN from explicit task complexity. Routing never authorizes an operation. Small local tasks require no plan.', obj({question:str,stages:{type:'integer',minimum:1,maximum:100},estimatedMinutes:{type:'number',minimum:0},remote:{type:'boolean'},paid:{type:'boolean'},uncertainty:{type:'boolean'}},['question'])],
+  science_route: ['Choose DIRECT or PLAN from explicit task complexity. Routing never authorizes an operation. Small local tasks require no plan.', obj({taskType:choice(['QUICK_FACT','NARRATIVE_REVIEW','TARGET_DOSSIER','SYSTEMATIC_REVIEW','ANALYSIS_OR_OTHER']),question:str,stages:{type:'integer',minimum:1,maximum:100},estimatedMinutes:{type:'number',minimum:0},remote:{type:'boolean'},paid:{type:'boolean'},uncertainty:{type:'boolean'}},['question'])],
   science_plan: ['Record steps, checks and stopping conditions. Required approval must bind authorization to resource, pinned inputs, output paths, attempts, runtime and expiry; the user decides in the Science view.', obj({ title: str, steps: strs, checks: strs, stopConditions: str, requiresApproval: {type:'boolean'},authorization }, ['title','steps','checks','stopConditions'])],
   science_run: ['Start persistent Python or R computation as a native background job; declare prior artifact IDs and expected output paths. Collect with native jobs or science_record.', obj({ language: choice(['python','r']), code: str, label: str, inputs: strs, outputs: strs, planId: str, timeoutMs: {type:'integer',minimum:1000,maximum:3600000} }, ['language','code'])],
   science_kernel_reset: ['Terminate and reset this session\'s Python or R kernel; variables are lost, evidence is retained.', obj({ language: choice(['python','r']) })],
@@ -21,14 +30,14 @@ const contracts = {
   science_kernel_inspect: ['Inspect the last completed cell namespace and current ownership without executing code or creating a kernel. Running cells may have newer unsampled values.', obj({language:choice(['python','r'])})],
   science_record: ['Read one project record, including completed job output, captured code or findings.', obj({ id: str })],
   science_artifact: ['Capture an immutable version of a workspace file; inputs and generating run are explicit links.', obj({ path:str, name:str, inputs:strs, runId:str, notes:str }, ['path'])],
-  science_artifact_read: ['Read a bounded text preview of a pinned artifact version. Binary artifacts return metadata and download link.', obj({ id:str })],
+  science_artifact_read: ['Read a bounded text preview of a pinned artifact version. Binary artifacts return metadata and download link.', obj({ id:str,offset:{type:'integer',minimum:0},limit:{type:'integer',minimum:2,maximum:24000}},['id'])],
   science_artifact_context: ['Read a pinned result together with input versions, generating code/environment, annotations and review findings. Old findings remain attached to their exact evidence.',obj({id:str})],
   science_continue: ['Continue a question from an exact artifact. current records the research focus; fork creates a native session fork with cold kernels and shared workspace files, without starting a model or replay.',obj({artifactId:str,question:str,mode:choice(['current','fork'])},['artifactId','question'])],
   science_recover: ['Read the durable project task ledger and explicit next actions. Never automatically replay an interrupted computation or infer remote completion.',obj({})],
   science_connector_catalog: ['List scientific connector operations and required fields across 24 data families.', obj({group:str},[])],
   science_query: ['Query one public scientific database and preserve the complete bounded response as a source artifact.', obj({group:str,operation:str,params:{type:'object'}},['group','operation'])],
   science_annotate: ['Attach a comment to an immutable artifact hash and textual/figure-region anchor.', obj({artifactId:str,sha256:str,anchor:str,text:str})],
-  science_review: ['Request a separately configured native LLM review of pinned artifacts, with no inherited author context or tools. Consumes the configured provider; disabled until configured.', obj({artifactIds:strs,question:str},['artifactIds'])],
+  science_review: ['Request a separately configured native LLM review of pinned artifacts, with no inherited author context or tools. Consumes the configured provider; disabled until configured.', obj({artifactIds:strs,synthesisId:str,question:str,reviewScope:choice(['CENTRAL_CLAIMS','ALL_REGISTERED_CLAIMS'])},[])],
   science_claim_repair: ['Record an author\'s repair claim and replacement artifact. Only independent follow-up review can mark it resolved.', obj({findingId:str,artifactId:str,explanation:str})],
   science_memory: ['List or propose project memory, with stated/observed/inferred provenance. User confirmation and editing occur in the Science view.', obj({ action:choice(['list','propose']), text:str, basis:choice(['stated','observed','inferred']), evidenceIds:strs }, ['action'])],
   science_branch: ['Create a research branch marker at a pinned artifact or run. This preserves alternate experiment provenance; it does not rewrite DSH conversation history.', obj({name:str,parentId:str,question:str})],
@@ -46,8 +55,17 @@ export function apply(ctx,config={}) {
     async execute(args, exec) {
       exec.signal?.throwIfAborted(); const scope = science.scope(exec.agent.id); const store = science.store;
       try {
+        if(Buffer.byteLength(JSON.stringify(args))>science.config.scienceEvidence.maxReportBytes*2)fail('SCIENCE_TOOL_PAYLOAD_LIMIT');
         let result;
         switch(name) {
+          case 'science_artifact_find': result=science.evidence(scope,'findArtifact',args);break;
+          case 'science_source_index': result=science.evidence(scope,'sourceIndex',args);break;
+          case 'science_evidence_span_register': result=science.evidence(scope,'spanRegister',args);break;
+          case 'science_claim_register': result=science.evidence(scope,'claimRegister',args);break;
+          case 'science_gap_register': result=science.evidence(scope,'gapRegister',args);break;
+          case 'science_search_screen': result=science.evidence(scope,'searchScreen',args);break;
+          case 'science_synthesis_register': result=science.evidence(scope,'synthesisRegister',args);break;
+          case 'science_synthesis_finalize': result=science.evidence(scope,'synthesisFinalize',args);break;
           case 'science_status': result={...science.status(scope),expert:profile};break;
           case 'science_discover': result={skills:discover(args.query,args.limit??4,args.source??'all'),loadWith:'skill',dependencies:'CHECK_SELECTED_ENVIRONMENT_BEFORE_EXECUTION',experts:Object.entries(experts).map(([id,{name,preset,methods,limitations}])=>({id,name,preset,methods,limitations})),memory:science.config.memoryEnabled?store.list(scope.project,'memory').filter(m=>m.status==='CONFIRMED'):[]};break;
           case 'science_route': result=routeTask(args);break;
@@ -69,10 +87,7 @@ export function apply(ctx,config={}) {
           case 'science_artifact_context': result=store.artifactContext(scope,args.id);break;
           case 'science_continue': result=await science.continueFrom(scope,args);break;
           case 'science_recover': result=store.recovery(scope);break;
-          case 'science_artifact_read': {
-            const a=store.get(args.id,scope.project,'artifact');
-            result={artifact:a,preview:/^(text\/|application\/(json|xml))/.test(a.mediaType)?store.readBlob(a.sha256).toString('utf8').slice(0,24000):null,truncated:a.bytes>24000,download:`/science?session=${encodeURIComponent(scope.session)}&artifact=${a.id}`};break;
-          }
+          case 'science_artifact_read': result=science.readArtifact(scope,args);break;
           case 'science_connector_catalog': result={groups:catalog(args.group)};break;
           case 'science_query': result=await science.publicQuery(scope,args,exec.signal);break;
           case 'science_annotate': result=store.annotate(scope,args);break;
@@ -113,7 +128,7 @@ export function apply(ctx,config={}) {
           }
         }
         return JSON.parse(JSON.stringify({status:'ok',data:result}));
-      }catch(error){const message=String(error.message??error).slice(0,4000);throw new HarnessError(message,error.code?.startsWith('SCIENCE_')?error.code:'SCIENCE_OPERATION_FAILED');}
+      }catch(error){const message=String(error.message??error).slice(0,4000);throw new HarnessError(message,error.code?.startsWith('SCIENCE_')?error.code:message.startsWith('SCIENCE_')?message.split(':')[0]:'SCIENCE_OPERATION_FAILED');}
     },
   });
 }

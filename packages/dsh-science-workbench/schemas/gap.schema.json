@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "science-gap-v2",
+  "type": "object",
+  "properties": {
+    "claimId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "searchLogIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "maxItems": 1000
+    },
+    "boundary": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "species": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "intervention": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "measurement": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "cutoff": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "maxItems": 100
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "target",
+        "species",
+        "model",
+        "intervention",
+        "measurement",
+        "cutoff",
+        "aliases",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "priorArtClaimIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "maxItems": 1000
+    },
+    "remainingUnknowns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 8000
+      },
+      "maxItems": 100
+    },
+    "proposedNovelty": {
+      "type": "string",
+      "maxLength": 8000
+    }
+  },
+  "required": [
+    "claimId",
+    "searchLogIds",
+    "boundary",
+    "priorArtClaimIds",
+    "remainingUnknowns",
+    "proposedNovelty"
+  ],
+  "additionalProperties": false
+}

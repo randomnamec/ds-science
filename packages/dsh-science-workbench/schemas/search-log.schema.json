@@ -1,0 +1,105 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "database": {
+      "type": "string"
+    },
+    "operation": {
+      "type": "string"
+    },
+    "exactQuery": {
+      "type": "string"
+    },
+    "queryTranslation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "searchedFields": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10000
+    },
+    "executedAt": {
+      "type": "string"
+    },
+    "requestedLimit": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pagination": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "pageOrdinal": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "totalHits": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "recordsReturned": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "resultArtifactId": {
+      "type": "string"
+    },
+    "sourceIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10000
+    },
+    "coverageStatus": {
+      "type": "string",
+      "enum": [
+        "PARTIAL",
+        "RETRIEVAL_COMPLETE",
+        "SCREENING_COMPLETE",
+        "INCONCLUSIVE"
+      ]
+    },
+    "stoppingReason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "database",
+    "operation",
+    "exactQuery",
+    "queryTranslation",
+    "searchedFields",
+    "aliases",
+    "executedAt",
+    "requestedLimit",
+    "pagination",
+    "pageOrdinal",
+    "totalHits",
+    "recordsReturned",
+    "resultArtifactId",
+    "sourceIds",
+    "coverageStatus",
+    "stoppingReason"
+  ],
+  "additionalProperties": false
+}

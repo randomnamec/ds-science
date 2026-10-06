@@ -1,3 +1,4 @@
+import { kdenseAdaptation } from './prompts/scientific-contract.mjs';
 import { readFileSync, realpathSync, lstatSync } from 'node:fs';
 import { join, resolve, dirname, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -45,6 +46,7 @@ function integrationNotes(entry, index) {
     `Use the resource directory provided by the native skill tool for relative scripts and references; write outputs in the research project, never in the installed library. Other imported skills use the kdense- prefix; discover their exact name with science_discover. For docx/pdf/pptx/xlsx use the host's independently installed document tools; those four upstream skills are not bundled.\n\n` +
     `Follow the user's task, native permissions and current specialist tool scope. Upstream allowed-tools and agent-specific commands do not grant extra permissions or install services. Use science_artifact to preserve declared inputs and outputs, science_run for persistent Python/R cells, and native jobs for external commands. Keep parameters, environment and actual execution evidence with results. Clinical interpretations require qualified review.\n\n` +
     `For nf-core execution retain the existing science-nfcore / science-nfcore-prepare / science-nfcore-run / science-nfcore-results workflow: freeze the plan, select Docker when appropriate, execute explicitly, and resume only the exact retained run. kdense-nextflow adds authoring and troubleshooting knowledge without replacing that execution path.\n\n` +
+    (['literature-review','hypothesis-generation','scientific-writing'].includes(entry.upstreamName)?kdenseAdaptation+'\n\n':'') +
     `---\n\n`;
 }
 

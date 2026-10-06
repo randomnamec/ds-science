@@ -1,0 +1,68 @@
+{
+  "taskType": "TARGET_DOSSIER",
+  "title": "B-long-dossier",
+  "sections": [
+    {
+      "title": "研究结论与边界",
+      "blocks": [
+        {
+          "markdown": "该研究已有 HAC-seq 和 METTL2A/2B 联合扰动；这些组合不能静默改成 METTL2A 单基因闭环。\n\n假说：在明确定义的新背景中，单个旁系同源基因的贡献可能与组合扰动不同。\n\n增量是特定背景中的单基因贡献，既有映射方法不是新方法。先核对相关原始研究与数据可用性，再判断是否值得继续。假说尚无直接支持，资源/成本未知。",
+          "claimIds": [
+            "claim-a0a6d17d-664a-4427-9242-df401c5788e0",
+            "claim-764cd48b-d36d-4fda-96fc-cb571e13f371"
+          ],
+          "blockId": "section-1-block-1"
+        }
+      ]
+    }
+  ],
+  "searchLogIds": [],
+  "bodyClaimIds": [
+    "claim-a0a6d17d-664a-4427-9242-df401c5788e0",
+    "claim-764cd48b-d36d-4fda-96fc-cb571e13f371"
+  ],
+  "claimIds": [
+    "claim-a0a6d17d-664a-4427-9242-df401c5788e0",
+    "claim-764cd48b-d36d-4fda-96fc-cb571e13f371"
+  ],
+  "dependencies": [
+    {
+      "id": "claim-a0a6d17d-664a-4427-9242-df401c5788e0",
+      "kind": "claim",
+      "contentHash": "9100b6ba2cddbe6ca43e57b5e422f2f6dc30675684c9a245091e72ff00c0ef64",
+      "sha256": null
+    },
+    {
+      "id": "evidence-span-dda488da-ded6-42ae-abb4-35a7397906f9",
+      "kind": "evidence-span",
+      "contentHash": "c78423aedbe7bd48fc9c5703883f2c77a52c58e35d68a23cda95bad9b1291ade",
+      "sha256": "581b367ffc8ecaebaac655dd20ebbdcc7af5df830595d36b6b0ff3888a83fef0"
+    },
+    {
+      "id": "source-0af5bcd2-9264-4538-b3ba-4c8ca8f70243",
+      "kind": "source",
+      "contentHash": "287e9736ad7294a64459ee040fff4f61e025068bb2c45b6d31a47b30bb1bd192",
+      "sha256": null
+    },
+    {
+      "id": "artifact-9dfe0657-daef-4a97-91ca-046695f21573",
+      "kind": "artifact",
+      "contentHash": "79aace363c978f3d00fd88d96c46f60163c0bc15743fc8b88fc4caba295c5e86",
+      "sha256": "581b367ffc8ecaebaac655dd20ebbdcc7af5df830595d36b6b0ff3888a83fef0"
+    },
+    {
+      "id": "artifact-4466321d-ffc6-406c-a677-20b99a4205ee",
+      "kind": "artifact",
+      "contentHash": "f9993250f7c9a155d3406795fd09dd03edf582bbadc9f4cfc4128ce8c41753ef",
+      "sha256": "581b367ffc8ecaebaac655dd20ebbdcc7af5df830595d36b6b0ff3888a83fef0"
+    },
+    {
+      "id": "claim-764cd48b-d36d-4fda-96fc-cb571e13f371",
+      "kind": "claim",
+      "contentHash": "d4e42885f3b4a08368d75fc01e3b0d69b3737742435af41c896ad06843cd717e",
+      "sha256": null
+    }
+  ],
+  "reportArtifactId": "artifact-9adf354c-7660-418f-86db-ca1f30069ff9",
+  "reportSha256": "6d02bbb7989ad17365fa604c81fb99c16be0ea5ed37101103eabf963a0dc4951"
+}

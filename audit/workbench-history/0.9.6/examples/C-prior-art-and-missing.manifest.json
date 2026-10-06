@@ -1,0 +1,82 @@
+{
+  "taskType": "TARGET_DOSSIER",
+  "title": "C-prior-art-and-missing",
+  "sections": [
+    {
+      "title": "研究结论与边界",
+      "blocks": [
+        {
+          "markdown": "已有 DALRD3 与 METTL2A/2B 及 arginine tRNA 识别工作，不能称伙伴完全未知。\n\n截至2026-10-06，此演示的固定输入不包含特定新应激背景的直接实验；不能推出领域缺口。\n\n应把“发现未知伙伴”收窄为“特定背景中的已知复合体调控”。缺少新背景全文时，仅限定这项候选延伸；不停止交付已有证据。未运行语义复核，不显示 EVIDENCE_REVIEWED。",
+          "claimIds": [
+            "claim-eb35dd39-d683-4cd1-84b8-56c3039e4638",
+            "claim-7a9ac0ec-796a-48e2-9486-d3d116efb4ad"
+          ],
+          "blockId": "section-1-block-1"
+        }
+      ]
+    }
+  ],
+  "searchLogIds": [
+    "search-log-5a7f7a74-9555-4407-9504-8695ba5501aa"
+  ],
+  "bodyClaimIds": [
+    "claim-eb35dd39-d683-4cd1-84b8-56c3039e4638",
+    "claim-7a9ac0ec-796a-48e2-9486-d3d116efb4ad"
+  ],
+  "claimIds": [
+    "claim-eb35dd39-d683-4cd1-84b8-56c3039e4638",
+    "claim-7a9ac0ec-796a-48e2-9486-d3d116efb4ad"
+  ],
+  "dependencies": [
+    {
+      "id": "claim-eb35dd39-d683-4cd1-84b8-56c3039e4638",
+      "kind": "claim",
+      "contentHash": "3a6bfc54f8e58e527aecdef5d5cb5acbb2ab1039cde0b376bd460efdc478ebda",
+      "sha256": null
+    },
+    {
+      "id": "evidence-span-d9a29026-f111-4d70-b8c3-2efb598fda5a",
+      "kind": "evidence-span",
+      "contentHash": "fcc236c9b1ac485e3bdef076de241bfd0eea634749cc4ecae53a9b52cf098b0f",
+      "sha256": "51fa41692be27196ad1681ba85cb9a0d66498d6c937a7f07a950d8bcce59a94c"
+    },
+    {
+      "id": "source-56e30821-3921-41cb-a9b5-3fdbb639ba6c",
+      "kind": "source",
+      "contentHash": "b332d4e1176cbb5ab95ba7a086fd1dbe3392c80a93b3012606f3b3cf2264412b",
+      "sha256": null
+    },
+    {
+      "id": "artifact-ba754c14-9ffa-412e-a054-97e50b9af326",
+      "kind": "artifact",
+      "contentHash": "7cbd06c3ca03db59d338681843baa77211ebab7f811b73cb6ae02c8c7c931cb8",
+      "sha256": "51fa41692be27196ad1681ba85cb9a0d66498d6c937a7f07a950d8bcce59a94c"
+    },
+    {
+      "id": "artifact-2074540a-78f2-450e-be78-b33150b25626",
+      "kind": "artifact",
+      "contentHash": "a570143ae0577eeb7787064da1c0bc554702bd7d19e05f712646b2b301a43a1f",
+      "sha256": "51fa41692be27196ad1681ba85cb9a0d66498d6c937a7f07a950d8bcce59a94c"
+    },
+    {
+      "id": "claim-7a9ac0ec-796a-48e2-9486-d3d116efb4ad",
+      "kind": "claim",
+      "contentHash": "605f50b7837c0b3a3ed1b35fc6016bc26cb3f7d69383fe32c919f2e918be1c06",
+      "sha256": null
+    },
+    {
+      "id": "search-gap-1b3e3e64-44a1-43da-9048-801451773f6b",
+      "kind": "search-gap",
+      "contentHash": "e89dc1865518a8db5419a499f486ae2c91b988e790ba0b93782abc92dd48fbbe",
+      "sha256": null
+    },
+    {
+      "id": "search-log-5a7f7a74-9555-4407-9504-8695ba5501aa",
+      "kind": "search-log",
+      "contentHash": "d549cf6721d3914da063900937a84914ab96a6aead3ebaf7f3da97f48f8ec840",
+      "sha256": null
+    }
+  ],
+  "reportArtifactId": "artifact-c4f8fcb6-4077-4ef6-b08d-600890358341",
+  "reportSha256": "2bbd4bd32922011e36c011d00dbf1ebed785f0d16f88ed3789a7ef9d0d2eeae0"
+}

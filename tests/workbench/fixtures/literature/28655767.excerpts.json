@@ -1,0 +1,30 @@
+{
+  "source": {
+    "pmid": "28655767",
+    "title": "Three distinct 3-methylcytidine (m<sup>3</sup>C) methyltransferases modify tRNA and mRNA in mice and humans.",
+    "doi": "10.1074/jbc.m117.798298",
+    "pmcid": "PMC5582859",
+    "metadataUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:28655767%20AND%20SRC:MED&format=json&resultType=core",
+    "metadataSha256": "e62c5b88fc9677545f0107cfde509a39c0ec508fee5800c95460f094be23a7c3",
+    "retrievedAt": "2026-10-06T05:57:52.303202+00:00",
+    "level": "ABSTRACT",
+    "access": "PUBLIC_API",
+    "license": "Metadata/abstract reuse terms not independently verified; minimal evidence excerpts only",
+    "fixtureStatus": "EXCERPTS_VERIFIED_FROM_SOURCE",
+    "fulltextError": "HTTP Error 500: "
+  },
+  "excerpts": [
+    {
+      "quote": "We found that methyltransferase-like (METTL) 2 and 6 contribute m3C in specific tRNAs and that METTL8 only contributes m3C to mRNA.",
+      "locator": "API abstract",
+      "sha256": "2a65d21e76c81ce682f865746962b85612d0e0cabaf2d6ad258306d26a2ee41f",
+      "retrievedLevel": "ABSTRACT"
+    },
+    {
+      "quote": "MS analysis revealed that there is an ∼30-40% and ∼10-15% reduction, respectively, in METTL2 and -6 null-mutant cells, of m3C in total tRNA, and primer extension analysis located METTL2-modified m3C at position 32 of tRNAThr isoacceptors and tRNAArg(CCU) We also noted that METTL6 interacts with seryl-tRNA synthetase in an RNA-dependent manner, suggesting a role for METTL6 in modifying serine tRNA isoacceptors.",
+      "locator": "API abstract",
+      "sha256": "dc92bee8da8161c6c2f78e9374752f265500639968964c582497b0653bdb2cf4",
+      "retrievedLevel": "ABSTRACT"
+    }
+  ]
+}

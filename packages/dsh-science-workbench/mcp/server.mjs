@@ -26,7 +26,7 @@ async function handle(message) {
         try {
           const args=message.params?.arguments??{};let value;
           if(message.params?.name==='science_catalog')value=catalog(args.group);
-          else if(message.params?.name==='science_query'){const raw=await query(args,{signal:controller.signal});value={...raw,body:raw.body.slice(0,16000),truncated:raw.body.length>16000,note:'Use the workbench science_query tool to archive the complete bounded source response.'};}
+          else if(message.params?.name==='science_query'){const raw=await query(args,{signal:controller.signal});value={...raw,body:raw.body.slice(0,16000),truncated:raw.body.length>16000,archived:false,contextDelivery:{range:{start:0,end:Math.min(16000,raw.body.length),unit:'UTF16_CODE_UNIT'},totalUnits:raw.body.length},note:'Use the workbench science_query tool to archive the complete bounded source response.'};}
           else throw new Error('UNKNOWN_TOOL');
           result={content:[{type:'text',text:JSON.stringify(value)}]};
         }catch(e){result={isError:true,content:[{type:'text',text:String(e.message)}]};}

@@ -2,10 +2,10 @@
 
 ## 宿主与安装
 
-0.9.4 针对 DeepSeek Harness `0.2.0-rc.2`，本项目验证的官方宿主 tag commit 为 `639ed015397290b3745d163aafe02ffee4aa3f84`。Node.js 至少 24。安装到已有 profile，例如：
+0.9.6 针对 DeepSeek Harness `0.2.0-rc.2`，本项目验证的官方宿主 tag commit 为 `639ed015397290b3745d163aafe02ffee4aa3f84`。Node.js 至少 24。安装到已有 profile，例如：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.4.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.6.tgz
 dsh --profile web
 ```
 
@@ -111,3 +111,10 @@ node /installed/package/bin/science.mjs replay science-reproduction.json ./anoth
 复跑包含本次内核世代此前实际提交的代码与声明输入。目标目录必须不存在。结果写入 `replay-report.json`：只有实际产物哈希比较全部通过才报告 `PASS_EXACT_OUTPUT_BYTES`。浮点、图形时间戳、GPU 随机性可造成字节差异；这需要进一步容差或科学等价性评估。没有输出时不会报告通过。
 
 复跑包可能包含研究资料与实际代码；由项目所有者决定是否共享。当前实现未自动捕捉未声明文件、数据库动态状态、外部网络读写或所有环境依赖。
+
+
+## 科学证据 V2（0.9.6）
+
+scienceEvidence 子对象定义读取、解析、报告、公开调用与 Reviewer 上限；reviewerEnabled 默认 false，reviewerAutoRun 只能 false。所有默认值、工具示例与兼容说明见下文链接。
+
+参见 [科学证据说明](SCIENCE_EVIDENCE.zh-CN.md)。

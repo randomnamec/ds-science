@@ -1,0 +1,79 @@
+
+> dsh-science-workbench@0.9.6 test:workbench
+> node --test tests/workbench/unit.test.mjs tests/workbench/kdense.test.mjs tests/workbench/root-bundle.test.mjs tests/workbench/dsh-0.2-compatibility.test.mjs tests/workbench/evidence.test.mjs tests/workbench/synthesis.test.mjs tests/workbench/review-v2.test.mjs tests/workbench/literature-integrity.test.mjs
+
+✔ 0.9.6 release targets DSH 0.2.0-rc.2 without a compatibility exemption (1.100336ms)
+✔ credential-free native test driver targets the same DSH runtime (0.253351ms)
+(node:2916129) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all late text is reachable with continuous UTF16 windows and surrogate boundaries (9.769155ms)
+✔ literal find overlaps, pages, Unicode and case folding retain original positions (1.160139ms)
+✔ source index is idempotent and span rejects false anchors, wrong project and stale hashes (906.17766ms)
+✔ XML preserves inline text and figure captions, rejects entity expansion and malformed responses (4.579395ms)
+✔ real pagination builders, partial counts, unknown totals and cursor stops are explicit (3.29029ms)
+✔ all evidence config fields enforce bounds and automatic review cannot be enabled (1.189184ms)
+✔ publication status retains actual API evidence and leaves unchecked status unknown (0.76578ms)
+✔ 195 unique names preserve all 33 original methods and 162 pinned K-Dense skills (91.748387ms)
+✔ all imported bodies load with their real resources, provenance and workbench contract (1834.076394ms)
+✔ selected methods are discoverable in Chinese and by exact original or namespaced names (4536.276607ms)
+✔ provider lists metadata lazily, then refuses a changed body when it is loaded (13.239261ms)
+✔ 1887 pinned resource files verify; dependency readiness is explicitly not implied (260.014425ms)
+✔ resource corruption is reported separately from skill body availability (13.341926ms)
+✔ integrity verification detects lost executable permissions (16.127595ms)
+✔ provider refuses path escape, symlink escape, duplicate aliases and cancelled loads (19.440609ms)
+(node:2916136) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ authentic fixtures retain identity, raw digest, access levels and auditable minimal excerpts (6.12572ms)
+✔ production prompt path is synchronized, reviewer is imported, vendor adaptation stays external (0.648193ms)
+✔ benchmark is blind and deterministic, preserves human scoring and never claims scientific proof (14.034103ms)
+✔ authorized benchmark reuses supplied native service, defaults disabled and enforces actual calls (1.270151ms)
+(node:2916142) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ late evidence enters packet; empty findings cannot replace assessments or support (913.366213ms)
+✔ fake independent review fixes only its report version and records tools, usage and exact coverage (1741.277815ms)
+✔ two batches are counted as actual requests and aggregated by manifest; disabled review calls zero (3122.568139ms)
+✔ invalid JSON, incomplete finish and tool calls persist failure with no automatic retry (3792.429679ms)
+✔ unknown review scopes and author resolution are denied (782.533501ms)
+✔ body reverse scan rejects unregistered material statements and quote corruption (789.520335ms)
+✔ span omitted by actual input budget cannot receive a positive assessment (763.742795ms)
+✔ inference premises carry original source windows instead of unsupported assertion-only context (965.391239ms)
+✔ author-supplied review selection cannot suppress adverse same-version results (1086.55236ms)
+✔ author repair needs a correctly linked new report and independent reassessment before resolution (1602.741836ms)
+✔ repository root is an installable DSH bundle for the current product (1.832589ms)
+✔ repository bundle exposes the same runtime entrypoints as the release package (0.445377ms)
+✔ both npm publication sets include schemas and executable scientific prompts after extraction (13921.357237ms)
+(node:2916154) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ claims preserve record kind, joint perturbation, analogies and author-only state (931.178822ms)
+✔ over 200 exact claim versions finalize without semantic calls and changes create new revisions (14084.226373ms)
+✔ SEARCH_GAP cannot finalize without immutable search boundaries; payload rejects author certification (867.579624ms)
+✔ specialists can deliver bounded reports without privilege escalation and UI escapes scientific data (467.459209ms)
+✔ report active links and author-owned status injection are rejected with a correctable field (368.348118ms)
+(node:2916160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ native record polling caps transient fetch retries across the whole wait (2.114415ms)
+✔ native record polling tolerates bounded intermittent failures and returns completion (0.398653ms)
+✔ single idempotent record reads retry five transient fetch failures, then stop (0.50622ms)
+✔ artifact versions preserve bytes, dependencies, project fences and pinned annotations (444.500722ms)
+✔ blob corruption is detected, not silently accepted as evidence (412.426786ms)
+✔ concurrent hosts cannot recover or modify another live host's store (272.325133ms)
+✔ crash recovery marks incomplete work interrupted and keeps exact submitted code (702.443546ms)
+✔ approval and repair state cannot be confused with completion (864.947708ms)
+✔ review rejects fabricated evidence, invalid verdict and contradictory pass (1.67972ms)
+✔ all 33 skills are loadable, uniquely discoverable and contain method-specific contracts (1182.662768ms)
+✔ all 24 connector groups expose concrete operations and fixed HTTPS origins (2.951642ms)
+✔ public API provenance preserves raw response and refuses failures/oversize responses (806.906934ms)
+✔ workbench escapes hostile artifact and comment text, protects prior version context (1.53929ms)
+✔ independent reviewer must explicitly verify a repair before resolving it (1027.956168ms)
+✔ simple tasks remain direct while complexity adds only relevant decisions (1.020558ms)
+✔ scoped grants bind session, resource, exact endpoint payload, objects, expiry and attempts (1031.502786ms)
+✔ artifact context links real code, exact versions and unresolved repairs; old findings do not silently migrate (1036.274727ms)
+✔ recovery preserves human ownership and reports interrupted work without automatic replay (857.658544ms)
+ℹ tests 57
+ℹ suites 0
+ℹ pass 57
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16860.756454

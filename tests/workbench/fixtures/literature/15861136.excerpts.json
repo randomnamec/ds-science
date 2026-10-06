@@ -1,0 +1,30 @@
+{
+  "source": {
+    "pmid": "15861136",
+    "title": "The tRNA methylase METTL1 is phosphorylated and inactivated by PKB and RSK in vitro and in cells.",
+    "doi": "10.1038/sj.emboj.7600648",
+    "pmcid": "PMC1142581",
+    "metadataUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:15861136%20AND%20SRC:MED&format=json&resultType=core",
+    "metadataSha256": "fc05761f10e1494b022c5225e170aee4dc2620183774f1bcf67b28fd02bc1543",
+    "retrievedAt": "2026-10-06T05:58:16.814843+00:00",
+    "level": "ABSTRACT",
+    "access": "PUBLIC_API",
+    "license": "Metadata/abstract reuse terms not independently verified; minimal evidence excerpts only",
+    "fixtureStatus": "EXCERPTS_VERIFIED_FROM_SOURCE",
+    "fulltextError": "HTTP Error 500: "
+  },
+  "excerpts": [
+    {
+      "quote": "Phosphorylation of METTL1 by PKB or RSK inactivated METTL1 in vitro, as did mutation of Ser27 to Asp or Glu.",
+      "locator": "API abstract",
+      "sha256": "b5cfd358a7c70668a2ab6f48f49e4972727db3df2177bbe80156a5b74a106f67",
+      "retrievedLevel": "ABSTRACT"
+    },
+    {
+      "quote": "These results demonstrate that METTL1 is inactivated by PKB and RSK in cells, and the potential implications of this finding are discussed.",
+      "locator": "API abstract",
+      "sha256": "5c14e08bf0dd2d875e166bbdd1e50e7962731e58bd958f92433b56df32c8be20",
+      "retrievedLevel": "ABSTRACT"
+    }
+  ]
+}

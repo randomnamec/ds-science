@@ -1,0 +1,37 @@
+{
+  "source": {
+    "pmid": "41167818",
+    "title": "Nanopore direct RNA sequencing reveals METTL2A-mediated m&lt;sup&gt;3&lt;/sup&gt;C sites in poly(A) RNA.",
+    "doi": "10.1101/gr.280269.124",
+    "pmcid": "PMC12581853",
+    "metadataUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:41167818%20AND%20SRC:MED&format=json&resultType=core",
+    "metadataSha256": "d5ece38298ebf2bf6b4b8f54f45c3836ca675832503b602c4aa42ae7efe9a737",
+    "retrievedAt": "2026-10-06T05:58:12.034966+00:00",
+    "level": "ABSTRACT",
+    "access": "PUBLIC_API",
+    "license": "This article is distributed exclusively by Cold Spring Harbor Laboratory Press for the first six months after the full-issue publication date (see https://genome.cshlp.org/site/misc/terms.xhtml). After six months, it is available under a Creative Commons License (Attribution-NonCommercial 4.0 International), as described at http://creativecommons.org/licenses/by-nc/4.0/.",
+    "fixtureStatus": "EXCERPTS_VERIFIED_FROM_SOURCE",
+    "fulltextUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12581853/fullTextXML",
+    "fulltextSha256": "17301991e22219550d91ebc8de55106fd797e3e5a40309c18b640614d5cdd6c9"
+  },
+  "excerpts": [
+    {
+      "quote": "To clarify the significance of METTL2A in pancreatic cancer cell proliferation, we knocked down METTL2A using siRNAs targeting METTL2A, which led to reduced proliferation in three pancreatic cancer cell lines (Fig.",
+      "locator": "body paragraph 8",
+      "paragraphStart": 0,
+      "paragraphEnd": 214,
+      "offsetUnit": "UNICODE_CODE_POINT",
+      "sha256": "ce58ab6dd4205dc24af49a33556d7b6c9b2f9e46ed4721c28e7e8bfa371ed199",
+      "retrievedLevel": "FULLTEXT"
+    },
+    {
+      "quote": "To investigate the distribution of m3C in poly(A) RNA, we performed comparative direct RNA sequencing on the pancreatic cancer cell line AsPC-1 under METTL2A-knockdown and control conditions (Fig.",
+      "locator": "body paragraph 9",
+      "paragraphStart": 0,
+      "paragraphEnd": 196,
+      "offsetUnit": "UNICODE_CODE_POINT",
+      "sha256": "f76cff37f31112311c98e934ad6e64e5020f3e8015a48d91a2e04f78f39eb990",
+      "retrievedLevel": "FULLTEXT"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "science-claim-v2",
+  "type": "object",
+  "properties": {
+    "text": {
+      "type": "string",
+      "maxLength": 8000
+    },
+    "claimType": {
+      "type": "string",
+      "enum": [
+        "FACT",
+        "INFERENCE",
+        "HYPOTHESIS",
+        "SEARCH_GAP"
+      ]
+    },
+    "importance": {
+      "type": "string",
+      "enum": [
+        "CENTRAL",
+        "SUPPORTING"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "identifier": {
+                "type": "string",
+                "maxLength": 8000
+              },
+              "originalName": {
+                "type": "string",
+                "maxLength": 8000
+              },
+              "resolution": {
+                "type": "string",
+                "enum": [
+                  "RESOLVED",
+                  "AMBIGUOUS",
+                  "FAMILY",
+                  "UNKNOWN"
+                ]
+              },
+              "species": {
+                "type": "string",
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "identifier",
+              "originalName",
+              "resolution",
+              "species"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100
+        },
+        "entitiesActuallyPerturbed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "maxItems": 100
+        },
+        "perturbationType": {
+          "type": "string",
+          "enum": [
+            "SINGLE_KO",
+            "COMBINED_KO",
+            "KNOCKDOWN",
+            "OVEREXPRESSION",
+            "INHIBITOR",
+            "ASSOCIATION",
+            "OTHER",
+            "NONE"
+          ]
+        },
+        "substrateClass": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "modification": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "site": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "species": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "condition": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "measurementLevel": {
+          "type": "string",
+          "enum": [
+            "EXPRESSION",
+            "BULK_MODIFICATION",
+            "SITE_MODIFICATION",
+            "TRANSLATION",
+            "PHENOTYPE",
+            "OTHER"
+          ]
+        },
+        "effectDirection": {
+          "type": "string",
+          "enum": [
+            "INCREASE",
+            "DECREASE",
+            "NO_CHANGE",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "unresolvedScope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "entities",
+        "entitiesActuallyPerturbed",
+        "perturbationType",
+        "substrateClass",
+        "modification",
+        "site",
+        "species",
+        "model",
+        "condition",
+        "measurementLevel",
+        "effectDirection",
+        "unresolvedScope"
+      ],
+      "additionalProperties": false
+    },
+    "evidenceLinks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "spanId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "SUPPORTS",
+              "REFUTES",
+              "CONTEXT"
+            ]
+          },
+          "scopeRelation": {
+            "type": "string",
+            "enum": [
+              "DIRECT",
+              "FAMILY",
+              "ANALOGY",
+              "UNCERTAIN"
+            ]
+          }
+        },
+        "required": [
+          "spanId",
+          "relation",
+          "scopeRelation"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100
+    },
+    "premiseClaimIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "maxItems": 1000
+    },
+    "uncertainty": {
+      "type": "string",
+      "maxLength": 8000
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 8000
+      },
+      "maxItems": 100
+    },
+    "supersedes": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    }
+  },
+  "required": [
+    "text",
+    "claimType",
+    "importance",
+    "scope",
+    "evidenceLinks"
+  ],
+  "additionalProperties": false
+}

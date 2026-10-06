@@ -1,0 +1,113 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "rawArtifactId": {
+      "type": "string"
+    },
+    "rawSha256": {
+      "type": "string"
+    },
+    "normalizedTextArtifactId": {
+      "type": "string"
+    },
+    "normalizedTextSha256": {
+      "type": "string"
+    },
+    "publicationIdentity": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "retrievedLevel": {
+      "type": "string",
+      "enum": [
+        "SEARCH_RESULT",
+        "METADATA",
+        "ABSTRACT",
+        "FULLTEXT",
+        "SUPPLEMENT",
+        "USER_PROVIDED",
+        "GENERATED_OUTPUT"
+      ]
+    },
+    "sourceClass": {
+      "type": "string",
+      "enum": [
+        "LITERATURE",
+        "PUBLIC_DATA",
+        "RUN_OUTPUT",
+        "USER_INPUT"
+      ]
+    },
+    "retrievalProvenance": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {},
+      "additionalProperties": true
+    },
+    "parserVersion": {
+      "type": "string"
+    },
+    "normalizationVersion": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10000
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "maxItems": 10000
+    },
+    "publicationStatus": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "duplicateIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10000
+    },
+    "contextDelivery": {
+      "type": "string"
+    },
+    "runId": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "rawArtifactId",
+    "rawSha256",
+    "normalizedTextArtifactId",
+    "normalizedTextSha256",
+    "publicationIdentity",
+    "retrievedLevel",
+    "sourceClass",
+    "retrievalProvenance",
+    "parserVersion",
+    "normalizationVersion",
+    "warnings",
+    "sections",
+    "publicationStatus",
+    "duplicateIds",
+    "contextDelivery"
+  ],
+  "additionalProperties": false
+}

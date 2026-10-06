@@ -119,3 +119,31 @@ __pycache__/
 
 # Historical reports embed local run captures; summary documents remain tracked.
 /docs/PHASE*_TEST_RESULTS.json
+
+!/dist/dsh-science-workbench-0.9.5.tgz
+!/audit/workbench-history/0.9.5/
+/audit/workbench-history/0.9.5/*
+!/audit/workbench-history/0.9.5/package.json
+!/audit/workbench-history/0.9.5/engineering-tests.txt
+
+!/dist/dsh-science-workbench-0.9.6.tgz
+!/audit/workbench-history/0.9.6/
+/audit/workbench-history/0.9.6/*
+!/audit/workbench-history/0.9.6/package.json
+!/audit/workbench-history/0.9.6/engineering-tests.txt
+!/audit/workbench-history/0.9.6/python-tests.txt
+!/audit/workbench-history/0.9.6/verification.json
+!/audit/workbench-history/0.9.6/release-install.json
+!/audit/workbench-history/0.9.6/native/
+/audit/workbench-history/0.9.6/native/*
+!/audit/workbench-history/0.9.6/native/scientific-native.json
+!/audit/workbench-history/0.9.6/native/core-native/
+/audit/workbench-history/0.9.6/native/core-native/*
+!/audit/workbench-history/0.9.6/native/core-native/native-host.json
+!/audit/workbench-history/0.9.6/examples/
+!/audit/workbench-history/0.9.6/blind-evaluation-template.json
+!/audit/workbench-history/0.9.6/blind-evaluation-template.json.key.json
+!/dist/dsh-science-workbench-0.9.6-root.tgz
+!/dist/dsh-science-workbench-0.9.6.sha256
+!/audit/workbench-history/0.9.6/root-bundle.json
+!/audit/workbench-history/0.9.6/reviewer-final.txt

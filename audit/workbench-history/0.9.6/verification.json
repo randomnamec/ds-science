@@ -1,0 +1,37 @@
+{
+  "version": "0.9.6",
+  "baseline": "23babdd4f8eda86e8ba7c858b3560aab1b333c47",
+  "ENGINEERING_TESTS": {
+    "node": {
+      "passed": 57,
+      "failed": 0
+    },
+    "reviewerFinal": {
+      "passed": 10,
+      "failed": 0
+    },
+    "python": {
+      "passed": 107,
+      "failed": 0
+    }
+  },
+  "HOST_COMPATIBILITY": {
+    "status": "PASS",
+    "coreChecks": 31,
+    "scientificTools": "PASS",
+    "hostVersion": "0.2.0-rc.2",
+    "testedFinalInstalledPackage": true
+  },
+  "LOCAL_INSTALL": "PASS",
+  "LIVE_MODEL_BENCHMARK": "NOT_RUN",
+  "SCIENTIFIC_OUTPUT_IMPROVEMENT": "NOT_ESTABLISHED",
+  "independentHumanGoldAdjudication": "NOT_RUN",
+  "paidModelCalls": 0,
+  "archive": "dist/dsh-science-workbench-0.9.6.tgz",
+  "sha256": "314d04f8d4b2adcf0fc2c87a35785f0f9d2cbabb504fb79fe9105a5c586b1832",
+  "filesCompared": 1977,
+  "productionInstallChanged": false,
+  "globalConfigurationChanged": false,
+  "thirdPartyChanged": false,
+  "testHostStopped": true
+}

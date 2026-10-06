@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "science-synthesis-v2",
+  "type": "object",
+  "properties": {
+    "taskType": {
+      "type": "string",
+      "enum": [
+        "QUICK_FACT",
+        "NARRATIVE_REVIEW",
+        "TARGET_DOSSIER",
+        "SYSTEMATIC_REVIEW",
+        "ANALYSIS_OR_OTHER"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 8000
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "markdown": {
+                  "type": "string",
+                  "maxLength": 131072
+                },
+                "claimIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "maxItems": 1000
+                }
+              },
+              "required": [
+                "markdown",
+                "claimIds"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "title",
+          "blocks"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100
+    },
+    "searchLogIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "maxItems": 1000
+    },
+    "supersedes": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "repairFindingIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "maxItems": 1000
+    }
+  },
+  "required": [
+    "taskType",
+    "title",
+    "sections"
+  ],
+  "additionalProperties": false
+}

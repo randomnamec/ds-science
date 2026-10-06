@@ -1,0 +1,59 @@
+{
+  "taskType": "QUICK_FACT",
+  "title": "A-quick-fact",
+  "sections": [
+    {
+      "title": "研究结论与边界",
+      "blocks": [
+        {
+          "markdown": "该研究报告 PKB/RSK 对 METTL1 Ser27 的磷酸化与酶失活；这不等同表达量变化。\n\n仅使用固定摘要片段；未运行额外模型或独立语义复核。",
+          "claimIds": [
+            "claim-fdc26f3b-a716-4071-bb06-2ed52243fd13"
+          ],
+          "blockId": "section-1-block-1"
+        }
+      ]
+    }
+  ],
+  "searchLogIds": [],
+  "bodyClaimIds": [
+    "claim-fdc26f3b-a716-4071-bb06-2ed52243fd13"
+  ],
+  "claimIds": [
+    "claim-fdc26f3b-a716-4071-bb06-2ed52243fd13"
+  ],
+  "dependencies": [
+    {
+      "id": "claim-fdc26f3b-a716-4071-bb06-2ed52243fd13",
+      "kind": "claim",
+      "contentHash": "b8f4767bbfc0ee1a4380cc0078cfadd2dd0af7ee66e9cce5c5f5a2dd879fd843",
+      "sha256": null
+    },
+    {
+      "id": "evidence-span-1b814944-ac42-4609-a9f3-91a2dc39569a",
+      "kind": "evidence-span",
+      "contentHash": "a66c9b39d93a61373bba2c4b0f4e04ab83ebc1304b0816edf18503ad4f078a43",
+      "sha256": "b5cfd358a7c70668a2ab6f48f49e4972727db3df2177bbe80156a5b74a106f67"
+    },
+    {
+      "id": "source-66abf801-a4b1-4f61-a65d-d65b6fc37588",
+      "kind": "source",
+      "contentHash": "0255d7747bf2b956eaa4d71e67569f3780bff6f610c5a64642246d74480dd190",
+      "sha256": null
+    },
+    {
+      "id": "artifact-4d561531-b958-4992-ac91-3aca60cab756",
+      "kind": "artifact",
+      "contentHash": "af5de1d219bb0774e7d92e6236fc0cc3c22076d63fc586f33de81c04a528c246",
+      "sha256": "b5cfd358a7c70668a2ab6f48f49e4972727db3df2177bbe80156a5b74a106f67"
+    },
+    {
+      "id": "artifact-2b11e3b4-5d20-48df-8c82-c7865d794223",
+      "kind": "artifact",
+      "contentHash": "c8622dbd4772e0b571514f621ed969a47327c527593c12653e165ca287b28d53",
+      "sha256": "b5cfd358a7c70668a2ab6f48f49e4972727db3df2177bbe80156a5b74a106f67"
+    }
+  ],
+  "reportArtifactId": "artifact-98912a37-1cbe-4a8d-a603-9a1f62a3e776",
+  "reportSha256": "11ffaf4327ba161403bf5cabc2313ed5166ece8166b352696916c3ba073cd535"
+}

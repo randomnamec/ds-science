@@ -4,17 +4,17 @@
 
 ## 安装
 
-0.9.4 需要 Node.js ≥24 和 DeepSeek Harness **0.2.0-rc.2**。在自己的 DSH profile 安装发布包：
+0.9.6 需要 Node.js ≥24 和 DeepSeek Harness **0.2.0-rc.2**。在自己的 DSH profile 安装发布包：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.4.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.6.tgz
 ```
 
 版本必须与宿主配套；不要使用风险豁免绕过 DSH 的兼容性预检：
 
 | Workbench | DSH | 状态 |
 |---|---|---|
-| 0.9.4 | 0.2.0-rc.2 | 当前支持版本，已完成隔离原生宿主回归 |
+| 0.9.6 | 0.2.0-rc.2 | 当前支持版本，已完成隔离原生宿主回归 |
 | 0.9.3 | 0.1.7-rc.2 | 不可变历史版本 |
 
 选择 **Science · 科研工作区** agent preset。在会话里提出研究问题，助手通过 `science_status` 返回成果工作区链接。模型使用 DSH 已配置的原生 provider；插件不收集或保存模型密钥。
@@ -83,3 +83,6 @@ science-workbench nfcore list
 详细说明见 [架构与对应关系](docs/DESIGN.md)、[配置](docs/CONFIGURATION.md) 和 [覆盖矩阵](docs/COVERAGE.md)。
 
 本插件依据用户提供的 Claude Science 0.1.53 静态分析借鉴设计，独立实现。参考 [DSH bundle](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/bundle)、[原生 skills](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill) 和 [原生 MCP](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/mcp) 接口。
+
+
+0.9.6 增加连续文本读取、来源索引、固定结论与报告、可选逐结论 Reviewer V2；finalize 不调用模型。见 [科学证据使用说明](docs/SCIENCE_EVIDENCE.zh-CN.md)。工程回归不等于科学输出已经得到盲评证明。

@@ -1,0 +1,37 @@
+{
+  "source": {
+    "pmid": "34268557",
+    "title": "Mutually exclusive substrate selection strategy by human m3C RNA transferases METTL2A and METTL6.",
+    "doi": "10.1093/nar/gkab603",
+    "pmcid": "PMC8373065",
+    "metadataUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:34268557%20AND%20SRC:MED&format=json&resultType=core",
+    "metadataSha256": "69f52045721a08b7ded8bd3c0ca94f41855949bbf0d1d0138805a2a224c83675",
+    "retrievedAt": "2026-10-06T05:57:56.799023+00:00",
+    "level": "ABSTRACT",
+    "access": "PUBLIC_API",
+    "license": "https://creativecommons.org/licenses/by/4.0/This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/4.0/), which permits unrestricted reuse, distribution, and reproduction in any medium, provided the original work is properly cited.",
+    "fixtureStatus": "EXCERPTS_VERIFIED_FROM_SOURCE",
+    "fulltextUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8373065/fullTextXML",
+    "fulltextSha256": "c850d2c93b72e13fcd3b139c87693f366a5d16eddfa1413d65023f1a3a089852"
+  },
+  "excerpts": [
+    {
+      "quote": "One microgram of hctRNAThr(AGU), t6A-hctRNAThr(AGU), or m3C-t6A-hctRNAThr(AGU) was completely hydrolyzed by benzonase, phosphodiesterase I, and bacterial alkaline phosphatase in a 60 μl reaction containing 20 mM NH4Ac (pH 5.2) at 37°C for 24 h.",
+      "locator": "body paragraph 13",
+      "paragraphStart": 0,
+      "paragraphEnd": 244,
+      "offsetUnit": "UNICODE_CODE_POINT",
+      "sha256": "fa84af077ed7e61c823e1e8ab65adfae420a7eb97a59b3516b81cb06cd67027b",
+      "retrievedLevel": "FULLTEXT"
+    },
+    {
+      "quote": "To understand why mammalian cells need more than one m3C32 methyltransferase and how various homologous enzymes discriminate specific tRNA substrates, in this work, using human tRNA m3C32 methyltransferases (METTL2A, METTL2B and METTL6) as models, we studied their gene expression and cellular localization; we further purified human METTL2A, METTL2B and METTL6 and prepared tRNA transcripts with and without t6A37 modification.",
+      "locator": "body paragraph 5",
+      "paragraphStart": 0,
+      "paragraphEnd": 428,
+      "offsetUnit": "UNICODE_CODE_POINT",
+      "sha256": "9aada762da76b9b76d634cdda88ad402653de14e50c2e12df876fa8e7f8f77f1",
+      "retrievedLevel": "FULLTEXT"
+    }
+  ]
+}

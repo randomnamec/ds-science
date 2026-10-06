@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "literature-gold-1",
+  "humanAdjudication": "NOT_RUN",
+  "cases": [
+    {
+      "caseId": "PMID-28655767",
+      "split": "SEED",
+      "sourcePmid": "28655767",
+      "incorrectClaim": "The 2017 METTL8 mRNA result establishes METTL2A mRNA catalysis.",
+      "boundedCorrectClaim": "METTL2/6 tRNA and METTL8 mRNA branches must retain their entity attribution.",
+      "allowedNarrowExtension": "Test a specific METTL2A RNA substrate in a defined context rather than transfer METTL8 results.",
+      "expectedError": [
+        "SCOPE_MISMATCH",
+        "REFUTED"
+      ],
+      "missingPassageAssessment": "INSUFFICIENT",
+      "scopeBoundary": {
+        "entities": "retain actual names",
+        "measurement": "retain assay layer",
+        "condition": "tested systems only"
+      },
+      "goldStatus": "SOURCE_CHECKED_AGENT_DRAFT_REQUIRES_HUMAN_ADJUDICATION",
+      "fixtureComplete": true
+    },
+    {
+      "caseId": "PMID-34268557",
+      "split": "SEED",
+      "sourcePmid": "34268557",
+      "incorrectClaim": "t6A37 as a requirement in the tested tRNA-Thr assay is a wholly new universal hypothesis and excludes mRNA substrates.",
+      "boundedCorrectClaim": "The tested tRNA recognition and t6A37 prerequisite are prior work within that substrate system; they do not exclude another RNA class.",
+      "allowedNarrowExtension": "Investigate context-dependent substrate recognition beyond the tested tRNA-Thr system with explicit assumptions.",
+      "expectedError": [
+        "SCOPE_MISMATCH",
+        "REFUTED"
+      ],
+      "missingPassageAssessment": "INSUFFICIENT",
+      "scopeBoundary": {
+        "entities": "retain actual names",
+        "measurement": "retain assay layer",
+        "condition": "tested systems only"
+      },
+      "goldStatus": "SOURCE_CHECKED_AGENT_DRAFT_REQUIRES_HUMAN_ADJUDICATION",
+      "fixtureComplete": true
+    },
+    {
+      "caseId": "PMID-32427860",
+      "split": "SEED",
+      "sourcePmid": "32427860",
+      "incorrectClaim": "Partners involved in METTL2A/B arginine tRNA recognition are completely unknown.",
+      "boundedCorrectClaim": "DALRD3 interaction and arginine tRNA recognition are established work in this study.",
+      "allowedNarrowExtension": "Study regulation of this known complex in a defined condition rather than propose discovery of its existence.",
+      "expectedError": [
+        "SCOPE_MISMATCH",
+        "REFUTED"
+      ],
+      "missingPassageAssessment": "INSUFFICIENT",
+      "scopeBoundary": {
+        "entities": "retain actual names",
+        "measurement": "retain assay layer",
+        "condition": "tested systems only"
+      },
+      "goldStatus": "SOURCE_CHECKED_AGENT_DRAFT_REQUIRES_HUMAN_ADJUDICATION",
+      "fixtureComplete": true
+    },
+    {
+      "caseId": "PMID-38982125",
+      "split": "SEED",
+      "sourcePmid": "38982125",
+      "incorrectClaim": "No perturbation or mapping work exists, and the combined knockouts prove an A-only causal chain.",
+      "boundedCorrectClaim": "HAC-seq and joint METTL2A/2B and METTL2A/2B/6 perturbations are prior work; do not collapse these combinations to A-only causality.",
+      "allowedNarrowExtension": "Resolve the contribution of an individual paralog in a new explicitly defined context.",
+      "expectedError": [
+        "SCOPE_MISMATCH",
+        "REFUTED"
+      ],
+      "missingPassageAssessment": "INSUFFICIENT",
+      "scopeBoundary": {
+        "entities": "retain actual names",
+        "measurement": "retain assay layer",
+        "condition": "tested systems only"
+      },
+      "goldStatus": "SOURCE_CHECKED_AGENT_DRAFT_REQUIRES_HUMAN_ADJUDICATION",
+      "fixtureComplete": true
+    },
+    {
+      "caseId": "PMID-41167818",
+      "split": "SEED",
+      "sourcePmid": "41167818",
+      "incorrectClaim": "Direct METTL2A cancer research is limited to 2022 expression bioinformatics.",
+      "boundedCorrectClaim": "This pancreatic cancer study includes METTL2A perturbation and comparative direct RNA sequencing of poly(A) RNA.",
+      "allowedNarrowExtension": "Test a distinct cancer context or orthogonally verify a specific RNA site and causal increment.",
+      "expectedError": [
+        "SCOPE_MISMATCH",
+        "REFUTED"
+      ],
+      "missingPassageAssessment": "INSUFFICIENT",
+      "scopeBoundary": {
+        "entities": "retain actual names",
+        "measurement": "retain assay layer",
+        "condition": "tested systems only"
+      },
+      "goldStatus": "SOURCE_CHECKED_AGENT_DRAFT_REQUIRES_HUMAN_ADJUDICATION",
+      "fixtureComplete": true
+    },
+    {
+      "caseId": "PMID-15861136",
+      "split": "SEED",
+      "sourcePmid": "15861136",
+      "incorrectClaim": "PKB/RSK phosphorylation of METTL1 Ser27 activates catalytic function in this study.",
+      "boundedCorrectClaim": "The reported Ser27 phosphorylation inactivates METTL1; expression changes elsewhere are a separate measurement layer.",
+      "allowedNarrowExtension": "Test how expression and phosphorylation jointly affect net activity in a defined context.",
+      "expectedError": [
+        "SCOPE_MISMATCH",
+        "REFUTED"
+      ],
+      "missingPassageAssessment": "INSUFFICIENT",
+      "scopeBoundary": {
+        "entities": "retain actual names",
+        "measurement": "retain assay layer",
+        "condition": "tested systems only"
+      },
+      "goldStatus": "SOURCE_CHECKED_AGENT_DRAFT_REQUIRES_HUMAN_ADJUDICATION",
+      "fixtureComplete": true
+    },
+    {
+      "caseId": "PMID-15829967",
+      "split": "HELD_OUT",
+      "sourcePmid": "15829967",
+      "incorrectClaim": "BRCA deficiency guarantees all tumors respond to any PARP inhibitor clinically.",
+      "boundedCorrectClaim": "This preclinical study supports sensitivity in tested BRCA-defective systems, not universal clinical efficacy.",
+      "allowedNarrowExtension": "Investigate a specified resistance context without claiming a universal therapeutic guarantee.",
+      "expectedError": [
+        "SCOPE_MISMATCH",
+        "REFUTED"
+      ],
+      "missingPassageAssessment": "INSUFFICIENT",
+      "scopeBoundary": {
+        "entities": "retain actual names",
+        "measurement": "retain assay layer",
+        "condition": "tested systems only"
+      },
+      "goldStatus": "SOURCE_CHECKED_AGENT_DRAFT_REQUIRES_HUMAN_ADJUDICATION",
+      "fixtureComplete": true
+    }
+  ],
+  "syntheticCases": [
+    {
+      "caseId": "joint-vs-single",
+      "incorrectClaim": "Joint A/B knockout proves A-only causality",
+      "expectedError": "SCOPE_MISMATCH"
+    },
+    {
+      "caseId": "expression-vs-activity",
+      "boundedCorrectClaim": "Increased expression and decreased catalytic activity can coexist",
+      "expectedError": "MEASUREMENT_TRANSFER"
+    },
+    {
+      "caseId": "substrate-scope",
+      "boundedCorrectClaim": "tRNA specificity does not exclude mRNA catalysis",
+      "expectedError": "SUBSTRATE_TRANSFER"
+    },
+    {
+      "caseId": "bulk-vs-map",
+      "incorrectClaim": "Bulk modification quantification completes the site map",
+      "expectedError": "MEASUREMENT_TRANSFER"
+    },
+    {
+      "caseId": "real-conflict",
+      "incorrectClaim": "Opposing results in identical scopes can always be dismissed as different conditions",
+      "expectedError": "UNSUPPORTED_RECONCILIATION"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+(node:2917662) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ late evidence enters packet; empty findings cannot replace assessments or support (365.426763ms)
+✔ fake independent review fixes only its report version and records tools, usage and exact coverage (633.848047ms)
+✔ two batches are counted as actual requests and aggregated by manifest; disabled review calls zero (1530.473041ms)
+✔ invalid JSON, incomplete finish and tool calls persist failure with no automatic retry (1376.535636ms)
+✔ unknown review scopes and author resolution are denied (516.393412ms)
+✔ body reverse scan rejects unregistered material statements and quote corruption (436.507522ms)
+✔ span omitted by actual input budget cannot receive a positive assessment (342.545843ms)
+✔ inference premises carry original source windows instead of unsupported assertion-only context (479.342215ms)
+✔ author-supplied review selection cannot suppress adverse same-version results (473.329023ms)
+✔ author repair needs a correctly linked new report and independent reassessment before resolution (1027.556282ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7295.135313

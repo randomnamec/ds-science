@@ -1,3 +1,4 @@
+import { schemas,validate } from './contracts.mjs';
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, writeFileSync, readFileSync, lstatSync, realpathSync, chmodSync, unlinkSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -55,15 +56,28 @@ export class Store {
   }
   get(id, project, kind) {
     const row = this.db.prepare('SELECT * FROM records WHERE id=? AND project=?').get(id, project);
-    if (!row || (kind && row.kind !== kind)) fail('SCIENCE_RECORD_NOT_FOUND');
+    if (!row) fail('SCIENCE_RECORD_NOT_FOUND');
+    if(kind&&row.kind!==kind)fail(`SCIENCE_RECORD_TYPE_INVALID: expected ${kind}, received ${row.kind}; use science_record to inspect links, then supply the declared ID type`);
     return { ...JSON.parse(row.data), id: row.id, kind: row.kind, project: row.project, session: row.session, created: row.created };
+  }
+  all(project, kind) {
+    return this.db.prepare('SELECT * FROM records WHERE project=? AND kind=? ORDER BY rowid').all(project,kind).map(row=>({...JSON.parse(row.data),id:row.id,kind:row.kind,project:row.project,session:row.session,created:row.created}));
+  }
+  createDomain(kind,scope,data) {
+    for(const field of ['id','project','session','kind','created','hash','reviewedBy','evidenceStatus'])if(field in data)fail(`SCIENCE_SERVER_FIELD_DENIED:${field}`);
+    const record={schemaVersion:'science-evidence-v2',...data};
+    if(['source','search-log'].includes(kind))validate(schemas[kind],record);
+    return this.create(kind,scope,record);
   }
   list(project, kind, limit = 200) {
     return this.db.prepare('SELECT * FROM records WHERE project=? AND (? IS NULL OR kind=?) ORDER BY rowid DESC LIMIT ?').all(project, kind ?? null, kind ?? null, Math.min(limit, 2000))
       .map(row => ({ ...JSON.parse(row.data), id: row.id, kind: row.kind, project: row.project, session: row.session, created: row.created }));
   }
   update(id, project, patch, actor = 'agent') {
-    const current = this.get(id, project); const { id: _i, kind, project: _p, session, created: _c, ...data } = current;
+    const current = this.get(id, project);
+    if(['artifact','source','source-index','evidence-span','claim','search-log','search-gap','screening','synthesis','synthesis-check'].includes(current.kind))fail('SCIENCE_IMMUTABLE_RECORD_CREATE_REVISION');
+    if(current.kind==='finding'&&patch.status==='RESOLVED'&&actor!=='reviewer')fail('SCIENCE_REVIEWER_RESOLUTION_REQUIRED');
+    const { id: _i, kind, project: _p, session, created: _c, ...data } = current;
     const next = { ...data, ...patch, updated: now() };
     this.db.prepare('UPDATE records SET data=? WHERE id=? AND project=?').run(JSON.stringify(next), id, project);
     this.event(project, session, `${kind}.updated`, id, { actor, patch });
@@ -141,7 +155,8 @@ export class Store {
     ) ORDER BY rowid DESC LIMIT 21`).all(scope.project,id,id,id,id);
     const linked = rows.slice(0,20).map(r=>{const d=JSON.parse(r.data);return Object.fromEntries(Object.entries({id:r.id,kind:r.kind,status:d.status,verdict:d.verdict,artifactId:d.artifactId,sha256:d.sha256,anchor:d.anchor?.slice(0,160),text:d.text?.slice(0,500),summary:d.summary?.slice(0,500),issue:d.issue?.slice(0,500),repair:d.repair?.slice(0,500),evidenceIds:d.evidenceIds,repairArtifactId:d.repairArtifactId,verifiedBy:d.verifiedBy}).filter(([,v])=>v!==undefined));});
     const run = artifact.runId ? this.get(artifact.runId, scope.project, 'run') : null;
-    return { artifact, inputs:artifact.inputs.map(id=>{const a=this.get(id,scope.project,'artifact');return {id:a.id,name:a.name,version:a.version,sha256:a.sha256};}),
+    const scientific=this.db.prepare("SELECT id,kind FROM records WHERE project=? AND kind IN ('source','evidence-span','synthesis') AND (json_extract(data,'$.rawArtifactId')=? OR json_extract(data,'$.textArtifactId')=? OR json_extract(data,'$.reportArtifactId')=?)").all(scope.project,id,id,id);
+    return { artifact, scientificLinks:scientific, inputs:artifact.inputs.map(id=>{const a=this.get(id,scope.project,'artifact');return {id:a.id,name:a.name,version:a.version,sha256:a.sha256};}),
       generatingRun:run ? {id:run.id,status:run.status,language:run.language,codePreview:run.code.slice(0,4000),codeTruncated:run.code.length>4000,environment:run.environment,dependencyCapture:run.dependencyCapture} : null,
       linkedRecords:linked, linkedRecordsTruncated:rows.length>20, linkedRecordsArePreviews:true,reproducibility:run?.reproducibility??'NOT_RUN' };
   }
@@ -160,9 +175,9 @@ export class Store {
       (kind='finding' AND json_extract(data,'$.status')!='RESOLVED') OR
       (kind='plan' AND json_extract(data,'$.status')='AWAITING_APPROVAL') OR
       (kind='remote-job' AND json_extract(data,'$.status') NOT IN ('COMPLETED','CANCELLED','FAILED')) OR
-      (kind='continuation' AND json_extract(data,'$.status') IN ('READY','FAILED','INTERRUPTED'))
+      (kind='continuation' AND json_extract(data,'$.status') IN ('READY','FAILED','INTERRUPTED')) OR (kind='synthesis' AND NOT EXISTS(SELECT 1 FROM records c WHERE c.project=records.project AND c.kind='synthesis-check' AND json_extract(c.data,'$.synthesisId')=records.id))
     ) ORDER BY rowid DESC LIMIT 101`).all(scope.project);
-    const actions = {run:'INSPECT_CODE_AND_OUTPUTS_BEFORE_REPLAY',review:'RECHECK_REVIEW_RESULT',finding:'VERIFY_REPAIR_WITH_EVIDENCE',plan:'USER_DECISION', 'remote-job':'RECHECK_REMOTE_STATUS',continuation:'CONTINUE_FROM_PINNED_ARTIFACT'};
+    const actions = {synthesis:'FINALIZE_FIXED_REPORT_WITH_ACCURATE_REVIEW_STATUS',run:'INSPECT_CODE_AND_OUTPUTS_BEFORE_REPLAY',review:'RECHECK_REVIEW_RESULT',finding:'VERIFY_REPAIR_WITH_EVIDENCE',plan:'USER_DECISION', 'remote-job':'RECHECK_REMOTE_STATUS',continuation:'CONTINUE_FROM_PINNED_ARTIFACT'};
     const cursor = this.db.prepare('SELECT MAX(seq) AS seq FROM events WHERE project=?').get(scope.project).seq ?? 0;
     return {cursor, automaticReplay:false, kernelRestoration:'NEW_HOST_HAS_NO_LIVE_VARIABLES', truncated:rows.length>100,
       items:rows.slice(0,100).map(r=>{const d=JSON.parse(r.data);return {id:r.id,kind:r.kind,session:r.session,status:d.status,label:String(d.name??d.title??d.question??d.issue??d.language??d.remoteId??r.id).slice(0,200),next:actions[r.kind]};})};

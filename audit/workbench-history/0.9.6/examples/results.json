@@ -1,0 +1,81 @@
+{
+  "modelRequests": 0,
+  "scientificQuality": "NOT_ESTABLISHED",
+  "cases": [
+    {
+      "case": "A-quick-fact",
+      "synthesisId": "synthesis-cd1ee9f8-cc17-49c4-bc82-274ec16ea529",
+      "reportArtifactId": "artifact-98912a37-1cbe-4a8d-a603-9a1f62a3e776",
+      "manifestArtifactId": "artifact-54ca7db8-6981-497b-b4ca-03bbc0d42401",
+      "checkId": "synthesis-check-3bbad5ad-d818-4862-836d-5c07e90f9b57",
+      "workflowStatus": "FINALIZED",
+      "structuralCheck": "PASS",
+      "semanticReview": "NOT_RUN",
+      "reviewScope": "CENTRAL_CLAIMS",
+      "registeredClaimCoverage": "NOT_RUN",
+      "centralClaimCoverage": "NOT_RUN",
+      "bodyScanCoverage": "NOT_RUN",
+      "evidenceStatus": "UNREVIEWED",
+      "scopeCoverage": {
+        "assessed": 0,
+        "total": 1,
+        "centralAssessed": 0,
+        "centralTotal": 1
+      },
+      "reviewIds": [],
+      "issues": [],
+      "download": "/science?session=offline&artifact=artifact-98912a37-1cbe-4a8d-a603-9a1f62a3e776",
+      "modelRequests": 0
+    },
+    {
+      "case": "B-long-dossier",
+      "synthesisId": "synthesis-946c5b23-2d54-496d-ace5-9412f17be630",
+      "reportArtifactId": "artifact-9adf354c-7660-418f-86db-ca1f30069ff9",
+      "manifestArtifactId": "artifact-2a6131e3-c5c3-4008-af30-f881439945a1",
+      "checkId": "synthesis-check-f13e56e2-c753-4133-b72b-dc8bdcfa31c4",
+      "workflowStatus": "FINALIZED",
+      "structuralCheck": "PASS",
+      "semanticReview": "NOT_RUN",
+      "reviewScope": "CENTRAL_CLAIMS",
+      "registeredClaimCoverage": "NOT_RUN",
+      "centralClaimCoverage": "NOT_RUN",
+      "bodyScanCoverage": "NOT_RUN",
+      "evidenceStatus": "UNREVIEWED",
+      "scopeCoverage": {
+        "assessed": 0,
+        "total": 2,
+        "centralAssessed": 0,
+        "centralTotal": 2
+      },
+      "reviewIds": [],
+      "issues": [],
+      "download": "/science?session=offline&artifact=artifact-9adf354c-7660-418f-86db-ca1f30069ff9",
+      "modelRequests": 0
+    },
+    {
+      "case": "C-prior-art-and-missing",
+      "synthesisId": "synthesis-ecb73e68-278a-4577-a174-16f84233cc81",
+      "reportArtifactId": "artifact-c4f8fcb6-4077-4ef6-b08d-600890358341",
+      "manifestArtifactId": "artifact-15f54141-08d6-49fe-90c5-6dd0aafacd14",
+      "checkId": "synthesis-check-33c2b5ae-da39-4349-885d-6490b12e8fd4",
+      "workflowStatus": "FINALIZED",
+      "structuralCheck": "PASS",
+      "semanticReview": "NOT_RUN",
+      "reviewScope": "CENTRAL_CLAIMS",
+      "registeredClaimCoverage": "NOT_RUN",
+      "centralClaimCoverage": "NOT_RUN",
+      "bodyScanCoverage": "NOT_RUN",
+      "evidenceStatus": "UNREVIEWED",
+      "scopeCoverage": {
+        "assessed": 0,
+        "total": 2,
+        "centralAssessed": 0,
+        "centralTotal": 2
+      },
+      "reviewIds": [],
+      "issues": [],
+      "download": "/science?session=offline&artifact=artifact-c4f8fcb6-4077-4ef6-b08d-600890358341",
+      "modelRequests": 0
+    }
+  ]
+}

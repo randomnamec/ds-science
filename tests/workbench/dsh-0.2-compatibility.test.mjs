@@ -18,8 +18,8 @@ const dshPeers = [
   '@deepseek-ai/dsh-mcp-client',
 ];
 
-test('0.9.4 release targets DSH 0.2.0-rc.2 without a compatibility exemption', () => {
-  assert.equal(product.version, '0.9.4');
+test('0.9.6 release targets DSH 0.2.0-rc.2 without a compatibility exemption', () => {
+  assert.equal(product.version, '0.9.6');
   assert.equal(product.engines?.dsh, hostVersion);
   assert.equal(repository.engines?.dsh, hostVersion);
   for (const name of dshPeers) {

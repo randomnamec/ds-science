@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "science-review-v2-v2",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "enum": [
+        "science-review-v2"
+      ]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "WARN",
+        "FAIL",
+        "INCONCLUSIVE"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 8000
+    },
+    "claimAssessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claimId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "assessment": {
+            "type": "string",
+            "enum": [
+              "SUPPORTED",
+              "REASONABLE_INFERENCE",
+              "LABELLED_HYPOTHESIS",
+              "BOUNDED_SEARCH_SUPPORTED",
+              "REFUTED",
+              "INSUFFICIENT",
+              "SCOPE_MISMATCH"
+            ]
+          },
+          "evidenceSpanIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "maxItems": 1000
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "scopeProblems": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 8000
+            },
+            "maxItems": 100
+          },
+          "proposedCorrection": {
+            "type": "string",
+            "maxLength": 8000
+          }
+        },
+        "required": [
+          "claimId",
+          "assessment",
+          "evidenceSpanIds",
+          "reason",
+          "scopeProblems",
+          "proposedCorrection"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 20
+    },
+    "unregisteredClaims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "quote": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "CENTRAL",
+              "SUPPORTING"
+            ]
+          },
+          "issue": {
+            "type": "string",
+            "maxLength": 8000
+          }
+        },
+        "required": [
+          "quote",
+          "start",
+          "end",
+          "importance",
+          "issue"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": [
+              "WARN",
+              "FAIL",
+              "INCONCLUSIVE"
+            ]
+          },
+          "issue": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "repair": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "claimIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "maxItems": 1000
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "maxItems": 1000
+          },
+          "evidenceSpanIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "severity",
+          "issue",
+          "repair",
+          "claimIds",
+          "evidenceIds",
+          "evidenceSpanIds"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 20
+    },
+    "resolvedFindingIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "maxItems": 1000
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "verdict",
+    "summary",
+    "claimAssessments",
+    "unregisteredClaims",
+    "findings",
+    "resolvedFindingIds"
+  ],
+  "additionalProperties": false
+}

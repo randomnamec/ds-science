@@ -1,0 +1,28 @@
+{
+  "source": {
+    "pmid": "38982125",
+    "title": "m&lt;sup&gt;3&lt;/sup&gt;C32 tRNA modification controls serine codon-biased mRNA translation, cell cycle, and DNA-damage response.",
+    "doi": "10.1038/s41467-024-50161-y",
+    "pmcid": "PMC11233606",
+    "metadataUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:38982125%20AND%20SRC:MED&format=json&resultType=core",
+    "metadataSha256": "b4fc2d785f6a399d8e08f005a6584f94b245f309fec21dca1f2b40da371cef05",
+    "retrievedAt": "2026-10-06T05:58:06.529017+00:00",
+    "level": "ABSTRACT",
+    "access": "PUBLIC_API",
+    "license": "Open Access This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if changes were made. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by/4.0/.",
+    "fixtureStatus": "EXCERPTS_VERIFIED_FROM_SOURCE",
+    "fulltextUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11233606/fullTextXML",
+    "fulltextSha256": "a3427e0e202d7e9f1432f1a72dee8b9c19f56f9b61b45d0cfb70557ac78491c9"
+  },
+  "excerpts": [
+    {
+      "quote": "Here, using HAC-Seq combined with m3C MTase-knockout experiments, we reveal METTL2A/2B-, METTL6-, and METTL2A/2B/6-dependent m3C methylomes in human cells.",
+      "locator": "body paragraph 4",
+      "paragraphStart": 211,
+      "paragraphEnd": 366,
+      "offsetUnit": "UNICODE_CODE_POINT",
+      "sha256": "81bea727502a688fd044b29b8fe697cc2567d24991a72b73e175ae457abdc2ac",
+      "retrievedLevel": "FULLTEXT"
+    }
+  ]
+}
