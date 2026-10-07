@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "figure-data-contract/1",
+  "figureId": "figure-state-72d4359b-b8ab-416f-a8e4-d952528be668",
+  "recipeId": "figure-recipe-6829d8bb-e3b5-4699-94b7-9ed603907c1c",
+  "panels": [
+    {
+      "panelId": "A",
+      "binding": {
+        "panelId": "A",
+        "inputId": "artifact-71510e76-6134-4460-bab1-638f1a083940",
+        "dataBasis": "PROVIDED",
+        "dataState": "PREPROCESSED",
+        "rowUnit": "controlled fixture observation",
+        "columnUnit": "feature/value"
+      },
+      "fields": [
+        {
+          "role": "gene_sets",
+          "state": "AVAILABLE",
+          "description": "fixed pathway → identifiers",
+          "required": true
+        },
+        {
+          "role": "geneSetVersion",
+          "state": "AVAILABLE",
+          "description": "fixed geneSetVersion",
+          "required": true
+        },
+        {
+          "role": "species",
+          "state": "AVAILABLE",
+          "description": "fixed species",
+          "required": true
+        },
+        {
+          "role": "identifierType",
+          "state": "AVAILABLE",
+          "description": "fixed identifierType",
+          "required": true
+        },
+        {
+          "role": "ranked_scores",
+          "state": "AVAILABLE",
+          "description": "ranked gene identifier/score",
+          "required": true
+        }
+      ],
+      "readinessPercent": 100,
+      "status": "DATA_READY",
+      "rowUnit": "controlled fixture observation",
+      "columnUnit": "feature/value",
+      "dataState": "PREPROCESSED",
+      "preprocessing": []
+    }
+  ],
+  "readinessPercent": 100,
+  "status": "DATA_READY",
+  "artifactId": "artifact-3f8b7953-2c33-4a99-8b5a-53213e0beee3",
+  "id": "figure-data-contract-dafffd67-de22-462c-8016-9f34702056ca",
+  "kind": "figure-data-contract",
+  "project": "owned-figure-acceptance",
+  "session": "owned-figure-session",
+  "created": "2026-10-07T12:00:28.379Z"
+}

@@ -1,0 +1,10 @@
+{
+  "referenceHash": "38db1e82026db2cee1698f1d6a12f3eb8f8a2f183fc7bcc1e4e923261c08e445",
+  "source": "LIVE_DETERMINISTIC_NATIVE_FIXTURE; NOT_PAPER",
+  "language": "python",
+  "type": "roc",
+  "adapter": "renderers/python/recipe.py",
+  "license": "repository-generated fixture",
+  "scientificValidation": "CONTROLLED_NUMERICAL_BENCHMARK_ONLY",
+  "visualInspection": "NOT_RUN"
+}

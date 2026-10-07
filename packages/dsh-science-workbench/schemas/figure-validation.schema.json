@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "figure-validation",
+  "type": "object",
+  "properties": {
+    "figureId": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "expectedSequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "evidenceLevel": {
+      "type": "string",
+      "enum": [
+        "LIVE",
+        "MOCK",
+        "INFERRED",
+        "APPROXIMATE",
+        "NOT_RUN"
+      ]
+    },
+    "baselines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "panelId": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "resultArtifactId": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "panelId",
+          "resultArtifactId",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 20
+    }
+  },
+  "required": [
+    "figureId",
+    "expectedSequence"
+  ],
+  "additionalProperties": false
+}

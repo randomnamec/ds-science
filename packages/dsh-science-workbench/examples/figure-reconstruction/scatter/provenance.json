@@ -1,0 +1,10 @@
+{
+  "referenceHash": "d07e6024931a258e1780888f1f464442730ef26fe9ae3f2d8a686ed56297da12",
+  "source": "LIVE_DETERMINISTIC_NATIVE_FIXTURE; NOT_PAPER",
+  "language": "python",
+  "type": "scatter",
+  "adapter": "renderers/python/recipe.py",
+  "license": "repository-generated fixture",
+  "scientificValidation": "CONTROLLED_NUMERICAL_BENCHMARK_ONLY",
+  "visualInspection": "NOT_RUN"
+}

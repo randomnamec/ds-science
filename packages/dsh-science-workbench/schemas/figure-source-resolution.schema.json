@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "figure-source-resolution",
+  "type": "object",
+  "properties": {
+    "referenceId": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "operation": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "group",
+          "operation",
+          "params"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 3
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "datasetId": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "sourceArtifactId": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "dataArtifactId": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "retrievalLevel": {
+            "type": "string",
+            "enum": [
+              "METADATA",
+              "SUPPLEMENT",
+              "TABLE",
+              "MATRIX",
+              "MANIFEST"
+            ]
+          },
+          "linkage": {
+            "type": "string",
+            "enum": [
+              "EXACT_LINKED",
+              "LIKELY_RELATED",
+              "UNRESOLVED"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "transformations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 4000
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "datasetId",
+          "sourceArtifactId",
+          "retrievalLevel",
+          "linkage",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 10
+    }
+  },
+  "required": [
+    "referenceId"
+  ],
+  "additionalProperties": false
+}

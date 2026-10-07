@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';import {resolve,join} from 'node:path';import assert from 'node:assert/strict';
 const playwright=await import(process.env.SCIENCE_PLAYWRIGHT??'/home/crafy/.cache/ms-playwright-go/1.57.0/package/index.mjs');
-const info=JSON.parse(readFileSync('audit/upgrade-0.10.0-dev.1/native-upgrade/session.json')),base=`http://127.0.0.1:${info.port}`,audit=resolve('audit/upgrade-0.10.0-dev.1/browser');mkdirSync(audit,{recursive:true});
+const info=JSON.parse(readFileSync(process.env.SCIENCE_UPGRADE_SESSION??'audit/upgrade-0.10.0-dev.1/native-upgrade/session.json')),base=`http://127.0.0.1:${info.port}`,audit=resolve(process.env.SCIENCE_BROWSER_AUDIT??'audit/upgrade-0.10.0-dev.1/browser');mkdirSync(audit,{recursive:true});
 const {url}=await (await fetch(base+'/science-test',{method:'POST',headers:{'x-science-test':'owned-isolated-fixture'},body:JSON.stringify({op:'browser',session:info.session,port:info.port})})).json();const auth=new URL(url);auth.pathname='/';auth.searchParams.delete('session');
 const browser=await playwright.chromium.launch({headless:true,executablePath:process.env.SCIENCE_CHROMIUM??'/home/crafy/.cache/ms-playwright/chromium-1208/chrome-linux64/chrome',args:['--disable-background-networking']});const page=await browser.newPage({viewport:{width:1440,height:1080},locale:'zh-CN'}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
 try{

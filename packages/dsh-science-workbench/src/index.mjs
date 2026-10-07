@@ -11,6 +11,8 @@ import { kdenseIndex } from './kdense.mjs';
 import { version } from './version.mjs';
 import { payloadHash } from './workflow.mjs';
 import { VersionPolicy } from './version-check.mjs';
+import { FigureManager } from './figures.mjs';
+import { skillDefinitions } from './skills.mjs';
 import { PlotManager } from './plots.mjs';
 import { AutoWorkflow } from './auto-workflow.mjs';
 import { ReviewBudget } from './review-budget.mjs';
@@ -30,7 +32,7 @@ export class ScienceWorkbench extends Service {
     for(const key of ['reviewerProvider','reviewerModel'])if(typeof this.config[key]!=='string'||!this.config[key]||this.config[key].length>200)fail(`SCIENCE_CONFIG_INVALID:${key}`);
     this.config.scienceEvidence=evidenceConfig(config.scienceEvidence);
     this.store = new Store(config.stateRoot); this.kernels = new Kernels(ctx, this.config); this.active = new Map();this.tasks=new Set();
-    this.versions=new VersionPolicy(this);this.workflows=new AutoWorkflow(this);this.autoReview=new AutoReview(this);this.reviewBudget=new ReviewBudget(this);this.plots=new PlotManager(this);
+    this.versions=new VersionPolicy(this);this.workflows=new AutoWorkflow(this);this.autoReview=new AutoReview(this);this.reviewBudget=new ReviewBudget(this);this.plots=new PlotManager(this);this.figures=new FigureManager(this);
     ctx.on('session/event',(session,event)=>{if(event.type==='user/message'&&event.data?.source?.kind==='user')this.versions.observeUser(this.scope(session.id),event);});
     ctx.effect(() => async () => { this.reviewBudget.close();for (const controller of this.active.values()) controller.abort(); await this.plots.close();await this.kernels.close();await Promise.allSettled([...this.tasks]); this.store.close(); });
   }
@@ -43,7 +45,7 @@ export class ScienceWorkbench extends Service {
     const library = kdenseIndex();
     if(!this.store.all(scope.project,'configuration-migration').some(r=>r.session===scope.session&&r.configurationHash===payloadHash(this.config.reviewMigration)))this.store.create('configuration-migration',scope,{...this.config.reviewMigration,configurationHash:payloadHash(this.config.reviewMigration),status:'RECORDED'});
     return { version, ...scope, policy: this.kernels.policy(scope),
-      skills: { workbench:33, kdense:library.skills.length, total:33+library.skills.length, commit:library.commit, bodyLoading:'ON_DEMAND', dependencies:'NOT_PROBED', excluded:library.excluded.map(x=>x.name) },
+      skills: { workbench:skillDefinitions().length, kdense:library.skills.length, total:skillDefinitions().length+library.skills.length, commit:library.commit, bodyLoading:'ON_DEMAND', dependencies:'NOT_PROBED', excluded:library.excluded.map(x=>x.name) },
       workbench: `/science?session=${encodeURIComponent(scope.session)}`,
       records: this.store.list(scope.project,undefined,20).map(x=>({id:x.id,kind:x.kind,name:(x.name??x.title??x.text)?.slice(0,120),status:x.status,verdict:x.verdict,version:x.version,created:x.created})),
       recordListing:'LATEST_20_SUMMARIES; full history is available in the Science view',

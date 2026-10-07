@@ -63,6 +63,9 @@ def analyze(t,d,p):
             for j in range(i+1,n):corr[i,j],pv[i,j]=(stats.pearsonr if p['method']=='pearson' else stats.spearmanr)(x[:,i],x[:,j]);corr[j,i]=corr[i,j];pv[j,i]=pv[i,j]
         return {'matrix':corr.tolist(),'p':pv.tolist(),'columns':p['columns'],'method':p['method'],'n':len(x)}
     if t=='volcano':
+        if d.get('differential'):
+            rows=d['differential']
+            return {'genes':[r['gene'] for r in rows],'logFC':[r['logFC'] for r in rows],'p':[r['p'] for r in rows],'padj':[r['padj'] for r in rows],'method':'provided differential statistics; upstream statistical test NOT_RUN'}
         x=np.asarray(d['matrix'],float);groups=np.asarray(d['groups']);a=x[groups==p['groupA']];b=x[groups==p['groupB']]
         if len(a)<2 or len(b)<2:raise ValueError('Differential test requires replicate observations')
         test=stats.ttest_rel(b,a,axis=0) if p['paired'] else stats.ttest_ind(b,a,axis=0,equal_var=False)
@@ -77,6 +80,8 @@ def analyze(t,d,p):
         return {'matrix':x.tolist(),'rowOrder':ri,'columnOrder':ci,'features':p['features'],'samples':d['samples'],'groups':d.get('groups',[])}
     if t=='pca':return pca(d,p)
     if t in ['umap','tsne','cluster']:
+        if t in ['umap','tsne'] and d.get('fixedEmbedding'):
+            return {'embedding':d['embedding'],'groups':d['groups'],'method':'fixed embedding; upstream embedding computation NOT_RUN'}
         base=pca(d,p);x=np.array(base['scores'])
         if t=='tsne':embedding=manifold.TSNE(n_components=2,perplexity=p['perplexity'],max_iter=p['iterations'],random_state=p['seed'],init='pca',learning_rate='auto').fit_transform(x)
         else:

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "figure-data-contract/1",
+  "figureId": "figure-state-ae6a7ada-3a43-416e-a520-a4b9b2b84599",
+  "recipeId": "figure-recipe-8eebbbbb-a904-4109-b38d-0377a274c7fb",
+  "panels": [
+    {
+      "panelId": "A",
+      "binding": {
+        "panelId": "A",
+        "inputId": "artifact-a19664dd-4d1e-426c-af51-f0f80bccd5ef",
+        "dataBasis": "PROVIDED",
+        "dataState": "PREPROCESSED",
+        "rowUnit": "controlled fixture observation",
+        "columnUnit": "feature/value"
+      },
+      "fields": [
+        {
+          "role": "x",
+          "state": "AVAILABLE",
+          "description": "row column x",
+          "required": true
+        },
+        {
+          "role": "y",
+          "state": "AVAILABLE",
+          "description": "row column y",
+          "required": true
+        },
+        {
+          "role": "group",
+          "state": "AVAILABLE",
+          "description": "row column group",
+          "required": true
+        }
+      ],
+      "readinessPercent": 100,
+      "status": "DATA_READY",
+      "rowUnit": "controlled fixture observation",
+      "columnUnit": "feature/value",
+      "dataState": "PREPROCESSED",
+      "preprocessing": []
+    }
+  ],
+  "readinessPercent": 100,
+  "status": "DATA_READY",
+  "artifactId": "artifact-719dd501-df87-4aa7-b95c-6b4965f3dd4b",
+  "id": "figure-data-contract-f51b2de3-f8a7-47ae-bda4-672aa96b3dae",
+  "kind": "figure-data-contract",
+  "project": "owned-figure-acceptance",
+  "session": "owned-figure-session",
+  "created": "2026-10-07T11:57:54.045Z"
+}

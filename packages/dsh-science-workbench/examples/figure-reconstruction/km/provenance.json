@@ -1,0 +1,10 @@
+{
+  "referenceHash": "f38fd95e66a46e0dad5ba8de6ef3eedd00cf8900cacc9710e9def38e49d1ab4b",
+  "source": "LIVE_DETERMINISTIC_NATIVE_FIXTURE; NOT_PAPER",
+  "language": "python",
+  "type": "km",
+  "adapter": "renderers/python/recipe.py",
+  "license": "repository-generated fixture",
+  "scientificValidation": "CONTROLLED_NUMERICAL_BENCHMARK_ONLY",
+  "visualInspection": "NOT_RUN"
+}

@@ -1,0 +1,346 @@
+{
+  "schemaVersion": "figure-recipe/1",
+  "referenceId": "figure-reference-6b6f8ecf-36d5-4cd7-8867-de39d46951f2",
+  "reconstructionMode": "SCIENTIFIC_RECONSTRUCTION",
+  "scientificIntent": "Controlled fixture computation, not biological evidence",
+  "languagePreference": "PYTHON",
+  "panels": [
+    {
+      "panelId": "A",
+      "label": "scatter",
+      "plotFamily": "scatter",
+      "scientificQuestion": "Known fixture numerical semantics",
+      "encodings": {},
+      "statisticalMeaning": {
+        "experimentalUnit": {
+          "value": "fixture observation",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        "statistic": {
+          "value": "known native adapter statistic",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        "grouping": {
+          "value": "fixture group A/B",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        "normalization": {
+          "value": "preprocessed controlled fixture",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        "method": {
+          "value": "native adapter fixture",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        }
+      },
+      "methodRequirement": "ADAPTER",
+      "parameterHints": [
+        {
+          "key": "title",
+          "value": "scatter",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "color",
+          "value": "#285d49",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "palette",
+          "value": "viridis",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "fontSize",
+          "value": 12,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "fontFamily",
+          "value": "sans",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "pointSize",
+          "value": 3,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "alpha",
+          "value": 0.8,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "xLabel",
+          "value": "",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "yLabel",
+          "value": "",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "legend",
+          "value": true,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "logX",
+          "value": false,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "logY",
+          "value": false,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "width",
+          "value": 7,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "height",
+          "value": 5,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "dpi",
+          "value": 150,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "format",
+          "value": "png",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "exportBackground",
+          "value": "white",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "xLimits",
+          "value": null,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "yLimits",
+          "value": null,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "x",
+          "value": "x",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "y",
+          "value": "y",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "group",
+          "value": "group",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "transform",
+          "value": "none",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "sort",
+          "value": "input",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "jitter",
+          "value": 0,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "facet",
+          "value": "none",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "seed",
+          "value": 42,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-bda6bc1a-96e7-4388-ba71-3c50181c3394"
+          ],
+          "uncertainty": ""
+        }
+      ],
+      "confidence": 1,
+      "unresolvedQuestions": []
+    }
+  ],
+  "globalLayout": {
+    "rows": 1,
+    "columns": 1,
+    "panelOrder": [
+      "A"
+    ]
+  },
+  "uncertainty": []
+}

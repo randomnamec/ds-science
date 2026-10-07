@@ -1,0 +1,1308 @@
+{
+  "records": [
+    {
+      "name": "r bar reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-59ae7514-26d3-4fc0-bccc-534ef8c60be4",
+        "referenceHash": "4c340b0fa6908fd163d752bd8efaf4a3704df06e1ef2a9e1db6d7dd3ced042b0",
+        "initialRunId": "run-669dff29-f0ef-4944-a620-f2a5ce88cae9",
+        "styleRunId": "run-a0c7b64f-ea8f-4a07-ba3b-c60f404f4f1d",
+        "analysisRunId": "run-9d2cf618-d2bd-44c7-8ecf-78309bab02ce",
+        "revisionId": "plot-revision-65395ce1-457c-475f-a82c-285e5f5bcd93",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/bar/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/bar/validation.json",
+        "coverage": {
+          "declared": 23,
+          "controls": 23,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "palette: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "legend: not applicable to this geometry",
+            "logX: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r line reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-9a28bd75-fd67-4148-ae1a-de74251bc21a",
+        "referenceHash": "5b755aabbdf5429bc11941aa038e439cbd964da62f48269097c413a257b95230",
+        "initialRunId": "run-9c2ab572-90c9-4005-a5f6-85d48c934cb9",
+        "styleRunId": "run-e1b03b31-7aa8-4506-82df-80aaceb468b6",
+        "analysisRunId": "run-3b550a49-ebd0-4eee-a0ae-32b58c541bd9",
+        "revisionId": "plot-revision-0e3348f0-74fa-4749-8c83-8ca84ab51d87",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/line/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/line/validation.json",
+        "coverage": {
+          "declared": 26,
+          "controls": 26,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r scatter reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-b8c5d59a-f4eb-4afb-852f-5176a186a7db",
+        "referenceHash": "1c95167184ca7d4a6c6abf4483004d4b2afdeecf145dbaad02e248f0658b509d",
+        "initialRunId": "run-a1472333-c9f6-4c93-8c4b-d2d3e9e56d72",
+        "styleRunId": "run-15f2cff3-b7c6-49ac-9bf5-f751652a4494",
+        "analysisRunId": "run-c6d668b7-97d2-4ee7-b071-76ec11b2df03",
+        "revisionId": "plot-revision-08595175-2f9a-4af5-af1d-edcf69a45d57",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/scatter/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/scatter/validation.json",
+        "coverage": {
+          "declared": 27,
+          "controls": 27,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "lineWidth: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r replay",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "report": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/scatter/replay.log"
+      }
+    },
+    {
+      "name": "r box reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-afaea323-6026-44fe-8def-c83090fac62e",
+        "referenceHash": "cce84f0c40851df9b067ed3c7a726586db7b2e58e01cefd46e2b8a2dde63b6ce",
+        "initialRunId": "run-b6b20b1f-aa56-4baa-9e8a-d8201ebce327",
+        "styleRunId": "run-6d6f1053-1e40-4703-aa28-f1d1078612d9",
+        "analysisRunId": "run-6715e18d-3964-49c1-a7ed-f66e0faa780d",
+        "revisionId": "plot-revision-443dd27a-f337-45e7-a542-e8e2485a5ff5",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/box/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/box/validation.json",
+        "coverage": {
+          "declared": 24,
+          "controls": 24,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "palette: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "legend: not applicable to this geometry",
+            "logX: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r violin reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-56de0bda-e662-4693-a9b1-73ccb2d1183f",
+        "referenceHash": "0f16f07f1ad4b46fc60e63cb3fcf6500c7202e18748f35815df0a31add3c23f4",
+        "initialRunId": "run-9437f120-4163-4eb7-b748-08864cfff451",
+        "styleRunId": "run-e94b8941-8afb-40a9-ae22-90e00048825b",
+        "analysisRunId": "run-319a0e8b-e60d-4419-9e23-36f7d170dac4",
+        "revisionId": "plot-revision-3a34f265-0d3a-41f5-879f-3ab7609de6cd",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/violin/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/violin/validation.json",
+        "coverage": {
+          "declared": 24,
+          "controls": 24,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "palette: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "legend: not applicable to this geometry",
+            "logX: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r correlation reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-971feca9-c5a2-4eed-a490-f63182b0db04",
+        "referenceHash": "2f441220c7a97b626211af79c1786e00d2a2c3d9797fd30c8a2aa0b40d03bcb2",
+        "initialRunId": "run-4f5c32bd-4f25-488a-84a1-8902c114798b",
+        "styleRunId": "run-79e8466a-c2e9-4ec4-ade9-fe0c824ca893",
+        "analysisRunId": "run-8a730493-6c93-4fb9-aeb4-37be6f0b28d6",
+        "revisionId": "plot-revision-05047c30-fe0a-4eac-b7f4-ead0d32629d7",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/correlation/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/correlation/validation.json",
+        "coverage": {
+          "declared": 15,
+          "controls": 15,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "alpha: not applicable to this geometry",
+            "legend: not applicable to this geometry",
+            "logX: not applicable to this geometry",
+            "logY: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r volcano reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-a1f5425b-232c-450e-b6be-dd3a9a5fda24",
+        "referenceHash": "7ec0d149571d11832d60dbced96268d72b8ceec79bfbc3fca07cdb9a3d31b307",
+        "initialRunId": "run-c86d21ee-b7f8-4797-b761-8deeeaeb16b4",
+        "styleRunId": "run-66733186-0bb4-470b-ae54-d852ac894811",
+        "analysisRunId": "run-a33aecb0-450c-4f11-89d4-bb9a46801124",
+        "revisionId": "plot-revision-b3529cb8-b13c-4b91-aa08-41c0c2a32c67",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/volcano/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/volcano/validation.json",
+        "coverage": {
+          "declared": 28,
+          "controls": 28,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "palette: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r heatmap reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-3e1b599d-a744-4936-957c-4327ee6edd70",
+        "referenceHash": "71e1ab5599c773413c789f3524eecd3f7404752722d7ab72e5e86b6a8973a461",
+        "initialRunId": "run-6d207455-74dd-4d31-9103-7e047be300ca",
+        "styleRunId": "run-617c8032-3e13-4fef-a42a-d83312ef4395",
+        "analysisRunId": "run-79b1a6db-563a-4f0c-8337-ae1f79fbf3c8",
+        "revisionId": "plot-revision-8e3f734c-fb55-447c-9fa4-51b18b0366b4",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/heatmap/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/heatmap/validation.json",
+        "coverage": {
+          "declared": 20,
+          "controls": 20,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "alpha: not applicable to this geometry",
+            "legend: not applicable to this geometry",
+            "logX: not applicable to this geometry",
+            "logY: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r pca reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-64e070f4-b766-45ad-aea8-53f844ee603d",
+        "referenceHash": "0ebeb202cc1d1dbd12e11fb982879c92a6ab888951ea299d0fdb07c0acd13745",
+        "initialRunId": "run-0e4e3e12-a028-488e-bb8b-327f275f5dda",
+        "styleRunId": "run-85032bfe-133b-4ceb-92b7-d22df27efdf4",
+        "analysisRunId": "run-42e09271-f390-4b8b-bba5-4dfec878797c",
+        "revisionId": "plot-revision-f3ee3c94-4853-42ca-828c-d49cc17ae2b3",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/pca/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/pca/validation.json",
+        "coverage": {
+          "declared": 28,
+          "controls": 28,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r enrichment_dot reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-18e8d899-8151-445b-95f0-befc11736d4d",
+        "referenceHash": "ae68844ee1df3e088a21040ba5b0a2697e74bca1c69604545e628ce26f7b63ab",
+        "initialRunId": "run-db297cc3-e7b5-4959-8685-8cb3c56d032c",
+        "styleRunId": "run-10d8a29c-455c-4455-a030-f14c7d50c4ce",
+        "analysisRunId": "run-498904c2-7c5b-4cfe-aa5c-1eb1691c603a",
+        "revisionId": "plot-revision-f81c5f6c-6a39-40eb-ab7a-d17b816a28d6",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/enrichment_dot/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/enrichment_dot/validation.json",
+        "coverage": {
+          "declared": 24,
+          "controls": 24,
+          "fixedMetadata": 3,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r enrichment_bar reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-47c55f98-3953-4f10-b145-0e2dde88645a",
+        "referenceHash": "98f7ac0052ef27e31621b91a832ca68f2dcd1ee1e3bc55eb7b5ca15ee14dbcb3",
+        "initialRunId": "run-b902b912-9f90-49d9-b128-0bab1445ab07",
+        "styleRunId": "run-430f0d55-d42f-41b3-863b-1c713510fb2f",
+        "analysisRunId": "run-21b7670b-0ac6-4de7-8ac5-ffb5967ed56c",
+        "revisionId": "plot-revision-d9c3bf11-989e-4842-8181-fa76c96ca473",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/enrichment_bar/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/enrichment_bar/validation.json",
+        "coverage": {
+          "declared": 22,
+          "controls": 22,
+          "fixedMetadata": 3,
+          "unsupported": [
+            "palette: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "legend: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r gsea reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-5403dd35-2886-4810-943c-4d52db1d888f",
+        "referenceHash": "878a71a3fa5621d6b75d7a0b851f899cbb1e9f412b52a222576fcf15733ee489",
+        "initialRunId": "run-176981f8-fa2c-4a6c-8861-38e9eec43c31",
+        "styleRunId": "run-86d66c89-3d7b-4314-ac41-49ab435c5d72",
+        "analysisRunId": "run-48bddce0-d1c7-4826-bfcd-2c3f01f7cd2e",
+        "revisionId": "plot-revision-05100643-297e-47e4-8292-017229ff1bdb",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/gsea/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/gsea/validation.json",
+        "coverage": {
+          "declared": 25,
+          "controls": 25,
+          "fixedMetadata": 3,
+          "unsupported": [
+            "palette: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "alpha: not applicable to this geometry",
+            "legend: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r umap reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-75c08e57-d7cc-4430-846b-128ec2075906",
+        "referenceHash": "42b8d5587da754635d14d71a230a433020554956d4969fee9996ea77ce8a7e4f",
+        "initialRunId": "run-3ac489ed-60ba-4936-a282-59ff77115c03",
+        "styleRunId": "run-236fcd2f-4f1d-403c-a42e-706b159f3e64",
+        "analysisRunId": "run-9d0c93d4-c641-4c33-b059-ef7c7844d0fb",
+        "revisionId": "plot-revision-e28eadd5-9ed2-4d15-bb14-800a1e366499",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/umap/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/umap/validation.json",
+        "coverage": {
+          "declared": 26,
+          "controls": 26,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r tsne reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-20616a55-a7cf-4c44-89f6-ce0e8bad7108",
+        "referenceHash": "1a0150a79b116b5986491308c51c45acba556063f2fce6776f4e5e7e88570eb3",
+        "initialRunId": "run-40cbc385-d6ec-4558-ad17-9a11de3e42c2",
+        "styleRunId": "run-86a39f4e-567a-463b-ba19-da9c0163099f",
+        "analysisRunId": "run-429585b3-0b5a-4122-80da-9dab70380cb9",
+        "revisionId": "plot-revision-63ce83fc-9660-44f3-83f7-7e7e143f992c",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/tsne/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/tsne/validation.json",
+        "coverage": {
+          "declared": 26,
+          "controls": 26,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r cell_proportion reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-c65dcb9a-df65-4b7a-84fa-4dba35e121a8",
+        "referenceHash": "16152ae843e470cf8c0542c0f7a474b5b8c2eaf75cefe411c5b28ac1e011287b",
+        "initialRunId": "run-3b4244c6-b6b0-4a67-9333-458aa587fc1c",
+        "styleRunId": "run-6eeb55c9-750b-4df6-a81d-fc009c01a5c4",
+        "analysisRunId": "run-9c53ed2b-6c35-4043-aa8d-21d66d594649",
+        "revisionId": "plot-revision-c7959856-13b7-4ff0-a39f-fc9bc8128921",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/cell_proportion/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/cell_proportion/validation.json",
+        "coverage": {
+          "declared": 18,
+          "controls": 18,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "logX: not applicable to this geometry",
+            "logY: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r gene_expression reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-1175d15d-5da2-473a-bd67-5d3267d776a3",
+        "referenceHash": "09812dd84800358148d7ad261936e1774eaec31a4d958733cc6c5921f9614e9b",
+        "initialRunId": "run-d3017f0e-980f-4654-ad03-727a8f47e510",
+        "styleRunId": "run-c0dd8d96-61b4-44a5-bf18-94e690dcd3f0",
+        "analysisRunId": "run-55ea8de4-038c-484b-b768-7b87e7e5dab7",
+        "revisionId": "plot-revision-52c6b8ed-72e8-4628-a920-04c2540c8388",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/gene_expression/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/gene_expression/validation.json",
+        "coverage": {
+          "declared": 21,
+          "controls": 21,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "lineWidth: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r cluster reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-b4af3810-91ec-4a74-b40e-4ff2094572d2",
+        "referenceHash": "f1d84cfe32f5c791e0e2cea0aeccdb8f8b67b3a0281e9240b58b6e3e5b6b1d20",
+        "initialRunId": "run-5d3d1667-9d3a-40a3-9c08-bf61703bad5a",
+        "styleRunId": "run-2b50b9b9-71ef-4c0f-9444-8ea3935e78c1",
+        "analysisRunId": "run-52689896-326c-415e-802a-c314d497969c",
+        "revisionId": "plot-revision-e712ceb1-a945-4a88-94c8-8b8fd0c60816",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/cluster/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/cluster/validation.json",
+        "coverage": {
+          "declared": 27,
+          "controls": 27,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r km reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-867fbdb1-96b2-45f7-8b2a-6945515586a2",
+        "referenceHash": "725d0ea2e4452bd9ea96bd0c801e587d7562f571e85a7cf02fa14a6d97f261c0",
+        "initialRunId": "run-e12bf080-8f88-4719-a8f9-603053bec86f",
+        "styleRunId": "run-766aa8a0-f1b7-472b-b82b-594ac5739172",
+        "analysisRunId": "run-9383bd6e-e8d5-4189-8fc0-9d093703f8e6",
+        "revisionId": "plot-revision-fd5387af-3f5b-4928-a5d7-0ce4206bc7b6",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/km/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/km/validation.json",
+        "coverage": {
+          "declared": 24,
+          "controls": 24,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r forest reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-aaa50db3-9a4e-4c1a-84be-17629ddaca6e",
+        "referenceHash": "75159af8232fa20bd58d30906df18e63a820372cfe0d75aecd99720be86a09ec",
+        "initialRunId": "run-e50f1357-590a-4d12-9d02-429b0e44a2e1",
+        "styleRunId": "run-92704583-e1ca-4647-8d96-200dbf3da93b",
+        "analysisRunId": "run-c19ddd3e-dc5b-4ac0-9271-39a3fe3338bf",
+        "revisionId": "plot-revision-f33e393f-1779-48ee-aac2-08c9ea7c0763",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/forest/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/forest/validation.json",
+        "coverage": {
+          "declared": 21,
+          "controls": 21,
+          "fixedMetadata": 1,
+          "unsupported": [
+            "palette: not applicable to this geometry",
+            "alpha: not applicable to this geometry",
+            "legend: not applicable to this geometry",
+            "logX: not applicable to this geometry",
+            "logY: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r roc reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-07c64a15-258e-4d71-a6bf-8287186ccce2",
+        "referenceHash": "5920ec66c51087e7b4ce3daae8213f6e97b370669c76e6925e401f7486e07abb",
+        "initialRunId": "run-9abf979a-d7a9-41bf-94bc-cfb78e1cbaba",
+        "styleRunId": "run-5a81ab18-0b66-44f0-adad-75f75a12fa97",
+        "analysisRunId": "run-95d04895-9eb9-4719-877a-8ce7a9966258",
+        "revisionId": "plot-revision-03606dcb-30ba-4433-af98-39bb6af6300e",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/roc/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/r/roc/validation.json",
+        "coverage": {
+          "declared": 20,
+          "controls": 20,
+          "fixedMetadata": 1,
+          "unsupported": [
+            "palette: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "alpha: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python bar reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-36f6eec8-0aa1-4004-ac59-aad47b014c7d",
+        "referenceHash": "0c4617eb2245195a9d951a76eb33fa4eae7f92b10f20749c499ac0feacef1fa8",
+        "initialRunId": "run-c9697d39-7e81-4d8f-9b56-b7132d9a32f9",
+        "styleRunId": "run-0b61bd10-d60a-4399-b80a-e020e526a17d",
+        "analysisRunId": "run-b3f8524d-41f5-4894-8927-3ea270cd90f5",
+        "revisionId": "plot-revision-ada5acab-6880-4139-97c5-093efb83a64e",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/bar/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/bar/validation.json",
+        "coverage": {
+          "declared": 23,
+          "controls": 23,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "palette: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "legend: not applicable to this geometry",
+            "logX: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python line reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-9dc65ccb-e72f-497e-b3fa-2c22bc60bf5a",
+        "referenceHash": "3ee57554cf69a82e61661c24011364da6f0ebd40e83c810ff9f1b3ba16d6f267",
+        "initialRunId": "run-a3f7c388-7537-4e68-ab23-7b47d891ff61",
+        "styleRunId": "run-ea680bef-e88b-4c25-b802-93015c18d5aa",
+        "analysisRunId": "run-192e8529-8a4c-4410-a8e2-369b83513706",
+        "revisionId": "plot-revision-7691d40a-5c58-4ad5-bebb-66ec947b38fd",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/line/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/line/validation.json",
+        "coverage": {
+          "declared": 26,
+          "controls": 26,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python scatter reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-82daa404-9c62-47ed-9154-4da2bac84fb6",
+        "referenceHash": "d07e6024931a258e1780888f1f464442730ef26fe9ae3f2d8a686ed56297da12",
+        "initialRunId": "run-aa335647-1200-4f05-92f0-740b8fa678ee",
+        "styleRunId": "run-e1a46785-5be0-4bcc-a4fb-3bed57f7e864",
+        "analysisRunId": "run-e31b319d-3f1a-4dbb-a626-cdd6eef96ff4",
+        "revisionId": "plot-revision-072401fa-7549-4736-a7c8-730521ef3797",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/scatter/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/scatter/validation.json",
+        "coverage": {
+          "declared": 27,
+          "controls": 27,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "lineWidth: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python replay",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "report": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/scatter/replay.log"
+      }
+    },
+    {
+      "name": "python box reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-4e1dcba2-9a89-4ab9-93ce-a9acafe1113a",
+        "referenceHash": "55e97cd9cb7989be782e8d7a750360d51355f328fcee0900a6002901bc7edd4c",
+        "initialRunId": "run-ea00c6bc-aa68-461e-ab6a-ad57620efaa0",
+        "styleRunId": "run-f96f4f5a-61f4-4cd6-aa85-58eb3c60b6af",
+        "analysisRunId": "run-381b7db3-88b3-4784-9349-459bbe4913df",
+        "revisionId": "plot-revision-25e9a4d0-f750-45f0-83fa-1c0a21094f7e",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/box/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/box/validation.json",
+        "coverage": {
+          "declared": 24,
+          "controls": 24,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "palette: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "legend: not applicable to this geometry",
+            "logX: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python violin reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-47a4f20c-4e05-4eef-b8f0-f506e104c5c2",
+        "referenceHash": "e598c3529a2bde3b71f83bb199e385a192ac23855d976ee2f52ddd3520baa9e0",
+        "initialRunId": "run-eaeb7fab-bf4d-4d4d-b30c-89030d6e417d",
+        "styleRunId": "run-b484a861-c08f-4a5b-b1e5-318ea91d284c",
+        "analysisRunId": "run-36eb7cee-64d0-4897-9795-273eb1b3aaad",
+        "revisionId": "plot-revision-3242e907-ef21-4a0f-9348-542bbea53d6a",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/violin/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/violin/validation.json",
+        "coverage": {
+          "declared": 24,
+          "controls": 24,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "palette: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "legend: not applicable to this geometry",
+            "logX: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python correlation reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-dc827916-7579-4938-a11e-973c536a7151",
+        "referenceHash": "a4458b8ac752b560d57af98dfa8a3e36db2688ab628f88d5c85be2dcc5ee918a",
+        "initialRunId": "run-1b0c4f2a-b17a-4c52-b8bf-a87b1461cba1",
+        "styleRunId": "run-674af1f0-4b2c-4397-9e75-7c9f7801ba92",
+        "analysisRunId": "run-4662878a-fa43-442d-8819-d7ff02ad5392",
+        "revisionId": "plot-revision-c13d9b52-1dff-4f48-ab03-d4965bb086bd",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/correlation/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/correlation/validation.json",
+        "coverage": {
+          "declared": 15,
+          "controls": 15,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "alpha: not applicable to this geometry",
+            "legend: not applicable to this geometry",
+            "logX: not applicable to this geometry",
+            "logY: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python volcano reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-3d9c237c-45a2-4fbb-b61e-42cf75d4c210",
+        "referenceHash": "261be77776a7a8f6367b576bc481c4df3eed2e33e9e16f10b25de227ac53191b",
+        "initialRunId": "run-ee4726c7-8fae-4768-b7bc-c406ba579b46",
+        "styleRunId": "run-dfc377bb-139c-47d9-af5e-12fae4c15de8",
+        "analysisRunId": "run-dc3cb9c1-3bd2-48bd-9ce9-b3a800067c49",
+        "revisionId": "plot-revision-8d3ced76-4fb1-423d-a888-1b609b0b48d8",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/volcano/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/volcano/validation.json",
+        "coverage": {
+          "declared": 28,
+          "controls": 28,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "palette: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python heatmap reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-d6fd2adb-81a0-4ab7-82d7-d5aafc4763b6",
+        "referenceHash": "2e73f4ab3ad578d7c907c5a4726f9e5829c92051d4987177d559b7e76b1bdd39",
+        "initialRunId": "run-3ed7b22b-53cd-48c5-9070-ff03213814c9",
+        "styleRunId": "run-e5371026-561f-4a36-bdaa-f81b1d5bd9d3",
+        "analysisRunId": "run-3c4b5150-57b6-419d-90e3-a537e72cff39",
+        "revisionId": "plot-revision-61dc43fa-9b12-473a-854f-33d7e4a025e2",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/heatmap/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/heatmap/validation.json",
+        "coverage": {
+          "declared": 20,
+          "controls": 20,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "alpha: not applicable to this geometry",
+            "legend: not applicable to this geometry",
+            "logX: not applicable to this geometry",
+            "logY: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python pca reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-3b9b5da2-6437-4852-bff6-ed42352f054c",
+        "referenceHash": "f2a219f1d06bdb817eef7bee2c0624e2b29d0739c62a6c8e6132332d5bfe7d6f",
+        "initialRunId": "run-d9a23508-22c2-430e-9068-dc9a0fb03feb",
+        "styleRunId": "run-57a4a9e1-66df-45a1-9467-d731384ee9c0",
+        "analysisRunId": "run-88d6c001-cbda-45a4-bb3d-9c477efc6372",
+        "revisionId": "plot-revision-2f274535-a0b1-4750-b131-e9a8c4779beb",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/pca/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/pca/validation.json",
+        "coverage": {
+          "declared": 28,
+          "controls": 28,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python enrichment_dot reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-9317cf20-bdb9-4662-85f5-5c731c05157c",
+        "referenceHash": "87f041e0f0875ecdad0df0e177921670ac5bbf425c2e85a19f28e52a56f1103d",
+        "initialRunId": "run-54502b97-77ab-47a1-b3c4-8857e8d2f902",
+        "styleRunId": "run-815caf56-370b-4491-89c5-7ffb10bb6ee3",
+        "analysisRunId": "run-350d6148-7ba7-4296-9c47-3b5c3b1b9bf7",
+        "revisionId": "plot-revision-b6937692-2819-4711-8ff8-17b082fe13db",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/enrichment_dot/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/enrichment_dot/validation.json",
+        "coverage": {
+          "declared": 24,
+          "controls": 24,
+          "fixedMetadata": 3,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python enrichment_bar reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-23b8ad98-070d-4b82-8bf8-c8e33804350a",
+        "referenceHash": "fe722efe9f3ad8e3a9930b652658169a1a34c4a3063a33f0d8cc5c3b3aa4cc4c",
+        "initialRunId": "run-fd8f1c3b-cc32-4020-8a67-afd978ea1d2a",
+        "styleRunId": "run-05cb259d-f5fb-4d9b-a6f4-320e3966b45d",
+        "analysisRunId": "run-853b7972-5d32-4e2f-b312-2a5b2cba8425",
+        "revisionId": "plot-revision-3efa11be-cc59-446d-b1ef-f8677b6010fe",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/enrichment_bar/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/enrichment_bar/validation.json",
+        "coverage": {
+          "declared": 22,
+          "controls": 22,
+          "fixedMetadata": 3,
+          "unsupported": [
+            "palette: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "legend: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python gsea reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-8109572e-296c-4f3e-9618-87a747988f2e",
+        "referenceHash": "9fd0cac56ce4c32dcb529efa24f987c4c311c6cf6f78ba27aafa761e095caade",
+        "initialRunId": "run-72f68944-7630-48d5-a662-8f279c93c2e4",
+        "styleRunId": "run-de459a89-1548-4708-a6f0-94bf9624cd67",
+        "analysisRunId": "run-52fd76b6-1acc-4be6-a392-823f41ad2f5d",
+        "revisionId": "plot-revision-e08c1ed5-fc04-492e-98d4-74f6fd938174",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/gsea/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/gsea/validation.json",
+        "coverage": {
+          "declared": 25,
+          "controls": 25,
+          "fixedMetadata": 3,
+          "unsupported": [
+            "palette: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "alpha: not applicable to this geometry",
+            "legend: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python umap reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-03dab7a1-2e20-4e9b-a86c-5fe6830ba68f",
+        "referenceHash": "03171df823b0810f4636c0d339349ad44608b06cb6ae8ca4fd1269a516fb4f56",
+        "initialRunId": "run-6410b930-c275-47b3-9d01-fd0ad0b7715d",
+        "styleRunId": "run-9e9b99a2-33b5-4a2e-b7e4-445b8e7f735d",
+        "analysisRunId": "run-9d5c28d2-e9b8-4289-a3c7-4e9cdc01bd18",
+        "revisionId": "plot-revision-62f7aa16-d7a8-4c0e-9595-3c0f4d3c102c",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/umap/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/umap/validation.json",
+        "coverage": {
+          "declared": 26,
+          "controls": 26,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python tsne reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-a33c2260-8850-484e-ab95-237b072a6805",
+        "referenceHash": "9639314c1f9e35034ff52ede45f494235b711919dff3a7df9b3a0e19aca9d8f3",
+        "initialRunId": "run-b061b351-d476-45e6-b19e-cb82d9b196c4",
+        "styleRunId": "run-66f4e253-a8cc-43cc-b478-dc90eebae278",
+        "analysisRunId": "run-99c58d2b-34ec-4841-a1d1-c71d0d7e3827",
+        "revisionId": "plot-revision-15da6c5f-7319-449a-8fb8-ebec03611aae",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/tsne/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/tsne/validation.json",
+        "coverage": {
+          "declared": 26,
+          "controls": 26,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python cell_proportion reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-fe368d2a-d7c9-4069-9ea8-f2c0c6197f78",
+        "referenceHash": "c94c71f8ed20ea997d20c354f50110baab2e28b785d464deb788bb0091f9fa70",
+        "initialRunId": "run-58a723f0-6e1a-4a1c-8004-ab5844014dfa",
+        "styleRunId": "run-5a37875c-9e73-4acc-88a8-09862f59c6a3",
+        "analysisRunId": "run-dd5f257b-b273-4b77-97c9-16b6c7f9d373",
+        "revisionId": "plot-revision-4d218e87-feb0-478c-bd8b-ed2d1aa39446",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/cell_proportion/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/cell_proportion/validation.json",
+        "coverage": {
+          "declared": 18,
+          "controls": 18,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "logX: not applicable to this geometry",
+            "logY: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python gene_expression reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-6773f2b0-a02d-47bc-aa79-72d37ad9b72c",
+        "referenceHash": "0a2467d4fa0a875b9718903403c68ca51cf53a5e36e842f4596c31c600800e80",
+        "initialRunId": "run-2e5c2f2c-9151-4729-9f88-daf431723ebd",
+        "styleRunId": "run-a3e53175-c1d1-457a-9c15-0d6c6e730d44",
+        "analysisRunId": "run-3479d9b9-3291-4fbf-bd29-014227981b1c",
+        "revisionId": "plot-revision-6af02cf3-09fd-4fe1-ac05-3d1a646bca4a",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/gene_expression/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/gene_expression/validation.json",
+        "coverage": {
+          "declared": 21,
+          "controls": 21,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "lineWidth: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python cluster reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-e3a40867-da8f-4c2c-9064-fee14868d9df",
+        "referenceHash": "c0d53e998fabbfa0f0f47c3207e013d0db87a5361427d6ab224397593bdfa188",
+        "initialRunId": "run-6b282fe7-fe9d-4c13-abf9-61996633c2d5",
+        "styleRunId": "run-e1dfcde0-78b8-412b-8b78-d6e382e6e9a6",
+        "analysisRunId": "run-ac70a630-e890-47ca-963e-141457fcda52",
+        "revisionId": "plot-revision-c6c804b2-a14a-4967-903a-fe57cc3d7573",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/cluster/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/cluster/validation.json",
+        "coverage": {
+          "declared": 27,
+          "controls": 27,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "lineWidth: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python km reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-4404df43-3551-4809-b222-19c2b0852aea",
+        "referenceHash": "f38fd95e66a46e0dad5ba8de6ef3eedd00cf8900cacc9710e9def38e49d1ab4b",
+        "initialRunId": "run-24c449a8-2acd-4da9-80fb-0f6c1f353af2",
+        "styleRunId": "run-0a58938b-945e-458a-a0e5-b9ed312d9f67",
+        "analysisRunId": "run-596d5e89-779a-4772-927d-074f42c7dfdd",
+        "revisionId": "plot-revision-72d8f652-78a3-419f-ae3c-ccc8cb515038",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/km/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/km/validation.json",
+        "coverage": {
+          "declared": 24,
+          "controls": 24,
+          "fixedMetadata": 0,
+          "unsupported": [
+            "color: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python forest reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-ae6083c5-1a3b-4025-9249-ce878ddda9af",
+        "referenceHash": "0ebe1cd4c7b87a20c717c7f56a5e27b46ada6473520b7f9970fa9708e4e077c8",
+        "initialRunId": "run-05faadec-c6c7-4076-8f65-ce5add73611c",
+        "styleRunId": "run-e39d94d6-5fa9-4029-a736-567b11220f21",
+        "analysisRunId": "run-b5724ed7-21e1-4459-82bf-6210f4da66af",
+        "revisionId": "plot-revision-b27d5f40-eed8-4871-b8f2-7bd1961219c7",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/forest/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/forest/validation.json",
+        "coverage": {
+          "declared": 21,
+          "controls": 21,
+          "fixedMetadata": 1,
+          "unsupported": [
+            "palette: not applicable to this geometry",
+            "alpha: not applicable to this geometry",
+            "legend: not applicable to this geometry",
+            "logX: not applicable to this geometry",
+            "logY: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "python roc reconstruction",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "plotId": "plot-spec-776b67c2-cf43-48e8-8c5a-0b4393694df0",
+        "referenceHash": "38db1e82026db2cee1698f1d6a12f3eb8f8a2f183fc7bcc1e4e923261c08e445",
+        "initialRunId": "run-2982b881-9c3c-4080-bec8-65f8f5a0c862",
+        "styleRunId": "run-e79af46a-3d11-4c4b-b3da-6037d70a1ddb",
+        "analysisRunId": "run-a4643f64-24c2-424c-8e60-621a66359b5b",
+        "revisionId": "plot-revision-f4e9644b-51f0-41d8-ad77-24d28817ba9a",
+        "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/roc/bundle.json",
+        "validation": "/home/crafy/media/sdb/dsh/ds-science/audit/figure-0.10.0-dev.5/native-final-candidate/python/roc/validation.json",
+        "coverage": {
+          "declared": 20,
+          "controls": 20,
+          "fixedMetadata": 1,
+          "unsupported": [
+            "palette: not applicable to this geometry",
+            "pointSize: not applicable to this geometry",
+            "alpha: not applicable to this geometry",
+            "arbitrary function ellipsis",
+            "manual statistical value overrides",
+            "undeclared code execution"
+          ]
+        }
+      }
+    },
+    {
+      "name": "r fixed differential",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "result": {
+          "genes": [
+            "g1",
+            "g2"
+          ],
+          "logFC": [
+            2,
+            -1
+          ],
+          "p": [
+            0.001,
+            0.1
+          ],
+          "padj": [
+            0.01,
+            0.2
+          ],
+          "method": "provided differential statistics; upstream statistical test NOT_RUN"
+        },
+        "revisionId": "plot-revision-89f16019-d90b-4ebb-868d-678184d0fdfd"
+      }
+    },
+    {
+      "name": "r fixed embedding",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "result": {
+          "embedding": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "groups": [
+            "A",
+            "B",
+            "A"
+          ],
+          "method": "fixed embedding; upstream embedding computation NOT_RUN"
+        },
+        "revisionId": "plot-revision-4978b09c-6c4b-4931-94fc-c0e4d878aa43"
+      }
+    },
+    {
+      "name": "python fixed differential",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "result": {
+          "genes": [
+            "g1",
+            "g2"
+          ],
+          "logFC": [
+            2,
+            -1
+          ],
+          "method": "provided differential statistics; upstream statistical test NOT_RUN",
+          "p": [
+            0.001,
+            0.1
+          ],
+          "padj": [
+            0.01,
+            0.2
+          ]
+        },
+        "revisionId": "plot-revision-f9f9389b-2f76-4f4f-8acb-511047adf137"
+      }
+    },
+    {
+      "name": "python fixed embedding",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "result": {
+          "embedding": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "groups": [
+            "A",
+            "B",
+            "A"
+          ],
+          "method": "fixed embedding; upstream embedding computation NOT_RUN"
+        },
+        "revisionId": "plot-revision-9a2b8d56-e487-4818-a7e7-5562c0e2b093"
+      }
+    },
+    {
+      "name": "native failure preserves revision",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "runId": "run-9a92aff6-3794-4a87-9fa5-766411e744f4",
+        "error": "SCIENCE_PROCESS_FAILED:SCIENCE_PROCESS_EXIT_1:Traceback (most recent call last):\n  File \"/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py\", line 256, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py\", line 250, in main\n    result=json.load(open(req['fixedResults'])) if req.get('fixedResults') else analyze(t,d,p)\n                                                                                ^^^^^^^^^^^^^^\n  File \"/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py\", line 81, in analyze\n    if t=='pca':return pca(d,p)\n                       ^^^^^^^^\n  File \"/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py\", line 30, in pca\n    x,features=matrix(data,p);u,s,vt=np.linalg.svd(x,full_matrices=False);k=min(p['components'],len(s))\n               ^^^^^^^^^^^^^^\n  File \"/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py\", line 24, in matrix\n    if x.shape[1]<2 or x.shape[0]<3:raise ValueError('PCA/embedding needs at least 3 samples and 2 varying features')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: PCA/embedding needs at least 3 samples and 2 varying features\n"
+      }
+    },
+    {
+      "name": "native cancellation preserves revision",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "runId": "run-493685e2-e87a-4917-91ec-9169db62c4a2"
+      }
+    },
+    {
+      "name": "actual executor drift rejected",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "runId": "run-1c6ece24-64fc-4a8e-bdf1-e458fbf84578",
+        "originalExecutor": "/home/crafy/miniforge3/bin/python3",
+        "changedExecutor": "/usr/bin/python3",
+        "error": "SCIENCE_PLOT_EXECUTOR_DRIFTED"
+      }
+    },
+    {
+      "name": "multi-panel golden fixture",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_COMPUTATION",
+      "detail": {
+        "path": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/examples/figure-reconstruction/composite"
+      }
+    }
+  ],
+  "counts": {
+    "PASS": 50,
+    "FAIL": 0
+  },
+  "execution": "LIVE_NATIVE_R_PYTHON",
+  "root": "/tmp/figure-native-u9AbAT",
+  "scheduling": "OWNED_LOCAL_HARNESS; NATIVE_DSH_HOST_NOT_RUN",
+  "versionReleaseLookup": "NOT_RUN_OFFLINE; real probes and gate with SIMULATED_USER KEEP",
+  "visualInspection": "NOT_RUN",
+  "paidModelCalls": 0
+}

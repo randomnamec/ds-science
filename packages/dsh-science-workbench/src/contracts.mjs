@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { fail } from './store.mjs';
-export const schemas=Object.fromEntries(['claim','evidence','gap','synthesis','review-v2','source','search-log','software-check','version-decision','plot-spec','parameter','analysis-recipe','workflow'].map(name=>[name,JSON.parse(readFileSync(new URL(`../schemas/${name}.schema.json`,import.meta.url),'utf8'))]));
+export const schemas=Object.fromEntries(['claim','evidence','gap','synthesis','review-v2','source','search-log','software-check','version-decision','plot-spec','parameter','analysis-recipe','workflow','figure-reference','figure-recipe','figure-data-contract','figure-validation','figure-source-resolution','figure-digitization'].map(name=>[name,JSON.parse(readFileSync(new URL(`../schemas/${name}.schema.json`,import.meta.url),'utf8'))]));
 // Deliberately supports only the keywords used in our closed, versioned contracts.
 export function validate(schema,value,path='$') {
   if(Array.isArray(schema.type)){for(const type of schema.type){try{return validate({...schema,type},value,path);}catch{}}fail(`SCIENCE_SCHEMA_INVALID:${path}: expected union`);}

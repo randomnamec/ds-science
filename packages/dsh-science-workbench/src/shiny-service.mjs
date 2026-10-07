@@ -20,6 +20,11 @@ export class ShinyService {
     let body='';for await(const chunk of req){body+=chunk;if(Buffer.byteLength(body)>1048576)fail('SCIENCE_SHINY_CONTROL_LIMIT');}
     const args=body?JSON.parse(body):{};let value;
     if(req.url==='/gallery')value={plots:s.store.all(scope.project,'plot-spec').filter(p=>p.session===scope.session).map(p=>s.plots.context(scope,p.id))};
+    else if(req.url==='/figure-context')value=s.figures.context(scope,args.figureId);
+    else if(req.url==='/figures')value={figures:s.store.all(scope.project,'figure-state').filter(f=>f.session===scope.session).map(f=>s.figures.context(scope,f.id))};
+    else if(req.url==='/figure-reference'){const f=s.figures.get(scope,args.figureId,'figure-state'),ref=s.figures.get(scope,f.referenceId,'figure-reference'),a=s.store.get(ref.sourceArtifactId,scope.project,'artifact');value={mediaType:ref.image.format==='PNG'?'image/png':null,base64:ref.image.format==='PNG'?s.store.readBlob(a.sha256).toString('base64'):null,download:`/science?session=${encodeURIComponent(scope.session)}&artifact=${encodeURIComponent(a.id)}`,sourceHash:ref.sourceHash,visualInspection:ref.visualInspection};}
+    else if(req.url==='/figure-validate')value=s.figures.validate(scope,args);
+    else if(req.url==='/figure-repair')value=s.figures.repair(scope,args);
     else if(req.url==='/update')value=s.plots.update(scope,args);
     else if(req.url==='/submit')value=await s.plots.submit(scope,args);
     else if(req.url==='/cancel')value=s.plots.cancel(scope,args.plotId);

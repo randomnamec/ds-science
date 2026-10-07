@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "figure-data-contract/1",
+  "figureId": "figure-state-b6dabc53-b2d4-44d6-afa4-6df31dc88a26",
+  "recipeId": "figure-recipe-12e7795e-121c-4a90-b3cd-a260afa6f360",
+  "panels": [
+    {
+      "panelId": "A",
+      "binding": {
+        "panelId": "A",
+        "inputId": "artifact-f4a015d4-19dd-4ed8-adf4-13565fa08819",
+        "dataBasis": "PROVIDED",
+        "dataState": "PREPROCESSED",
+        "rowUnit": "controlled fixture observation",
+        "columnUnit": "feature/value"
+      },
+      "fields": [
+        {
+          "role": "expression_matrix",
+          "state": "AVAILABLE",
+          "description": "sample/cell × feature finite numeric matrix",
+          "required": true
+        },
+        {
+          "role": "feature_identity",
+          "state": "AVAILABLE",
+          "description": "unique gene/protein/feature identifiers",
+          "required": true
+        },
+        {
+          "role": "sample_identity",
+          "state": "AVAILABLE",
+          "description": "unique sample/cell identifiers",
+          "required": true
+        },
+        {
+          "role": "group",
+          "state": "AVAILABLE",
+          "description": "condition/cell type per observation",
+          "required": true
+        }
+      ],
+      "readinessPercent": 100,
+      "status": "DATA_READY",
+      "rowUnit": "controlled fixture observation",
+      "columnUnit": "feature/value",
+      "dataState": "PREPROCESSED",
+      "preprocessing": []
+    }
+  ],
+  "readinessPercent": 100,
+  "status": "DATA_READY",
+  "artifactId": "artifact-e0b2b1b8-0ad7-4ac9-8688-04bdd32d826a",
+  "id": "figure-data-contract-e39cbeea-21fe-4429-be4b-83f017dcab04",
+  "kind": "figure-data-contract",
+  "project": "owned-figure-acceptance",
+  "session": "owned-figure-session",
+  "created": "2026-10-07T11:59:20.812Z"
+}

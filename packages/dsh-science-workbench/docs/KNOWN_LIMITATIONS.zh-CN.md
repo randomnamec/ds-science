@@ -16,3 +16,17 @@
 - 旧 profile 的显式关闭保留，旧 preset 用专用兼容 profile 恢复；没有自动批量改用户保存历史。用户真实旧只读会话恢复 NOT_RUN。0.9.6 没签名的旧 nf-core plan 使用原安装恢复或在新独立目录重新冻结，不能直接绕过新门。
 - 自动复核保留 V2 包大小/结论数量/轮数与任务总预算。长报告可能只覆盖 12/25 等；支持后续受限复核，但不自动无界分批。二进制图像只记录未视觉审查；METHOD_V1 文本 >16000 字符预览会标记截断。
 - 敌意代码的网络隔离、所有传递依赖闭包、第三方 API 长期可用性未由本次工程验收证明。安装校验仅证明本包文件和已声明直接宿主入口，不宣称完整系统供应链验证。
+
+
+## 0.10.0-dev.5 Figure Intelligence 范围
+
+- 分解和语义工具保存结构化作者/模型解释，不实现独立自动视觉模型、OCR/PDF 区域提取或通用像素边界检测。没有已执行的可信视觉模型路径，visualInspection 保持 NOT_RUN；普通浏览器看到图片不算模型视觉检验。
+- 原生 20 类型映射限现有算法与固定输入合同；EXACT 不支持任意 Seurat/Scanpy/DESeq2/fgsea/ComplexHeatmap 全流程。科学自检查 PASS 仅是明确声明配方和实际基准数值等价，独立语义支持/生物学有效性另记 NOT_RUN。
+- 多 panel 保存整体布局/順序，Shiny 显示对比及 deferred panel；整图共享图例、复合轴/annotation 和统一 PNG/PDF 合成导出仍 deferred，结构验证保持 UNRESOLVED。
+- additional geometry 仅可解释、数据需求和候选库，不是已渲染支持。机制插画仍走 illustration/composer。
+- 来源解析复用匿名公共 connector，限元数据/固定证据；未进行任意真实论文→大型公开数据下载的端到端验证。exact ID 关系不证明生物学队列匹配，变换和样本身份须另检查；失败不是不存在。
+- 近似取点是明确选取 PNG 像素的轴标定及误差传播，不是自动曲线/文字识别。近似 lineage 只覆盖已声明 artifact 依赖；不能验证外部有意剥离所有标签/依赖的数据。KM/ROC 曲线不重造患者/分类记录。
+- supplied differential statistics 与 fixed embedding 允许可审计重画，但原检验/embedding 算法为 NOT_RUN；科学参数不可从它们被重新发明。
+- AUTO 是明确来源生态或 Python 推荐，执行依赖交给原软件门；缺少解释器/库不会静默换算法或安装共享环境。既有图保留原生语言。
+- 修复上限计自动重建配方尝试；后续人工 Shiny 调参保留原手动工作流。没有循环到视觉 PASS；scientific repair 仍需显式重算。
+- 新测试使用确定性生成数据与已知参数，非真实论文或真实实验。实际 R/Python/浏览器成功不提升 MOCK 官方版本响应、MOCK reviewer 内容、视觉模型/独立领域验证或跨机器部署为 PASS。跨电脑 TLS、真实收费模型/独立人类研究者和任意旧用户会话续接未测。

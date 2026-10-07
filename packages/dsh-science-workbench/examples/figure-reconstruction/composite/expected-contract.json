@@ -1,0 +1,178 @@
+{
+  "panels": [
+    {
+      "panelId": "A",
+      "binding": {
+        "panelId": "A",
+        "inputId": "artifact-a19664dd-4d1e-426c-af51-f0f80bccd5ef",
+        "dataBasis": "PROVIDED",
+        "dataState": "PREPROCESSED",
+        "rowUnit": "controlled fixture observation",
+        "columnUnit": "feature/value"
+      },
+      "fields": [
+        {
+          "role": "x",
+          "state": "AVAILABLE",
+          "description": "row column x",
+          "required": true
+        },
+        {
+          "role": "y",
+          "state": "AVAILABLE",
+          "description": "row column y",
+          "required": true
+        },
+        {
+          "role": "group",
+          "state": "AVAILABLE",
+          "description": "row column group",
+          "required": true
+        }
+      ],
+      "readinessPercent": 100,
+      "status": "DATA_READY",
+      "rowUnit": "controlled fixture observation",
+      "columnUnit": "feature/value",
+      "dataState": "PREPROCESSED",
+      "preprocessing": []
+    },
+    {
+      "panelId": "B",
+      "binding": {
+        "panelId": "A",
+        "inputId": "artifact-ede7bfc3-e577-4387-b56d-7f6188e1ebb2",
+        "dataBasis": "PROVIDED",
+        "dataState": "PREPROCESSED",
+        "rowUnit": "controlled fixture observation",
+        "columnUnit": "feature/value"
+      },
+      "fields": [
+        {
+          "role": "expression_matrix",
+          "state": "AVAILABLE",
+          "description": "sample/cell \u00d7 feature finite numeric matrix",
+          "required": true
+        },
+        {
+          "role": "feature_identity",
+          "state": "AVAILABLE",
+          "description": "unique gene/protein/feature identifiers",
+          "required": true
+        },
+        {
+          "role": "sample_identity",
+          "state": "AVAILABLE",
+          "description": "unique sample/cell identifiers",
+          "required": true
+        },
+        {
+          "role": "group",
+          "state": "AVAILABLE",
+          "description": "condition/cell type per observation",
+          "required": true
+        }
+      ],
+      "readinessPercent": 100,
+      "status": "DATA_READY",
+      "rowUnit": "controlled fixture observation",
+      "columnUnit": "feature/value",
+      "dataState": "PREPROCESSED",
+      "preprocessing": []
+    },
+    {
+      "panelId": "C",
+      "binding": {
+        "panelId": "A",
+        "inputId": "artifact-6fd773fa-d499-413d-b2a4-983a8c051c47",
+        "dataBasis": "PROVIDED",
+        "dataState": "PREPROCESSED",
+        "rowUnit": "controlled fixture observation",
+        "columnUnit": "feature/value"
+      },
+      "fields": [
+        {
+          "role": "expression_matrix",
+          "state": "AVAILABLE",
+          "description": "sample/cell \u00d7 feature finite numeric matrix",
+          "required": true
+        },
+        {
+          "role": "feature_identity",
+          "state": "AVAILABLE",
+          "description": "unique gene/protein/feature identifiers",
+          "required": true
+        },
+        {
+          "role": "sample_identity",
+          "state": "AVAILABLE",
+          "description": "unique sample/cell identifiers",
+          "required": true
+        },
+        {
+          "role": "group",
+          "state": "AVAILABLE",
+          "description": "condition/cell type per observation",
+          "required": true
+        },
+        {
+          "role": "coordinates",
+          "state": "DERIVABLE",
+          "description": "computed by native adapter from fixed matrix",
+          "required": true
+        }
+      ],
+      "readinessPercent": 100,
+      "status": "DATA_READY",
+      "rowUnit": "controlled fixture observation",
+      "columnUnit": "feature/value",
+      "dataState": "PREPROCESSED",
+      "preprocessing": []
+    },
+    {
+      "panelId": "D",
+      "binding": {
+        "panelId": "A",
+        "inputId": "artifact-f4a015d4-19dd-4ed8-adf4-13565fa08819",
+        "dataBasis": "PROVIDED",
+        "dataState": "PREPROCESSED",
+        "rowUnit": "controlled fixture observation",
+        "columnUnit": "feature/value"
+      },
+      "fields": [
+        {
+          "role": "expression_matrix",
+          "state": "AVAILABLE",
+          "description": "sample/cell \u00d7 feature finite numeric matrix",
+          "required": true
+        },
+        {
+          "role": "feature_identity",
+          "state": "AVAILABLE",
+          "description": "unique gene/protein/feature identifiers",
+          "required": true
+        },
+        {
+          "role": "sample_identity",
+          "state": "AVAILABLE",
+          "description": "unique sample/cell identifiers",
+          "required": true
+        },
+        {
+          "role": "group",
+          "state": "AVAILABLE",
+          "description": "condition/cell type per observation",
+          "required": true
+        }
+      ],
+      "readinessPercent": 100,
+      "status": "DATA_READY",
+      "rowUnit": "controlled fixture observation",
+      "columnUnit": "feature/value",
+      "dataState": "PREPROCESSED",
+      "preprocessing": []
+    }
+  ],
+  "readinessPercent": 100,
+  "scope": "KNOWN_FIXTURE_CONTRACT; replace observed session IDs after registering data"
+}

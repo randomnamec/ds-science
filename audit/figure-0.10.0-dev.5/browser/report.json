@@ -1,0 +1,120 @@
+{
+  "checks": [
+    {
+      "name": "session authentication and opening without computation",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_CHROMIUM_AND_R_SHINY",
+      "detail": {
+        "anonymous": 401,
+        "crossSession": 401,
+        "authenticated": 200,
+        "runCount": 2
+      }
+    },
+    {
+      "name": "real Shiny websocket and parameter controls",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_CHROMIUM_AND_R_SHINY",
+      "detail": {
+        "plotId": "plot-spec-b8415961-a3fc-4cf2-afc0-6fa2a0d5c27e",
+        "declared": 28
+      }
+    },
+    {
+      "name": "reference and reconstruction render side by side",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_CHROMIUM_AND_R_SHINY",
+      "detail": {
+        "images": 2
+      }
+    },
+    {
+      "name": "machine data readiness visible",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_CHROMIUM_AND_R_SHINY",
+      "detail": {
+        "readiness": 100
+      }
+    },
+    {
+      "name": "STYLE redraw reuses fixed science",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_CHROMIUM_AND_R_SHINY",
+      "detail": {
+        "before": "plot-revision-16cb161d-5914-40b3-8e2a-305eafc8eecf",
+        "after": "plot-revision-dddade80-0df2-4d7d-8f03-d442aacd2dfa"
+      }
+    },
+    {
+      "name": "validation truthfulness",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_CHROMIUM_AND_R_SHINY",
+      "detail": {
+        "scientific": "NOT_RUN",
+        "visual": "NOT_RUN"
+      }
+    },
+    {
+      "name": "validation-linked repair reserved one bounded attempt",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_CHROMIUM_AND_R_SHINY",
+      "detail": {
+        "attempts": 2,
+        "maxAttempts": 3
+      }
+    },
+    {
+      "name": "ANALYSIS edits pending without dispatch",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_CHROMIUM_AND_R_SHINY",
+      "detail": {
+        "runCount": 4
+      }
+    },
+    {
+      "name": "explicit Apply runs native backend",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_CHROMIUM_AND_R_SHINY",
+      "detail": {
+        "nativeLanguage": "python"
+      }
+    },
+    {
+      "name": "history restore leaves science pending",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_CHROMIUM_AND_R_SHINY",
+      "detail": {
+        "runCount": 5
+      }
+    },
+    {
+      "name": "gallery preserves R/Python ownership and parameters",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_CHROMIUM_AND_R_SHINY",
+      "detail": {
+        "languages": [
+          "python",
+          "r"
+        ]
+      }
+    },
+    {
+      "name": "existing export includes figure provenance",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_CHROMIUM_AND_R_SHINY",
+      "detail": {
+        "artifacts": 8
+      }
+    }
+  ],
+  "counts": {
+    "PASS": 12,
+    "FAIL": 0
+  },
+  "errors": [],
+  "scope": "LIVE_CHROMIUM_R_SHINY_HTTP_WS_WITH_OWNED_LOCAL_AUTH_HARNESS",
+  "nativeDSHConnection": "NOT_RUN",
+  "visualModelInspection": "NOT_RUN",
+  "versionReleaseLookup": "NOT_RUN; SIMULATED_USER KEEP on real probe",
+  "paidModelCalls": 0
+}

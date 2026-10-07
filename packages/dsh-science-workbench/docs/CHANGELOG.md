@@ -1,3 +1,12 @@
+# 0.10.0-dev.5 Figure Intelligence 本地候选
+
+- 复用 dev.4 PlotManager/20 原生适配器、软件门、认证 Shiny、workflow/review、Store 和数值 replay，增加参考图上游层。
+- 闭合 FigureReference/Recipe/DataContract/Validation 与来源/近似取点合同；不确定性、确切/相关来源及缺失字段分别记录。
+- 多 panel 独立 PlotSpecs、不可变配方与来源 lineage、3 次有界修复；视觉/科学/结构验证不合并，不接收作者 PASS。
+- 原 volcano 增加已提供 differential statistics，UMAP/t-SNE 增加固定 coordinates；原上游计算始终 NOT_RUN，无假 R 转换。
+- 现有 Shiny 增加 Reference/Compare/Interpretation/Data/Validation/Repair，保留 explicit Apply、sequence、取消、历史与 session 身份。
+- 新原生 skill、FIGURE_RECONSTRUCTION workflow、统一 prompt 和 replay provenance。实际验收及限制见本目录 Figure 文档；历史 tgz/audit 不覆盖。
+
 # 0.10.0-dev.4 本地候选
 
 - Python stable 需要正式发行文件证据；Docker 首次构建真实终端选择、不可覆盖既有 tag；预算请求关闭/重启状态保留，当前只读任务禁止省略 workflow 绕过。

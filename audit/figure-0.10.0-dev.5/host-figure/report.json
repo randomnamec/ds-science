@@ -1,0 +1,129 @@
+{
+  "checks": [
+    {
+      "name": "native contracts and skill discovery",
+      "status": "PASS",
+      "detail": {
+        "session": "session-63680cc6-4fa9-4553-9d05-f7060f2e4252"
+      }
+    },
+    {
+      "name": "native reference recipe contract and PlotSpec materialization",
+      "status": "PASS",
+      "detail": {
+        "figureId": "figure-state-f12ccb2c-7198-4250-b257-209f4c4d1197",
+        "plotId": "plot-spec-59446c9b-1561-4fb1-a792-c0ac164df777"
+      }
+    },
+    {
+      "name": "native DSH job and real Python renderer through actual version gate",
+      "status": "PASS",
+      "detail": {
+        "runId": "run-88badb48-65bb-4961-a941-bbdce084cebb",
+        "environment": {
+          "identity": {
+            "path": "/home/crafy/miniforge3/bin/python3.12",
+            "sha256": "e2be599a3b7ca8c410ca4f4729d7af830c60e2b9b3610c41ac96f30eb00ed43a"
+          },
+          "version": "3.12.10",
+          "architecture": "x86_64",
+          "prefix": "/home/crafy/miniforge3",
+          "packages": [
+            {
+              "importPath": "/home/crafy/miniforge3/lib/python3.12/site-packages/numpy/__init__.py",
+              "importFileSHA256": "22cd1535fa14d74ef6f457cca149ffdc80875f460be313b8f895273f78bc402e",
+              "id": "pypi:numpy",
+              "name": "numpy",
+              "importName": "numpy",
+              "version": "1.26.4",
+              "location": "/home/crafy/miniforge3/lib/python3.12/site-packages",
+              "ecosystem": "pypi"
+            },
+            {
+              "importPath": "/home/crafy/miniforge3/lib/python3.12/site-packages/scipy/__init__.py",
+              "importFileSHA256": "185913aa107512fafd5cf89dfd452a8719b45a6eba833e2dcee2cbfd18b4bbe5",
+              "id": "pypi:scipy",
+              "name": "scipy",
+              "importName": "scipy",
+              "version": "1.15.3",
+              "location": "/home/crafy/miniforge3/lib/python3.12/site-packages",
+              "ecosystem": "pypi"
+            },
+            {
+              "importPath": "/home/crafy/miniforge3/lib/python3.12/site-packages/matplotlib/__init__.py",
+              "importFileSHA256": "6e7ff7e8eb59e13097db5ba3e3d8e575c6795616e03a0a561b0428972383a26d",
+              "id": "pypi:matplotlib",
+              "name": "matplotlib",
+              "importName": "matplotlib",
+              "version": "3.10.3",
+              "location": "/home/crafy/miniforge3/lib/python3.12/site-packages",
+              "ecosystem": "pypi"
+            },
+            {
+              "importPath": "/home/crafy/miniforge3/lib/python3.12/site-packages/sklearn/__init__.py",
+              "importFileSHA256": "7952f97d2bbf6c6198720837079bf0e33edfe621e096129ac26c3747da254311",
+              "id": "pypi:scikit-learn",
+              "name": "scikit-learn",
+              "importName": "sklearn",
+              "version": "1.7.0",
+              "location": "/home/crafy/miniforge3/lib/python3.12/site-packages",
+              "ecosystem": "pypi"
+            }
+          ],
+          "libraryPaths": [
+            "/home/crafy/media/sdb/dsh/runtime/science-figure-0.10.0-dev.5/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+ds-science+dist+dsh-science-workbench-0.10.0-_855e5203762e6294cd577f463857cf3a/node_modules/dsh-science-workbench/workers",
+            "/home/crafy/miniforge3/lib/python312.zip",
+            "/home/crafy/miniforge3/lib/python3.12",
+            "/home/crafy/miniforge3/lib/python3.12/lib-dynload",
+            "/home/crafy/miniforge3/lib/python3.12/site-packages"
+          ],
+          "executorPath": "/home/crafy/miniforge3/bin/python3.12",
+          "enforcement": "full",
+          "language": "python",
+          "executionRole": "COMPUTE",
+          "fingerprint": "c51bc20c5d43825c9cabc2553cb5474a5e781a3d5f3373cf13e89eb201f4bd81"
+        },
+        "versionSource": "MOCK_OFFICIAL; SIMULATED_AUTHENTICATED_USER_KEEP"
+      }
+    },
+    {
+      "name": "native validation never fabricates missing baselines or visual inspection",
+      "status": "PASS",
+      "detail": {
+        "validationId": "figure-validation-88e97e61-e798-43fd-89d6-ad4cecb9e8e6"
+      }
+    },
+    {
+      "name": "native scientific edits invalidate figure validation",
+      "status": "PASS",
+      "detail": {
+        "sequence": 1
+      }
+    },
+    {
+      "name": "native export retains reconstruction and workflow lineage",
+      "status": "PASS",
+      "detail": {
+        "artifactId": "artifact-8cf970dd-8a4e-47ed-9c37-16e96a15234c",
+        "sha256": "587b8002a98cc8cbebdd20d9b11670258a33ca9e9cb8545583933d4d5efb25ee"
+      }
+    },
+    {
+      "name": "native method-review workflow blocks figure mutation",
+      "status": "PASS",
+      "detail": {
+        "legacySavedSessionMigration": "NOT_RUN; legacy preset is not registered by current single-entry bundle"
+      }
+    }
+  ],
+  "counts": {
+    "PASS": 7,
+    "FAIL": 0
+  },
+  "scope": "LIVE_NATIVE_DSH_0.2.0_RC2_TOOLS_JOBS_STORE_AND_PYTHON",
+  "versionReleaseResponses": "MOCK",
+  "versionChoices": "SIMULATED_AUTHENTICATED_USER",
+  "paidModelCalls": 0,
+  "visualInspection": "NOT_RUN",
+  "scientificModelReview": "NOT_RUN"
+}

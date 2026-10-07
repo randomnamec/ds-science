@@ -35,6 +35,7 @@ analyze <- function(t,d,p) {
   return(list(matrix=unname(r),p=pv,columns=p$columns,method=p$method,n=nrow(x)))
  }
  if(t=="volcano") {
+  if(!is.null(d$differential)){a<-frame(d$differential);return(list(genes=a$gene,logFC=a$logFC,p=a$p,padj=a$padj,method="provided differential statistics; upstream statistical test NOT_RUN"))}
   x<-mat(d$matrix);groups<-vec(d$groups);a<-x[groups==p$groupA,,drop=FALSE];b<-x[groups==p$groupB,,drop=FALSE];if(nrow(a)<2||nrow(b)<2)stop("Replicates required")
   keep<-colMeans(x)>=p$minMean;pv<-vapply(which(keep),function(i)t.test(b[,i],a[,i],paired=p$paired)$p.value,0.);fc<-log2((colMeans(b)+1)/(colMeans(a)+1));return(list(genes=vec(d$features)[keep],logFC=fc[keep],p=pv,padj=adjust(pv,p$adjust),method=if(p$paired)"paired t" else "Welch t on supplied preprocessed matrix",contrast=c(p$groupB,p$groupA)))
  }
@@ -46,6 +47,7 @@ analyze <- function(t,d,p) {
  }
  if(t=="pca")return(pca(d,p))
  if(t %in% c("umap","tsne","cluster")) {
+  if(t %in% c("umap","tsne")&&isTRUE(d$fixedEmbedding))return(list(embedding=mat(d$embedding),groups=d$groups,method="fixed embedding; upstream embedding computation NOT_RUN"))
   a<-pca(d,p);x<-a$scores
   embedding<-if(t=="tsne")Rtsne::Rtsne(x,dims=2,perplexity=p$perplexity,max_iter=p$iterations,pca=FALSE,check_duplicates=FALSE,num_threads=1)$Y else uwot::umap(x,n_neighbors=p$neighbors,min_dist=p$minDist,n_components=2,n_threads=1,n_sgd_threads=1,verbose=FALSE)
   result<-list(embedding=embedding,pca=a,groups=d$groups,method=t)

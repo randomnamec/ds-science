@@ -39,3 +39,6 @@ node bin/science.mjs plot-replay reproduction-r.json /absolute/OTHER_NEW_DIRECTO
 ```
 
 成果上限 32 MiB，inline 图形输入 8 MiB，导出像素预算约 31 MiB；大数据不放进 PlotSpec 或模型上下文。只有旧 PNG/PDF 等而没有数据/代码时卡片明确科学可编辑参数为 0，不从像素推导科学参数。
+
+
+参考图可通过上游 FigureRecipe/DataContract 链接本编辑器；新增 Reference/Compare/Interpretation/Data/Validation/Repair 页沿用原 native 控制面，详见 [参考图复现](FIGURE_RECONSTRUCTION.zh-CN.md)。不从图片创造科学可编辑参数；提供差异统计值及固定 embedding 的分支保留其原计算 NOT_RUN。

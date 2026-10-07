@@ -1,0 +1,144 @@
+{
+  "status": "PASS",
+  "date": "2026-10-07T11:49:40.343Z",
+  "session": "session-e819295a-e4a2-4f33-953d-0e50483c8951",
+  "area": "/home/crafy/media/sdb/dsh/runtime/science-figure-0.10.0-dev.5",
+  "results": [
+    {
+      "name": "only fixture provider enabled",
+      "status": "PASS"
+    },
+    {
+      "name": "native science and MCP tools registered",
+      "status": "PASS",
+      "count": 73
+    },
+    {
+      "name": "native registry contains 34 science skills",
+      "status": "PASS"
+    },
+    {
+      "name": "native skill body loads",
+      "status": "PASS"
+    },
+    {
+      "name": "native MCP client completes stdio tool roundtrip",
+      "status": "PASS"
+    },
+    {
+      "name": "native file policy resolved",
+      "status": "PASS"
+    },
+    {
+      "name": "scoped native filesystem snapshot",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace traversal denied",
+      "status": "PASS"
+    },
+    {
+      "name": "other project cannot read artifact record",
+      "status": "PASS"
+    },
+    {
+      "name": "real Python execution and output capture",
+      "status": "COMPLETED",
+      "runId": "run-0b261659-b3bd-4dd8-a355-0905ef405d95",
+      "error": null,
+      "captureErrors": []
+    },
+    {
+      "name": "persistent Python namespace",
+      "status": "PASS"
+    },
+    {
+      "name": "real R execution and output capture",
+      "status": "COMPLETED",
+      "runId": "run-ff3ddcac-2d23-4601-8447-0819db6fdc91",
+      "error": null
+    },
+    {
+      "name": "persistent R namespace",
+      "status": "PASS"
+    },
+    {
+      "name": "failed code does not become success",
+      "status": "PASS"
+    },
+    {
+      "name": "missing output fails captured run",
+      "status": "PASS"
+    },
+    {
+      "name": "OS sandbox denies outside-workspace write",
+      "status": "PASS",
+      "enforcement": "full",
+      "error": "Traceback (most recent call last):\n  File \"/home/crafy/media/sdb/dsh/runtime/science-figure-0.10.0-dev.5/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+releases+science-development.tgz_4dffb79a8051a47db846efc5ec29be2b/node_modules/dsh-science-workbench/workers/python.py\", line 46, in <module>\n    exec(compile(req[\"code\"], \"<science-cell>\", \"exec\"), namespace, namespace)\n  File \"<science-cell>\", line 1, in <module>\nOSError: [Errno 30] Read-only file system: '/home/crafy/media/sdb/dsh/runtime/science-figure-0.10.0-dev.5/outside-workspace.txt'\n"
+    },
+    {
+      "name": "unapproved declared plan rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "authenticated workbench renders real artifacts",
+      "status": "PASS"
+    },
+    {
+      "name": "approval form has CSRF token",
+      "status": "PASS"
+    },
+    {
+      "name": "forged approval rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "user plan decision accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "approved plan executes",
+      "status": "PASS"
+    },
+    {
+      "name": "native reviewer protocol completes",
+      "status": "PASS"
+    },
+    {
+      "name": "reviewer separate context without tools",
+      "status": "PASS"
+    },
+    {
+      "name": "version-pinned annotation saved",
+      "status": "PASS"
+    },
+    {
+      "name": "memory is proposed, not silently confirmed",
+      "status": "PASS"
+    },
+    {
+      "name": "Python soft interrupt settles current cell",
+      "status": "PASS"
+    },
+    {
+      "name": "soft interrupt preserves Python variables",
+      "status": "PASS"
+    },
+    {
+      "name": "native job cancellation settles",
+      "status": "PASS"
+    },
+    {
+      "name": "cancelled kernel restarts without stale variables",
+      "status": "PASS"
+    },
+    {
+      "name": "clean-directory replay matches output bytes",
+      "status": "PASS",
+      "stdout": "{\n  \"status\": \"PASS_EXACT_OUTPUT_BYTES\",\n  \"directory\": \"/home/crafy/media/sdb/dsh/runtime/science-figure-0.10.0-dev.5/replay-1791373778703\",\n  \"report\": \"/home/crafy/media/sdb/dsh/runtime/science-figure-0.10.0-dev.5/replay-1791373778703/replay-report.json\"\n}\n",
+      "stderr": "(node:2674443) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    }
+  ],
+  "externalModel": "NOT_RUN",
+  "scientificValidation": "NOT_RUN"
+}

@@ -19,7 +19,8 @@
         "METHOD_REVIEW",
         "MIXED_RESEARCH",
         "NARRATIVE_REVIEW",
-        "ANALYSIS_OR_OTHER"
+        "ANALYSIS_OR_OTHER",
+        "FIGURE_RECONSTRUCTION"
       ]
     },
     "workflowId": {
