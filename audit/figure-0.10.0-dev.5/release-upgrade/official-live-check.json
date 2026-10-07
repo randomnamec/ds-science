@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "software-check/1",
+  "environment": {
+    "identity": {
+      "path": "/home/crafy/miniforge3/bin/python3.12",
+      "sha256": "e2be599a3b7ca8c410ca4f4729d7af830c60e2b9b3610c41ac96f30eb00ed43a"
+    },
+    "version": "3.12.10",
+    "architecture": "x86_64",
+    "prefix": "/home/crafy/miniforge3",
+    "packages": [],
+    "libraryPaths": [
+      "/home/crafy/media/sdb/dsh/runtime/science-figure-0.10.0-dev.5/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+ds-science+dist+dsh-science-workbench-0.10.0-_855e5203762e6294cd577f463857cf3a/node_modules/dsh-science-workbench/workers",
+      "/home/crafy/miniforge3/lib/python312.zip",
+      "/home/crafy/miniforge3/lib/python3.12",
+      "/home/crafy/miniforge3/lib/python3.12/lib-dynload",
+      "/home/crafy/miniforge3/lib/python3.12/site-packages"
+    ],
+    "executorPath": "/home/crafy/miniforge3/bin/python3.12",
+    "enforcement": "full",
+    "language": "python",
+    "executionRole": "COMPUTE",
+    "fingerprint": "76c43f21b4cfa4f31815d2b1e559e066b01d583c6981d278efd41a023d25cedd"
+  },
+  "software": [
+    {
+      "id": "python",
+      "name": "python",
+      "ecosystem": "runtime",
+      "version": "3.12.10",
+      "currentVersion": "3.12.10",
+      "latestStable": "999.0.0",
+      "sourceURL": "https://www.python.org/ftp/python/",
+      "checkedAt": "2026-10-07T13:21:46.587Z",
+      "verification": "MOCK_OFFICIAL",
+      "release": null,
+      "stableArtifactURL": "https://www.python.org/ftp/python/999.0.0/Python-999.0.0.tgz",
+      "stableDirectoryURL": "https://www.python.org/ftp/python/999.0.0/",
+      "stabilityProof": "EXACT_NON_PRERELEASE_SOURCE_ARCHIVE",
+      "compatibility": "NOT_EXECUTION_TESTED",
+      "status": "UPDATE_AVAILABLE",
+      "comparison": {
+        "order": -1,
+        "currentStable": true,
+        "executorPath": "/home/crafy/miniforge3/bin/python3.12",
+        "enforcement": "full"
+      },
+      "compatibleCandidate": null,
+      "requestedVersion": null,
+      "selectedVersion": null
+    }
+  ],
+  "fingerprint": "6a054d62d60e4c172f79ed01e259240d07d952700854be96fd5e103e40f90e97",
+  "taskId": "session-324efb48-b847-4e23-9b39-ef5a63bd4668",
+  "decisionId": null,
+  "status": "AWAITING_VERSION_DECISION",
+  "id": "software-check-5cd48d56-fe2c-4e1d-b36f-eccb42812758",
+  "kind": "software-check",
+  "project": "project-e3ef35bea2d203f33ef62f81",
+  "session": "session-324efb48-b847-4e23-9b39-ef5a63bd4668",
+  "created": "2026-10-07T13:21:46.856Z"
+}

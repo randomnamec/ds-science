@@ -68,8 +68,8 @@ test('review rejects fabricated evidence, invalid verdict and contradictory pass
  assert.throws(()=>validateReview({verdict:'WARN',summary:'x',findings:[{severity:'WARN',issue:'x',repair:'x',evidenceIds:['invented']}]},['a']),/EVIDENCE_INVALID/);
  assert.equal(validateReview({verdict:'INCONCLUSIVE',summary:'missing data',findings:[]},['a']).verdict,'INCONCLUSIVE');
 });
-test('all 33 skills are loadable, uniquely discoverable and contain method-specific contracts',()=>{
- const skills=skillDefinitions();assert.equal(skills.length,33);assert.equal(new Set(skills.map(s=>s.name)).size,33);
+test('all 34 skills are loadable, uniquely discoverable and contain method-specific contracts',()=>{
+ const skills=skillDefinitions();assert.equal(skills.length,34);assert.equal(new Set(skills.map(s=>s.name)).size,34);
  for(const skill of skills){assert.ok(skill.content.length>1000);assert.equal(discover(skill.name,1)[0].name,skill.name);}
  assert.ok(discover('scvi raw counts batch',4).some(s=>s.name==='science-scvi-tools'));
 });

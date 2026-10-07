@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "figure-data-contract/1",
+  "figureId": "figure-state-410cc849-8fdd-4983-b82e-9d35d8a9fc6b",
+  "recipeId": "figure-recipe-2ba70250-5ce3-4d03-8b8c-2da1ffaadd73",
+  "panels": [
+    {
+      "panelId": "A",
+      "binding": {
+        "panelId": "A",
+        "inputId": "artifact-8731cdd8-8834-4138-b55d-10af3b5ec224",
+        "dataBasis": "PROVIDED",
+        "dataState": "PREPROCESSED",
+        "rowUnit": "controlled fixture observation",
+        "columnUnit": "feature/value"
+      },
+      "fields": [
+        {
+          "role": "expression_matrix",
+          "state": "AVAILABLE",
+          "description": "sample/cell × feature finite numeric matrix",
+          "required": true
+        },
+        {
+          "role": "feature_identity",
+          "state": "AVAILABLE",
+          "description": "unique gene/protein/feature identifiers",
+          "required": true
+        },
+        {
+          "role": "sample_identity",
+          "state": "AVAILABLE",
+          "description": "unique sample/cell identifiers",
+          "required": true
+        },
+        {
+          "role": "group",
+          "state": "AVAILABLE",
+          "description": "condition/cell type per observation",
+          "required": true
+        },
+        {
+          "role": "coordinates",
+          "state": "DERIVABLE",
+          "description": "computed by native adapter from fixed matrix",
+          "required": true
+        }
+      ],
+      "readinessPercent": 100,
+      "status": "DATA_READY",
+      "rowUnit": "controlled fixture observation",
+      "columnUnit": "feature/value",
+      "dataState": "PREPROCESSED",
+      "preprocessing": []
+    }
+  ],
+  "readinessPercent": 100,
+  "status": "DATA_READY",
+  "artifactId": "artifact-d563762b-3fe0-44fa-baab-a8040ff25ce0",
+  "id": "figure-data-contract-3d0f665d-c9ee-44fb-a01a-e2c1f7f39b65",
+  "kind": "figure-data-contract",
+  "project": "owned-figure-acceptance",
+  "session": "owned-figure-session",
+  "created": "2026-10-07T12:00:54.875Z"
+}

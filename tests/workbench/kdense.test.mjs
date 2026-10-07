@@ -16,10 +16,10 @@ function fixture() {
   return { root, index, close: () => rmSync(root, { recursive: true, force: true }) };
 }
 
-test('195 unique names preserve all 33 original methods and 162 pinned K-Dense skills', () => {
+test('196 unique names preserve all 33 original methods and 162 pinned K-Dense skills', () => {
   const all = skillCatalog();
-  assert.equal(all.length, 195); assert.equal(new Set(all.map(x => x.name)).size, 195);
-  assert.equal(skillCatalog('workbench').length, 33); assert.equal(skillCatalog('kdense').length, 162);
+  assert.equal(all.length, 196); assert.equal(new Set(all.map(x => x.name)).size, 196);
+  assert.equal(skillCatalog('workbench').length, 34); assert.equal(skillCatalog('kdense').length, 162);
   assert.throws(() => skillCatalog('typo'), /SOURCE_INVALID/);
 });
 

@@ -1,0 +1,51 @@
+{
+  "source": "LIVE_DETERMINISTIC_NATIVE_FIXTURE",
+  "rows": 2,
+  "columns": 2,
+  "panelOrder": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "panels": [
+    {
+      "panelId": "A",
+      "type": "scatter",
+      "groundTruth": "../scatter",
+      "layout": {
+        "row": 0,
+        "column": 0
+      }
+    },
+    {
+      "panelId": "B",
+      "type": "volcano",
+      "groundTruth": "../volcano",
+      "layout": {
+        "row": 0,
+        "column": 1
+      }
+    },
+    {
+      "panelId": "C",
+      "type": "pca",
+      "groundTruth": "../pca",
+      "layout": {
+        "row": 1,
+        "column": 0
+      }
+    },
+    {
+      "panelId": "D",
+      "type": "heatmap",
+      "groundTruth": "../heatmap",
+      "layout": {
+        "row": 1,
+        "column": 1
+      }
+    }
+  ],
+  "visualInspection": "NOT_RUN",
+  "license": "repository generated"
+}

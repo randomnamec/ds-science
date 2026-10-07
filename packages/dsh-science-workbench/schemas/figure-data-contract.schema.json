@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "figure-data-contract",
+  "type": "object",
+  "properties": {
+    "figureId": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "expectedSequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "panelId": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "inputId": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "existingPlotId": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "dataBasis": {
+            "type": "string",
+            "enum": [
+              "PROVIDED",
+              "MEASURED",
+              "APPROXIMATE_DIGITIZATION"
+            ]
+          },
+          "dataState": {
+            "type": "string",
+            "enum": [
+              "RAW",
+              "NORMALIZED",
+              "PREPROCESSED",
+              "SUMMARY",
+              "COORDINATES",
+              "UNKNOWN"
+            ]
+          },
+          "rowUnit": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "columnUnit": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "sourceResolutionId": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "transformations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 4000
+            },
+            "maxItems": 100
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "MISSING",
+                    "AMBIGUOUS",
+                    "DERIVABLE"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 4000
+                },
+                "evidenceIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "maxItems": 100
+                }
+              },
+              "required": [
+                "role",
+                "state",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "panelId",
+          "dataBasis",
+          "dataState",
+          "rowUnit",
+          "columnUnit"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 20
+    }
+  },
+  "required": [
+    "figureId",
+    "expectedSequence"
+  ],
+  "additionalProperties": false
+}

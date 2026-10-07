@@ -1,0 +1,10 @@
+{
+  "referenceHash": "03171df823b0810f4636c0d339349ad44608b06cb6ae8ca4fd1269a516fb4f56",
+  "source": "LIVE_DETERMINISTIC_NATIVE_FIXTURE; NOT_PAPER",
+  "language": "python",
+  "type": "umap",
+  "adapter": "renderers/python/recipe.py",
+  "license": "repository-generated fixture",
+  "scientificValidation": "CONTROLLED_NUMERICAL_BENCHMARK_ONLY",
+  "visualInspection": "NOT_RUN"
+}

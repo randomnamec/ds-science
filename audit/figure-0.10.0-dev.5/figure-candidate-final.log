@@ -1,0 +1,45 @@
+
+> dsh-science-workbench@0.10.0-dev.5 test:figures
+> node --test tests/workbench/figure-*.test.mjs
+
+(node:2839485) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all 20 types map semantic parameters to existing PlotManager without code injection or dispatch (13725.452299ms)
+✔ mixed multi-panel figures preserve order and unsupported panels; selected reconstruction is explicit (787.19875ms)
+✔ fixed UMAP coordinates avoid an unused embedding dependency and retain the registered native backend (672.603734ms)
+✔ fixed-input flags do not remove scientific parameters or dependencies from other native types (550.659701ms)
+✔ AUTO honors a known source implementation and explicit incompatible exact backends remain unsupported (1174.545868ms)
+(node:2839486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ missing data and unknown enrichment background stay missing; client cannot set readiness (2115.815158ms)
+✔ calibrated digitization has uncertainty and approximate ancestry cannot be relabelled measured (1978.314346ms)
+✔ CSV normalization preserves quoted fields and rejects ragged rows; ambiguity machine state is retained (1955.303048ms)
+✔ an author cannot promote absent source/version inputs to DERIVABLE readiness (1369.592524ms)
+✔ deferred geometries still describe specific source data, units and unresolved topology (1.405669ms)
+(node:2839492) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ closed recipe rejects server-owned fields, preserves uncertainty, stale updates and whole-figure panel ordering (1846.211912ms)
+✔ all additional geometry families remain explicit deferred states and AUTO preserves source ecosystem (1.099056ms)
+✔ exact DESeq2 cannot silently become Welch; inferred scientific hints stay unresolved (1399.32892ms)
+(node:2839493) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ reference source/hash/registration remain immutable and inspection is NOT_RUN (1560.618758ms)
+✔ source resolution retains exact/related/failed states and reuses existing bounded connector machinery (1924.099063ms)
+(node:2839499) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ repairs bind current validation/sequence, preserve history and stop at 3 total attempts (5113.395511ms)
+✔ scientific repair cannot be automatic and stale plot parameters invalidate figure validation (2598.157643ms)
+(node:2839505) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Science shows data readiness, source/recipe and authenticated existing editor without computing (2414.264891ms)
+(node:2839512) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ scientific validation cannot PASS visual, approximate, MOCK, inferred or NOT_RUN evidence (2201.181763ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17063.982482

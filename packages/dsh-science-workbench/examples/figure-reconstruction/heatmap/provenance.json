@@ -1,0 +1,10 @@
+{
+  "referenceHash": "2e73f4ab3ad578d7c907c5a4726f9e5829c92051d4987177d559b7e76b1bdd39",
+  "source": "LIVE_DETERMINISTIC_NATIVE_FIXTURE; NOT_PAPER",
+  "language": "python",
+  "type": "heatmap",
+  "adapter": "renderers/python/recipe.py",
+  "license": "repository-generated fixture",
+  "scientificValidation": "CONTROLLED_NUMERICAL_BENCHMARK_ONLY",
+  "visualInspection": "NOT_RUN"
+}

@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "version": "0.10.0-dev.5",
+  "installedRoot": "/home/crafy/media/sdb/dsh/runtime/science-figure-0.10.0-dev.5/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+ds-science+dist+dsh-science-workbench-0.10.0-_855e5203762e6294cd577f463857cf3a/node_modules/dsh-science-workbench",
+  "manifest": "audit/workbench-history/0.10.0-dev.5/package.json",
+  "archive": "dist/dsh-science-workbench-0.10.0-dev.5.tgz",
+  "archiveSha256": "76f6400544e9489086495ba15c95444dac9243cae210c60d760725f7c8e6c6b0",
+  "filesCompared": 2093,
+  "scope": {
+    "assumption": "release manifests, installation and pnpm trees, and the output directory and path remain static during verification",
+    "postHashRecheck": [
+      "device",
+      "inode",
+      "size",
+      "mtimeNs"
+    ],
+    "integrityCoverage": "selected-direct-entrypoints",
+    "selectedDirectEntrypointsVerified": true,
+    "fullRuntimeClosureVerified": false,
+    "registryIntegrityVerifiesInstalledBytes": false,
+    "limitations": [
+      "transitive-dependencies",
+      "cwd-dependent-dynamic-resolution",
+      "configuration-loaded-plugins",
+      "native-binaries"
+    ]
+  },
+  "failures": [],
+  "extraFiles": [],
+  "installerGeneratedFiles": [
+    "node_modules/.bin/cordis",
+    "node_modules/.bin/science-mcp",
+    "node_modules/.bin/science-workbench"
+  ],
+  "installSymlinks": []
+}

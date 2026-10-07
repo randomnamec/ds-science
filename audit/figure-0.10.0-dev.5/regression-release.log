@@ -1,0 +1,117 @@
+
+> dsh-science-workbench@0.10.0-dev.5 test:workbench
+> node --test tests/workbench/unit.test.mjs tests/workbench/kdense.test.mjs tests/workbench/root-bundle.test.mjs tests/workbench/dsh-0.2-compatibility.test.mjs tests/workbench/evidence.test.mjs tests/workbench/synthesis.test.mjs tests/workbench/review-v2.test.mjs tests/workbench/literature-integrity.test.mjs tests/workbench/version-policy.test.mjs tests/workbench/plots.test.mjs tests/workbench/auto-workflow.test.mjs tests/workbench/auto-review.test.mjs tests/workbench/review-budget.test.mjs tests/workbench/executor.test.mjs
+
+(node:2828658) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ R01 R05 MOCK default schedules separate native interface once, pinned by hash (2291.288779ms)
+✔ R02 explicit disabled migration or exhausted budget gives NOT_RUN without request (3734.226217ms)
+✔ R03 long registered reports preserve partial coverage rather than certifying all claims (4694.395689ms)
+✔ R05 failed model is durable and repeated completion does not retry indefinitely (1660.382853ms)
+(node:2828659) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ U02 U03 task semantics compose capabilities; facts/style remain proportional and review stays read-only (2664.373606ms)
+✔ U04 scientific branch invalidates current delivery while preserving immutable review evidence and budget (1987.262717ms)
+✔ U03 readonly current task cannot be bypassed by omitting workflowId or using a previous analysis ID (1815.537073ms)
+✔ current candidate targets DSH 0.2.0-rc.2 without a compatibility exemption (1.016073ms)
+✔ credential-free native test driver targets the same DSH runtime (0.19145ms)
+(node:2828666) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all late text is reachable with continuous UTF16 windows and surrogate boundaries (9.928228ms)
+✔ literal find overlaps, pages, Unicode and case folding retain original positions (1.118684ms)
+✔ source index is idempotent and span rejects false anchors, wrong project and stale hashes (1594.718663ms)
+✔ XML preserves inline text and figure captions, rejects entity expansion and malformed responses (4.582281ms)
+✔ real pagination builders, partial counts, unknown totals and cursor stops are explicit (3.262268ms)
+✔ all evidence config fields enforce bounds and automatic review is configurable without changing evidence bounds (1.200319ms)
+✔ publication status retains actual API evidence and leaves unchecked status unknown (0.746746ms)
+(node:2828672) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ P12 already cancelled managed computation starts no native child (1.813918ms)
+✔ C01 JSON stdout cannot certify nonzero exit and timeout remains failed (99.599119ms)
+✔ 196 unique names preserve all 33 original methods and 162 pinned K-Dense skills (87.808393ms)
+✔ all imported bodies load with their real resources, provenance and workbench contract (1877.222873ms)
+✔ selected methods are discoverable in Chinese and by exact original or namespaced names (4424.022321ms)
+✔ provider lists metadata lazily, then refuses a changed body when it is loaded (21.719732ms)
+✔ 1887 pinned resource files verify; dependency readiness is explicitly not implied (261.923186ms)
+✔ resource corruption is reported separately from skill body availability (20.083636ms)
+✔ integrity verification detects lost executable permissions (15.317431ms)
+✔ provider refuses path escape, symlink escape, duplicate aliases and cancelled loads (28.856469ms)
+(node:2828679) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ authentic fixtures retain identity, raw digest, access levels and auditable minimal excerpts (4.846062ms)
+✔ production prompt path is synchronized, reviewer is imported, vendor adaptation stays external (0.511396ms)
+✔ benchmark is blind and deterministic, preserves human scoring and never claims scientific proof (14.307129ms)
+✔ authorized benchmark reuses supplied native service, defaults disabled and enforces actual calls (1.267193ms)
+(node:2828686) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ P09 P10 all adapters expose unique bounded parameters and reject invalid cross-field scientific choices (14.670507ms)
+✔ P03 P11 P12 analysis edits remain pending, optimistic sequence rejects late changes and never touches kernel (2058.341519ms)
+(node:2828692) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ R05 explicit review and automatic completion share request/token limits; failure and new workflow do not reset them (2126.753218ms)
+✔ R05 scheduled call is counted once, legacy manual calls consume budget and delivery version cap applies across entrypoints (2743.255623ms)
+✔ R05 shutdown cancels a live review and settles its budget before storage closes (1838.840972ms)
+✔ R05 host recovery marks an unfinished review budget interrupted without refund or retry (1056.695952ms)
+(node:2828709) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ late evidence enters packet; empty findings cannot replace assessments or support (1589.405048ms)
+✔ fake independent review fixes only its report version and records tools, usage and exact coverage (2296.911269ms)
+✔ two batches are counted as actual requests and aggregated by manifest; disabled review calls zero (4737.897503ms)
+✔ invalid JSON, incomplete finish and tool calls persist failure with no automatic retry (4682.78744ms)
+✔ unknown review scopes and author resolution are denied (1303.534407ms)
+✔ body reverse scan rejects unregistered material statements and quote corruption (976.247325ms)
+✔ span omitted by actual input budget cannot receive a positive assessment (1056.745579ms)
+✔ inference premises carry original source windows instead of unsupported assertion-only context (1326.225976ms)
+✔ author-supplied review selection cannot suppress adverse same-version results (1266.937312ms)
+✔ author repair needs a correctly linked new report and independent reassessment before resolution (1814.416923ms)
+✔ repository root is an installable DSH bundle for the current product (1.795701ms)
+✔ repository bundle exposes the same runtime entrypoints as the release package (0.414657ms)
+✔ both npm publication sets include schemas and executable scientific prompts after extraction (14642.160436ms)
+(node:2828718) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ claims preserve record kind, joint perturbation, analogies and author-only state (1685.893315ms)
+✔ over 200 exact claim versions finalize without semantic calls and changes create new revisions (18925.181535ms)
+✔ SEARCH_GAP cannot finalize without immutable search boundaries; payload rejects author certification (956.979927ms)
+✔ specialists can deliver bounded reports without privilege escalation and UI escapes scientific data (966.493049ms)
+✔ report active links and author-owned status injection are rejected with a correctable field (779.834309ms)
+(node:2828741) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ native record polling caps transient fetch retries across the whole wait (2.05749ms)
+✔ native record polling tolerates bounded intermittent failures and returns completion (0.393361ms)
+✔ single idempotent record reads retry five transient fetch failures, then stop (0.529686ms)
+✔ artifact versions preserve bytes, dependencies, project fences and pinned annotations (774.798836ms)
+✔ blob corruption is detected, not silently accepted as evidence (668.744817ms)
+✔ concurrent hosts cannot recover or modify another live host's store (631.070799ms)
+✔ crash recovery marks incomplete work interrupted and keeps exact submitted code (984.931198ms)
+✔ approval and repair state cannot be confused with completion (961.779908ms)
+✔ review rejects fabricated evidence, invalid verdict and contradictory pass (1.390601ms)
+✔ all 34 skills are loadable, uniquely discoverable and contain method-specific contracts (1239.570246ms)
+✔ all 24 connector groups expose concrete operations and fixed HTTPS origins (3.243607ms)
+✔ public API provenance preserves raw response and refuses failures/oversize responses (808.789315ms)
+✔ workbench escapes hostile artifact and comment text, protects prior version context (1.987127ms)
+✔ independent reviewer must explicitly verify a repair before resolving it (1403.812771ms)
+✔ simple tasks remain direct while complexity adds only relevant decisions (1.012644ms)
+✔ scoped grants bind session, resource, exact endpoint payload, objects, expiry and attempts (1540.203478ms)
+✔ artifact context links real code, exact versions and unresolved repairs; old findings do not silently migrate (1119.112189ms)
+✔ recovery preserves human ownership and reports interrupted work without automatic replay (1305.742995ms)
+(node:2828743) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ V01 V03 V05 read-only check waits and real scoped decision gates actual executor; silent model approval rejected (5566.609735ms)
+✔ V06 official stability uses PEP440, numeric ordering, dev/rc exclusion and selected environment requirement (3276.031729ms)
+✔ V07 failed official source never certifies latest; explicit locked choice is required (1535.170367ms)
+✔ V09 V11 import distribution aliases and newly declared dependencies invalidate previous check (4981.052869ms)
+✔ closed schemas enforce real numbers, booleans, null, range and unknown fields (2.028748ms)
+✔ V04_UPDATE V04_SPECIFY actual interpreter selection creates a new context; no floating latest or shared hot update (4887.455835ms)
+✔ V05 trusted native user request is reused; author evidence cannot fabricate a version request (1860.839318ms)
+✔ V06 incompatible newest package keeps global latest separate from interpreter-compatible candidate (725.043587ms)
+✔ V06 R hyphen package revisions are numeric parts; PEP-equivalent versions and dev installations are distinguished (683.84401ms)
+✔ V06 Python numeric FTP directories containing only rc artifacts do not certify a stable release (338.18798ms)
+✔ V07 expired UP_TO_DATE receipt is revalidated before execution; new stable release waits for choice (3731.203339ms)
+ℹ tests 83
+ℹ suites 0
+ℹ pass 83
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27763.411983

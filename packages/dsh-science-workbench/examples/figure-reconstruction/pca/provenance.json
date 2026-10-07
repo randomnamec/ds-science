@@ -1,0 +1,10 @@
+{
+  "referenceHash": "f2a219f1d06bdb817eef7bee2c0624e2b29d0739c62a6c8e6132332d5bfe7d6f",
+  "source": "LIVE_DETERMINISTIC_NATIVE_FIXTURE; NOT_PAPER",
+  "language": "python",
+  "type": "pca",
+  "adapter": "renderers/python/recipe.py",
+  "license": "repository-generated fixture",
+  "scientificValidation": "CONTROLLED_NUMERICAL_BENCHMARK_ONLY",
+  "visualInspection": "NOT_RUN"
+}

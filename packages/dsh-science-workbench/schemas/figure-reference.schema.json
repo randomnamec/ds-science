@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "figure-reference",
+  "type": "object",
+  "properties": {
+    "artifactId": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "sourceType": {
+      "type": "string",
+      "enum": [
+        "UPLOAD",
+        "SCREENSHOT",
+        "PDF_PANEL",
+        "URL",
+        "PAPER",
+        "DATABASE_VISUALIZATION"
+      ]
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "panel": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "region": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0
+        },
+        "width": {
+          "type": "number",
+          "minimum": 1
+        },
+        "height": {
+          "type": "number",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "citation": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "doi": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "accession": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "sourceURL": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "provenanceNote": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "extractedText": {
+      "type": "string",
+      "maxLength": 24000
+    },
+    "panelRegions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "panelId": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "region": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": 0
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0
+              },
+              "width": {
+                "type": "number",
+                "minimum": 1
+              },
+              "height": {
+                "type": "number",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ],
+            "additionalProperties": false
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "panelId",
+          "label",
+          "region",
+          "confidence"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "artifactId",
+    "sourceType"
+  ],
+  "additionalProperties": false
+}

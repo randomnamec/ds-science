@@ -19,7 +19,7 @@ try{
  session=(await request({op:'create',path:join(layout.area,'project')})).sessionId;
  const other=(await request({op:'create',path:join(layout.area,'other-project')})).sessionId;
  const schemas=await request({op:'schemas',session});check('native science and MCP tools registered',schemas.some(x=>x.name==='science_run')&&schemas.some(x=>x.name==='mcp__science__science_catalog'),{count:schemas.length});
- const skills=await request({op:'skills',session});check('native registry contains 33 science skills',skills.filter(s=>s.name.startsWith('science-')).length===33);
+ const skills=await request({op:'skills',session});check('native registry contains 34 science skills',skills.filter(s=>s.name.startsWith('science-')).length===34);
  const loaded=await request({op:'call',session,name:'skill',args:{name:'science-scvi-tools'}});check('native skill body loads',!loaded.isError&&JSON.stringify(loaded).includes('integer raw counts'));
  const mcp=await request({op:'call',session,name:'mcp__science__science_catalog',args:{group:'pubmed'}});check('native MCP client completes stdio tool roundtrip',!mcp.isError&&JSON.stringify(mcp).includes('PubMed citations'));
  const status=await call(session,'science_status');check('native file policy resolved',status.policy.mode==='workspace-write');

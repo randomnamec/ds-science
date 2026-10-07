@@ -1,0 +1,1444 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "figure-recipe",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "enum": [
+        "figure-recipe/1"
+      ]
+    },
+    "referenceId": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "reconstructionMode": {
+      "type": "string",
+      "enum": [
+        "SCIENTIFIC_RECONSTRUCTION",
+        "DATA_AWARE_RECONSTRUCTION",
+        "VISUAL_RECONSTRUCTION"
+      ]
+    },
+    "scientificIntent": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "languagePreference": {
+      "type": "string",
+      "enum": [
+        "AUTO",
+        "R",
+        "PYTHON"
+      ]
+    },
+    "sourceEcosystem": {
+      "type": "string",
+      "enum": [
+        "UNKNOWN",
+        "R",
+        "PYTHON"
+      ]
+    },
+    "backendRecommendation": {
+      "type": "string",
+      "enum": [
+        "AUTO",
+        "R",
+        "PYTHON"
+      ]
+    },
+    "panels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "panelId": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "region": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": 0
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0
+              },
+              "width": {
+                "type": "number",
+                "minimum": 1
+              },
+              "height": {
+                "type": "number",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ],
+            "additionalProperties": false
+          },
+          "plotFamily": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "currentAdapterType": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100
+          },
+          "scientificQuestion": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxItems": 100
+          },
+          "encodings": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              },
+              "y": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              },
+              "color": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              },
+              "fill": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              },
+              "size": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              },
+              "shape": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              },
+              "facet": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              },
+              "text": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "statisticalMeaning": {
+            "type": "object",
+            "properties": {
+              "experimentalUnit": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              },
+              "statistic": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              },
+              "errorBars": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              },
+              "normalization": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              },
+              "transformation": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              },
+              "method": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              },
+              "multipleTesting": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              },
+              "threshold": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              },
+              "subset": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              },
+              "sorting": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              },
+              "grouping": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED_VISUAL",
+                      "SOURCE",
+                      "USER",
+                      "INFERRED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "maxItems": 100
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "value",
+                  "basis",
+                  "confidence",
+                  "evidenceIds",
+                  "uncertainty"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "methodRequirement": {
+            "type": "string",
+            "enum": [
+              "EXACT",
+              "ADAPTER",
+              "STYLE_ONLY"
+            ]
+          },
+          "transformations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "maxLength": 4000
+                },
+                "basis": {
+                  "type": "string",
+                  "enum": [
+                    "OBSERVED_VISUAL",
+                    "SOURCE",
+                    "USER",
+                    "INFERRED",
+                    "UNKNOWN"
+                  ]
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "evidenceIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "maxItems": 100
+                },
+                "uncertainty": {
+                  "type": "string",
+                  "maxLength": 4000
+                }
+              },
+              "required": [
+                "value",
+                "basis",
+                "confidence",
+                "evidenceIds",
+                "uncertainty"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          },
+          "annotations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "maxLength": 4000
+                },
+                "basis": {
+                  "type": "string",
+                  "enum": [
+                    "OBSERVED_VISUAL",
+                    "SOURCE",
+                    "USER",
+                    "INFERRED",
+                    "UNKNOWN"
+                  ]
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "evidenceIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "maxItems": 100
+                },
+                "uncertainty": {
+                  "type": "string",
+                  "maxLength": 4000
+                }
+              },
+              "required": [
+                "value",
+                "basis",
+                "confidence",
+                "evidenceIds",
+                "uncertainty"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          },
+          "layout": {
+            "type": "object",
+            "properties": {
+              "row": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 19
+              },
+              "column": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 19
+              },
+              "rowSpan": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              },
+              "columnSpan": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              },
+              "aspectRatio": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 100
+              },
+              "flags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "UNCERTAIN_BORDER",
+                    "MERGED_LEGEND",
+                    "INSET",
+                    "SHARED_AXIS",
+                    "REUSED_LEGEND",
+                    "COMPOSITE_ANNOTATION"
+                  ]
+                },
+                "maxItems": 100
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "style": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "value": {},
+                "basis": {
+                  "type": "string",
+                  "enum": [
+                    "OBSERVED_VISUAL",
+                    "SOURCE",
+                    "USER",
+                    "INFERRED",
+                    "UNKNOWN"
+                  ]
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "evidenceIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "maxItems": 100
+                },
+                "uncertainty": {
+                  "type": "string",
+                  "maxLength": 4000
+                }
+              },
+              "required": [
+                "key",
+                "value",
+                "basis",
+                "confidence",
+                "evidenceIds",
+                "uncertainty"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          },
+          "parameterHints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "value": {},
+                "basis": {
+                  "type": "string",
+                  "enum": [
+                    "OBSERVED_VISUAL",
+                    "SOURCE",
+                    "USER",
+                    "INFERRED",
+                    "UNKNOWN"
+                  ]
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "evidenceIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "maxItems": 100
+                },
+                "uncertainty": {
+                  "type": "string",
+                  "maxLength": 4000
+                }
+              },
+              "required": [
+                "key",
+                "value",
+                "basis",
+                "confidence",
+                "evidenceIds",
+                "uncertainty"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          },
+          "inferredDataRequirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 4000
+            },
+            "maxItems": 100
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "unresolvedQuestions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 4000
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "panelId",
+          "label",
+          "plotFamily",
+          "scientificQuestion",
+          "encodings",
+          "statisticalMeaning",
+          "methodRequirement",
+          "confidence",
+          "unresolvedQuestions"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 20,
+      "minItems": 1
+    },
+    "globalLayout": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "panelOrder": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "maxItems": 20
+        },
+        "width": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "height": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "uncertainty": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "rows",
+        "columns",
+        "panelOrder"
+      ],
+      "additionalProperties": false
+    },
+    "sharedLegend": {
+      "type": "object",
+      "properties": {
+        "present": {
+          "type": "boolean"
+        },
+        "panelIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "maxItems": 20
+        },
+        "uncertainty": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "present",
+        "panelIds",
+        "uncertainty"
+      ],
+      "additionalProperties": false
+    },
+    "sourceResolutionIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      },
+      "maxItems": 100
+    },
+    "parameterHints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "value": {},
+          "basis": {
+            "type": "string",
+            "enum": [
+              "OBSERVED_VISUAL",
+              "SOURCE",
+              "USER",
+              "INFERRED",
+              "UNKNOWN"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "maxItems": 100
+          },
+          "uncertainty": {
+            "type": "string",
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "key",
+          "value",
+          "basis",
+          "confidence",
+          "evidenceIds",
+          "uncertainty"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "artifactId": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "CAPTION",
+              "METHODS",
+              "SOURCE",
+              "USER_DATA",
+              "VISUAL_OBSERVATION",
+              "OCR"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "artifactId",
+          "role",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 4000
+      },
+      "maxItems": 100
+    },
+    "workflowId": {
+      "type": "string",
+      "maxLength": 300
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "referenceId",
+    "reconstructionMode",
+    "scientificIntent",
+    "languagePreference",
+    "panels",
+    "globalLayout",
+    "uncertainty"
+  ],
+  "additionalProperties": false
+}

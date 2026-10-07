@@ -7,7 +7,7 @@
 0.10.0-dev.4 候选需要 Node.js ≥24 和 DeepSeek Harness **0.2.0-rc.2**。在自己的 DSH profile 安装发布包：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.4.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.5.tgz
 ```
 
 版本必须与宿主配套；不要使用风险豁免绕过 DSH 的兼容性预检：
@@ -91,3 +91,7 @@ science-workbench nfcore list
 ## 0.10.0-dev.4 升级交付
 
 实际版本门、20 类 R/Python 原生图形、认证 Shiny 与默认独立复核见 [需求](docs/UPGRADE_REQUIREMENTS.zh-CN.md)、[架构](docs/IMPLEMENTATION_PLAN.zh-CN.md)、[版本政策](docs/SOFTWARE_VERSION_POLICY.zh-CN.md)、[图形编辑](docs/PLOT_EDITOR.zh-CN.md)、[工作流/兼容](docs/UNIFIED_WORKFLOW.zh-CN.md)、[参数覆盖 CSV](docs/PARAMETER_COVERAGE.csv)、[验收](docs/ACCEPTANCE_REPORT.zh-CN.md)、[限制](docs/KNOWN_LIMITATIONS.zh-CN.md)。真实模型科学内容和跨电脑 HTTPS 浏览器验收未运行，不能视为已通过。
+
+## 参考图复现（0.10.0-dev.5）
+
+参考图的上游结构化解释、数据契约、确切来源解析、原生映射、分层验证、有界修复与 Shiny 比较见 [用户指南](docs/FIGURE_RECONSTRUCTION.zh-CN.md)、[IR/工具合同](docs/FIGURE_IR.zh-CN.md) 与 [验收](docs/FIGURE_ACCEPTANCE.zh-CN.md)。图像/文本解释不认证科学含义；视觉检查与独立评审保持实际状态。新增 science-figure-reconstruction 自动进入现有技能发现，共 34 原生方法 + 162 固定 K-Dense 技能。旧包、记录及原生 renderer/版本/复核语义保留。

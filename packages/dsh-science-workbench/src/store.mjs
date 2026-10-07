@@ -75,7 +75,7 @@ export class Store {
   }
   update(id, project, patch, actor = 'agent') {
     const current = this.get(id, project);
-    if(['artifact','source','source-index','evidence-span','claim','search-log','search-gap','screening','synthesis','synthesis-check','plot-revision','analysis-recipe','analysis-result','version-decision'].includes(current.kind))fail('SCIENCE_IMMUTABLE_RECORD_CREATE_REVISION');
+    if(['artifact','source','source-index','evidence-span','claim','search-log','search-gap','screening','synthesis','synthesis-check','plot-revision','analysis-recipe','analysis-result','version-decision','figure-reference','figure-recipe','figure-data-contract','figure-build','figure-source-attempt','figure-source-resolution','figure-validation','figure-repair','figure-digitization'].includes(current.kind))fail('SCIENCE_IMMUTABLE_RECORD_CREATE_REVISION');
     if(current.kind==='finding'&&patch.status==='RESOLVED'&&actor!=='reviewer')fail('SCIENCE_REVIEWER_RESOLUTION_REQUIRED');
     const { id: _i, kind, project: _p, session, created: _c, ...data } = current;
     const next = { ...data, ...patch, updated: now() };

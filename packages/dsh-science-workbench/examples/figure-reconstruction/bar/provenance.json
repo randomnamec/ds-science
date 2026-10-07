@@ -1,0 +1,10 @@
+{
+  "referenceHash": "0c4617eb2245195a9d951a76eb33fa4eae7f92b10f20749c499ac0feacef1fa8",
+  "source": "LIVE_DETERMINISTIC_NATIVE_FIXTURE; NOT_PAPER",
+  "language": "python",
+  "type": "bar",
+  "adapter": "renderers/python/recipe.py",
+  "license": "repository-generated fixture",
+  "scientificValidation": "CONTROLLED_NUMERICAL_BENCHMARK_ONLY",
+  "visualInspection": "NOT_RUN"
+}

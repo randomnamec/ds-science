@@ -1,0 +1,14 @@
+import { fixture } from './science-fixture.mjs';
+import { PlotManager } from '../../packages/dsh-science-workbench/src/plots.mjs';
+import { FigureManager } from '../../packages/dsh-science-workbench/src/figures.mjs';
+import { AutoWorkflow } from '../../packages/dsh-science-workbench/src/auto-workflow.mjs';
+import { parameterSchema,defaults } from '../../packages/dsh-science-workbench/src/plot-parameters.mjs';
+import { plotData } from './plot-fixtures.mjs';
+export function figureFixture(){const f=fixture(),service={store:f.store,config:{},ctx:{sessions:{get:()=>({header:{}})}}};service.workflows=new AutoWorkflow(service);service.plots=new PlotManager(service);service.figures=new FigureManager(service);return {...f,service,figures:service.figures};}
+export function reference(f,bytes){if(!bytes){bytes=Buffer.alloc(24);Buffer.from('89504e470d0a1a0a','hex').copy(bytes);bytes.writeUInt32BE(1050,16);bytes.writeUInt32BE(750,20);}const artifact=f.store.artifact(f.scope,{name:'reference.png',mediaType:'image/png',bytes});return f.figures.register(f.scope,{artifactId:artifact.id,sourceType:'UPLOAD',provenanceNote:'unit-test signature metadata; no claimed visual inspection'});}
+export function recipe(ref,type='scatter',data=plotData(),extra={}){
+ const evidenceIds=[ref.sourceArtifactId];const meaning=value=>({value,basis:'SOURCE',confidence:1,evidenceIds,uncertainty:''});
+ const schema=parameterSchema(type,data),parameters=defaults(schema);
+ return {schemaVersion:'figure-recipe/1',referenceId:ref.id,reconstructionMode:'SCIENTIFIC_RECONSTRUCTION',scientificIntent:'Controlled fixture computation, not biological evidence',languagePreference:'PYTHON',panels:[{panelId:'A',label:type,plotFamily:type,scientificQuestion:'Known fixture numerical semantics',encodings:{},statisticalMeaning:{experimentalUnit:meaning('fixture observation'),statistic:meaning('known native adapter statistic'),grouping:meaning('fixture group A/B'),normalization:meaning('preprocessed controlled fixture'),method:meaning('native adapter fixture')},methodRequirement:'ADAPTER',parameterHints:schema.parameters.map(p=>({key:p.key,value:parameters[p.key],basis:'SOURCE',confidence:1,evidenceIds,uncertainty:''})),confidence:1,unresolvedQuestions:[]}],globalLayout:{rows:1,columns:1,panelOrder:['A']},uncertainty:[],...extra};
+}
+export function ready(f,type='scatter',extra={}){const ref=reference(f),data=plotData();let figure=f.figures.interpret(f.scope,{recipe:recipe(ref,type,data,extra),expectedSequence:0});const input=f.store.artifact(f.scope,{name:'data.json',mediaType:'application/json',bytes:Buffer.from(JSON.stringify(data))});figure=f.figures.dataContract(f.scope,{figureId:figure.id,expectedSequence:figure.sequence,bindings:[{panelId:'A',inputId:input.id,dataBasis:'PROVIDED',dataState:'PREPROCESSED',rowUnit:'fixture observation',columnUnit:'feature'}]});return {ref,data,input,figure};}

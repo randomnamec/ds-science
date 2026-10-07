@@ -4,7 +4,7 @@ import {resolve,join} from 'node:path';
 import assert from 'node:assert/strict';
 import {plotTypes,parameterSchema,defaults,validateParameters} from '../../packages/dsh-science-workbench/src/plot-parameters.mjs';
 import {plotData} from './plot-fixtures.mjs';
-const audit=resolve('audit/upgrade-0.10.0-dev.1/engines');mkdirSync(audit,{recursive:true});
+const audit=resolve(process.env.SCIENCE_PLOT_AUDIT??'audit/upgrade-0.10.0-dev.1/engines');mkdirSync(audit,{recursive:true});
 const python=process.env.SCIENCE_PYTHON??'/home/crafy/miniforge3/bin/python3',r=process.env.SCIENCE_R??'/usr/bin/Rscript';
 const records=[];const featuresWithoutLast=data=>data.background.slice(0,-1);
 async function run(language,type,data,parameters,label=type,fixedResults){

@@ -1,7 +1,7 @@
 import { bounded, fail, hash } from './store.mjs';
 
 // Routing describes the work. It never grants permission or spends a budget.
-export const taskTypes=['QUICK_FACT','LITERATURE_REVIEW','TARGET_DOSSIER','SYSTEMATIC_REVIEW','DATA_ANALYSIS','PIPELINE_RUN','PLOT_EDIT','METHOD_REVIEW','MIXED_RESEARCH'];
+export const taskTypes=['QUICK_FACT','LITERATURE_REVIEW','TARGET_DOSSIER','SYSTEMATIC_REVIEW','DATA_ANALYSIS','PIPELINE_RUN','PLOT_EDIT','METHOD_REVIEW','MIXED_RESEARCH','FIGURE_RECONSTRUCTION'];
 export function routeTask({ question, stages = 1, estimatedMinutes = 1, remote = false, paid = false, uncertainty = false, taskType = 'ANALYSIS_OR_OTHER' }) {
   bounded(question, 4000);
   if(![...taskTypes,'NARRATIVE_REVIEW','ANALYSIS_OR_OTHER'].includes(taskType))fail('SCIENCE_TASK_TYPE_INVALID');

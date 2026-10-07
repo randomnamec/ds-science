@@ -1,0 +1,10 @@
+{
+  "referenceHash": "261be77776a7a8f6367b576bc481c4df3eed2e33e9e16f10b25de227ac53191b",
+  "source": "LIVE_DETERMINISTIC_NATIVE_FIXTURE; NOT_PAPER",
+  "language": "python",
+  "type": "volcano",
+  "adapter": "renderers/python/recipe.py",
+  "license": "repository-generated fixture",
+  "scientificValidation": "CONTROLLED_NUMERICAL_BENCHMARK_ONLY",
+  "visualInspection": "NOT_RUN"
+}

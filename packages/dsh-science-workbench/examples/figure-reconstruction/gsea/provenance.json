@@ -1,0 +1,10 @@
+{
+  "referenceHash": "9fd0cac56ce4c32dcb529efa24f987c4c311c6cf6f78ba27aafa761e095caade",
+  "source": "LIVE_DETERMINISTIC_NATIVE_FIXTURE; NOT_PAPER",
+  "language": "python",
+  "type": "gsea",
+  "adapter": "renderers/python/recipe.py",
+  "license": "repository-generated fixture",
+  "scientificValidation": "CONTROLLED_NUMERICAL_BENCHMARK_ONLY",
+  "visualInspection": "NOT_RUN"
+}

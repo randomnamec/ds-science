@@ -37,9 +37,9 @@ try {
   check('isolated fixture is the only configured model provider', ready.providers.length === 1 && ready.providers[0].id === 'science-fixture');
   session = (await request({ op: 'create', path: project })).sessionId;
   const catalog = await request({ op: 'skills', session });
-  check('native registry discovers 162 namespaced K-Dense and 33 existing skills', catalog.filter(s => s.name.startsWith('kdense-')).length === 162 && catalog.filter(s => s.name.startsWith('science-')).length === 33);
+  check('native registry discovers 162 namespaced K-Dense and 34 existing skills', catalog.filter(s => s.name.startsWith('kdense-')).length === 162 && catalog.filter(s => s.name.startsWith('science-')).length === 34);
   const status = await call(session, 'science_status');
-  check('installed host reports the release version and distinguishes unprobed dependencies', status.version === expectedVersion && status.skills.total === 195 && status.skills.dependencies === 'NOT_PROBED');
+  check('installed host reports the release version and distinguishes unprobed dependencies', status.version === expectedVersion && status.skills.total === 196 && status.skills.dependencies === 'NOT_PROBED');
   const found = await call(session, 'science_discover', { query: '单细胞 质控 聚类', limit: 1 });
   check('Chinese task discovers Scanpy through the native tool', found.skills[0].name === 'kdense-scanpy' && found.skills[0].commit === status.skills.commit);
   const filtered = await call(session, 'science_discover', { query: 'nf-core', source: 'workbench', limit: 4 });

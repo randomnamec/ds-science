@@ -1,0 +1,356 @@
+{
+  "schemaVersion": "figure-recipe/1",
+  "referenceId": "figure-reference-7389439b-b513-4d0a-a5f7-8b9f86323536",
+  "reconstructionMode": "SCIENTIFIC_RECONSTRUCTION",
+  "scientificIntent": "Controlled fixture computation, not biological evidence",
+  "languagePreference": "PYTHON",
+  "panels": [
+    {
+      "panelId": "A",
+      "label": "gsea",
+      "plotFamily": "gsea",
+      "scientificQuestion": "Known fixture numerical semantics",
+      "encodings": {},
+      "statisticalMeaning": {
+        "experimentalUnit": {
+          "value": "fixture observation",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        "statistic": {
+          "value": "known native adapter statistic",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        "grouping": {
+          "value": "fixture group A/B",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        "normalization": {
+          "value": "preprocessed controlled fixture",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        "method": {
+          "value": "native adapter fixture",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        }
+      },
+      "methodRequirement": "ADAPTER",
+      "parameterHints": [
+        {
+          "key": "title",
+          "value": "gsea",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "color",
+          "value": "#285d49",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "fontSize",
+          "value": 12,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "fontFamily",
+          "value": "sans",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "lineWidth",
+          "value": 1.5,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "xLabel",
+          "value": "",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "yLabel",
+          "value": "",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "logX",
+          "value": false,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "logY",
+          "value": false,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "width",
+          "value": 7,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "height",
+          "value": 5,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "dpi",
+          "value": 150,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "format",
+          "value": "png",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "exportBackground",
+          "value": "white",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "xLimits",
+          "value": null,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "yLimits",
+          "value": null,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "species",
+          "value": "fixture",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "identifierType",
+          "value": "symbol",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "geneSetVersion",
+          "value": "fixture-v1",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "minSize",
+          "value": 1,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "maxSize",
+          "value": 1000,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "adjust",
+          "value": "BH",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "direction",
+          "value": "descending",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "weight",
+          "value": 1,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "permutations",
+          "value": 100,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "seed",
+          "value": 42,
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "geneSet",
+          "value": "A",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        },
+        {
+          "key": "duplicates",
+          "value": "error",
+          "basis": "SOURCE",
+          "confidence": 1,
+          "evidenceIds": [
+            "artifact-f56dd3a5-825a-41e9-a96f-e42613da458b"
+          ],
+          "uncertainty": ""
+        }
+      ],
+      "confidence": 1,
+      "unresolvedQuestions": []
+    }
+  ],
+  "globalLayout": {
+    "rows": 1,
+    "columns": 1,
+    "panelOrder": [
+      "A"
+    ]
+  },
+  "uncertainty": []
+}
