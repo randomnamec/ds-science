@@ -15,9 +15,9 @@ import tempfile
 import uuid
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_IMAGE = 'science-nfcore-runtime:0.8.0'
+DEFAULT_IMAGE = 'science-nfcore-runtime:0.10.0-dev.4'
 IMAGE = re.compile(r'(?:sha256:[0-9a-f]{64}|[a-z0-9][a-z0-9._/:-]*(?:@sha256:[0-9a-f]{64})?)\Z')
-COMMANDS = {'doctor', 'catalog', 'list', 'inspect', 'sheet', 'prepare', 'launch', 'resume', 'status'}
+COMMANDS = {'doctor', 'catalog', 'list', 'inspect', 'sheet', 'prepare', 'launch', 'resume', 'status','versions','choose-versions'}
 
 
 def fail(message):
@@ -70,6 +70,37 @@ def image_info(prefix, image):
     if info.get('runtime') != '1' or info.get('os') != 'linux':
         fail('BUILD_THE_BUNDLED_RUNTIME_IMAGE_FIRST')
     return info
+
+
+def bootstrap_choice(prefix, info, args):
+    """Provisioning has its own real-user choice; --execute is not that choice."""
+    if not sys.stdin.isatty():fail('AWAITING_REAL_USER_BOOTSTRAP_VERSION_CHOICE_RUN_IN_USER_TERMINAL')
+    import version_policy
+    pinned = 'nfcore/tools:4.1.0@sha256:39d1e36d62fb834faff31dd2ec7d47ad3450115cd0d99fc9cc2f1b88869b32ed'
+    rows=[]
+    for name,(url,kind) in version_policy.OFFICIAL.items():
+        try:latest=version_policy.official(url,kind);error=None
+        except Exception as problem:latest=None;error=str(problem)
+        rows.append({'id':name,'currentVersion':None,'currentObservation':'TARGET_NOT_OBSERVED','latestStable':latest,'sourceURL':url,'checkedAt':datetime.now(timezone.utc).isoformat(),'verification':'LIVE' if latest else 'LATEST_NOT_VERIFIED','error':error})
+    plan={'format':'science-docker-bootstrap/1','status':'AWAITING_VERSION_DECISION','scope':'INSTALL_FIXED_IMAGE_ONLY; NOT_SCIENTIFIC_EXECUTION','targetTag':args.image,'daemonId':info['id'],'platform':args.platform or info.get('arch'),'plannedBase':pinned,'software':rows}
+    print(json.dumps(plan,indent=2),file=sys.stderr)
+    print('目标环境尚未安装/观测；固定镜像选择只授权引导安装。正式分析仍须实际版本预检。',file=sys.stderr)
+    answer=input('keep 保留固定镜像 / update 解析已发布 nf-core 最新镜像 / specify 输入固定 nfcore/tools:VERSION@sha256:DIGEST：').strip()
+    if answer=='keep':selected=pinned;action='KEEP'
+    elif answer=='update':
+        latest=next(row['latestStable'] for row in rows if row['id']=='nf-core')
+        if not latest:fail('BOOTSTRAP_LATEST_NOT_VERIFIED_NO_SILENT_FALLBACK')
+        reference='nfcore/tools:'+latest
+        manifest=json.loads(query([*prefix,'manifest','inspect','--verbose',reference],timeout=30));entries=manifest if isinstance(manifest,list) else [manifest]
+        wanted=(args.platform or ('linux/'+str(info.get('arch','amd64')).replace('x86_64','amd64').replace('aarch64','arm64'))).split('/')[-1]
+        digests=[entry.get('Descriptor',{}).get('digest') for entry in entries if entry.get('Descriptor',{}).get('platform',{}).get('architecture',wanted)==wanted]
+        if not digests or not re.fullmatch(r'sha256:[0-9a-f]{64}',digests[0] or ''):fail('BOOTSTRAP_NEW_IMAGE_DIGEST_UNRESOLVED')
+        selected=reference+'@'+digests[0];action='UPDATE'
+    elif answer=='specify':selected=input('固定镜像 reference：').strip();action='SPECIFY'
+    else:fail('BOOTSTRAP_EXPLICIT_CHOICE_REQUIRED_SILENCE_IS_NOT_KEEP')
+    if not re.fullmatch(r'nfcore/tools:[0-9][a-zA-Z0-9.+_-]*@sha256:[0-9a-f]{64}',selected):fail('BOOTSTRAP_RESOLVED_OFFICIAL_IMAGE_REQUIRED')
+    receipt=version_policy.sign({**plan,'status':'READY_FOR_BOOTSTRAP_ONLY','selectedBase':selected,'action':action,'choiceSource':'INTERACTIVE_CLI_USER','decidedAt':datetime.now(timezone.utc).isoformat()})
+    return selected,receipt
 
 
 def canonical_root(value):
@@ -152,9 +183,14 @@ def container_command(prefix, runtime, name, command, helper=None):
         group = os.stat(source).st_gid if Path(source).exists() and sys.platform != 'darwin' else 0
         argv += ['--group-add', str(group), '--env', 'DOCKER_HOST=unix:///var/run/docker.sock',
                  '--mount', 'type=bind,src=' + source + ',dst=/var/run/docker.sock']
+    import version_policy
+    authority=version_policy.ensure_authority();analysis=command[0] in ['launch','resume','_smoke'];source=authority/'public.pem' if analysis else authority;target='/opt/science/version-authority/public.pem' if analysis else '/opt/science/version-authority'
+    argv+=['--env','SCIENCE_VERSION_AUTHORITY=/opt/science/version-authority','--mount','type=bind,src='+str(source)+',dst='+target+',readonly','--mount','type=bind,src='+str(HERE)+',dst=/opt/science/current-helpers,readonly']
+    if command[0]=='_smoke':argv+=['--mount','type=bind,src='+str(HERE.parent/'docker')+',dst=/opt/science/current-docker,readonly','--entrypoint','python3']
     argv.append(runtime['imageId'])
-    if helper:
-        argv += ['--plan-helper', helper]
+    if command[0]=='_smoke':argv.append('/opt/science/current-docker/entrypoint.py')
+    if command[0]!='_smoke':
+        argv += ['--plan-helper', helper or '/opt/science/current-helpers/nfcore.py']
     return [*argv, *command]
 
 
@@ -163,6 +199,12 @@ def run_container(args, prefix, info, command):
         fail('HELPER_COMMAND_REQUIRED')
     runtime, helper = runtime_for(args, prefix, info, command)
     name = 'science-nfcore-' + uuid.uuid4().hex[:16]
+    if command[0]=='_smoke':
+        import version_policy
+        receipt_path=getattr(args,'version_receipt',None)
+        if not receipt_path:fail('AWAITING_VERSION_DECISION_RUN_DOCKER_VERSIONS_FIRST')
+        receipt=json.loads(Path(receipt_path).read_text());version_policy.verify_signature(receipt)
+        if receipt.get('status')!='READY' or receipt.get('environment',{}).get('container')!=runtime:fail('VERSION_RECEIPT_ENVIRONMENT_MISMATCH')
     argv = container_command(prefix, runtime, name, command, helper)
     log_dir = Path(runtime['project']) / '.science-nfcore-runtime/dispatches'
     if not log_dir.resolve().is_relative_to(Path(runtime['project'])):
@@ -229,7 +271,7 @@ def parser():
         run.add_argument('--image'); run.add_argument('--read-root', action='append', default=[])
         run.add_argument('--socket-source')
         if name == 'run':run.add_argument('helper_args', nargs=argparse.REMAINDER)
-        else:run.add_argument('--execute', action='store_true')
+        else:run.add_argument('--execute', action='store_true');run.add_argument('--version-receipt',required=True)
     return root
 
 
@@ -246,21 +288,27 @@ def main(argv=None):
     if args.action == 'build':
         if not args.execute:fail('BUILD_REQUIRES_EXECUTE_DOWNLOADS_RUNTIME_IMAGES')
         if not IMAGE.fullmatch(args.image) or args.image.startswith('sha256:') or '@' in args.image:fail('BUILD_TAG_REQUIRED')
+        if not sys.stdin.isatty():fail('AWAITING_REAL_USER_BOOTSTRAP_VERSION_CHOICE_RUN_IN_USER_TERMINAL')
+        try:existing=query([*prefix,'image','inspect','--format','{{.Id}}',args.image])
+        except ValueError:existing=None
+        if existing:fail('IMMUTABLE_EXISTING_IMAGE_TAG_USE_NEW_TAG')
+        selected_base,bootstrap_receipt=bootstrap_choice(prefix,info,args)
         with tempfile.TemporaryDirectory(prefix='science-nfcore-build-') as directory:
             directory = Path(directory)
             for name in ['Dockerfile', 'entrypoint.py', 'smoke.nf']:
                 shutil.copyfile(HERE.parent / 'docker' / name, directory / name)
             shutil.copyfile(HERE / 'nfcore.py', directory / 'nfcore.py')
+            shutil.copyfile(HERE / 'version_policy.py', directory / 'version_policy.py')
             shutil.copyfile(HERE.parent / 'references/catalog.json', directory / 'catalog.json')
-            argv = [*prefix, 'build', '--tag', args.image]
+            argv = [*prefix, 'build', '--tag', args.image,'--build-arg','SCIENCE_NFCORE_BASE='+selected_base]
             if args.platform:argv += ['--platform', args.platform]
             result = subprocess.run([*argv, str(directory)], stdout=sys.stderr, stderr=sys.stderr, timeout=1800, env=client_environment())
             if result.returncode:return result.returncode
-        print(json.dumps({'status': 'IMAGE_BUILT_RUNTIME_NOT_TESTED', 'image': image_info(prefix, args.image), 'tag': args.image}, indent=2))
+        print(json.dumps({'status': 'IMAGE_BUILT_RUNTIME_NOT_TESTED', 'image': image_info(prefix, args.image), 'tag': args.image,'bootstrapDecision':bootstrap_receipt,'actualSoftwarePreflight':'NOT_RUN; run versions in this actual image before science'}, indent=2))
         return 0
     if args.action == 'smoke':
         if not args.execute:fail('SMOKE_REQUIRES_EXECUTE')
-        command = ['_smoke']
+        command = ['_smoke','--version-receipt',str(Path(args.version_receipt).resolve())]
     else:
         command = args.helper_args
         if command[:1] == ['--']:command = command[1:]

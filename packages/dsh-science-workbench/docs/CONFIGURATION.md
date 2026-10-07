@@ -2,10 +2,10 @@
 
 ## 宿主与安装
 
-0.9.6 针对 DeepSeek Harness `0.2.0-rc.2`，本项目验证的官方宿主 tag commit 为 `639ed015397290b3745d163aafe02ffee4aa3f84`。Node.js 至少 24。安装到已有 profile，例如：
+0.10.0-dev.4 候选针对 DeepSeek Harness `0.2.0-rc.2`，本项目验证的官方宿主 tag commit 为 `639ed015397290b3745d163aafe02ffee4aa3f84`。Node.js 至少 24。安装到已有 profile，例如：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.6.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.4.tgz
 dsh --profile web
 ```
 
@@ -24,7 +24,7 @@ dsh --profile web
     python: /absolute/analysis-env/bin/python
     r: /absolute/analysis-env/bin/Rscript
     memoryEnabled: true
-    reviewerEnabled: false
+    reviewerEnabled: true
     reviewerProvider: deepseek
     reviewerModel: deepseek-flash
     endpoints: []
@@ -32,7 +32,7 @@ dsh --profile web
 
 `stateRoot` 保存研究代码、证据快照与元数据，应放在自己管理的本地目录，每个并行宿主使用独立目录。原始文件仍在工作区。每份成果最多 32 MiB；每次公开响应最多 4 MiB。较大数据集保存清单、摘要与分块成果，不要把整套测序原始数据塞进模型上下文。
 
-`reviewerEnabled: true` 后才可调用独立复核。可以指定 `reviewerReasoningEffort`，但其值必须受当前 provider/model 支持；省略时使用 provider 默认值。审查数据仅包含指定成果、相关运行和待验证的修复，不继承作者完整会话。
+新安装默认 `reviewerEnabled: true`；已有显式 `false` 保持关闭。完整交付通过 `science_workflow_complete` 调度，`science_synthesis_finalize` 本身仍不调用模型。可以指定 `reviewerReasoningEffort`，但其值必须受当前 provider/model 支持；省略时使用 provider 默认值。审查数据仅包含指定成果、相关运行和待验证的修复，不继承作者完整会话。
 
 `memoryEnabled: false` 停止模型提出与自动使用记忆；用户仍可在 Science 页面查看、编辑和归档已有记录。
 
@@ -85,7 +85,7 @@ Science preset 自动通过 DSH MCP client 启动本包的 stdio MCP 服务，�
 
 ## 专家与研究续接
 
-默认 Science 可组合全部方法。额外提供 `science-evidence`、`science-analysis`、`science-review` 三个 preset，共用状态库与技能但注册不同工具。选择专家不会自动派生代理。
+默认 Science 可组合全部方法。默认仅注册 `science`；旧 `science-evidence`、`science-analysis`、`science-review` 可通过专用兼容 profile 的 `docs/legacy-presets.yml` 恢复，继续保持不同工具范围。选择专家不会自动派生代理。
 
 在成果卡建立研究续接，或调用 `science_continue` 并给出 `artifactId`、`question`、`mode: current | fork`。fork 使用宿主已完成回合的历史边界，新内核不会复制原内存，工作区文件共享。插件不会自动发送提示词。`science_artifact_context` 取回证据关系，`science_recover` 找回未完成事项。
 
@@ -115,6 +115,8 @@ node /installed/package/bin/science.mjs replay science-reproduction.json ./anoth
 
 ## 科学证据 V2（0.9.6）
 
-scienceEvidence 子对象定义读取、解析、报告、公开调用与 Reviewer 上限；reviewerEnabled 默认 false，reviewerAutoRun 只能 false。所有默认值、工具示例与兼容说明见下文链接。
+scienceEvidence 子对象定义读取、解析、报告、公开调用与 Reviewer 上限；新候选 reviewerEnabled/reviewerAutoRun 默认 true，显式 false 保留关闭；reviewPolicy 定义有界默认调度。所有默认值、工具示例与兼容说明见下文链接。
 
 参见 [科学证据说明](SCIENCE_EVIDENCE.zh-CN.md)。
+
+版本门与独立环境选择见 [软件政策](SOFTWARE_VERSION_POLICY.zh-CN.md)；Shiny UI 需要 shiny/httpuv/curl/jsonlite，计算库组合见 [图形说明](PLOT_EDITOR.zh-CN.md)。默认本地文件沙箱仍由 DSH 设置，版本选择不授予更大权限。

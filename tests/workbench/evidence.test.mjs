@@ -30,8 +30,8 @@ test('real pagination builders, partial counts, unknown totals and cursor stops 
  assert.equal(queryMetadata({params:{cursorMark:'same'}},JSON.stringify({hitCount:100,resultList:{result:[{id:'1',source:'MED'}]},nextCursorMark:'same'})).stoppingReason,'REPEATED_CURSOR');
  assert.throws(()=>buildRequest({group:'pubmed',operation:'search',params:{query:'A',offset:10000}}),/OFFSET/);
 });
-test('all evidence config fields enforce bounds and automatic review cannot be enabled',()=>{
- assert.throws(()=>evidenceConfig({maxReviewCallsPerReportVersion:3}),/CONFIG/);assert.throws(()=>evidenceConfig({reviewerAutoRun:true}),/CONFIG/);assert.throws(()=>evidenceConfig({unknown:1}),/UNKNOWN/);
+test('all evidence config fields enforce bounds and automatic review is configurable without changing evidence bounds',()=>{
+ assert.throws(()=>evidenceConfig({maxReviewCallsPerReportVersion:3}),/CONFIG/);assert.equal(evidenceConfig().reviewerAutoRun,true);assert.equal(evidenceConfig({reviewerAutoRun:false}).reviewerAutoRun,false);assert.throws(()=>evidenceConfig({unknown:1}),/UNKNOWN/);
 });
 
 test('publication status retains actual API evidence and leaves unchecked status unknown',()=>{

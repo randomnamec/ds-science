@@ -1,4 +1,6 @@
 """Docker adapter boundaries. No fake result is labeled as an actual Docker test."""
+import contextlib
+import io
 import hashlib
 import importlib.util
 import json
@@ -6,6 +8,8 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"packages/dsh-science-workbench/skills/science-nfcore/scripts"))
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -18,6 +22,20 @@ IMAGE_ID = 'sha256:' + 'a' * 64
 
 
 class DockerContracts(unittest.TestCase):
+    def test_bootstrap_execute_flag_without_user_terminal_starts_no_image_build(self):
+        with patch.object(docker,'daemon',return_value=(['docker'],{'id':'fixture','arch':'amd64'})),patch.object(docker.sys.stdin,'isatty',return_value=False),patch.object(docker.subprocess,'run') as run:
+            with self.assertRaisesRegex(ValueError,'REAL_USER_BOOTSTRAP_VERSION_CHOICE'):docker.main(['build','--execute'])
+            run.assert_not_called()
+
+    def test_bootstrap_empty_choice_cannot_keep_and_existing_tag_cannot_be_overwritten(self):
+        import version_policy
+        args=docker.parser().parse_args(['build','--execute'])
+        with patch.object(docker.sys.stdin,'isatty',return_value=True),patch.object(version_policy,'official',return_value='4.1.0'),patch('builtins.input',return_value=''),contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaisesRegex(ValueError,'EXPLICIT_CHOICE_REQUIRED'):docker.bootstrap_choice(['docker'],{'id':'fixture','arch':'amd64'},args)
+        with patch.object(docker,'daemon',return_value=(['docker'],{'id':'fixture','arch':'amd64'})),patch.object(docker.sys.stdin,'isatty',return_value=True),patch.object(docker,'query',return_value='sha256:existing'),patch.object(docker.subprocess,'run') as run:
+            with self.assertRaisesRegex(ValueError,'IMMUTABLE_EXISTING_IMAGE_TAG'):docker.main(['build','--execute'])
+            run.assert_not_called()
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix='science-docker-test-')
         self.root = Path(self.temp.name).resolve(); self.project = self.root / 'project with spaces'

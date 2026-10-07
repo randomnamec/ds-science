@@ -1,26 +1,30 @@
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+import { hash } from './store.mjs';
 import { randomUUID } from 'node:crypto';
 import { fail } from './store.mjs';
 
 export class Kernels {
-  constructor(ctx, config) { this.ctx = ctx; this.config = config; this.live = new Map(); }
-  key(scope, language) { return `${scope.session}:${language}`; }
+  constructor(ctx, config) { this.ctx = ctx; this.config = config; this.live = new Map();this.selected=new Map(); }
+  select(scope,language,execution){this.selected.set(`${scope.session}:${language}`,execution);}
+  key(scope, language) { return `${scope.session}:${language}:${this.selected.get(`${scope.session}:${language}`)?.fingerprint??'default'}`; }
   policy(scope) { return this.ctx.sandboxPolicy.resolve({ session: this.ctx.sessions.get(scope.session) }); }
   async get(scope, language) {
     if (!['python', 'r'].includes(language)) fail('SCIENCE_LANGUAGE_INVALID');
     const key = this.key(scope, language); const policy = this.policy(scope); const policyKey = JSON.stringify(policy);
     let existing = this.live.get(key);
     if (existing && existing.policyKey !== policyKey) { await this.reset(scope, language); existing = null; }
-    if (existing) return existing;
-    const executable = await this.ctx.subprocess.resolveExecutable(this.config[language === 'python' ? 'python' : 'r']);
+    const execution=this.selected.get(`${scope.session}:${language}`);
+    if (existing) {const path=await this.ctx.subprocess.resolveExecutable(execution?.executable??this.config[language==='python'?'python':'r']);if(!path||hash(readFileSync(path))!==existing.executorHash)fail('SCIENCE_EXISTING_KERNEL_EXECUTOR_CHANGED_NEW_CONTEXT_REQUIRED');return existing;}
+    const executable = await this.ctx.subprocess.resolveExecutable(execution?.executable??this.config[language === 'python' ? 'python' : 'r']);
     if (!executable) fail(`SCIENCE_${language.toUpperCase()}_UNAVAILABLE`);
     const script = fileURLToPath(new URL(language === 'python' ? '../workers/python.py' : '../workers/r.R', import.meta.url));
     const argv = [executable, ...(language === 'python' ? ['-u', '-B'] : ['--vanilla']), script];
     const confined = policy.mode === 'danger-full-access' ? { argv, enforcement: 'none' } : await this.ctx.sandbox.confine(argv, policy);
     const handle = this.ctx.subprocess.spawn({ argv: confined.argv, cwd: scope.root,
       stdio: { stdin: 'pipe', stdout: 'pipe', stderr: { maxBytes: 16000 }, ...(language==='python'?{control:'pipe'}:{}) }, graceMs: 1000,
-      env: { PYTHONNOUSERSITE: '1', PYTHONDONTWRITEBYTECODE: '1', MPLBACKEND: 'Agg', R_ENVIRON_USER: '/dev/null', R_PROFILE_USER: '/dev/null' } });
-    const kernel = { handle, policyKey, pending: null, history: [], enforcement: confined.enforcement, generation: randomUUID(), closed: false };
+      env: { PYTHONNOUSERSITE: '1', PYTHONDONTWRITEBYTECODE: '1', MPLBACKEND: 'Agg', R_ENVIRON_USER: '/dev/null', R_PROFILE_USER: '/dev/null',...execution?.env } });
+    const kernel = { handle, executorPath:executable,executorHash:hash(readFileSync(executable)), policyKey, pending: null, history: [], enforcement: confined.enforcement, generation: randomUUID(), closed: false };
     this.live.set(key, kernel);
     let buffer='';handle.stdout.setEncoding('utf8');
     handle.stdout.on('data', chunk => {

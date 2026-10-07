@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "parameter",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "array",
+        "object",
+        "null"
+      ]
+    },
+    "default": {},
+    "current": {},
+    "effect": {
+      "type": "string",
+      "enum": [
+        "STYLE",
+        "VIEW",
+        "ANALYSIS",
+        "EXPORT"
+      ]
+    },
+    "minimum": {
+      "type": "number"
+    },
+    "maximum": {
+      "type": "number"
+    },
+    "group": {
+      "type": "string"
+    },
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "enum": {
+      "type": "array",
+      "items": {}
+    },
+    "items": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "advanced": {
+      "type": "boolean"
+    },
+    "control": {
+      "type": "string"
+    },
+    "pattern": {
+      "type": "string"
+    },
+    "maxLength": {
+      "type": "integer"
+    },
+    "maxItems": {
+      "type": "integer"
+    },
+    "uniqueItems": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "key",
+    "type",
+    "default",
+    "effect"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,5 @@
+
+> dsh-science-workbench@0.10.0-dev.4 check:science-prompts
+> node scripts/workbench/sync-science-prompts.mjs --check
+
+Unified scientific prompts synchronized

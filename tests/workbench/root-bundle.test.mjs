@@ -46,7 +46,7 @@ test('both npm publication sets include schemas and executable scientific prompt
   for(const cwd of [root,productRoot]) {
     const packed=spawnSync('npm',['pack','--dry-run','--json','--ignore-scripts'],{cwd,encoding:'utf8',timeout:30000});assert.equal(packed.status,0,packed.stderr);
     const files=JSON.parse(packed.stdout)[0].files.map(f=>f.path);const prefix=cwd===root?'packages/dsh-science-workbench/':'';
-    for(const resource of ['schemas/evidence.schema.json','schemas/claim.schema.json','schemas/source.schema.json','schemas/synthesis.schema.json','schemas/review-v2.schema.json','src/prompts/scientific-contract.mjs','src/prompts/scientific-review.mjs'])assert.ok(files.includes(prefix+resource),resource);
+    for(const resource of ['schemas/evidence.schema.json','schemas/claim.schema.json','schemas/source.schema.json','schemas/synthesis.schema.json','schemas/review-v2.schema.json','src/prompts/scientific-contract.mjs','src/prompts/scientific-review.mjs','src/prompts/unified-workbench.mjs','src/review-budget.mjs','schemas/software-check.schema.json','schemas/version-decision.schema.json','schemas/plot-spec.schema.json','schemas/parameter.schema.json','schemas/analysis-recipe.schema.json','schemas/workflow.schema.json','shiny/app.R','renderers/r/recipe.R','renderers/python/recipe.py','workers/software_probe.py','workers/software_probe.R','skills/science-nfcore/scripts/version_policy.py','docs/PARAMETER_COVERAGE.csv'])assert.ok(files.includes(prefix+resource),resource);
   }
   const directory=mkdtempSync(join(tmpdir(),'science-unpacked-'));
   const packed=spawnSync('npm',['pack','--json','--ignore-scripts','--pack-destination',directory],{cwd:productRoot,encoding:'utf8',timeout:30000});assert.equal(packed.status,0,packed.stderr);

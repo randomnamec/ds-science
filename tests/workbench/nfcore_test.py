@@ -7,6 +7,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"packages/dsh-science-workbench/skills/science-nfcore/scripts"))
+import version_policy
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "packages/dsh-science-workbench/skills/science-nfcore/scripts/nfcore.py"
@@ -19,7 +22,7 @@ import json,os,sys,time
 from pathlib import Path
 args=sys.argv[1:]
 if args in [['-version'],['--version']]:
- print('OFFLINE CONTRACT FIXTURE ONLY, not a real runtime');sys.exit(0)
+ print('Nextflow version 25.10.0' if Path(sys.argv[0]).name=='nextflow' else 'nf-core 4.1.0');sys.exit(0)
 if Path(sys.argv[0]).name=='nf-core':
  assert args[:3]==['pipelines','schema','validate']
  json.loads(Path(args[3]).read_text());json.loads(Path(args[4]).read_text())
@@ -41,6 +44,19 @@ sys.exit(0)
 
 
 class NfcoreContracts(unittest.TestCase):
+    def test_python_ftp_numeric_directory_requires_a_non_prerelease_archive(self):
+        import version_policy
+        from unittest.mock import patch
+        class Response:
+            def __init__(self,text):self.text=text
+            def __enter__(self):return self
+            def __exit__(self,*args):pass
+            def read(self,*args):return self.text.encode()
+        def response(request,**kwargs):
+            url=request.full_url
+            return Response('<a href="Python-3.99.0rc1.tgz">rc</a>' if url.endswith('/3.99.0/') else '<a href="Python-3.14.6.tgz">stable</a>' if url.endswith('/3.14.6/') else '<a href="3.99.0/">future</a><a href="3.14.6/">stable</a>')
+        with patch.object(version_policy.urllib.request,'urlopen',side_effect=response):self.assertEqual(version_policy.official('https://www.python.org/ftp/python/','python'),'3.14.6')
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="science-nfcore-")
         self.directory = Path(self.temp.name).resolve()
@@ -63,7 +79,7 @@ class NfcoreContracts(unittest.TestCase):
             path = self.bin / name
             path.write_text("#!" + sys.executable + "\n" + STUB)
             path.chmod(0o755)
-        self.env = {"PATH": str(self.bin) + ":/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE": "1"}
+        self.env = {"PATH": str(self.bin) + ":/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE": "1","SCIENCE_VERSION_AUTHORITY":str(self.directory/"authority")}
 
     def tearDown(self):
         self.temp.cleanup()
@@ -72,7 +88,14 @@ class NfcoreContracts(unittest.TestCase):
         args = nf.parser().parse_args(["prepare", "--inspection", str(self.inspection / "inspection.json"),
             "--params", str(self.params), "--samplesheet", str(self.sheet), "--required-columns", "sample,fastq_1", "--path-columns", "fastq_1,fastq_2",
             "--profile", "docker", "--run-dir", str(self.directory / "run with spaces; literal"), "--expect", "counts.tsv", *extra])
-        return nf.prepare(args)
+        with patch.dict(os.environ,self.env):
+            observed=version_policy.observe();versions={r["id"]:r["currentVersion"] for r in observed["software"]};versions["nf-core/rnaseq"]="1.0.0"
+            def fixed(url,kind):
+                if kind=="github":return "25.10.0" if "nextflow-io" in url else "1.0.0"
+                if kind=="pypi":return "4.1.0"
+                if kind=="python":return versions["python"]
+                return versions["java"].split(".")[0]
+            with patch.object(version_policy,"official",fixed):return nf.prepare(args)
 
     def execute(self, plan, mode=None, resume=None, extra=()):
         directory = Path(plan["runDirectory"])

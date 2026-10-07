@@ -10,7 +10,13 @@
         "NARRATIVE_REVIEW",
         "TARGET_DOSSIER",
         "SYSTEMATIC_REVIEW",
-        "ANALYSIS_OR_OTHER"
+        "ANALYSIS_OR_OTHER",
+        "LITERATURE_REVIEW",
+        "DATA_ANALYSIS",
+        "PIPELINE_RUN",
+        "PLOT_EDIT",
+        "METHOD_REVIEW",
+        "MIXED_RESEARCH"
       ]
     },
     "title": {

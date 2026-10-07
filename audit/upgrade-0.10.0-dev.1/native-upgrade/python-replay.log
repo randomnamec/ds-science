@@ -1,0 +1,13 @@
+{
+  "status": "PASS_NUMERICAL_EQUIVALENCE",
+  "imageBytesEqual": true,
+  "numericalTolerance": {
+    "rtol": 1e-7,
+    "atol": 1e-9
+  },
+  "scientificValidation": "NOT_IMPLIED",
+  "originalRevision": "plot-revision-a7d35f68-2c0c-43e4-a6f4-b4c3678cb973"
+}
+
+(node:2294156) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -3,7 +3,9 @@ import { HarnessError } from '@deepseek-ai/dsh-llm';
 import { bounded, fail } from './store.mjs';
 import { catalog } from '../mcp/catalog.mjs';
 import { discover } from './skills.mjs';
-import { routeTask, experts, expertProfile, payloadHash, validateAuthorization } from './workflow.mjs';
+import { routeTask, taskTypes, experts, expertProfile, payloadHash, validateAuthorization } from './workflow.mjs';
+import { plotTypes } from './plot-parameters.mjs';
+import { unifiedGuidance,plotGuidance } from './prompts/unified-workbench.mjs';
 
 export const name = 'science-workbench-tools';
 export const inject = ['tools', 'scienceWorkbench', 'fs', 'skills', 'sessions', 'sessionController', 'subprocess', 'sandbox', 'sandboxPolicy', 'jobs', 'llm'];
@@ -12,6 +14,15 @@ const obj = (properties, required = Object.keys(properties)) => ({ type: 'object
 const choice = values => ({ type: 'string', enum: values });
 const authorization=obj({action:choice(['run','endpoint','remote']),resource:str,inputs:strs,outputs:strs,maxCalls:{type:'integer',minimum:1,maximum:100},maxRuntimeMs:{type:'integer',minimum:1000,maximum:3600000},expiresAt:str,payloadHash:str},['action','resource','inputs','outputs','maxCalls','maxRuntimeMs','expiresAt']);
 export const contracts = {
+  science_software_check:['Read-only official stable-release check against the actual executor. Returns a real check ID and version waiting state; does not install or execute research.',obj({language:choice(['r','python']),packages:strs,taskId:str},['language'])],
+  science_version_context:['Read a scoped version check or real user decision. The author cannot approve versions.',obj({id:str})],
+  science_plot_register:[plotGuidance,obj({language:choice(['r','python']),type:choice(plotTypes),inputId:str,title:str,workflowId:str,parameters:{type:'object',additionalProperties:true}},['language','type','inputId'])],
+  science_plot_context:['Read immutable revisions, schema, pending parameters, result provenance and editable coverage.',obj({plotId:str})],
+  science_plot_open:['Start or reuse the authenticated session R Shiny gallery; opening does not execute analysis. Present the returned relative URL.',obj({})],
+  science_plot_update:['Validate editable parameters and mark pending analysis. expectedSequence prevents stale writes. Does not execute analysis.',obj({plotId:str,parameters:{type:'object',additionalProperties:true},expectedSequence:{type:'integer',minimum:0}})],
+  science_plot_recompute:['Explicitly apply a declared scientific recipe through native jobs and the version gate. STYLE/VIEW/EXPORT redraw fixed results. Never resets author or user kernels.',obj({plotId:str,expectedSequence:{type:'integer',minimum:0},action:choice(['RECOMPUTE','RENDER']),checkId:str,planId:str,timeoutMs:{type:'integer',minimum:1000,maximum:3600000}},['plotId','expectedSequence','action'])],
+  science_plot_export:['Export exact native code, fixed inputs/results, schema, parameters, environment and numerical tolerances for a saved version.',obj({plotId:str,revisionId:str},['plotId'])],
+  science_workflow_complete:['Deliver fixed artifacts/report and explicitly schedule default bounded independent review. Call after complete analyses or substantive reviews. Separate from local synthesisFinalize; request costs obey configured native policy.',obj({workflowId:str,synthesisId:str,artifactIds:strs,question:str,round:{type:'integer',minimum:1,maximum:2}},['workflowId'])],
   science_synthesis_finalize: ['Locally validate and deliver exact report; no model call. Semantic NOT_RUN remains deliverable.', obj({synthesisId:str,reviewIds:{type:'array',items:str,maxItems:100}},['synthesisId'])],
   science_synthesis_register: ['Create or reuse a fixed report and manifest; blocks link exact claim versions. New content creates a revision.', schemas.synthesis],
   science_search_screen: ['Record screening of indexed search sources; counts derive from actual decisions.', obj({searchLogId:str,decisions:{type:'array',maxItems:100,items:obj({sourceId:str,decision:choice(['INCLUDE','EXCLUDE','UNCERTAIN']),inspectedLevel:choice(['METADATA','ABSTRACT','FULLTEXT']),reason:str})}})],
@@ -22,9 +33,9 @@ export const contracts = {
   science_artifact_find: ['Find literal original text with bounded context and cursor; never executes regex.', obj({id:str,needle:str,cursor:{type:'integer',minimum:0},maxMatches:{type:'integer',minimum:1,maximum:100},contextUnits:{type:'integer',minimum:0,maximum:2000},caseSensitive:{type:'boolean'}},['id','needle'])],
   science_status: ['Show workspace, execution policy, recorded work and onboarding tasks. No model/API call.', obj({})],
   science_discover: ['Search built-in methods and the pinned K-Dense library; return up to four by default. Load selected bodies with the native skill tool. Skill installation does not establish dependency readiness.', obj({ query: str, limit: {type:'integer',minimum:1,maximum:8},source:choice(['all','workbench','kdense']) }, ['query'])],
-  science_route: ['Choose DIRECT or PLAN from explicit task complexity. Routing never authorizes an operation. Small local tasks require no plan.', obj({taskType:choice(['QUICK_FACT','NARRATIVE_REVIEW','TARGET_DOSSIER','SYSTEMATIC_REVIEW','ANALYSIS_OR_OTHER']),question:str,stages:{type:'integer',minimum:1,maximum:100},estimatedMinutes:{type:'number',minimum:0},remote:{type:'boolean'},paid:{type:'boolean'},uncertainty:{type:'boolean'}},['question'])],
+  science_route: [unifiedGuidance, obj({taskType:choice([...taskTypes,'NARRATIVE_REVIEW','ANALYSIS_OR_OTHER']),question:str,stages:{type:'integer',minimum:1,maximum:100},estimatedMinutes:{type:'number',minimum:0},remote:{type:'boolean'},paid:{type:'boolean'},uncertainty:{type:'boolean'},workflowId:str,changeReason:str,fixedInputs:strs,deliverables:strs,checks:strs,stopConditions:str,scientificChange:{type:'boolean'},maxRuntimeMs:{type:'integer',minimum:1000,maximum:3600000}},['question'])],
   science_plan: ['Record steps, checks and stopping conditions. Required approval must bind authorization to resource, pinned inputs, output paths, attempts, runtime and expiry; the user decides in the Science view.', obj({ title: str, steps: strs, checks: strs, stopConditions: str, requiresApproval: {type:'boolean'},authorization }, ['title','steps','checks','stopConditions'])],
-  science_run: ['Start persistent Python or R computation as a native background job; declare prior artifact IDs and expected output paths. Collect with native jobs or science_record.', obj({ language: choice(['python','r']), code: str, label: str, inputs: strs, outputs: strs, planId: str, timeoutMs: {type:'integer',minimum:1000,maximum:3600000} }, ['language','code'])],
+  science_run: ['Start persistent Python or R computation after the actual executor version gate. Declare software packages and fixed inputs. A software-check waiting response is not a run. Only a real user may choose versions in Science.', obj({ language: choice(['python','r']), code: str, label: str, inputs: strs, outputs: strs, planId: str, packages:strs,checkId:str,workflowId:str, timeoutMs: {type:'integer',minimum:1000,maximum:3600000} }, ['language','code'])],
   science_kernel_reset: ['Terminate and reset this session\'s Python or R kernel; variables are lost, evidence is retained.', obj({ language: choice(['python','r']) })],
   science_kernel_interrupt: ['Request a Python KeyboardInterrupt while preserving the namespace. Native-library calls may defer it. Native job cancellation terminates the kernel instead.', obj({language:choice(['python'])})],
   science_kernel_inspect: ['Inspect the last completed cell namespace and current ownership without executing code or creating a kernel. Running cells may have newer unsampled values.', obj({language:choice(['python','r'])})],
@@ -58,6 +69,15 @@ export function apply(ctx,config={}) {
         if(Buffer.byteLength(JSON.stringify(args))>science.config.scienceEvidence.maxReportBytes*2)fail('SCIENCE_TOOL_PAYLOAD_LIMIT');
         let result;
         switch(name) {
+          case 'science_software_check':result=await science.versions.check(scope,args);break;
+          case 'science_version_context':result=store.get(args.id,scope.project);if(!['software-check','version-decision'].includes(result.kind)||result.session!==scope.session)fail('SCIENCE_VERSION_SCOPE_INVALID');break;
+          case 'science_plot_register':result=science.plots.register(scope,args);break;
+          case 'science_plot_context':result=science.plots.context(scope,args.plotId);break;
+          case 'science_plot_open':result=await science.plots.shiny.open(scope);break;
+          case 'science_plot_update':result=science.plots.update(scope,args);break;
+          case 'science_plot_recompute':result=await science.plots.submit(scope,args);break;
+          case 'science_plot_export':{const bundle=science.plots.export(scope,args),artifact=store.artifact(scope,{name:'plots/'+args.plotId+'/reproduction.json',bytes:Buffer.from(JSON.stringify(bundle)),mediaType:'application/json',inputs:bundle.artifacts.map(a=>a.id)});result={artifactId:artifact.id,sha256:artifact.sha256,bytes:artifact.bytes,download:'/science?session='+encodeURIComponent(scope.session)+'&artifact='+encodeURIComponent(artifact.id),format:bundle.format};break;}
+          case 'science_workflow_complete':result=await science.workflows.complete(scope,args,exec.signal);break;
           case 'science_artifact_find': result=science.evidence(scope,'findArtifact',args);break;
           case 'science_source_index': result=science.evidence(scope,'sourceIndex',args);break;
           case 'science_evidence_span_register': result=science.evidence(scope,'spanRegister',args);break;
@@ -68,14 +88,14 @@ export function apply(ctx,config={}) {
           case 'science_synthesis_finalize': result=science.evidence(scope,'synthesisFinalize',args);break;
           case 'science_status': result={...science.status(scope),expert:profile};break;
           case 'science_discover': result={skills:discover(args.query,args.limit??4,args.source??'all'),loadWith:'skill',dependencies:'CHECK_SELECTED_ENVIRONMENT_BEFORE_EXECUTION',experts:Object.entries(experts).map(([id,{name,preset,methods,limitations}])=>({id,name,preset,methods,limitations})),memory:science.config.memoryEnabled?store.list(scope.project,'memory').filter(m=>m.status==='CONFIRMED'):[]};break;
-          case 'science_route': result=routeTask(args);break;
+          case 'science_route': {const workflow=science.workflows.register(scope,args);result={...workflow.route,workflow};break;}
           case 'science_plan': {
             const requiresApproval=Boolean(args.requiresApproval||args.authorization);
             if(requiresApproval)validateAuthorization(args.authorization);
             for(const id of args.authorization?.inputs??[])store.get(id,scope.project,'artifact');
             result=store.create('plan',scope,{title:bounded(args.title,500),steps:args.steps.map(x=>bounded(x,2000)),checks:args.checks.map(x=>bounded(x,2000)),stopConditions:bounded(args.stopConditions,4000),authorization:args.authorization??null,authorizationUsed:0,requiresApproval,status:requiresApproval?'AWAITING_APPROVAL':'READY'});break;
           }
-          case 'science_run': {const run=await science.startRun(scope,ctx.fs,args);result={id:run.id,status:run.status,jobId:run.jobId,language:run.language};break;}
+          case 'science_run': {const run=await science.startRun(scope,ctx.fs,args);result=run.kind==='software-check'?run:{id:run.id,status:run.status,jobId:run.jobId,language:run.language};break;}
           case 'science_kernel_reset': science.checkControl(scope,args.language);science.active.get(`${scope.session}:${args.language}`)?.abort();result=await science.kernels.reset(scope,args.language);break;
           case 'science_kernel_interrupt': science.checkControl(scope,args.language);result=science.kernels.interrupt(scope,args.language);break;
           case 'science_kernel_inspect': {

@@ -1,4 +1,4 @@
-# 科学证据工作流（0.9.6）
+# 科学证据工作流（0.9.6 合同，0.10.0-dev.4 默认调度更新）
 
 研究问题 → 有界检索 → 逐篇来源 → 相关片段 → 固定结论 → 既有工作挑战 → 报告 → 可选语义复核。
 
@@ -32,10 +32,10 @@ V2 对 FACT/INFERENCE/HYPOTHESIS/SEARCH_GAP 分别使用 SUPPORTED/REASONABLE_IN
 `scienceEvidence` 所有字段均验证并实际生效：
 
 ```json
-{"enabled":true,"textWindowUnits":12000,"maxSourceIndexBytes":8388608,"maxRegisteredClaimsPerSynthesis":1000,"maxReportBytes":524288,"maxReviewInputBytes":64000,"maxReviewClaimsPerCall":20,"maxReviewCallsPerReportVersion":2,"reviewMaxTokens":3000,"reviewerAutoRun":false,"maxPublicCalls":40,"maxPublicRecords":2000}
+{"enabled":true,"textWindowUnits":12000,"maxSourceIndexBytes":8388608,"maxRegisteredClaimsPerSynthesis":1000,"maxReportBytes":524288,"maxReviewInputBytes":64000,"maxReviewClaimsPerCall":20,"maxReviewCallsPerReportVersion":2,"reviewMaxTokens":3000,"reviewerAutoRun":true,"maxPublicCalls":40,"maxPublicRecords":2000}
 ```
 
-公共预算按项目内会话累计，失败的请求也计数；limit 最大100，公开响应最大4 MiB、超时30秒。PubMed 检索不能通过 retstart 越过服务的前10000条限制，应收窄问题。Europe PMC 的重复 cursor 被拒绝。未知命中数用 null。`reviewerAutoRun:true` 被拒绝；默认 reviewerEnabled=false。enabled=false 保留旧工作台，新领域工具明确返回未启用。
+公共预算按项目内会话累计，失败的请求也计数；limit 最大100，公开响应最大4 MiB、超时30秒。PubMed 检索不能通过 retstart 越过服务的前10000条限制，应收窄问题。Europe PMC 的重复 cursor 被拒绝。未知命中数用 null。新候选接受 reviewerAutoRun:true，且 reviewerEnabled 默认 true；显式 false 保留，完整任务由上层 workflow_complete 调度，finalize 本身不调用模型。enabled=false 保留旧工作台，新领域工具明确返回未启用。
 
 公共接口说明：[NCBI 分页限制](https://ncbiinsights.ncbi.nlm.nih.gov/2021/10/05/updated-pubmed-api/)、[Europe PMC API](https://europepmc.org/RestfulWebService)。没有新增任意 URL 或本地路径导入入口。XML 解析不读取外部 DTD/实体、不访问网络；不验证 DTD，不支持任意 XML/HTML/PDF 内容抽取，失败保留 raw 并给 UNPARSED。
 

@@ -8,6 +8,7 @@ import { setTimeout as pause } from 'node:timers/promises';
 import { pollRecord } from './native_poll.mjs';
 
 const layout = JSON.parse(readFileSync(process.env.SCIENCE_WORKBENCH_TEST_LAYOUT ?? '.science-workbench-test.json'));
+const baseURL=()=>`http://127.0.0.1:${layout.port}`;
 const expectedVersion = JSON.parse(readFileSync('packages/dsh-science-workbench/package.json')).version;
 const audit = join(layout.auditRoot, 'kdense-native'), project = join(layout.area, 'project', 'kdense-' + Date.now());
 mkdirSync(audit, { recursive: true });
@@ -56,21 +57,18 @@ try {
   const expectedScriptHash = createHash('sha256').update(readFileSync(script)).digest('hex');
   const input = await call(session, 'science_artifact', { path: 'data.csv' });
   const code = `import subprocess,sys,json,hashlib\nfrom pathlib import Path\nscript=Path(${JSON.stringify(script)})\nassert hashlib.sha256(script.read_bytes()).hexdigest()==${JSON.stringify(expectedScriptHash)}\ncompleted=subprocess.run([sys.executable,str(script),"data.csv","--root",str(Path.cwd()),"--max-rows","100","--output","kdense-profile.json"],capture_output=True,text=True,timeout=30)\nassert completed.returncode==0,completed.stderr\nprofile=json.loads(Path("kdense-profile.json").read_text())\nassert profile["analysis"]["rows_scanned"]==6\nassert profile["analysis"]["column_count"]==2\nPath("execution.json").write_text(json.dumps({"skill":"kdense-exploratory-data-analysis","commit":${JSON.stringify(status.skills.commit)},"script_sha256":${JSON.stringify(expectedScriptHash)},"rows":profile["analysis"]["rows_scanned"],"data":"SYNTHETIC_TEST_ONLY"},indent=2))\nprint("KDENSE_CSV_PROFILE_PASS")`;
-  const started = await call(session, 'science_run', { language: 'python', code, inputs: [input.id], outputs: ['kdense-profile.json', 'execution.json'] });
+  await request({op:'version-fixture'});
+  let started = await call(session, 'science_run', { language: 'python', code, inputs: [input.id], outputs: ['kdense-profile.json', 'execution.json'] });
+  if(started.status==='AWAITING_VERSION_DECISION'){
+    const auth=await request({op:'browser',session,port:layout.port}),bootstrap=new URL(auth.url);bootstrap.pathname='/';bootstrap.searchParams.delete('session');const login=await fetch(bootstrap,{redirect:'manual'}),cookie=login.headers.get('set-cookie').split(';')[0],pageURL=baseURL()+'/science?session='+session,html=await(await fetch(pageURL,{headers:{Cookie:cookie}})).text(),csrf=html.match(/name="csrf" value="([^"]+)"/)[1],c=await call(session,'science_record',{id:started.checkId}),body=new URLSearchParams({action:'version-decide',id:started.checkId,csrf});for(let i=0;i<c.software.length;i++)body.set('choice-'+i,'KEEP');assert.equal((await fetch(pageURL,{method:'POST',redirect:'manual',headers:{Cookie:cookie,Origin:baseURL()},body})).status,303);started=await call(session,'science_run',{language:'python',code,inputs:[input.id],outputs:['kdense-profile.json','execution.json'],checkId:started.checkId});
+  }
   const run = await waitRun(session, started.id);
   check('real upstream script executes in native Python and captures two outputs', run.status === 'COMPLETED' && run.outputs.length === 2 && run.stdout.includes('KDENSE_CSV_PROFILE_PASS'), { runId: run.id, error: run.error, stderr: run.stderr });
   const profile = JSON.parse(readFileSync(join(project, 'kdense-profile.json')));
   check('synthetic CSV report has six rows, two columns, mean 3.5 and no truncation', profile.analysis.rows_scanned === 6 && profile.analysis.column_count === 2 && profile.analysis.columns[1].numeric_aggregates.mean === 3.5 && !profile.analysis.row_limit_reached);
   const context = await call(session, 'science_artifact_context', { id: run.outputs[0] });
   check('output is linked to the input artifact, actual code and pinned script hash', JSON.stringify(context).includes(input.id) && JSON.stringify(context).includes(expectedScriptHash));
-  for (const preset of ['science-evidence', 'science-analysis', 'science-review']) {
-    const expert = (await request({ op: 'create', path: project, preset })).sessionId;
-    const schemas = await request({ op: 'schemas', session: expert });
-    const names = schemas.map(s => s.name);
-    check(preset + ' keeps its existing tool scope', names.includes('science_run') === (preset === 'science-analysis') && !names.includes('science_endpoint') && !names.includes('science_remote_job'));
-    const loaded = await request({ op: 'call', session: expert, name: 'skill', args: { name: 'kdense-statistical-analysis' } });
-    check(preset + ' can load the shared method library', !loaded.isError);
-  }
+  const unified=await request({op:'schemas',session});check('single Science exposes computation and evidence capabilities',unified.some(s=>s.name==='science_run')&&unified.some(s=>s.name==='science_claim_register'));
   const modelCalls = await request({ op: 'calls' });
   check('host completion notifications use only the local fixture, never an external model', modelCalls.every(c => c.provider === 'science-fixture'), { localFixtureCalls: modelCalls.length });
   writeFileSync(join(audit, 'native-host.json'), JSON.stringify({ status: 'PASS', date: new Date().toISOString(), version: status.version, commit: status.skills.commit, session, project, checks, script, scriptSha256: expectedScriptHash, runId: run.id, data: 'SYNTHETIC_TEST_ONLY', localFixtureCalls: modelCalls.length, externalModel: 'NOT_RUN', scientificValidation: 'NOT_RUN' }, null, 2) + '\n');

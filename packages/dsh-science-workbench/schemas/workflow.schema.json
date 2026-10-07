@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "workflow",
+  "type": "object",
+  "properties": {
+    "question": {
+      "type": "string"
+    },
+    "taskType": {
+      "type": "string",
+      "enum": [
+        "QUICK_FACT",
+        "LITERATURE_REVIEW",
+        "TARGET_DOSSIER",
+        "SYSTEMATIC_REVIEW",
+        "DATA_ANALYSIS",
+        "PIPELINE_RUN",
+        "PLOT_EDIT",
+        "METHOD_REVIEW",
+        "MIXED_RESEARCH",
+        "NARRATIVE_REVIEW",
+        "ANALYSIS_OR_OTHER"
+      ]
+    },
+    "workflowId": {
+      "type": "string"
+    },
+    "fixedInputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "deliverables": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stopConditions": {
+      "type": "string"
+    },
+    "remote": {
+      "type": "boolean"
+    },
+    "paid": {
+      "type": "boolean"
+    },
+    "scientificChange": {
+      "type": "boolean"
+    },
+    "estimatedMinutes": {
+      "type": "number",
+      "minimum": 0
+    },
+    "stages": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "uncertainty": {
+      "type": "boolean"
+    },
+    "maxRuntimeMs": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 3600000
+    },
+    "changeReason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "question"
+  ],
+  "additionalProperties": false
+}

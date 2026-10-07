@@ -81,7 +81,11 @@ def smoke(runtime):
 if __name__ == '__main__':
     runtime = initialize()
     args = sys.argv[1:]
-    if args == ['_smoke']:
+    if args[:1] == ['_smoke']:
+        sys.path.insert(0,'/opt/science/current-helpers')
+        import version_policy
+        if args[1:2]!=['--version-receipt'] or len(args)!=3:raise ValueError('AWAITING_VERSION_DECISION')
+        receipt=json.loads(Path(args[2]).read_text());version_policy.verify(receipt,'science/engineering-smoke',receipt['revision'])
         sys.exit(smoke(runtime))
     helper = '/opt/science/scripts/nfcore.py'
     if args[:1] == ['--plan-helper']:

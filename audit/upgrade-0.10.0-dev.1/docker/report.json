@@ -1,0 +1,142 @@
+{
+  "status": "PASS",
+  "scope": "LIVE_DOCKER_NEXTFLOW_TINY_MOUNT_AND_RESUME; NOT_FASTQ_OR_BIOLOGICAL_ANALYSIS",
+  "versionChoice": "SIMULATED_TEST_OWNED_TERMINAL_EVENT",
+  "containerImage": "sha256:01eafcd24ef54aa18abd764d86fd101a9303bc6723259fab892d5eb9e704c5a5",
+  "observed": {
+    "software": [
+      {
+        "id": "nextflow",
+        "currentVersion": "26.04.6",
+        "identity": {
+          "path": "/usr/local/bin/nextflow",
+          "sha256": "61a755edbed743cfbb568f3a6c67af68481a2f6a4d6dffcc4295e51318968281"
+        }
+      },
+      {
+        "id": "nf-core",
+        "currentVersion": "4.1.0",
+        "identity": {
+          "path": "/usr/local/bin/nf-core",
+          "sha256": "e255c11a53965968dd4449cceb815c3fbc18dbd7b52476bb047a06ac91a4aca5"
+        }
+      },
+      {
+        "id": "java",
+        "currentVersion": "21.0.11",
+        "identity": {
+          "path": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+          "sha256": "ef402042d9ab2a418c828bfe9b432e79c2f7476a2f8a22ebfde7a8a147078eec"
+        }
+      },
+      {
+        "id": "python",
+        "currentVersion": "3.14.6",
+        "identity": {
+          "path": "/usr/local/bin/python3.14",
+          "sha256": "30a7def0b3e8d24a36d3829202717542bef124c0a40608b2232b7c837b271bc9"
+        }
+      }
+    ],
+    "container": {
+      "format": "science-nfcore-docker/1",
+      "imageId": "sha256:01eafcd24ef54aa18abd764d86fd101a9303bc6723259fab892d5eb9e704c5a5",
+      "imageArchitecture": "amd64",
+      "daemonId": "d54ce656-7600-4203-949f-de4ab040257f",
+      "project": "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1",
+      "readRoots": [],
+      "cacheRoot": "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/.science-nfcore-runtime/01eafcd24ef54aa1",
+      "uid": 1000,
+      "gid": 1000,
+      "socketSource": "/var/run/docker.sock"
+    },
+    "architecture": "x86_64"
+  },
+  "result": {
+    "status": "REAL_DOCKER_SMOKE_PASS",
+    "directory": "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/smoke-6d51211aec12",
+    "runtime": {
+      "format": "science-nfcore-docker/1",
+      "imageId": "sha256:01eafcd24ef54aa18abd764d86fd101a9303bc6723259fab892d5eb9e704c5a5",
+      "imageArchitecture": "amd64",
+      "daemonId": "d54ce656-7600-4203-949f-de4ab040257f",
+      "project": "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1",
+      "readRoots": [],
+      "cacheRoot": "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/.science-nfcore-runtime/01eafcd24ef54aa1",
+      "uid": 1000,
+      "gid": 1000,
+      "socketSource": "/var/run/docker.sock"
+    },
+    "commands": [
+      {
+        "argv": [
+          "nf-core",
+          "pipelines",
+          "schema",
+          "validate",
+          "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/smoke-6d51211aec12/schema.json",
+          "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/smoke-6d51211aec12/params.json"
+        ],
+        "exitCode": 0
+      },
+      {
+        "argv": [
+          "nextflow",
+          "-log",
+          "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/smoke-6d51211aec12/first.log",
+          "run",
+          "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/smoke-6d51211aec12/smoke.nf",
+          "-params-file",
+          "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/smoke-6d51211aec12/params.json",
+          "-work-dir",
+          "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/smoke-6d51211aec12/work",
+          "-with-docker",
+          "sha256:01eafcd24ef54aa18abd764d86fd101a9303bc6723259fab892d5eb9e704c5a5",
+          "-with-trace",
+          "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/smoke-6d51211aec12/first-trace.tsv",
+          "-with-report",
+          "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/smoke-6d51211aec12/first-report.html",
+          "-with-timeline",
+          "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/smoke-6d51211aec12/first-timeline.html",
+          "-ansi-log",
+          "false",
+          "-name",
+          "science_docker_da31524f08"
+        ],
+        "exitCode": 0
+      },
+      {
+        "argv": [
+          "nextflow",
+          "-log",
+          "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/smoke-6d51211aec12/resume.log",
+          "run",
+          "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/smoke-6d51211aec12/smoke.nf",
+          "-params-file",
+          "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/smoke-6d51211aec12/params.json",
+          "-work-dir",
+          "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/smoke-6d51211aec12/work",
+          "-with-docker",
+          "sha256:01eafcd24ef54aa18abd764d86fd101a9303bc6723259fab892d5eb9e704c5a5",
+          "-with-trace",
+          "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/smoke-6d51211aec12/resume-trace.tsv",
+          "-with-report",
+          "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/smoke-6d51211aec12/resume-report.html",
+          "-with-timeline",
+          "/home/crafy/media/sdb/dsh/runtime/science-upgrade-docker-0.10.0-dev.1/smoke-6d51211aec12/resume-timeline.html",
+          "-ansi-log",
+          "false",
+          "-name",
+          "science_docker_da31524f08_resume",
+          "-resume",
+          "science_docker_da31524f08"
+        ],
+        "exitCode": 0
+      }
+    ],
+    "outputBytesVerified": true,
+    "resumeCacheHit": true,
+    "fullNfcorePipeline": "NOT_RUN",
+    "scientificValidation": "NOT_RUN"
+  }
+}

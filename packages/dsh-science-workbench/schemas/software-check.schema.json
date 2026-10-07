@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "software-check",
+  "type": "object",
+  "properties": {
+    "language": {
+      "type": "string",
+      "enum": [
+        "r",
+        "python"
+      ]
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "taskId": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "language"
+  ],
+  "additionalProperties": false
+}

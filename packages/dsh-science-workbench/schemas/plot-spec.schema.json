@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "plot-spec",
+  "type": "object",
+  "properties": {
+    "language": {
+      "type": "string",
+      "enum": [
+        "r",
+        "python"
+      ]
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "bar",
+        "line",
+        "scatter",
+        "box",
+        "violin",
+        "correlation",
+        "volcano",
+        "heatmap",
+        "pca",
+        "enrichment_dot",
+        "enrichment_bar",
+        "gsea",
+        "umap",
+        "tsne",
+        "cell_proportion",
+        "gene_expression",
+        "cluster",
+        "km",
+        "forest",
+        "roc"
+      ]
+    },
+    "inputId": {
+      "type": "string"
+    },
+    "workflowId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "language",
+    "type",
+    "inputId"
+  ],
+  "additionalProperties": false
+}

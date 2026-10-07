@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scope": "LIVE_CHROMIUM_R_SHINY_NATIVE_DSH_SAME_ORIGIN_HTTP_AND_WEBSOCKET",
+  "checks": [
+    "authenticated Shiny websocket session",
+    "native preview image",
+    "style edit changes image",
+    "analysis pending until apply",
+    "apply recomputes",
+    "refresh restores fixed revision",
+    "parameter search and advanced controls",
+    "download export",
+    "gallery restores per-plot controls",
+    "both native language figures redraw with fixed analysis results",
+    "restore historical scientific parameters remains pending without dispatch"
+  ],
+  "screenshots": [
+    "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.1/browser/shiny.png"
+  ],
+  "errors": []
+}

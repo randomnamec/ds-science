@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "analysis-recipe",
+  "type": "object",
+  "properties": {
+    "language": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "inputId": {
+      "type": "string"
+    },
+    "adapterVersion": {
+      "type": "string"
+    },
+    "codeHash": {
+      "type": "string"
+    },
+    "inputHash": {
+      "type": "string"
+    },
+    "seed": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "invalidation": {
+      "type": "string"
+    },
+    "graph": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "required": [
+    "language",
+    "type",
+    "inputId",
+    "adapterVersion"
+  ],
+  "additionalProperties": false
+}

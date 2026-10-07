@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "V02",
+      "status": "PASS",
+      "detail": "actual executor and live official check recorded; verification status may be UNKNOWN on unavailable network"
+    },
+    {
+      "id": "V03",
+      "status": "PASS",
+      "detail": "no native run/jobs while waiting"
+    },
+    {
+      "id": "V04_KEEP",
+      "status": "PASS",
+      "detail": "authenticated UI decision fixture -> real native Python dispatch"
+    },
+    {
+      "id": "P02_python",
+      "status": "PASS",
+      "detail": "actual image redraw, reused scientific analysis ID"
+    },
+    {
+      "id": "P03_python",
+      "status": "PASS",
+      "detail": "editing scientific parameter does not dispatch"
+    },
+    {
+      "id": "P04_python",
+      "status": "PASS",
+      "detail": "new scientific result/run/figure fixed versions"
+    },
+    {
+      "id": "P15_python",
+      "status": "PASS",
+      "detail": "new-directory numerical replay of actual code"
+    },
+    {
+      "id": "P02_r",
+      "status": "PASS",
+      "detail": "actual image redraw, reused scientific analysis ID"
+    },
+    {
+      "id": "P03_r",
+      "status": "PASS",
+      "detail": "editing scientific parameter does not dispatch"
+    },
+    {
+      "id": "P04_r",
+      "status": "PASS",
+      "detail": "new scientific result/run/figure fixed versions"
+    },
+    {
+      "id": "P15_r",
+      "status": "PASS",
+      "detail": "new-directory numerical replay of actual code"
+    },
+    {
+      "id": "R01_R05_MOCK",
+      "status": "PASS",
+      "detail": "real native llm dispatch to scripted provider; repeated completion deduplicated, not live scientific review"
+    },
+    {
+      "id": "P01_P14_HTTP",
+      "status": "PASS",
+      "detail": "managed R Shiny reachable through authenticated native proxy; anonymous rejected"
+    }
+  ],
+  "session": "session-e1a285f1-9e9f-41e8-8cb0-a053455f87c2",
+  "officialResponse": "LIVE_CHECK_STATUS_RECORDED",
+  "versionChoices": "SIMULATED_AUTHENTICATED_UI_EVENT",
+  "model": "MOCK_NATIVE_PROVIDER; LIVE_MODEL_NOT_RUN"
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "software-check/1",
+  "environment": {
+    "identity": {
+      "path": "/home/crafy/miniforge3/bin/python3.12",
+      "sha256": "e2be599a3b7ca8c410ca4f4729d7af830c60e2b9b3610c41ac96f30eb00ed43a"
+    },
+    "version": "3.12.10",
+    "architecture": "x86_64",
+    "prefix": "/home/crafy/miniforge3",
+    "packages": [],
+    "libraryPaths": [
+      "/home/crafy/media/sdb/dsh/runtime/science-upgrade-0.10.0-dev.1/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+ds-science+dist+dsh-science-workbench-0.10.0-_e3a6cd611807ff6a5e4a603c6cb15ade/node_modules/dsh-science-workbench/workers",
+      "/home/crafy/miniforge3/lib/python312.zip",
+      "/home/crafy/miniforge3/lib/python3.12",
+      "/home/crafy/miniforge3/lib/python3.12/lib-dynload",
+      "/home/crafy/miniforge3/lib/python3.12/site-packages"
+    ],
+    "executorPath": "/home/crafy/miniforge3/bin/python3.12",
+    "enforcement": "full",
+    "language": "python",
+    "executionRole": "COMPUTE",
+    "fingerprint": "5d25e1947410ff8e6f4a9994a5fcfabc0c0bc0428bef6c9b92c4d8fdfc519e19"
+  },
+  "software": [
+    {
+      "id": "python",
+      "name": "python",
+      "ecosystem": "runtime",
+      "version": "3.12.10",
+      "currentVersion": "3.12.10",
+      "latestStable": null,
+      "sourceURL": "https://www.python.org/ftp/python/",
+      "checkedAt": "2026-10-07T08:59:11.604Z",
+      "verification": "LATEST_NOT_VERIFIED",
+      "cachedAt": null,
+      "error": "fetch failed",
+      "status": "UNKNOWN",
+      "comparison": null,
+      "compatibleCandidate": null,
+      "requestedVersion": null,
+      "selectedVersion": null
+    }
+  ],
+  "fingerprint": "19ce892b2c84a080ebf00dd9cba94b906ce1fe84ea5698cf8a13494b64073d52",
+  "taskId": "session-3892deb3-dc3a-4822-8159-d467e338bb46",
+  "decisionId": null,
+  "status": "AWAITING_VERSION_DECISION",
+  "id": "software-check-f5ca77ee-a4f5-46d0-909d-7a145fecdb91",
+  "kind": "software-check",
+  "project": "project-dbcec51e9e51a0934fedbfa4",
+  "session": "session-3892deb3-dc3a-4822-8159-d467e338bb46",
+  "created": "2026-10-07T08:59:16.685Z"
+}

@@ -1,0 +1,243 @@
+{
+  "format": "science-upgrade-final-evidence/1",
+  "created": "2026-10-07T09:34:31.279395+00:00",
+  "candidate": "0.10.0-dev.4",
+  "overall": "ENGINEERING_PASS_WITH_EXPLICIT_NOT_RUN_SCOPE",
+  "sourceRoot": "/home/crafy/media/sdb/dsh/ds-science",
+  "sourceBaseCommit": "09a0fc1a4525901f60323be60595b7c9708d4df0",
+  "product": {
+    "archive": "dist/dsh-science-workbench-0.10.0-dev.4.tgz",
+    "sha256": "092c33d4282622c94b5f3cf2d4eceda01a3885ef5dc100c1b0e71443c54c8a77",
+    "bytes": 7423809,
+    "fileCount": 2010
+  },
+  "root": {
+    "archive": "dist/dsh-science-workbench-0.10.0-dev.4-root.tgz",
+    "sha256": "7d56d4a453a6803b512cc74e8607f6d73238b273451e1939f94e8bdc6393006c",
+    "bytes": 7497480,
+    "fileCount": 2012
+  },
+  "sourceProductMatchesManifest": true,
+  "immutablePreviousPackages": {
+    "dist/dsh-science-workbench-0.9.6.tgz": {
+      "sha256": "314d04f8d4b2adcf0fc2c87a35785f0f9d2cbabb504fb79fe9105a5c586b1832",
+      "unchangedFromBaselineHEAD": true
+    },
+    "dist/dsh-science-workbench-0.9.6-root.tgz": {
+      "sha256": "4c29c228a20a738030a9d8f2e480820045742cfa0acd28e380bc543702b04db8",
+      "unchangedFromBaselineHEAD": true
+    }
+  },
+  "contracts": {
+    "total": 38,
+    "PASS": 34,
+    "FAIL": 0,
+    "NOT_RUN": 4,
+    "byId": {
+      "V01": "PASS",
+      "V02": "PASS",
+      "V03": "PASS",
+      "V04": "PASS",
+      "V05": "PASS",
+      "V06": "PASS",
+      "V07": "PASS",
+      "V08": "PASS",
+      "V09": "PASS",
+      "V10": "PASS",
+      "V11": "NOT_RUN",
+      "V12": "PASS",
+      "P01": "PASS",
+      "P02": "PASS",
+      "P03": "PASS",
+      "P04": "PASS",
+      "P05": "PASS",
+      "P06": "PASS",
+      "P07": "PASS",
+      "P08": "PASS",
+      "P09": "PASS",
+      "P10": "PASS",
+      "P11": "PASS",
+      "P12": "PASS",
+      "P13": "PASS",
+      "P14": "NOT_RUN",
+      "P15": "PASS",
+      "U01": "PASS",
+      "U02": "PASS",
+      "U03": "PASS",
+      "U04": "NOT_RUN",
+      "R01": "NOT_RUN",
+      "R02": "PASS",
+      "R03": "PASS",
+      "R04": "PASS",
+      "R05": "PASS",
+      "C01": "PASS",
+      "C02": "PASS"
+    },
+    "statusScope": "Each PASS is limited to explicit engineering behavior in ACCEPTANCE_REPORT.zh-CN.md"
+  },
+  "tests": {
+    "productNative": {
+      "status": "PASS",
+      "cases": 13,
+      "evidence": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.1/native-upgrade/report.json",
+      "sha256": "ce40bf4fa19d8dab96e47051431d0613b07b75210fe81b9f998bbea58341016a"
+    },
+    "rootNative": {
+      "status": "PASS",
+      "cases": 13,
+      "evidence": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.1/root-native/report.json",
+      "sha256": "7e12664563a749a6e1625e954221c55457e4273e1f82745c45addccc156b6e5e"
+    },
+    "coreNative": {
+      "status": "PASS",
+      "cases": 31,
+      "evidence": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.1/native/core-native/native-host.json",
+      "sha256": "4fb9c7226b671fc4d413dae05b1d9044d1732677f6751f8a37c965deb12d188d"
+    },
+    "kdenseNative": {
+      "status": "PASS",
+      "cases": 12,
+      "evidence": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.1/native/kdense-native/native-host.json",
+      "sha256": "a6ecb9811908f27afe58d865e28bba5aff76818d0ecf884ac18b8ab180dd6b3a"
+    },
+    "shinyBrowser": {
+      "status": "PASS",
+      "cases": 11,
+      "evidence": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.1/browser/report.json",
+      "sha256": "3b62a1bcecb448996b693ad92aa6ed11bba2ea8b17ce08c0e449ac585e8f6bc7"
+    },
+    "nativeEngines": {
+      "status": "PASS",
+      "cases": 64,
+      "evidence": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.1/engines/results.json",
+      "sha256": "12724952a7ddf4d951f21f9307083277adfa735a05f68a87010063c1f9514a7f"
+    },
+    "productInstall": {
+      "status": "PASS",
+      "evidence": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.1/release-install.json",
+      "sha256": "51a316c8cea8174cd591145317794b96f29d10eaff76ba7aa6cc2c2205e006e5"
+    },
+    "rootInstall": {
+      "status": "PASS",
+      "evidence": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.1/root-release-install.json",
+      "sha256": "c0f5c26f2a9d6e7a7329b4c4b1c16b7721fb5a3abf73512b64b242e3a54ac3a9"
+    },
+    "docker": {
+      "status": "PASS",
+      "evidence": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.1/docker/report.json",
+      "sha256": "8e8d9465c9a6ca74970ae3d28812505ae9d9cea17e549b8267b78c45674edb03"
+    },
+    "nodeRegression": {
+      "status": "PASS",
+      "cases": 83,
+      "evidence": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.1/regression-final.log"
+    },
+    "pythonSuite": {
+      "status": "PASS",
+      "cases": 110,
+      "evidence": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.1/python-tests-complete.log",
+      "composition": "18 nf-core + 11 Docker + 54 installed-file verifier + 27 native host controller"
+    },
+    "baseline": {
+      "status": "PASS",
+      "cases": 57,
+      "evidence": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.1/baseline.log"
+    }
+  },
+  "engineEvidenceReuse": {
+    "reason": "No renderer or parameter contract byte changed between live engine tests and final candidate",
+    "matchingSHA256": {
+      "renderers/python/recipe.py": "3bba6311b07c1fc2fe306ccb39cdebe98cdcb4ff4a0cfe2b01f791a40e02841d",
+      "renderers/r/recipe.R": "2e439b03976920b77740f0d191a25945231e272feb85800d9a9eefbcdd641fcc",
+      "src/plot-parameters.mjs": "22654133069daedc3d708ccb59ee6f29e33001b2bc7e86b579b298e4fe85199d"
+    }
+  },
+  "parameters": {
+    "types": 20,
+    "languages": 2,
+    "parameterRows": 960,
+    "editableRows": 938,
+    "fixedRows": 22,
+    "uniqueMeaning": "type-language-key; counts are not globally unique keys"
+  },
+  "hosts": [
+    {
+      "layout": "/home/crafy/media/sdb/dsh/runtime/science-upgrade-0.10.0-dev.1-layout.json",
+      "area": "/home/crafy/media/sdb/dsh/runtime/science-upgrade-0.10.0-dev.1",
+      "port": 34217,
+      "status": "STOPPED",
+      "externalModel": "DISABLED"
+    },
+    {
+      "layout": "/home/crafy/media/sdb/dsh/runtime/science-upgrade-root-0.10.0-dev.1-layout.json",
+      "area": "/home/crafy/media/sdb/dsh/runtime/science-upgrade-root-0.10.0-dev.1",
+      "port": 34218,
+      "status": "STOPPED",
+      "externalModel": "DISABLED"
+    }
+  ],
+  "compatibility": {
+    "dsh": "0.2.0-rc.2",
+    "officialTagCommit": "639ed015397290b3745d163aafe02ffee4aa3f84",
+    "node": "24.13.0",
+    "cordis": "4.0.4",
+    "pythonScientific": "3.12.10",
+    "pythonOldSelectionTest": "3.10.12",
+    "R": "4.5.1",
+    "playwright": "1.57.0",
+    "chromiumBuild": "1208"
+  },
+  "liveModel": {
+    "status": "NOT_RUN",
+    "paidCalls": 0,
+    "reason": "No new paid live-test authorization; previous keys and budgets not used",
+    "protocolFixture": "MOCK_NATIVE_PROVIDER; not scientific validation"
+  },
+  "unverified": [
+    "V11: Bioconductor release transition execution",
+    "P14: cross-computer public HTTPS/TLS browser",
+    "U04: real user saved legacy session migration",
+    "R01: live model scientific review",
+    "independent human scientific validation",
+    "new nf-core Docker base build and compatibility",
+    "all 938 editable parameter rows clicked in browser",
+    "complete transitive runtime dependency closure"
+  ],
+  "deliveryDocuments": {
+    "UPGRADE_REQUIREMENTS.zh-CN.md": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/docs/UPGRADE_REQUIREMENTS.zh-CN.md",
+    "IMPLEMENTATION_PLAN.zh-CN.md": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/docs/IMPLEMENTATION_PLAN.zh-CN.md",
+    "SOFTWARE_VERSION_POLICY.zh-CN.md": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/docs/SOFTWARE_VERSION_POLICY.zh-CN.md",
+    "PLOT_EDITOR.zh-CN.md": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/docs/PLOT_EDITOR.zh-CN.md",
+    "UNIFIED_WORKFLOW.zh-CN.md": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/docs/UNIFIED_WORKFLOW.zh-CN.md",
+    "PARAMETER_COVERAGE.csv": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/docs/PARAMETER_COVERAGE.csv",
+    "ACCEPTANCE_REPORT.zh-CN.md": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/docs/ACCEPTANCE_REPORT.zh-CN.md",
+    "KNOWN_LIMITATIONS.zh-CN.md": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/docs/KNOWN_LIMITATIONS.zh-CN.md"
+  },
+  "internalPrompts": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/prompts/unified-workbench.mjs",
+  "demonstrations": {
+    "versionGate": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.1/native-upgrade/report.json",
+    "r": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.1/native-upgrade/r-reproduction.json",
+    "python": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.1/native-upgrade/python-reproduction.json",
+    "reviewFixture": "/home/crafy/media/sdb/dsh/ds-science/tests/workbench/auto-review.test.mjs",
+    "browser": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.1/browser/report.json"
+  },
+  "operations": {
+    "productionProfileChanged": false,
+    "hostUpgraded": false,
+    "sharedComputeEnvironmentUpdated": false,
+    "newDockerImageBuilt": false,
+    "gitCommitCreated": false,
+    "gitPushed": false,
+    "published": false
+  },
+  "auditDirectoryNote": "Task evidence directory preserves initial dev.1 name; final installed version is dev.4.",
+  "sourceChangesPatch": {
+    "path": "/home/crafy/media/sdb/dsh/ds-science/dist/ds-science-0.10.0-dev.4-source-changes.patch",
+    "sha256": "d63dda5c4cd183d02a3a441a8b9253147dd7ec02c15597c47cff7dbeff79676d",
+    "bytes": 887547,
+    "baselineApplyCheck": "PASS",
+    "patchedProductFilesMatchFinalManifest": 2010,
+    "verificationDirectory": "/home/crafy/media/sdb/dsh/runtime/science-source-patch-0.10.0-dev.4",
+    "scope": "all tracked changes plus new packages/scripts/tests/docs source files; immutable release archives and selected audit evidence delivered separately"
+  }
+}

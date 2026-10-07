@@ -220,6 +220,7 @@ def safe_relative(value):
 
 
 def prepare(args):
+    import version_policy
     source = Path(args.inspection).resolve()
     inspection = read_json(source)
     if inspection.get("format") != "science-nfcore-inspection/1" or not PIPELINE.fullmatch(inspection.get("pipeline", "")) or not SHA.fullmatch(inspection.get("commit", "")):
@@ -255,6 +256,10 @@ def prepare(args):
     configs = [read_small(path) for path in args.config]
     if configs and "," in str(Path(args.run_dir).absolute()):
         fail("CONFIG_DIRECTORY_CANNOT_CONTAIN_COMMA")
+    versions = version_policy.check(inspection["pipeline"], inspection["requestedRevision"])
+    if getattr(args,"version_receipt",None):
+        versions=read_json(args.version_receipt)
+        version_policy.verify(versions,inspection["pipeline"],inspection["requestedRevision"])
     directory = new_directory(args.run_dir)
     params["outdir"] = str(directory / "results")
     if sheet:
@@ -274,17 +279,19 @@ def prepare(args):
         config_names.append(name)
     # Capture the executable helper itself; later package updates do not silently change this plan.
     (directory / "nfcore-helper.py").write_bytes(Path(__file__).read_bytes())
+    (directory / "version_policy.py").write_bytes((HERE / "version_policy.py").read_bytes())
+    save(directory / "software-check.json",versions)
     frozen = {file.name: digest(file.read_bytes()) for file in directory.iterdir() if file.is_file()}
     plan = {"format": "science-nfcore-plan/1", "preparedAt": now(), "runDirectory": str(directory),
             "pipeline": inspection["pipeline"], "revision": inspection["commit"], "requestedRevision": inspection["requestedRevision"],
-            "profiles": profiles, "configs": config_names, "frozenFiles": frozen, "inputIdentities": identities,
+            "profiles": profiles, "configs": config_names, "softwareCheck":versions, "frozenFiles": frozen, "inputIdentities": identities,
             "expectedOutputs": expected, "timeoutSeconds": args.timeout_seconds, "maxAttempts": args.max_attempts,
             "parameterValidation": "NOT_RUN", "pipelineExecution": "NOT_RUN", "scientificValidation": "NOT_RUN",
             "dependencyCapture": "DECLARED_FILES_AND_CONFIG_BYTES_ONLY; ambient config, remote includes and raw content not fully locked"}
     if container_runtime:
         plan["dockerRuntime"] = container_runtime
     save(directory / "plan.json", plan)
-    return {"status": "PREPARED_NOT_RUN", "runDirectory": str(directory), "planSha256": digest(read_small(directory / "plan.json")),
+    return {"status": "PREPARED_NOT_RUN" if versions["status"]=="READY" else "AWAITING_VERSION_DECISION", "softwareCheck":versions, "runDirectory": str(directory), "planSha256": digest(read_small(directory / "plan.json")),
             "argvPreview": command(plan, directory / "attempts" / "PREVIEW", "nfcore_preview"), "validationRequired": True}
 
 
@@ -372,6 +379,9 @@ def launch(args):
         fail("EXPLICIT_EXECUTE_REQUIRED")
     directory = Path(args.run_dir).resolve()
     plan = verify_plan(directory, args.expected_plan_sha256)
+    import version_policy
+    if "softwareCheck" not in plan:fail("LEGACY_PLAN_REQUIRES_RECORDED_EXECUTOR_VERSION_RECEIPT")
+    version_policy.verify(plan["softwareCheck"],plan["pipeline"],plan["requestedRevision"])
     nextflow, nfcore = shutil.which("nextflow"), shutil.which("nf-core")
     if not nextflow or not nfcore:
         fail("RUNTIME_NOT_READY")
@@ -517,6 +527,13 @@ def parser():
     commands.add_parser("list", help="Invoke the installed nf-core live pipeline catalogue")
     docker = commands.add_parser("docker", help="Run the tools inside the bundled Docker runtime")
     docker.add_argument("docker_args", nargs=argparse.REMAINDER)
+    versions = commands.add_parser("versions")
+    versions.add_argument("--pipeline",required=True)
+    versions.add_argument("--revision",required=True)
+    versions.add_argument("--out",required=True)
+    decide = commands.add_parser("choose-versions")
+    decide.add_argument("--receipt",required=True)
+    decide.add_argument("--out",required=True)
     inspect = commands.add_parser("inspect")
     inspect.add_argument("--pipeline", required=True)
     inspect.add_argument("--revision", required=True)
@@ -529,6 +546,7 @@ def parser():
         sub.add_argument("--delimiter", choices=[",", "tab"], default=",")
         sub.add_argument("--allow-remote-inputs", action="store_true")
         if command_name == "prepare":
+            sub.add_argument("--version-receipt")
             sub.add_argument("--inspection", required=True)
             sub.add_argument("--params", required=True)
             sub.add_argument("--run-dir", required=True)
@@ -571,6 +589,12 @@ def main():
     elif args.command == "sheet":
         sheet = samplesheet(args.samplesheet, args.required_columns, args.path_columns, args.delimiter, args.allow_remote_inputs)
         value = {**sheet, "rows": len(sheet["rows"]), "identities": sheet["identities"][:30], "identitiesTruncated": len(sheet["identities"]) > 30}
+    elif args.command=="versions":
+        import version_policy
+        value=version_policy.check(args.pipeline,args.revision);save(args.out,value)
+    elif args.command=="choose-versions":
+        import version_policy
+        value=version_policy.choose(read_json(args.receipt));save(args.out,value)
     elif args.command == "prepare":
         value = prepare(args)
     elif args.command in ["launch", "resume"]:

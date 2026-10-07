@@ -1,3 +1,14 @@
+# 本地升级候选 0.10.0-dev.4（2026-10-07）
+
+- [实施报告和完整路径](UPGRADE_IMPLEMENTATION_REPORT.zh-CN.md)
+- [逐项验收](../packages/dsh-science-workbench/docs/ACCEPTANCE_REPORT.zh-CN.md) · [已知限制](../packages/dsh-science-workbench/docs/KNOWN_LIMITATIONS.zh-CN.md)
+- [产品安装包](../dist/dsh-science-workbench-0.10.0-dev.4.tgz) · [仓库根组合包](../dist/dsh-science-workbench-0.10.0-dev.4-root.tgz) · [SHA-256](../dist/dsh-science-workbench-0.10.0-dev.4.SHA256SUMS)
+- [最终机器证据](../audit/upgrade-0.10.0-dev.1/release-final.json) · [内部 prompt](../packages/dsh-science-workbench/src/prompts/unified-workbench.mjs) · [参数覆盖 CSV](../packages/dsh-science-workbench/docs/PARAMETER_COVERAGE.csv)
+
+最终验收为 34 个合同 ID 在明确的工程范围内 PASS、4 个 NOT_RUN。83 项 Node、110 项 Python、31 项原生核心、12 项 K-Dense、两种安装包各 13 项升级检查、11 项 Shiny 浏览器检查通过；64 条真实 R/Python 图形记录的 renderer 字节与最终包完全相同。生产 profile 未修改，升级实施阶段未 push/发布；测试专用宿主已停止。审计目录沿用任务开始时的 dev.1 名称，最终包版本与 hash 以 release-final.json 为准。用户后续授权的仓库同步见 [GitHub 交付记录](UPGRADE_GITHUB_DELIVERY.zh-CN.md)。
+
+下面保留历史交付记录；旧日期和版本的验收不作为本轮重跑证据。
+
 # 当前交付入口（2026-10-02）
 
 ## 当前服务器候选：Science Workbench 0.9.4

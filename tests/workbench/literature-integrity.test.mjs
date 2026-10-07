@@ -10,7 +10,7 @@ test('authentic fixtures retain identity, raw digest, access levels and auditabl
  const gold=JSON.parse(read('./fixtures/literature/gold.json'));assert.ok(gold.cases.some(c=>c.split==='HELD_OUT'));assert.equal(gold.humanAdjudication,'NOT_RUN');assert.ok(gold.cases.every(c=>c.allowedNarrowExtension&&c.missingPassageAssessment==='INSUFFICIENT'));
 });
 test('production prompt path is synchronized, reviewer is imported, vendor adaptation stays external',()=>{
- const yaml=read('../../packages/dsh-science-workbench/cordis.patch.yml');const folded=scientificContract.split('\n').map(l=>l?'                '+l:'').join('\n');assert.ok(yaml.includes(folded));assert.ok(yaml.includes(JSON.stringify(scientificContract+'\n\n'+JSON.parse(read('../../packages/dsh-science-workbench/src/prompts/scientific-contract.mjs').match(/export const specialistGuidance=(.*);\n/)[1]).evidence)));
+ const yaml=read('../../packages/dsh-science-workbench/cordis.patch.yml');const folded=scientificContract.split('\n').map(l=>l?'                '+l:'').join('\n');assert.ok(yaml.includes(folded));assert.equal((yaml.match(/        id: science(?:\n|$)/g)??[]).length,1);assert.ok(yaml.includes('You are the unified research collaborator'));assert.ok(!yaml.includes('id: science-review'));
  assert.ok(scientificReview.includes('every claim'));assert.ok(taskGuidance.includes('routine mechanics'));assert.ok(kdenseAdaptation.includes('optional unless requested'));
 });
 test('benchmark is blind and deterministic, preserves human scoring and never claims scientific proof',()=>{

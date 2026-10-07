@@ -1,3 +1,4 @@
+import { independentReviewGuidance } from './prompts/unified-workbench.mjs';
 import { fail, bounded } from './store.mjs';
 import { schemas, validate, evidenceDefaults } from './contracts.mjs';
 import { scientificReview } from './prompts/scientific-review.mjs';
@@ -14,7 +15,7 @@ export function buildReviewPacket(store,scope,synthesisId,config=evidenceDefault
   const packet={schemaVersion:'science-review-v2',synthesisId:s.id,reportArtifactId:s.reportArtifactId,reportSha256:s.reportSha256,manifestArtifactId:s.manifestArtifactId,manifestSha256:s.manifestSha256,claims:[],spans:[],sources:[],premises:[],gaps:[],searchLogs:[],proposedRepairs:[],report:{text:'',start:0,end:0,totalUnits:report.length,offsetUnit:'UTF16_CODE_UNIT'},missing:[],reviewScope};
   const bytes=v=>Buffer.byteLength(JSON.stringify(v));
   // Input also includes system/schema. Leave explicit overhead for their bytes.
-  const budget=config.maxReviewInputBytes-Buffer.byteLength(scientificReview)-bytes(schemas['review-v2'])-2000;
+  const budget=config.maxReviewInputBytes-Buffer.byteLength(scientificReview+independentReviewGuidance)-bytes(schemas['review-v2'])-2000;
   if(budget<2000)fail('SCIENCE_REVIEW_INPUT_BUDGET_TOO_SMALL');
   const room=Math.min(report.length,Math.floor(budget/6));let end=room;if(splitPair(report,end))end--;
   packet.report={...packet.report,text:report.slice(0,end),end};if(end<report.length)packet.missing.push({type:'BODY_RANGE',start:end,end:report.length});
@@ -78,11 +79,11 @@ export async function reviewV2(ctx,store,scope,config,args,signal) {
   if(previous.length>=c.maxReviewCallsPerReportVersion)fail('SCIENCE_REVIEW_CALL_LIMIT_DELIVER_PARTIAL');
   const packet=buildReviewPacket(store,scope,args.synthesisId,c,args.reviewScope);
     const userInput=JSON.stringify({packet,outputSchema:schemas['review-v2'],question:bounded(args.question??'Check scoped support and reverse-scan supplied body.',8000)});
-    if(Buffer.byteLength(userInput)+Buffer.byteLength(scientificReview)>c.maxReviewInputBytes)fail('SCIENCE_REVIEW_INPUT_LIMIT');
-  const record=store.create('review',scope,{schemaVersion:'science-review-v2',mode:'LITERATURE_V2',status:'RUNNING',synthesisId:packet.synthesisId,artifactIds:[packet.reportArtifactId,packet.manifestArtifactId],reportSha256:packet.reportSha256,manifestSha256:packet.manifestSha256,provider:config.reviewerProvider,model:config.reviewerModel,modelVersion:'PROVIDER_REPORTED_ONLY',actualRequestOrdinal:previous.length+1,packet,independence:'SEPARATE_CONTEXT_NO_AUTHOR_HISTORY_NO_TOOLS',verdict:'INCONCLUSIVE'});
+    if(Buffer.byteLength(userInput)+Buffer.byteLength(scientificReview+independentReviewGuidance)>c.maxReviewInputBytes)fail('SCIENCE_REVIEW_INPUT_LIMIT');
+  const record=store.create('review',scope,{reviewBudgetId:args.reviewBudgetId??null,schemaVersion:'science-review-v2',mode:'LITERATURE_V2',status:'RUNNING',synthesisId:packet.synthesisId,artifactIds:[packet.reportArtifactId,packet.manifestArtifactId],reportSha256:packet.reportSha256,manifestSha256:packet.manifestSha256,provider:config.reviewerProvider,model:config.reviewerModel,modelVersion:'PROVIDER_REPORTED_ONLY',actualRequestOrdinal:previous.length+1,packet,independence:'SEPARATE_CONTEXT_NO_AUTHOR_HISTORY_NO_TOOLS',verdict:'INCONCLUSIVE'});
   let text='',finish,usage;
   try {
-    for await(const chunk of ctx.llm.stream({provider:config.reviewerProvider,model:config.reviewerModel,sessionId:scope.session,system:scientificReview,messages:[{role:'user',content:[{type:'text',text:userInput}]}],tools:[],maxTokens:c.reviewMaxTokens,...(config.reviewerReasoningEffort?{reasoningEffort:config.reviewerReasoningEffort}:{}),signal})) {
+    for await(const chunk of ctx.llm.stream({provider:config.reviewerProvider,model:config.reviewerModel,sessionId:scope.session,system:scientificReview+"\n"+independentReviewGuidance,messages:[{role:'user',content:[{type:'text',text:userInput}]}],tools:[],maxTokens:c.reviewMaxTokens,...(config.reviewerReasoningEffort?{reasoningEffort:config.reviewerReasoningEffort}:{}),signal})) {
       if(chunk.type==='text-delta'){text+=chunk.text;if(Buffer.byteLength(text)>64000)fail('SCIENCE_REVIEW_OUTPUT_LIMIT');}
       if(chunk.type==='finish')finish=chunk.reason;
       if(chunk.type==='usage')usage=chunk;

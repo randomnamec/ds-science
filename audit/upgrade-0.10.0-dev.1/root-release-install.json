@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "archiveSHA256": "7d56d4a453a6803b512cc74e8607f6d73238b273451e1939f94e8bdc6393006c",
+  "verifiedFileCount": 2012,
+  "embeddedProductCount": 2010,
+  "installedRoot": "/home/crafy/media/sdb/dsh/runtime/science-upgrade-root-0.10.0-dev.1/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+ds-science+dist+dsh-science-workbench-0.10.0-_1c870971f38d850b0a0d4b9e4f4b49b5/node_modules/dsh-science-workbench",
+  "issues": [],
+  "scope": "EXACT_OWN_ROOT_AND_PRODUCT_BYTES_AND_EXECUTABLE_MODES; native host tested separately; transitive dependency closure not certified"
+}

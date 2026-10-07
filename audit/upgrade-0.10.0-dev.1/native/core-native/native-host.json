@@ -1,0 +1,144 @@
+{
+  "status": "PASS",
+  "date": "2026-10-07T09:30:25.430Z",
+  "session": "session-f1931351-cf20-44b3-9847-8915ba6b20ec",
+  "area": "/home/crafy/media/sdb/dsh/runtime/science-upgrade-0.10.0-dev.1",
+  "results": [
+    {
+      "name": "only fixture provider enabled",
+      "status": "PASS"
+    },
+    {
+      "name": "native science and MCP tools registered",
+      "status": "PASS",
+      "count": 64
+    },
+    {
+      "name": "native registry contains 33 science skills",
+      "status": "PASS"
+    },
+    {
+      "name": "native skill body loads",
+      "status": "PASS"
+    },
+    {
+      "name": "native MCP client completes stdio tool roundtrip",
+      "status": "PASS"
+    },
+    {
+      "name": "native file policy resolved",
+      "status": "PASS"
+    },
+    {
+      "name": "scoped native filesystem snapshot",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace traversal denied",
+      "status": "PASS"
+    },
+    {
+      "name": "other project cannot read artifact record",
+      "status": "PASS"
+    },
+    {
+      "name": "real Python execution and output capture",
+      "status": "COMPLETED",
+      "runId": "run-93d83ed1-a729-41c4-b75c-f0ebf5e26cf9",
+      "error": null,
+      "captureErrors": []
+    },
+    {
+      "name": "persistent Python namespace",
+      "status": "PASS"
+    },
+    {
+      "name": "real R execution and output capture",
+      "status": "COMPLETED",
+      "runId": "run-5a6715c8-8c23-42f0-a6e7-85c79928a3b4",
+      "error": null
+    },
+    {
+      "name": "persistent R namespace",
+      "status": "PASS"
+    },
+    {
+      "name": "failed code does not become success",
+      "status": "PASS"
+    },
+    {
+      "name": "missing output fails captured run",
+      "status": "PASS"
+    },
+    {
+      "name": "OS sandbox denies outside-workspace write",
+      "status": "PASS",
+      "enforcement": "full",
+      "error": "Traceback (most recent call last):\n  File \"/home/crafy/media/sdb/dsh/runtime/science-upgrade-0.10.0-dev.1/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+ds-science+dist+dsh-science-workbench-0.10.0-_e3a6cd611807ff6a5e4a603c6cb15ade/node_modules/dsh-science-workbench/workers/python.py\", line 46, in <module>\n    exec(compile(req[\"code\"], \"<science-cell>\", \"exec\"), namespace, namespace)\n  File \"<science-cell>\", line 1, in <module>\nOSError: [Errno 30] Read-only file system: '/home/crafy/media/sdb/dsh/runtime/science-upgrade-0.10.0-dev.1/outside-workspace.txt'\n"
+    },
+    {
+      "name": "unapproved declared plan rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "authenticated workbench renders real artifacts",
+      "status": "PASS"
+    },
+    {
+      "name": "approval form has CSRF token",
+      "status": "PASS"
+    },
+    {
+      "name": "forged approval rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "user plan decision accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "approved plan executes",
+      "status": "PASS"
+    },
+    {
+      "name": "native reviewer protocol completes",
+      "status": "PASS"
+    },
+    {
+      "name": "reviewer separate context without tools",
+      "status": "PASS"
+    },
+    {
+      "name": "version-pinned annotation saved",
+      "status": "PASS"
+    },
+    {
+      "name": "memory is proposed, not silently confirmed",
+      "status": "PASS"
+    },
+    {
+      "name": "Python soft interrupt settles current cell",
+      "status": "PASS"
+    },
+    {
+      "name": "soft interrupt preserves Python variables",
+      "status": "PASS"
+    },
+    {
+      "name": "native job cancellation settles",
+      "status": "PASS"
+    },
+    {
+      "name": "cancelled kernel restarts without stale variables",
+      "status": "PASS"
+    },
+    {
+      "name": "clean-directory replay matches output bytes",
+      "status": "PASS",
+      "stdout": "{\n  \"status\": \"PASS_EXACT_OUTPUT_BYTES\",\n  \"directory\": \"/home/crafy/media/sdb/dsh/runtime/science-upgrade-0.10.0-dev.1/replay-1791365423817\",\n  \"report\": \"/home/crafy/media/sdb/dsh/runtime/science-upgrade-0.10.0-dev.1/replay-1791365423817/replay-report.json\"\n}\n",
+      "stderr": "(node:2360584) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    }
+  ],
+  "externalModel": "NOT_RUN",
+  "scientificValidation": "NOT_RUN"
+}

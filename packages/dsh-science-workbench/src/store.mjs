@@ -39,9 +39,9 @@ export class Store {
       const data = JSON.parse(row.data);
       if (data.status === 'RUNNING' || data.status === 'QUEUED') this.update(row.id, row.project, { status: 'INTERRUPTED', error: 'Host restarted; process result unknown', ended: now() }, 'recovery');
     }
-    for (const row of this.db.prepare("SELECT * FROM records WHERE kind IN ('review','continuation')").all()) {
+    for (const row of this.db.prepare("SELECT * FROM records WHERE kind IN ('review','continuation','plot-service','review-schedule','review-budget','plot-spec')").all()) {
       const data=JSON.parse(row.data);
-      if ((row.kind==='review'&&data.status==='RUNNING')||(row.kind==='continuation'&&data.status==='PREPARING')) this.update(row.id,row.project,{status:'INTERRUPTED',error:'Host restarted before the result was recorded'},'recovery');
+      if ((['review','plot-service','review-schedule','review-budget','plot-spec'].includes(row.kind)&&['RUNNING','STARTING','QUEUED'].includes(data.status))||(row.kind==='continuation'&&data.status==='PREPARING')) this.update(row.id,row.project,{status:'INTERRUPTED',error:'Host restarted before the result was recorded'},'recovery');
     }
   }
   close() { this.db.close();if(JSON.parse(readFileSync(this.lockPath,'utf8')).token===this.lockToken)unlinkSync(this.lockPath); }
@@ -75,7 +75,7 @@ export class Store {
   }
   update(id, project, patch, actor = 'agent') {
     const current = this.get(id, project);
-    if(['artifact','source','source-index','evidence-span','claim','search-log','search-gap','screening','synthesis','synthesis-check'].includes(current.kind))fail('SCIENCE_IMMUTABLE_RECORD_CREATE_REVISION');
+    if(['artifact','source','source-index','evidence-span','claim','search-log','search-gap','screening','synthesis','synthesis-check','plot-revision','analysis-recipe','analysis-result','version-decision'].includes(current.kind))fail('SCIENCE_IMMUTABLE_RECORD_CREATE_REVISION');
     if(current.kind==='finding'&&patch.status==='RESOLVED'&&actor!=='reviewer')fail('SCIENCE_REVIEWER_RESOLUTION_REQUIRED');
     const { id: _i, kind, project: _p, session, created: _c, ...data } = current;
     const next = { ...data, ...patch, updated: now() };

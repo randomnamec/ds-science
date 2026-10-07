@@ -1,9 +1,10 @@
 import { bounded, fail, hash } from './store.mjs';
 
 // Routing describes the work. It never grants permission or spends a budget.
+export const taskTypes=['QUICK_FACT','LITERATURE_REVIEW','TARGET_DOSSIER','SYSTEMATIC_REVIEW','DATA_ANALYSIS','PIPELINE_RUN','PLOT_EDIT','METHOD_REVIEW','MIXED_RESEARCH'];
 export function routeTask({ question, stages = 1, estimatedMinutes = 1, remote = false, paid = false, uncertainty = false, taskType = 'ANALYSIS_OR_OTHER' }) {
   bounded(question, 4000);
-  if(!['QUICK_FACT','NARRATIVE_REVIEW','TARGET_DOSSIER','SYSTEMATIC_REVIEW','ANALYSIS_OR_OTHER'].includes(taskType))fail('SCIENCE_TASK_TYPE_INVALID');
+  if(![...taskTypes,'NARRATIVE_REVIEW','ANALYSIS_OR_OTHER'].includes(taskType))fail('SCIENCE_TASK_TYPE_INVALID');
   if (!Number.isInteger(stages) || stages < 1 || stages > 100 || !Number.isFinite(estimatedMinutes) || estimatedMinutes < 0) fail('SCIENCE_TASK_ESTIMATE_INVALID');
   const reasons = [stages > 1 && 'MULTIPLE_STAGES', estimatedMinutes > 5 && 'LONG_COMPUTATION', remote && 'REMOTE_RESOURCE', paid && 'PAID_RESOURCE', uncertainty && 'UNRESOLVED_METHOD'].filter(Boolean);
   return { question, taskType, mode: reasons.length ? 'PLAN' : 'DIRECT', reasons, requiresApproval: remote || paid,

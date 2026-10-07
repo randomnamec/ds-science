@@ -9,12 +9,48 @@ import { catalog } from '../mcp/catalog.mjs';
 import { skillDefinitions, skillCatalog, discover } from '../src/skills.mjs';
 import { kdenseIndex, verifyKdense } from '../src/kdense.mjs';
 const version=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
+import { Store } from '../src/store.mjs';
+import { VersionPolicy } from '../src/version-check.mjs';
+import { localContext } from '../src/local-executor.mjs';
+import { processJSON,resourcePath } from '../src/executor.mjs';
 const args=process.argv.slice(2);const command=args.shift();
 const option=(key,fallback)=>{const i=args.indexOf(key);return i<0?fallback:args[i+1];};
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const emit=v=>console.log(JSON.stringify(v,null,2));
 const safePath=(root,path)=>{if(typeof path!=='string'||isAbsolute(path)||path.split(/[\\/]/).includes('..')||path.includes('\0'))throw Error('UNSAFE_BUNDLE_PATH');const target=resolve(root,path);if(target===root||!target.startsWith(root+'/'))throw Error('UNSAFE_BUNDLE_PATH');return target;};
+const packageLocks=rows=>rows.map(p=>[p.id,p.version,p.location??null,p.importFileSHA256??null,p.metadataMD5??null]);
 async function main(){
+  if(command==='software-check'||command==='software-decide'){
+    const stateRoot=resolve(option('--state-root',join(process.cwd(),'.science-version-state'))),store=new Store(stateRoot);
+    const scope={root:process.cwd(),project:hash(process.cwd()),session:'interactive-cli'},config={python:option('--python','python3'),r:option('--r','Rscript')},service={ctx:localContext(),config,store},policy=new VersionPolicy(service);
+    try{
+      if(command==='software-check'){emit(await policy.check(scope,{language:option('--language','python'),packages:option('--packages','').split(',').filter(Boolean),taskId:option('--task','cli')}));return;}
+      if(!process.stdin.isTTY)throw Error('REAL_INTERACTIVE_USER_DECISION_REQUIRED');
+      const check=policy.scoped(scope,args[0],'software-check'),rl=createInterface({input:process.stdin,output:process.stdout});
+      const ask=prompt=>new Promise(accept=>rl.question(prompt,accept)),choices=[];
+      try{for(const row of check.software){const answer=await ask(`${row.id}: installed=${row.currentVersion}, latest=${row.latestStable??'NOT_VERIFIED'} [keep/update/exact version]: `);choices.push({id:row.id,action:answer==='keep'?'KEEP':answer==='update'?'UPDATE':'SPECIFY',version:answer});}emit(policy.decide(scope,{checkId:check.id,choices},{actor:'user',identity:'interactive-local-operator',source:'INTERACTIVE_CLI'}));}finally{rl.close();}
+    }finally{store.close();}return;
+  }
+  if(command==='plot-replay'){
+    if(!args.includes('--execute'))throw Error('PLOT_REPLAY_REQUIRES_--execute');
+    const bundle=JSON.parse(readFileSync(args[0],'utf8'));if(bundle.format!=='science-plot-reproduction/1')throw Error('INVALID_PLOT_BUNDLE');
+    const dest=resolve(args[1]);if(existsSync(dest))throw Error('DESTINATION_MUST_BE_NEW');
+    const {spec,revision}=bundle;const language=spec.language;if(!['r','python'].includes(language))throw Error('LANGUAGE_INVALID');
+    const exe=option(language==='r'?'--r':'--python',language==='r'?'Rscript':'python3');
+    const config={python:option('--python','python3'),r:option('--r','Rscript')};const policy=new VersionPolicy({ctx:localContext(),config});
+    const observed=await policy.probe({root:process.cwd(),session:'cli'},language,revision.environment.packages.map(p=>p.importName??p.name),exe,language==='r'&&option('--r-library')?{R_LIBS_USER:option('--r-library')}:{});
+    if(observed.version!==revision.environment.version||observed.identity.sha256!==revision.environment.identity.sha256||JSON.stringify(packageLocks(observed.packages))!==JSON.stringify(packageLocks(revision.environment.packages)))throw Error('PLOT_REPLAY_LOCKED_ENVIRONMENT_DRIFTED');
+    mkdirSync(dest,{recursive:true,mode:0o700});if(realpathSync(dest)!==dest)throw Error('DESTINATION_MUST_BE_CANONICAL');
+    const blobs=new Map(bundle.blobs.map(b=>{const bytes=Buffer.from(b.base64,'base64');if(bytes.length>32*1024*1024||hash(bytes)!==b.sha256)throw Error('BLOB_HASH_MISMATCH');return[b.sha256,bytes];}));
+    const artifact=id=>{const a=bundle.artifacts.find(a=>a.id===id);if(!a||!blobs.has(a.sha256))throw Error('MISSING_ARTIFACT_BLOB');return blobs.get(a.sha256);};
+    const inputPath=join(dest,'input.json'),codePath=join(dest,language==='r'?'recipe.R':'recipe.py');writeFileSync(inputPath,artifact(spec.inputId));writeFileSync(codePath,artifact(revision.codeArtifactId));writeFileSync(join(dest,'parameters.json'),JSON.stringify(revision.parameters,null,2));writeFileSync(join(dest,'ParameterSchema.json'),JSON.stringify(revision.schema,null,2));writeFileSync(join(dest,'environment.json'),JSON.stringify(revision.environment,null,2));writeFileSync(join(dest,'README.md'),bundle.README);
+    const requestPath=join(dest,'request.json');writeFileSync(requestPath,JSON.stringify({input:inputPath,directory:dest,type:spec.type,parameters:revision.parameters}));
+    await processJSON(localContext(),{root:dest,session:'cli'},exe,[...(language==='r'?['--vanilla']:['-B']),codePath,requestPath],{timeoutMs:120000,env:language==='r'&&option('--r-library')?{R_LIBS_USER:option('--r-library')}:{}});
+    const expected=JSON.parse(artifact(revision.resultArtifactId)),actual=JSON.parse(readFileSync(join(dest,'results.json')));const tolerance=revision.numericalTolerance;
+    const equal=(a,b)=>typeof a==='number'&&typeof b==='number'?Math.abs(a-b)<=tolerance.atol+tolerance.rtol*Math.abs(a):Array.isArray(a)?Array.isArray(b)&&a.length===b.length&&a.every((x,i)=>equal(x,b[i])):a&&typeof a==='object'?b&&Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>equal(a[k],b[k])):a===b;
+    const bytesEqual=hash(readFileSync(join(dest,'figure.'+revision.parameters.format)))===bundle.artifacts.find(a=>a.id===revision.figureArtifactId).sha256;
+    const report={status:equal(expected,actual)?'PASS_NUMERICAL_EQUIVALENCE':'FAIL_NUMERICAL_RESULTS',imageBytesEqual:bytesEqual,numericalTolerance:tolerance,scientificValidation:'NOT_IMPLIED',originalRevision:revision.id};writeFileSync(join(dest,'replay-report.json'),JSON.stringify(report,null,2));emit(report);if(report.status!=='PASS_NUMERICAL_EQUIVALENCE')process.exitCode=2;return;
+  }
   if(command==='nfcore'){
     const python=option('--python','python3');const index=args.indexOf('--python');
     if(index>=0){if(!args[index+1])throw Error('NFCORE_PYTHON_PATH_REQUIRED');args.splice(index,2);}
@@ -29,7 +65,7 @@ async function main(){
   if(command==='doctor'){
     const python=option('--python','python3'),r=option('--r','Rscript');
     const probe=(exe,argv)=>{const p=spawnSync(exe,argv,{encoding:'utf8',timeout:15000,maxBuffer:64000,env:{...process.env,PYTHONNOUSERSITE:'1',PYTHONDONTWRITEBYTECODE:'1',R_ENVIRON_USER:'/dev/null',R_PROFILE_USER:'/dev/null'}});return{executable:exe,status:p.status===0?'PROBE_PASS':'UNAVAILABLE',detail:(p.stdout||p.stderr||p.error?.code||'').slice(0,2000)};};
-    emit({version,node:process.version,python:probe(python,['-c','import sys,json;print(json.dumps({"version":sys.version,"executable":sys.executable}))']),r:probe(r,['--vanilla','-e','cat(as.character(getRversion()), " jsonlite=", requireNamespace("jsonlite",quietly=TRUE)); if(!requireNamespace("jsonlite",quietly=TRUE)) quit(status=2)']),skills:skillCatalog().length,skillLibrary:{workbench:skillDefinitions().length,kdense:kdenseIndex().skills.length,commit:kdenseIndex().commit,dependencies:'NOT_PROBED'},connectorGroups:catalog().length,modelLive:'NOT_RUN',scientificValidation:'NOT_RUN'});return;
+    emit({version,node:process.version,python:probe(python,['-c','import sys,json;print(json.dumps({"version":sys.version,"executable":sys.executable}))']),shiny:probe(r,['--vanilla','-e','for(p in c("shiny","httpuv","curl","jsonlite")){cat(p,requireNamespace(p,quietly=TRUE),"\\n");if(!requireNamespace(p,quietly=TRUE))quit(status=2)}']),r:probe(r,['--vanilla','-e','cat(as.character(getRversion()), " jsonlite=", requireNamespace("jsonlite",quietly=TRUE)); if(!requireNamespace("jsonlite",quietly=TRUE)) quit(status=2)']),skills:skillCatalog().length,skillLibrary:{workbench:skillDefinitions().length,kdense:kdenseIndex().skills.length,commit:kdenseIndex().commit,dependencies:'NOT_PROBED'},connectorGroups:catalog().length,modelLive:'NOT_RUN',scientificValidation:'NOT_RUN'});return;
   }
   if(command==='catalog'){emit(catalog(args[0]));return;}
   if(command==='skills'){
@@ -54,6 +90,7 @@ async function main(){
     if(!args.includes('--execute'))throw Error('REPLAY_REQUIRES_EXPLICIT_--execute');
     if(!['python','r'].includes(bundle.run.language))throw Error('LANGUAGE_INVALID');
     const language=bundle.run.language;const exe=option(language==='python'?'--python':'--r',language==='python'?'python3':'Rscript');
+    if(bundle.run.lockedEnvironment){const locked=bundle.run.lockedEnvironment,policy=new VersionPolicy({ctx:localContext(),config:{python:option('--python','python3'),r:option('--r','Rscript')}});const observed=await policy.probe({root:process.cwd(),session:'cli'},language,locked.packages.map(p=>p.ecosystem==='cli'?'cli:'+p.name:p.importName??p.name),exe);if(observed.version!==locked.version||observed.identity.sha256!==locked.identity.sha256||JSON.stringify(packageLocks(observed.packages))!==JSON.stringify(packageLocks(locked.packages)))throw Error('REPLAY_LOCKED_ENVIRONMENT_DRIFTED_CREATE_NEW_RUN');}
     const worker=fileURLToPath(new URL(language==='python'?'../workers/python.py':'../workers/r.R',import.meta.url));
     const child=spawn(exe,[...(language==='python'?['-u','-B']:['--vanilla']),worker],{cwd:dest,stdio:['pipe','pipe','pipe'],env:{...process.env,PYTHONNOUSERSITE:'1',PYTHONDONTWRITEBYTECODE:'1',MPLBACKEND:'Agg',R_PROFILE_USER:'/dev/null',R_ENVIRON_USER:'/dev/null'}});
     let stderr='';child.stderr.on('data',b=>{stderr=(stderr+b).slice(-12000);});const lines=createInterface({input:child.stdout});const iterator=lines[Symbol.asyncIterator]();
@@ -67,6 +104,6 @@ async function main(){
     }finally{clearTimeout(timeout);child.stdin.end();child.kill('SIGTERM');lines.close();}
     return;
   }
-  console.log('Science Workbench '+version+'\n  doctor [--python executable] [--r executable]\n  skills [--source all|workbench|kdense]\n  skills search QUERY [--source all|workbench|kdense]\n  skills info NAME | skills verify\n  catalog [group] | mcp-config\n  nfcore [--python executable] <doctor|catalog|list|inspect|sheet|prepare|launch|resume|status|docker> [args]\n  unpack bundle.json NEW_DIRECTORY\n  replay bundle.json NEW_DIRECTORY --execute [--python executable] [--r executable]\n\nInstall: dsh plugin --profile <profile> add <package.tgz>\nSelect the Science agent preset. Replays execute the bundle\'s captured code in a new directory.');
+  console.log('Science Workbench '+version+'\n  software-check --language python|r --packages COMMA_LIST [--state-root DIR]\n  software-decide CHECK_ID (interactive user only)\n  plot-replay BUNDLE NEW_DIRECTORY --execute --python EXECUTABLE|--r EXECUTABLE\n  doctor [--python executable] [--r executable]\n  skills [--source all|workbench|kdense]\n  skills search QUERY [--source all|workbench|kdense]\n  skills info NAME | skills verify\n  catalog [group] | mcp-config\n  nfcore [--python executable] <doctor|catalog|list|inspect|sheet|prepare|launch|resume|status|docker> [args]\n  unpack bundle.json NEW_DIRECTORY\n  replay bundle.json NEW_DIRECTORY --execute [--python executable] [--r executable]\n\nInstall: dsh plugin --profile <profile> add <package.tgz>\nSelect the Science agent preset. Replays execute the bundle\'s captured code in a new directory.');
 }
 main().catch(error=>{console.error(error.message);process.exitCode=1;});

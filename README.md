@@ -2,9 +2,11 @@
 
 Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作台。它把科研技能发现、公开数据检索、Python/R 计算、成果版本、独立复核、复跑和 nf-core 生物信息学流程接入同一个可追溯工作区。
 
-当前服务器候选版本为 **0.9.6**，包含 **195 项技能**：33 项工作台与 nf-core 方法，以及固定版本的 162 项 K-Dense 科研技能。当前入口是 `packages/dsh-science-workbench/`，不是旧的 `dsh-lab-science` Phase3B 启动器。
+当前本地升级候选版本为 **0.10.0-dev.4**，包含 **195 项技能**：33 项工作台与 nf-core 方法，以及固定版本的 162 项 K-Dense 科研技能。当前入口是 `packages/dsh-science-workbench/`，不是旧的 `dsh-lab-science` Phase3B 启动器。
 
 > 0.9.6 可以开展有人协助的内测，但不是“科研人员无需协助即可稳定用于实际课题”的正式结论。0.9.6 已在 DSH 0.2.0-rc.2 完成安装与原生回归；真实 Docker、本地 FASTQ 的完整 nf-core/rnaseq 和科学复核证据来自不可变的 0.9.3 验收，未冒充本轮重跑。真实 DeepSeek 科研流程和独立研究者试用仍未完成。当前样本缺少主实验设计表，因此现有生物学解释不能作为确认性结论。
+
+> 本轮 0.10.0-dev.4 实现实际执行器版本门、20 类 R/Python 原生图形与认证 Shiny、单入口语义工作流和默认有界独立复核。工程实测和 NOT_RUN 边界见 [实施报告](docs/UPGRADE_IMPLEMENTATION_REPORT.zh-CN.md) 与 [逐项验收](packages/dsh-science-workbench/docs/ACCEPTANCE_REPORT.zh-CN.md)。0.9.6 安装包、历史审计和既有状态保留；以下 0.9.6 段落是旧发行记录，不代表新候选部署到生产。
 
 ## 快速导航
 
@@ -58,7 +60,7 @@ sha256sum dist/dsh-science-workbench-0.9.6.tgz
 期望 SHA-256：
 
 ```text
-e03ee20ed76e010486f8b745b01f724ffd4e7e376252cd4d3c7b9f0c5ffb5120
+314d04f8d4b2adcf0fc2c87a35785f0f9d2cbabb504fb79fe9105a5c586b1832
 ```
 
 再安装到已有 DSH profile：

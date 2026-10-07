@@ -4,17 +4,18 @@
 
 ## 安装
 
-0.9.6 需要 Node.js ≥24 和 DeepSeek Harness **0.2.0-rc.2**。在自己的 DSH profile 安装发布包：
+0.10.0-dev.4 候选需要 Node.js ≥24 和 DeepSeek Harness **0.2.0-rc.2**。在自己的 DSH profile 安装发布包：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.6.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.4.tgz
 ```
 
 版本必须与宿主配套；不要使用风险豁免绕过 DSH 的兼容性预检：
 
 | Workbench | DSH | 状态 |
 |---|---|---|
-| 0.9.6 | 0.2.0-rc.2 | 当前支持版本，已完成隔离原生宿主回归 |
+| 0.10.0-dev.4 | 0.2.0-rc.2 | 当前本地候选，实际验证范围见逐项验收报告 |
+| 0.9.6 | 0.2.0-rc.2 | 不可变历史安装包与审计保留 |
 | 0.9.3 | 0.1.7-rc.2 | 不可变历史版本 |
 
 选择 **Science · 科研工作区** agent preset。在会话里提出研究问题，助手通过 `science_status` 返回成果工作区链接。模型使用 DSH 已配置的原生 provider；插件不收集或保存模型密钥。
@@ -29,7 +30,7 @@ dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.9.6.tgz
 4. 从成果卡查看研究关系，建立基于固定版本的下一步问题与会话分支。在「计算状态与用户接管」中查看变量、接管内核并执行自己的代码。作者声明修复后，发现仍保持待复核状态。
 5. 下载复跑包后，用 `node bin/science.mjs replay bundle.json NEW_DIRECTORY --execute` 在新目录复跑，比较输出字节。它运行包中实际代码，请使用自己确认过的研究包。
 
-也可选择 **Science · 证据检索 / 数据分析 / 方法审查**，使用共用运行时下的不同工具范围。恢复工作时打开「任务账本」，核对未完成事项；重启后的内核明确显示 COLD。
+新会话只显示 **Science · 科研工作区**，按任务自动组合证据、计算、图形和审查；旧 preset 可在专用兼容 profile 恢复，旧只读范围保留。恢复工作时打开「任务账本」，核对未完成事项；重启后的内核明确显示 COLD。
 
 六项原则的具体行为、状态和边界见 [设计合同](docs/SIX_PRINCIPLES.zh-CN.md)。
 
@@ -70,7 +71,7 @@ science-workbench nfcore list
 
 ## 独立复核与外部模型
 
-默认 `reviewerEnabled: false`。启用时，在 profile 配置 `reviewerEnabled: true`、`reviewerProvider` 和 `reviewerModel`。独立复核通过 `ctx.llm.stream` 调用已配置 provider，使用独立上下文且不提供工具；这会产生该 provider 的正常调用费用。每个首要成果版本至多两轮复核。
+默认 `reviewerEnabled: true`、`reviewPolicy.mode: FULL_DELIVERABLES`；完整交付通过 `science_workflow_complete` 调度复核。已有 profile 的显式关闭保留。配置 `reviewerProvider` 和 `reviewerModel` 使用已有原生 provider。独立复核通过 `ctx.llm.stream` 调用已配置 provider，使用独立上下文且不提供工具；这会产生该 provider 的正常调用费用。每任务最多两个不同交付版本、每会话最多四次尝试和保守 token 总预算；长报告按真实覆盖显示部分复核。
 
 大型科研模型通过自备环境、SSH/Modal，或用户配置的原生 MCP 服务运行。`endpoints` 可将一个名称映射至已注册的 `mcp__server__tool`；`science_endpoint` 记录响应。它不替用户部署模型或自动下载权重。远程任务登记仅保存提交与状态证据；任务控制由原生终端、调度器或 MCP 服务负责。
 
@@ -86,3 +87,7 @@ science-workbench nfcore list
 
 
 0.9.6 增加连续文本读取、来源索引、固定结论与报告、可选逐结论 Reviewer V2；finalize 不调用模型。见 [科学证据使用说明](docs/SCIENCE_EVIDENCE.zh-CN.md)。工程回归不等于科学输出已经得到盲评证明。
+
+## 0.10.0-dev.4 升级交付
+
+实际版本门、20 类 R/Python 原生图形、认证 Shiny 与默认独立复核见 [需求](docs/UPGRADE_REQUIREMENTS.zh-CN.md)、[架构](docs/IMPLEMENTATION_PLAN.zh-CN.md)、[版本政策](docs/SOFTWARE_VERSION_POLICY.zh-CN.md)、[图形编辑](docs/PLOT_EDITOR.zh-CN.md)、[工作流/兼容](docs/UNIFIED_WORKFLOW.zh-CN.md)、[参数覆盖 CSV](docs/PARAMETER_COVERAGE.csv)、[验收](docs/ACCEPTANCE_REPORT.zh-CN.md)、[限制](docs/KNOWN_LIMITATIONS.zh-CN.md)。真实模型科学内容和跨电脑 HTTPS 浏览器验收未运行，不能视为已通过。

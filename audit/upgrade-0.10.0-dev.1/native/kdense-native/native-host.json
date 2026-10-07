@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "date": "2026-10-07T09:30:34.617Z",
+  "version": "0.10.0-dev.4",
+  "commit": "065b734670d7d990627dbc06a05b5a99be33f1f1",
+  "session": "session-f3dd95ea-16f6-4a0d-a3bc-67ec43e6a76b",
+  "project": "/home/crafy/media/sdb/dsh/runtime/science-upgrade-0.10.0-dev.1/project/kdense-1791365425505",
+  "checks": [
+    {
+      "name": "isolated fixture is the only configured model provider",
+      "status": "PASS"
+    },
+    {
+      "name": "native registry discovers 162 namespaced K-Dense and 33 existing skills",
+      "status": "PASS"
+    },
+    {
+      "name": "installed host reports the release version and distinguishes unprobed dependencies",
+      "status": "PASS"
+    },
+    {
+      "name": "Chinese task discovers Scanpy through the native tool",
+      "status": "PASS"
+    },
+    {
+      "name": "existing nf-core methods remain discoverable without third-party replacement",
+      "status": "PASS"
+    },
+    {
+      "name": "all 162 imported bodies load through the installed native skill tool",
+      "status": "PASS",
+      "loaded": 162
+    },
+    {
+      "name": "resource base belongs to the installed package rather than the source checkout",
+      "status": "PASS"
+    },
+    {
+      "name": "real upstream script executes in native Python and captures two outputs",
+      "status": "PASS",
+      "runId": "run-7aadcc08-cad1-4b82-9aac-65bb3d8b0eb3",
+      "error": null,
+      "stderr": ""
+    },
+    {
+      "name": "synthetic CSV report has six rows, two columns, mean 3.5 and no truncation",
+      "status": "PASS"
+    },
+    {
+      "name": "output is linked to the input artifact, actual code and pinned script hash",
+      "status": "PASS"
+    },
+    {
+      "name": "single Science exposes computation and evidence capabilities",
+      "status": "PASS"
+    },
+    {
+      "name": "host completion notifications use only the local fixture, never an external model",
+      "status": "PASS",
+      "localFixtureCalls": 25
+    }
+  ],
+  "script": "/home/crafy/media/sdb/dsh/runtime/science-upgrade-0.10.0-dev.1/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+ds-science+dist+dsh-science-workbench-0.10.0-_e3a6cd611807ff6a5e4a603c6cb15ade/node_modules/dsh-science-workbench/third_party/kdense/skills/exploratory-data-analysis/scripts/tabular_profile.py",
+  "scriptSha256": "78cd139292c18e31d17de882762948db7b51fdc3278546f994270a287d0149db",
+  "runId": "run-7aadcc08-cad1-4b82-9aac-65bb3d8b0eb3",
+  "data": "SYNTHETIC_TEST_ONLY",
+  "localFixtureCalls": 25,
+  "externalModel": "NOT_RUN",
+  "scientificValidation": "NOT_RUN"
+}
