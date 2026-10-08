@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "ds-science-remote-compute-delivery/1",
+  "capturedUTC": "2026-10-08T08:29:34.675760+00:00",
+  "status": "LOCAL_CANDIDATE_VALIDATED; REMOTE_ACCEPTANCE_NOT_RUN; IMPLEMENTATION_LIMITS_RECORDED",
+  "baseCommit": "65d40823d697e32f50caf2e98327a0cf962d95a4",
+  "branch": "codex/remote-compute-dev.6",
+  "version": "0.10.0-dev.6",
+  "taskSpec": "/home/crafy/.codex/attachments/36915252-5400-458d-b3bc-4038d68705b9/DS_Science_Remote_Compute_Implementation_Prompt.md",
+  "artifacts": [
+    {
+      "archive": "dist/dsh-science-workbench-0.10.0-dev.6.tgz",
+      "sha256": "aec4f45f3d5a48489726287a66739f87df294405ed928b53de37bb1655f6f2e7",
+      "bytes": 8045182,
+      "fileCount": 2113
+    },
+    {
+      "archive": "dist/dsh-science-workbench-0.10.0-dev.6-root.tgz",
+      "sha256": "d37eb22ae5fe05853e40cbe5c289f912a6a7b337669853283789337cfcd3d24f",
+      "bytes": 8118842,
+      "fileCount": 2115
+    }
+  ],
+  "sha256sums": "dist/dsh-science-workbench-0.10.0-dev.6.SHA256SUMS",
+  "tests": {
+    "node": {
+      "tests": 126,
+      "pass": 126,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "status": "PASS",
+      "evidence": "audit/remote-compute-0.10.0-dev.6/node-final-frozen.log"
+    },
+    "python": {
+      "status": "PASS",
+      "tests": 116,
+      "evidence": "audit/remote-compute-0.10.0-dev.6/python-final.log"
+    },
+    "renderer": {
+      "status": "PASS",
+      "checks": 64,
+      "level": "LIVE_LOCAL_R_PYTHON_CONTROLLED_DATA",
+      "evidence": "audit/remote-compute-0.10.0-dev.6/engines/results.json"
+    },
+    "managedPlots": {
+      "status": "PASS",
+      "languages": [
+        "python",
+        "r"
+      ],
+      "jobCount": 10,
+      "level": "LIVE_LOCAL_BUBBLEWRAP_SYSTEMD; VERSION_SELECTION_OWNED_SIMULATION",
+      "evidence": "audit/remote-compute-0.10.0-dev.6/managed-plots-final/report.json"
+    },
+    "nativeCandidate": {
+      "status": "PASS",
+      "checks": 3,
+      "installedArchiveSHA256": "aec4f45f3d5a48489726287a66739f87df294405ed928b53de37bb1655f6f2e7",
+      "level": "LIVE_NATIVE_DSH_LOCAL_OS_COMPUTE; TRUSTED_UI_ACTIONS_SIMULATED; VERSION_SOURCE_MOCK",
+      "paidModelCalls": 0,
+      "evidence": "audit/remote-compute-0.10.0-dev.6/native-host/candidate-compute-report.json"
+    },
+    "representativeExamples": [
+      {
+        "language": "python",
+        "status": "PASS",
+        "level": "LIVE_LOCAL_INSTALLED_CANDIDATE",
+        "jobId": "compute-job-f1c0c95b-352f-43b2-950b-e763106380a4",
+        "sha256": "5585d15a79df21f0953085abde659797cc6f4d10599a680fc106d2beb090f3c6",
+        "scientificReview": "NOT_RUN",
+        "evidence": "audit/remote-compute-0.10.0-dev.6/candidate-examples/python/evidence.json"
+      },
+      {
+        "language": "r",
+        "status": "PASS",
+        "level": "LIVE_LOCAL_INSTALLED_CANDIDATE",
+        "jobId": "compute-job-c08f7e8f-d2db-427e-9fd2-bb197c7c5340",
+        "sha256": "2dc59e67d8d4d01e312bfab7304f6f88cf5df7f7873a8e7185057545e4b89cee",
+        "scientificReview": "NOT_RUN",
+        "evidence": "audit/remote-compute-0.10.0-dev.6/candidate-examples/r/evidence.json"
+      }
+    ]
+  },
+  "installation": {
+    "product": {
+      "status": "PASS",
+      "filesCompared": 2113,
+      "level": "ISOLATED_NATIVE_DSH_CLI_OFFLINE_INSTALL",
+      "evidence": "audit/remote-compute-0.10.0-dev.6/candidate-install-verified.json"
+    },
+    "root": {
+      "status": "PASS",
+      "filesCompared": 2115,
+      "level": "EXTRACTED_ROOT_OWN_FILES_AND_MODES; NATIVE_ROOT_INSTALL_NOT_RUN",
+      "evidence": "audit/remote-compute-0.10.0-dev.6/root-install-verified.json"
+    }
+  },
+  "codeReview": {
+    "status": "IMPLEMENTER_STATIC_AND_AUTOMATED_REVIEW_COMPLETED_WITH_LIMITS",
+    "independentThirdParty": "NOT_RUN",
+    "scientificConclusions": "NOT_RUN",
+    "evidence": "audit/remote-compute-0.10.0-dev.6/REVIEW.zh-CN.md"
+  },
+  "sourceFrozen": {
+    "status": "PASS",
+    "productArchiveSHA256": "aec4f45f3d5a48489726287a66739f87df294405ed928b53de37bb1655f6f2e7",
+    "checkedSourceFiles": 2113,
+    "changedSincePackaging": []
+  },
+  "historicalPackages": {
+    "status": "PASS",
+    "checkedFiles": 32,
+    "changed": [],
+    "evidence": "audit/remote-compute-0.10.0-dev.6/historical-packages-verified.json"
+  },
+  "sourcePatch": {
+    "status": "PASS",
+    "path": "audit/remote-compute-0.10.0-dev.6/source-changes.patch",
+    "sha256": "9ae893b68bf02725ef225535c284a1e448f596737c0a892e6c37a2c7c55320b1",
+    "bytes": 331632,
+    "evidence": "audit/remote-compute-0.10.0-dev.6/source-patch-verified.json"
+  },
+  "notRun": [
+    {
+      "item": "LIVE_SSH",
+      "reason": "No configured server identity/policy/project grant; no real connection or remote installation attempted."
+    },
+    {
+      "item": "LIVE_SLURM",
+      "reason": "No authorized cluster or verified node isolation/shared scratch/accounting configuration; scheduler contract tests remain MOCK."
+    },
+    {
+      "item": "LIVE_COLAB",
+      "reason": "No authorized user runtime/browser tool manifest. Official private connector implemented; actual job execution/hard enforcement/monitoring/collection remain incomplete and submit is blocked."
+    },
+    {
+      "item": "REMOTE_TRANSFER_AND_INSTALL",
+      "reason": "No specific authorized target; PUBLIC/SYNTHETIC policy validated locally."
+    },
+    {
+      "item": "ACCOUNT_GPU_COST",
+      "reason": "No account compute used; GPU device isolation/disk hard quotas/cost metering unsupported and requested hard capabilities fail closed."
+    },
+    {
+      "item": "COLAB_R_CROSS_DEVICE_CHECKPOINT_RESUME",
+      "reason": "No implemented and verified runtime/algorithm recovery bridge."
+    },
+    {
+      "item": "MANAGED_NEXTFLOW_CONTROLLER",
+      "reason": "Standalone helper preserved for explicit human use; no managed adapter. Model fallback forbidden in owned skill guidance."
+    },
+    {
+      "item": "WHOLE_HOST_NON_BYPASSABILITY_AND_SUPPLY_CHAIN",
+      "reason": "Generic shell/SSH/raw MCP and explicit CLI are outside plugin contract; transitive dependencies/host closure not verified."
+    },
+    {
+      "item": "INDEPENDENT_SECURITY_AND_SCIENTIFIC_REVIEW",
+      "reason": "No independent third-party/human/paid model invocation; engineering review explicitly self-audit."
+    },
+    {
+      "item": "LEGACY_PERSISTENT_NAMESPACE_COMPATIBILITY",
+      "reason": "Cold managed job semantics are a documented change; real old user-session migration not exercised."
+    }
+  ],
+  "sideEffects": {
+    "push": false,
+    "publish": false,
+    "historicalArchiveOverwrite": false,
+    "productionProfileModified": false,
+    "realRemoteConnections": 0,
+    "remoteInstallations": 0,
+    "remoteDataTransfers": 0,
+    "accountComputeCalls": 0,
+    "paidModelCalls": 0,
+    "localSyntheticCompute": "AUTHORIZED_AND_RUN",
+    "dependencyPreparation": "ISOLATED_NPM_NETWORK_ON_FIRST_DEVELOPMENT_INSTALL; FINAL_CANDIDATE_INSTALL_OFFLINE",
+    "testHost": "STOPPED"
+  },
+  "evidenceNotes": [
+    "NOT_RUN is not PASS. MOCK is not LIVE_REMOTE.",
+    "Exit zero, artifact hashes and engineering tests do not set SCIENTIFIC_PASS.",
+    "Before-packaging failure logs retained; authoritative final runs identified above.",
+    "No registry publication, signing, production deployment or full dependency closure verification."
+  ]
+}

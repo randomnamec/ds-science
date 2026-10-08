@@ -5,6 +5,13 @@ import { evidenceDefaults } from '../../packages/dsh-science-workbench/src/contr
 import { synthesisFinalize,synthesisRegister } from '../../packages/dsh-science-workbench/src/synthesis.mjs';
 import { fixture,verdict,provider } from './science-fixture.mjs';
 const config={reviewerEnabled:true,reviewerProvider:'fake',reviewerModel:'fake',scienceEvidence:evidenceDefaults};
+test('both scientific review formats deny unclassified complete context before any provider call',async()=>{
+ for(const format of ['v1','v2']){const f=fixture();try{let calls=0,payload;const ctx={llm:{async *stream(){calls++;yield {type:'finish',reason:{kind:'stop'}};}}};
+ const guarded={...config,authorizeReviewPayload:p=>{payload=p;throw Error('SCIENCE_CLOUD_PAYLOAD_CLASSIFICATION_REQUIRED');}};
+ await assert.rejects(review(ctx,f.store,f.scope,guarded,format==='v1'?{artifactIds:[f.raw.id]}:{synthesisId:f.synthesis.id}),/CLASSIFICATION_REQUIRED/);
+ assert.equal(calls,0);assert.ok(payload.system);assert.ok(payload.user);assert.equal(f.store.all(f.scope.project,'review').length,0);
+ }finally{f.store.close();}}
+});
 test('late evidence enters packet; empty findings cannot replace assessments or support',()=>{
  const f=fixture('x'.repeat(30000)+'GeneA knockout decreased bulk tRNA modification.');try{const p=buildReviewPacket(f.store,f.scope,f.synthesis.id,undefined,'ALL_REGISTERED_CLAIMS');assert.ok(p.spans[0].context.includes('GeneA'));assert.ok(p.spans[0].start>24000);assert.ok(validatePacketCoverage(verdict(p),p));
  for(const mutate of [v=>v.claimAssessments=[],v=>v.claimAssessments.push(v.claimAssessments[0]),v=>v.claimAssessments[0].claimId='claim-fake',v=>v.claimAssessments[0].evidenceSpanIds=[],v=>v.claimAssessments[0].assessment='LABELLED_HYPOTHESIS',v=>v.unregisteredClaims=[{quote:'fake',start:0,end:4,importance:'CENTRAL',issue:'not bound'}]]){const v=verdict(p);mutate(v);assert.throws(()=>validatePacketCoverage(v,p),/SCIENCE_/);}

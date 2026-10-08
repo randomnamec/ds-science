@@ -1,0 +1,79 @@
+{
+  "scope": "INDEPENDENT_INSTALLED_CANDIDATE_EXAMPLE_CODE_HASH_OUTPUT_NUMBERS_AND_EXIT_REVIEW",
+  "candidate": "0.10.0-dev.7",
+  "cases": [
+    {
+      "language": "python",
+      "evidence_sha256": "491e158e38eae2bbd80fa720e29b0d435a455bb7ee203083992e91603e64d419",
+      "result_sha256": "5585d15a79df21f0953085abde659797cc6f4d10599a680fc106d2beb090f3c6",
+      "artifact_hash_matches": true,
+      "artifact_bytes_match": true,
+      "code_hash_matches": true,
+      "code": "import json\nopen(\"result.json\",\"w\").write(json.dumps({\"synthetic_mean\":sum([1,2,3,4])/4,\"seed\":42}))",
+      "result": {
+        "synthetic_mean": 2.5,
+        "seed": 42
+      },
+      "independent_expected_mean": 2.5,
+      "computed_mean_matches": true,
+      "execution_version": "0.10.0-dev.7",
+      "runner_version": "compute-runner/2",
+      "zero_exit": true,
+      "stopped_confirmed": true,
+      "collection_status": "VERIFIED",
+      "scientific_review": "NOT_RUN",
+      "environment": {
+        "interpreter": "3.10.12",
+        "identity": {
+          "path": "/usr/bin/python3.10",
+          "sha256": "a2f33a6e006989270f4340528eb61f8f97366e00a5d1b602ac8672ea44fc56ae"
+        },
+        "libraryPaths": [
+          "/tmp/ds-science-remote-dev6-host/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+home+crafy+media+sdb+dsh+ds-science+dist+dsh-_e5b2ae3b6540893df2e5f0d98c2d1d29/node_modules/dsh-science-workbench/workers",
+          "/usr/lib/python310.zip",
+          "/usr/lib/python3.10",
+          "/usr/lib/python3.10/lib-dynload",
+          "/usr/local/lib/python3.10/dist-packages",
+          "/usr/lib/python3/dist-packages"
+        ]
+      }
+    },
+    {
+      "language": "r",
+      "evidence_sha256": "76ec0cadeac073742716ec6f116b5dd4b85208157f8d31af99beb8d633df55b2",
+      "result_sha256": "2dc59e67d8d4d01e312bfab7304f6f88cf5df7f7873a8e7185057545e4b89cee",
+      "artifact_hash_matches": true,
+      "artifact_bytes_match": true,
+      "code_hash_matches": true,
+      "code": "x <- c(1,2,3,4); writeLines(sprintf('{\"synthetic_mean\":%.17g,\"seed\":42}',mean(x)),\"result.json\")",
+      "result": {
+        "synthetic_mean": 2.5,
+        "seed": 42
+      },
+      "independent_expected_mean": 2.5,
+      "computed_mean_matches": true,
+      "execution_version": "0.10.0-dev.7",
+      "runner_version": "compute-runner/2",
+      "zero_exit": true,
+      "stopped_confirmed": true,
+      "collection_status": "VERIFIED",
+      "scientific_review": "NOT_RUN",
+      "environment": {
+        "interpreter": "4.5.1",
+        "identity": {
+          "path": "/usr/lib/R/bin/Rscript",
+          "sha256": "826b274aa29f819f4644c19d8bbcb9889098a928e21ddd01190ed3c83aee23b6"
+        },
+        "libraryPaths": [
+          "/home/crafy/R/x86_64-pc-linux-gnu-library/4.5",
+          "/usr/local/lib/R/site-library",
+          "/usr/lib/R/site-library",
+          "/usr/lib/R/library"
+        ]
+      }
+    }
+  ],
+  "external_operations": [],
+  "provider_calls": 0,
+  "scientific_certification": "NOT_IMPLIED"
+}

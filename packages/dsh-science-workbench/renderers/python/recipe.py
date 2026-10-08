@@ -249,6 +249,9 @@ def main():
     out.mkdir(parents=True,exist_ok=True)
     result=json.load(open(req['fixedResults'])) if req.get('fixedResults') else analyze(t,d,p)
     json.dump(result,open(out/'results.json','w'),sort_keys=True,allow_nan=False)
+    if req.get('analysisOnly'):
+        print(json.dumps({'ok':True,'resultPath':str(out/'results.json'),'adapterVersion':VERSION,'language':'python','scientificMethod':result.get('method','fixed cohort summary')}))
+        return
     render(t,d,result,p,out/('figure.'+p['format']))
     previewPath=out/('figure.png' if p['format']=='png' else 'preview.png')
     if p['format']!='png':render(t,d,result,{**p,'format':'png'},previewPath)

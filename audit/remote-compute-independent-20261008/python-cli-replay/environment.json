@@ -1,0 +1,64 @@
+{
+  "identity": {
+    "path": "/home/crafy/miniforge3/bin/python3.12",
+    "sha256": "e2be599a3b7ca8c410ca4f4729d7af830c60e2b9b3610c41ac96f30eb00ed43a"
+  },
+  "version": "3.12.10",
+  "architecture": "x86_64",
+  "prefix": "/home/crafy/miniforge3",
+  "packages": [
+    {
+      "importPath": "/home/crafy/miniforge3/lib/python3.12/site-packages/numpy/__init__.py",
+      "importFileSHA256": "22cd1535fa14d74ef6f457cca149ffdc80875f460be313b8f895273f78bc402e",
+      "id": "pypi:numpy",
+      "name": "numpy",
+      "importName": "numpy",
+      "version": "1.26.4",
+      "location": "/home/crafy/miniforge3/lib/python3.12/site-packages",
+      "ecosystem": "pypi"
+    },
+    {
+      "importPath": "/home/crafy/miniforge3/lib/python3.12/site-packages/scipy/__init__.py",
+      "importFileSHA256": "185913aa107512fafd5cf89dfd452a8719b45a6eba833e2dcee2cbfd18b4bbe5",
+      "id": "pypi:scipy",
+      "name": "scipy",
+      "importName": "scipy",
+      "version": "1.15.3",
+      "location": "/home/crafy/miniforge3/lib/python3.12/site-packages",
+      "ecosystem": "pypi"
+    },
+    {
+      "importPath": "/home/crafy/miniforge3/lib/python3.12/site-packages/matplotlib/__init__.py",
+      "importFileSHA256": "6e7ff7e8eb59e13097db5ba3e3d8e575c6795616e03a0a561b0428972383a26d",
+      "id": "pypi:matplotlib",
+      "name": "matplotlib",
+      "importName": "matplotlib",
+      "version": "3.10.3",
+      "location": "/home/crafy/miniforge3/lib/python3.12/site-packages",
+      "ecosystem": "pypi"
+    },
+    {
+      "importPath": "/home/crafy/miniforge3/lib/python3.12/site-packages/sklearn/__init__.py",
+      "importFileSHA256": "7952f97d2bbf6c6198720837079bf0e33edfe621e096129ac26c3747da254311",
+      "id": "pypi:scikit-learn",
+      "name": "scikit-learn",
+      "importName": "sklearn",
+      "version": "1.7.0",
+      "location": "/home/crafy/miniforge3/lib/python3.12/site-packages",
+      "ecosystem": "pypi"
+    }
+  ],
+  "libraryPaths": [
+    "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/workers",
+    "/home/crafy/software/ROSE-master/lib",
+    "/home/crafy/miniforge3/lib/python312.zip",
+    "/home/crafy/miniforge3/lib/python3.12",
+    "/home/crafy/miniforge3/lib/python3.12/lib-dynload",
+    "/home/crafy/miniforge3/lib/python3.12/site-packages"
+  ],
+  "executorPath": "/home/crafy/miniforge3/bin/python3",
+  "enforcement": "none",
+  "language": "python",
+  "executionRole": "COMPUTE",
+  "fingerprint": "34ce084471fb2508a587b38b00c0a19b55d745b885ac6f159d4313ad0dd1dbd2"
+}

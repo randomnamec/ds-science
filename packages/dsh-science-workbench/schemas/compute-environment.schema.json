@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "compute-environment/1",
+  "type": "object",
+  "properties": {
+    "identity": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "sha256": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "version": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "architecture": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "prefix": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "packages": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "ecosystem": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 4096
+          },
+          "importName": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "importPath": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 4096
+          },
+          "importFileSHA256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 4096
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 4096
+          },
+          "metadataMD5": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 4096
+          },
+          "probeError": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 4096
+          },
+          "identity": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "sha256": {
+                "type": "string",
+                "maxLength": 4096
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "ecosystem",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "libraryPaths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 4096
+      },
+      "maxItems": 200
+    },
+    "bioconductorRelease": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 4096
+    },
+    "executorPath": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "enforcement": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "language": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "executionRole": {
+      "type": "string",
+      "maxLength": 4096
+    }
+  },
+  "required": [
+    "identity",
+    "version",
+    "packages",
+    "language"
+  ],
+  "additionalProperties": false
+}

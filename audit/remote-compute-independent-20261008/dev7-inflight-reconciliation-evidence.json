@@ -1,0 +1,33 @@
+{
+  "source": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/managed-plots-final/report.json",
+  "observed_jobs": [
+    {
+      "language": "python",
+      "job_id": "compute-job-cb1fa903-eac0-4e92-afdc-d54c061737b9",
+      "created": "2026-10-08T09:54:30.549Z",
+      "submitted": "2026-10-08T09:54:30.789Z",
+      "reconciliation": {
+        "status": "NOT_FOUND",
+        "verified_absence": true
+      },
+      "final_status": "COMPLETED",
+      "reservation_final": "RELEASED",
+      "explanation": "Same registered job was marked verified absent before its still-in-flight submit subsequently persisted remote acceptance. Final completion is not evidence that the earlier reservation release was safe."
+    },
+    {
+      "language": "python",
+      "job_id": "compute-job-e7f7f2f2-12ab-42ad-98fb-56870b20838f",
+      "created": "2026-10-08T09:54:42.643Z",
+      "submitted": "2026-10-08T09:54:42.846Z",
+      "reconciliation": {
+        "status": "NOT_FOUND",
+        "verified_absence": true
+      },
+      "final_status": "COMPLETED",
+      "reservation_final": "RELEASED",
+      "explanation": "Same registered job was marked verified absent before its still-in-flight submit subsequently persisted remote acceptance. Final completion is not evidence that the earlier reservation release was safe."
+    }
+  ],
+  "evidence_type": "OBSERVED_EXISTING_BENIGN_LOCAL_RUN_AND_STATIC_CONTROL_FLOW",
+  "actual_overallocation_tested": false
+}

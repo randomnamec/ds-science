@@ -1,0 +1,1000 @@
+{
+  "candidate": "0.10.0-dev.7",
+  "scope": "INDEPENDENT_LOCAL_NUMERICAL_REVIEW",
+  "source_directory": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/managed-plots-verified",
+  "engines": [
+    {
+      "language": "python",
+      "label": "bar",
+      "result_sha256": "44fbd3cd69fcebf807e9e57ee4cb4d9ba881c7aa027b43148248c4acf0aceeff",
+      "figure_sha256": "0c4617eb2245195a9d951a76eb33fa4eae7f92b10f20749c499ac0feacef1fa8",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "line",
+      "result_sha256": "694b67b38c77b5cb02bd43ca843b9778bdf7db5f7747d80d2cf19232e5922ada",
+      "figure_sha256": "3ee57554cf69a82e61661c24011364da6f0ebd40e83c810ff9f1b3ba16d6f267",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "scatter",
+      "result_sha256": "694b67b38c77b5cb02bd43ca843b9778bdf7db5f7747d80d2cf19232e5922ada",
+      "figure_sha256": "d07e6024931a258e1780888f1f464442730ef26fe9ae3f2d8a686ed56297da12",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "box",
+      "result_sha256": "f3f64dd42a3ce30b68fa68703b3b40142004f343d9adf07114989412d8566e46",
+      "figure_sha256": "55e97cd9cb7989be782e8d7a750360d51355f328fcee0900a6002901bc7edd4c",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "violin",
+      "result_sha256": "f3f64dd42a3ce30b68fa68703b3b40142004f343d9adf07114989412d8566e46",
+      "figure_sha256": "e598c3529a2bde3b71f83bb199e385a192ac23855d976ee2f52ddd3520baa9e0",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "correlation",
+      "result_sha256": "875d1d9720f9bd702742d30656a7910b90ff68195e743c8a1a0dbd9ef7483d4f",
+      "figure_sha256": "a4458b8ac752b560d57af98dfa8a3e36db2688ab628f88d5c85be2dcc5ee918a",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "volcano",
+      "result_sha256": "2849a54a58b10dc86bc38d989ca01d44ef20b90a23ea647ca0f4fa8cd3908ade",
+      "figure_sha256": "261be77776a7a8f6367b576bc481c4df3eed2e33e9e16f10b25de227ac53191b",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "heatmap",
+      "result_sha256": "73dc1cccc879af682f8600598cdf25f4eef545e5e5060e3a2a4a4ada299ab0a1",
+      "figure_sha256": "2e73f4ab3ad578d7c907c5a4726f9e5829c92051d4987177d559b7e76b1bdd39",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "pca",
+      "result_sha256": "d6fdd74ae723b7c2085e0f65861dc9de7aee62530717d722074a0d591df956b1",
+      "figure_sha256": "f2a219f1d06bdb817eef7bee2c0624e2b29d0739c62a6c8e6132332d5bfe7d6f",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "pca-style",
+      "result_sha256": "d6fdd74ae723b7c2085e0f65861dc9de7aee62530717d722074a0d591df956b1",
+      "figure_sha256": "4a36f4849c51dbfb81835aab97c2cb5a9c39d08030eea06a3062b158aaf782f6",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "pca-recompute",
+      "result_sha256": "1617ecd610e843ace8a855c5996c7406e6b77d4a6d74971af07f2a4b5082e1b9",
+      "figure_sha256": "b21a387c8d99631d96562482b6cb8d2d3c9a5615c266d7787afc97be2de086e5",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "enrichment_dot",
+      "result_sha256": "24862f908eb3be1a9d6710eb53924612c1ca31d86bb12e87904c6199b3f21841",
+      "figure_sha256": "87f041e0f0875ecdad0df0e177921670ac5bbf425c2e85a19f28e52a56f1103d",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "ora-background-recompute",
+      "result_sha256": "b4ab1ef1f97e49cdcca2023af8a19e5ca86dc1fd7df1134fe67185d31d6b2629",
+      "figure_sha256": "4ce1af7da0648808716bbe99849fe4a4345f58fd969781d2ffa7326adae7d24b",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "enrichment_bar",
+      "result_sha256": "24862f908eb3be1a9d6710eb53924612c1ca31d86bb12e87904c6199b3f21841",
+      "figure_sha256": "fe722efe9f3ad8e3a9930b652658169a1a34c4a3063a33f0d8cc5c3b3aa4cc4c",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "gsea",
+      "result_sha256": "4c2d13f3f2ce8532b6508230ae551661eb420b326ca44f843a09817bbc4270cc",
+      "figure_sha256": "9fd0cac56ce4c32dcb529efa24f987c4c311c6cf6f78ba27aafa761e095caade",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "gsea-recompute",
+      "result_sha256": "7dc2b7c0eb5bc03666183987ad6fd3f76af367f0cba9dd5ecac9a88ee940253c",
+      "figure_sha256": "40e2414be23810260028ee249d6a7ecec8a4954ba6a6774665c25dc7f585a890",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "umap",
+      "result_sha256": "fce6cbc23bb4641d0ac0ac8471b9de522e908eaeb5bac73ee4243d2b56c7550e",
+      "figure_sha256": "03171df823b0810f4636c0d339349ad44608b06cb6ae8ca4fd1269a516fb4f56",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "umap-style",
+      "result_sha256": "fce6cbc23bb4641d0ac0ac8471b9de522e908eaeb5bac73ee4243d2b56c7550e",
+      "figure_sha256": "e4dfc15a0581c24135882f8e4eeaf97c1da24a29b345028032ca0f92f8403dfa",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "umap-neighbors-recompute",
+      "result_sha256": "35f91b4bda0d6ae7747855772258aa5b0b8196d941dc40b4f39c6c3d6f7524f0",
+      "figure_sha256": "8c15980712b5269fa7bbc3787f8516db74be6eaf65426a8e2f5fe4ec82069479",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "tsne",
+      "result_sha256": "a925b7df13a90e55913e3fc5c1b493651d342482672b1e27a1edcbfc6f48ccc4",
+      "figure_sha256": "9639314c1f9e35034ff52ede45f494235b711919dff3a7df9b3a0e19aca9d8f3",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "cell_proportion",
+      "result_sha256": "9c8d18e4ddf80fc42929a75d15120dbcada8ef54a1844dd24a82e42e1e6c0c70",
+      "figure_sha256": "c94c71f8ed20ea997d20c354f50110baab2e28b785d464deb788bb0091f9fa70",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "gene_expression",
+      "result_sha256": "02beea0473605b325148f6cfd8ad803010a466587abc30063c73e271da09395d",
+      "figure_sha256": "0a2467d4fa0a875b9718903403c68ca51cf53a5e36e842f4596c31c600800e80",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "cluster",
+      "result_sha256": "7031460b75c53635efd312c91b209b59ef77313be2f0457c6b100d1ebfd7b20c",
+      "figure_sha256": "c0d53e998fabbfa0f0f47c3207e013d0db87a5361427d6ab224397593bdfa188",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "km",
+      "result_sha256": "2e78b20b4d46909fbf0715e0fcd483de354d24928cb0e3d89a439b2adf41b9e1",
+      "figure_sha256": "f38fd95e66a46e0dad5ba8de6ef3eedd00cf8900cacc9710e9def38e49d1ab4b",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "forest",
+      "result_sha256": "32385221f863a91d62b76075a4ef658c568aad754912ceca00df9b2b6cd513fd",
+      "figure_sha256": "0ebe1cd4c7b87a20c717c7f56a5e27b46ada6473520b7f9970fa9708e4e077c8",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "roc",
+      "result_sha256": "b17dcd5188fdf551a849b3c57a9fd6c11d451be2e54af6c95dac45166264e63d",
+      "figure_sha256": "38db1e82026db2cee1698f1d6a12f3eb8f8a2f183fc7bcc1e4e923261c08e445",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "pca-benchmark",
+      "result_sha256": "711e6a3d53086d402b7170aa6f7444f9aed99214bf631dcad8927857856ba5fb",
+      "figure_sha256": "9975f8e3df2b2637496023ef53722b446bc4ec5e498ffce1843eb7f356103628",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "pca-unit-scaling-without-centering",
+      "result_sha256": "9f67be3bcf8e38d26ea3901ff6bc9b1d26230c7134f94b59d0c7d4f7acb90c03",
+      "figure_sha256": "87d1f1dd336bd51733adfbd78eb4f9feb18663c3c8ee6b2b7cd2557f18b05e29",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "roc-benchmark",
+      "result_sha256": "0fece75152bc872b431587a0c3c5d672fb5c8ff9ae334a8aec12533dcc3124b9",
+      "figure_sha256": "e9a5206ec62f293a1e27044711d8f0f1d2176b4d030da56dbe367b9b615b0562",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "km-benchmark",
+      "result_sha256": "6dfe41bc9c9f48831796e8a9bcec58e4f764168e57bbfdfd8e6333746860b540",
+      "figure_sha256": "72b2a43363fbd34226d3e19777735e918dba0c05a268d642606829bf0d49acaa",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "export-pdf",
+      "result_sha256": "694b67b38c77b5cb02bd43ca843b9778bdf7db5f7747d80d2cf19232e5922ada",
+      "figure_sha256": "35f5df0c18f08fa26281afc099eb930aa8df935cf3b0619c312f2e17349d18c9",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "export-svg",
+      "result_sha256": "694b67b38c77b5cb02bd43ca843b9778bdf7db5f7747d80d2cf19232e5922ada",
+      "figure_sha256": "05f4e856d6e6bc93682fa9a1d7021b0fde3137bad490d91a497367088d3265d6",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "python",
+      "label": "export-tiff",
+      "result_sha256": "694b67b38c77b5cb02bd43ca843b9778bdf7db5f7747d80d2cf19232e5922ada",
+      "figure_sha256": "f07eba4399daa57a348c24ad75b321a3c40ddd0da95d6f4b5aa58de14fb61f47",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "bar",
+      "result_sha256": "cc2af993ac5341372271ff043c38b57263bc04cc241858ca2f1b593ff97af1af",
+      "figure_sha256": "4c340b0fa6908fd163d752bd8efaf4a3704df06e1ef2a9e1db6d7dd3ced042b0",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "line",
+      "result_sha256": "b6b3768cc231f9092d446d35b16a7f80d42ded46d0e39a8b94a79329a0fac705",
+      "figure_sha256": "5b755aabbdf5429bc11941aa038e439cbd964da62f48269097c413a257b95230",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "scatter",
+      "result_sha256": "b6b3768cc231f9092d446d35b16a7f80d42ded46d0e39a8b94a79329a0fac705",
+      "figure_sha256": "1c95167184ca7d4a6c6abf4483004d4b2afdeecf145dbaad02e248f0658b509d",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "box",
+      "result_sha256": "cb9d8b55820a3ff325c2af443fb1532fda0d69fb7cfbfe82e5cb41a02129d6fc",
+      "figure_sha256": "cce84f0c40851df9b067ed3c7a726586db7b2e58e01cefd46e2b8a2dde63b6ce",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "violin",
+      "result_sha256": "cb9d8b55820a3ff325c2af443fb1532fda0d69fb7cfbfe82e5cb41a02129d6fc",
+      "figure_sha256": "0f16f07f1ad4b46fc60e63cb3fcf6500c7202e18748f35815df0a31add3c23f4",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "correlation",
+      "result_sha256": "4a814ebd3efa9f174c8e00071c50bdbae268a242a39e8089edf198b83f27bd9f",
+      "figure_sha256": "2f441220c7a97b626211af79c1786e00d2a2c3d9797fd30c8a2aa0b40d03bcb2",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "volcano",
+      "result_sha256": "3a64c92b94c4e7c23fec56b74e4f00c2ffeea17fe5d87f09ea6e364bc1c69143",
+      "figure_sha256": "7ec0d149571d11832d60dbced96268d72b8ceec79bfbc3fca07cdb9a3d31b307",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "heatmap",
+      "result_sha256": "160716bdefcd66ec749ca992659bdf19b47cd341da399db5dc3bb944f8445b70",
+      "figure_sha256": "71e1ab5599c773413c789f3524eecd3f7404752722d7ab72e5e86b6a8973a461",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "pca",
+      "result_sha256": "fee986b92007997d00921b1900fb3fb8ee7e78309f3230b892fa5024fffd34c0",
+      "figure_sha256": "0ebeb202cc1d1dbd12e11fb982879c92a6ab888951ea299d0fdb07c0acd13745",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "pca-style",
+      "result_sha256": "fee986b92007997d00921b1900fb3fb8ee7e78309f3230b892fa5024fffd34c0",
+      "figure_sha256": "115ed18241cba31739c31ea7ca22df013d94d430709b226767e530b0c36ddfa6",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "pca-recompute",
+      "result_sha256": "a4820ea858823ec9d465d823d97f343a3787db52eb1cdf58b46a3769a93be6cc",
+      "figure_sha256": "6c3b2df0a2586ffe995db1ca20a152eafdff312f48d107cf0261f52242ecbb7f",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "enrichment_dot",
+      "result_sha256": "cbfae014bb1e43a88e644ae33b67ebcbd1b56503e73a084b790c48e722b8a2e5",
+      "figure_sha256": "ae68844ee1df3e088a21040ba5b0a2697e74bca1c69604545e628ce26f7b63ab",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "ora-background-recompute",
+      "result_sha256": "a5ce5a9ef5c716bf8b4a189d52a526216b97f2ab45e6359b3712fcc6a45d5c55",
+      "figure_sha256": "1870d74e63862cdbd0d7e828f9495c219710d4a51ed588623a5003c366049143",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "enrichment_bar",
+      "result_sha256": "cbfae014bb1e43a88e644ae33b67ebcbd1b56503e73a084b790c48e722b8a2e5",
+      "figure_sha256": "98f7ac0052ef27e31621b91a832ca68f2dcd1ee1e3bc55eb7b5ca15ee14dbcb3",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "gsea",
+      "result_sha256": "964160c1a444b347f76758c56264e45f05ea7818b38625cbf4194e38d5b8499b",
+      "figure_sha256": "878a71a3fa5621d6b75d7a0b851f899cbb1e9f412b52a222576fcf15733ee489",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "gsea-recompute",
+      "result_sha256": "4c47ac5a4d4299d80978324cb8427bc49b59ccb083802843d2d8c5160655ceed",
+      "figure_sha256": "9ac5ce557f408baf0d610d9785a07403ad2eead40c3159becce53b1ae13b32f8",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "umap",
+      "result_sha256": "ff3d0ec2c6af2ce8d687d650c0c9e5d8d55bf199a9c23e79a51332224889d2d0",
+      "figure_sha256": "42b8d5587da754635d14d71a230a433020554956d4969fee9996ea77ce8a7e4f",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "umap-style",
+      "result_sha256": "ff3d0ec2c6af2ce8d687d650c0c9e5d8d55bf199a9c23e79a51332224889d2d0",
+      "figure_sha256": "0b0b06fc8c1ef30225bda7c36fc5f5d3a79bea77af46e7f5082fed26009a2310",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "umap-neighbors-recompute",
+      "result_sha256": "57d05b288ee4c4171619647dce50e1684f7bf78a993d8a0decece70e051b5a53",
+      "figure_sha256": "247d8f05591f1b18d2195f0936827856877c092f62b170e750711e034ca05da0",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "tsne",
+      "result_sha256": "9e15183b41c2515117f50765705edc681610395c58e6abd20041f04ec55e817a",
+      "figure_sha256": "1a0150a79b116b5986491308c51c45acba556063f2fce6776f4e5e7e88570eb3",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "cell_proportion",
+      "result_sha256": "18192c8ece4f5855131fb8efed904f0575e0989e3827eb589ae62dd5fd0610da",
+      "figure_sha256": "16152ae843e470cf8c0542c0f7a474b5b8c2eaf75cefe411c5b28ac1e011287b",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "gene_expression",
+      "result_sha256": "8e2af067b25fafe3f629ebe8f688cb2b39d266a2023bec42daa48bd4885105c5",
+      "figure_sha256": "09812dd84800358148d7ad261936e1774eaec31a4d958733cc6c5921f9614e9b",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "cluster",
+      "result_sha256": "247382df96f5e540351103a62790019af736834037dfa79cddcabbf22051d969",
+      "figure_sha256": "f1d84cfe32f5c791e0e2cea0aeccdb8f8b67b3a0281e9240b58b6e3e5b6b1d20",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "km",
+      "result_sha256": "148f44a86125bbe44fbc0ed98ef2a166cf5a1f84659feb8c586b1ed7e2e74f9c",
+      "figure_sha256": "725d0ea2e4452bd9ea96bd0c801e587d7562f571e85a7cf02fa14a6d97f261c0",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "forest",
+      "result_sha256": "752a16ce5ed6a34c1b657ada96452448214bbe632bb84b3d426502849c4d4891",
+      "figure_sha256": "75159af8232fa20bd58d30906df18e63a820372cfe0d75aecd99720be86a09ec",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "roc",
+      "result_sha256": "bd49fb020675ecfecca94fe7a82dbe98424d5c7c4ea0af2d742ff4311d31598e",
+      "figure_sha256": "5920ec66c51087e7b4ce3daae8213f6e97b370669c76e6925e401f7486e07abb",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "pca-benchmark",
+      "result_sha256": "0fb22d1a4e91a9563b35a2d75f1279d9acca242799023e68651d2a73ab30eb49",
+      "figure_sha256": "8e4e24982fd34ad666ceaece05e23e3baab230bfb4c470668bce2b985c94c982",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "pca-unit-scaling-without-centering",
+      "result_sha256": "eb91b9a249fad4039a07bde4896013687b19eabca79f00e7963608a0f9c2fedb",
+      "figure_sha256": "5dc56d0a944f35499b4c82e474544e1b0e80eba14285eb209c229dee4ed19c24",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "roc-benchmark",
+      "result_sha256": "eb3adcda9200a8a122ba0385de491758b740685c1b2093e91b913d6f39170c6e",
+      "figure_sha256": "cf9f5922fbaf78e8c7fd3daa8d3acd167251372a68d03119b371a9a863cef238",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "km-benchmark",
+      "result_sha256": "44449e2bc94ce3cbc4cc43e7678585ba602422629c9d625bb13774498e76c945",
+      "figure_sha256": "9371b3e0a3c639bbbec7be436629b6853cf7f425c1cf158211cef328d1d3471c",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "export-pdf",
+      "result_sha256": "b6b3768cc231f9092d446d35b16a7f80d42ded46d0e39a8b94a79329a0fac705",
+      "figure_sha256": "1c74ffcb315d43720351a8b4c2eaec1a97936da8713d71aa752513390450389d",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "export-svg",
+      "result_sha256": "b6b3768cc231f9092d446d35b16a7f80d42ded46d0e39a8b94a79329a0fac705",
+      "figure_sha256": "d81e8e39cdd17d2fdc42a7aa91bd362e65d0c6265216b738eda092e576474764",
+      "parseable": true,
+      "media_signature_valid": true
+    },
+    {
+      "language": "r",
+      "label": "export-tiff",
+      "result_sha256": "b6b3768cc231f9092d446d35b16a7f80d42ded46d0e39a8b94a79329a0fac705",
+      "figure_sha256": "88cde580180cf490b5209fbe3cea012cd5831b6e845d51bab6a23f6aac260f19",
+      "parseable": true,
+      "media_signature_valid": true
+    }
+  ],
+  "pca": [
+    {
+      "source": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca/results.json",
+      "variance_max_abs_error": 1.1102230246251565e-16,
+      "score_projection_max_abs_error": 3.3306690738754696e-15,
+      "orthogonality_max_abs_error": 1.9984014443252818e-15,
+      "eigen_residual_relative": 4.429045150840279e-15,
+      "PC1_fraction": 0.653997366042477,
+      "shape": [
+        24,
+        8
+      ],
+      "center": true,
+      "scale": true,
+      "verified": true
+    },
+    {
+      "source": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca-style/results.json",
+      "variance_max_abs_error": 1.1102230246251565e-16,
+      "score_projection_max_abs_error": 3.3306690738754696e-15,
+      "orthogonality_max_abs_error": 1.9984014443252818e-15,
+      "eigen_residual_relative": 4.429045150840279e-15,
+      "PC1_fraction": 0.653997366042477,
+      "shape": [
+        24,
+        8
+      ],
+      "center": true,
+      "scale": true,
+      "verified": true
+    },
+    {
+      "source": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca-recompute/results.json",
+      "variance_max_abs_error": 1.1796119636642288e-16,
+      "score_projection_max_abs_error": 4.6074255521944e-15,
+      "orthogonality_max_abs_error": 4.440892098500626e-16,
+      "eigen_residual_relative": 1.427874651457267e-15,
+      "PC1_fraction": 0.7746620596620518,
+      "shape": [
+        24,
+        8
+      ],
+      "center": true,
+      "scale": false,
+      "verified": true
+    },
+    {
+      "source": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca-benchmark/results.json",
+      "variance_max_abs_error": 2.8135104890695086e-34,
+      "score_projection_max_abs_error": 4.440892098500626e-16,
+      "orthogonality_max_abs_error": 1.0146536357569526e-17,
+      "eigen_residual_relative": 1.3597399555105182e-16,
+      "PC1_fraction": 1.0,
+      "shape": [
+        3,
+        2
+      ],
+      "center": true,
+      "scale": false,
+      "verified": true
+    },
+    {
+      "source": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca-unit-scaling-without-centering/results.json",
+      "variance_max_abs_error": 1.1102230246251565e-16,
+      "score_projection_max_abs_error": 4.440892098500626e-16,
+      "orthogonality_max_abs_error": 3.628148581842632e-18,
+      "eigen_residual_relative": 2.112399472800532e-16,
+      "PC1_fraction": 0.8952847075210474,
+      "shape": [
+        3,
+        2
+      ],
+      "center": false,
+      "scale": true,
+      "verified": true
+    },
+    {
+      "source": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca/results.json",
+      "variance_max_abs_error": 1.1102230246251565e-16,
+      "score_projection_max_abs_error": 4.884981308350689e-15,
+      "orthogonality_max_abs_error": 1.3322676295501878e-15,
+      "eigen_residual_relative": 4.1962912095711815e-15,
+      "PC1_fraction": 0.6539973660424772,
+      "shape": [
+        24,
+        8
+      ],
+      "center": true,
+      "scale": true,
+      "verified": true
+    },
+    {
+      "source": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca-style/results.json",
+      "variance_max_abs_error": 1.1102230246251565e-16,
+      "score_projection_max_abs_error": 4.884981308350689e-15,
+      "orthogonality_max_abs_error": 1.3322676295501878e-15,
+      "eigen_residual_relative": 4.1962912095711815e-15,
+      "PC1_fraction": 0.6539973660424772,
+      "shape": [
+        24,
+        8
+      ],
+      "center": true,
+      "scale": true,
+      "verified": true
+    },
+    {
+      "source": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca-recompute/results.json",
+      "variance_max_abs_error": 9.71445146547012e-17,
+      "score_projection_max_abs_error": 4.218847493575595e-15,
+      "orthogonality_max_abs_error": 1.3322676295501878e-15,
+      "eigen_residual_relative": 1.3958962220820749e-15,
+      "PC1_fraction": 0.7746620596620519,
+      "shape": [
+        24,
+        8
+      ],
+      "center": true,
+      "scale": false,
+      "verified": true
+    },
+    {
+      "source": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca-benchmark/results.json",
+      "variance_max_abs_error": 0.0,
+      "score_projection_max_abs_error": 4.440892098500626e-16,
+      "orthogonality_max_abs_error": 1.0146536357569526e-17,
+      "eigen_residual_relative": 1.3597399555105182e-16,
+      "PC1_fraction": 1,
+      "shape": [
+        3,
+        2
+      ],
+      "center": true,
+      "scale": false,
+      "verified": true
+    },
+    {
+      "source": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca-unit-scaling-without-centering/results.json",
+      "variance_max_abs_error": 2.7755575615628914e-17,
+      "score_projection_max_abs_error": 4.440892098500626e-16,
+      "orthogonality_max_abs_error": 3.628148581842632e-18,
+      "eigen_residual_relative": 2.112399472800532e-16,
+      "PC1_fraction": 0.8952847075210475,
+      "shape": [
+        3,
+        2
+      ],
+      "center": false,
+      "scale": true,
+      "verified": true
+    },
+    {
+      "source": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/managed-plots-verified/python-style-reproduction.json",
+      "variance_max_abs_error": 1.1102230246251565e-16,
+      "score_projection_max_abs_error": 3.3306690738754696e-15,
+      "orthogonality_max_abs_error": 1.9984014443252818e-15,
+      "eigen_residual_relative": 4.429045150840279e-15,
+      "PC1_fraction": 0.653997366042477,
+      "shape": [
+        24,
+        8
+      ],
+      "center": true,
+      "scale": true,
+      "verified": true
+    },
+    {
+      "source": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/managed-plots-verified/python-reproduction.json",
+      "variance_max_abs_error": 1.1796119636642288e-16,
+      "score_projection_max_abs_error": 4.6074255521944e-15,
+      "orthogonality_max_abs_error": 4.440892098500626e-16,
+      "eigen_residual_relative": 1.427874651457267e-15,
+      "PC1_fraction": 0.7746620596620518,
+      "shape": [
+        24,
+        8
+      ],
+      "center": true,
+      "scale": false,
+      "verified": true
+    },
+    {
+      "source": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/managed-plots-verified/r-style-reproduction.json",
+      "variance_max_abs_error": 1.1102230246251565e-16,
+      "score_projection_max_abs_error": 4.884981308350689e-15,
+      "orthogonality_max_abs_error": 1.3322676295501878e-15,
+      "eigen_residual_relative": 4.1962912095711815e-15,
+      "PC1_fraction": 0.6539973660424772,
+      "shape": [
+        24,
+        8
+      ],
+      "center": true,
+      "scale": true,
+      "verified": true
+    },
+    {
+      "source": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/managed-plots-verified/r-reproduction.json",
+      "variance_max_abs_error": 9.71445146547012e-17,
+      "score_projection_max_abs_error": 4.218847493575595e-15,
+      "orthogonality_max_abs_error": 1.3322676295501878e-15,
+      "eigen_residual_relative": 1.3958962220820749e-15,
+      "PC1_fraction": 0.7746620596620519,
+      "shape": [
+        24,
+        8
+      ],
+      "center": true,
+      "scale": false,
+      "verified": true
+    }
+  ],
+  "reruns": [
+    {
+      "language": "python",
+      "center": true,
+      "scale": true,
+      "argv": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/center-True-scale-True/request.json"
+      ],
+      "exit_code": 0,
+      "figure_generated": false,
+      "result_sha256": "d6fdd74ae723b7c2085e0f65861dc9de7aee62530717d722074a0d591df956b1",
+      "numerical": {
+        "variance_max_abs_error": 1.1102230246251565e-16,
+        "score_projection_max_abs_error": 3.3306690738754696e-15,
+        "orthogonality_max_abs_error": 1.9984014443252818e-15,
+        "eigen_residual_relative": 4.429045150840279e-15,
+        "PC1_fraction": 0.653997366042477,
+        "shape": [
+          24,
+          8
+        ],
+        "center": true,
+        "scale": true,
+        "verified": true
+      }
+    },
+    {
+      "language": "python",
+      "center": true,
+      "scale": false,
+      "argv": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/center-True-scale-False/request.json"
+      ],
+      "exit_code": 0,
+      "figure_generated": false,
+      "result_sha256": "1617ecd610e843ace8a855c5996c7406e6b77d4a6d74971af07f2a4b5082e1b9",
+      "numerical": {
+        "variance_max_abs_error": 1.1796119636642288e-16,
+        "score_projection_max_abs_error": 4.6074255521944e-15,
+        "orthogonality_max_abs_error": 4.440892098500626e-16,
+        "eigen_residual_relative": 1.427874651457267e-15,
+        "PC1_fraction": 0.7746620596620518,
+        "shape": [
+          24,
+          8
+        ],
+        "center": true,
+        "scale": false,
+        "verified": true
+      }
+    },
+    {
+      "language": "python",
+      "center": false,
+      "scale": true,
+      "argv": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/center-False-scale-True/request.json"
+      ],
+      "exit_code": 0,
+      "figure_generated": false,
+      "result_sha256": "5d9cdfeb4329c98b1186051aaadb5d42f66db0895839b19c6ac480c87a99261d",
+      "numerical": {
+        "variance_max_abs_error": 2.220446049250313e-16,
+        "score_projection_max_abs_error": 1.3322676295501878e-14,
+        "orthogonality_max_abs_error": 3.3306690738754696e-16,
+        "eigen_residual_relative": 3.8462064026228625e-16,
+        "PC1_fraction": 0.9684579992385153,
+        "shape": [
+          24,
+          8
+        ],
+        "center": false,
+        "scale": true,
+        "verified": true
+      }
+    },
+    {
+      "language": "python",
+      "center": false,
+      "scale": false,
+      "argv": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/center-False-scale-False/request.json"
+      ],
+      "exit_code": 0,
+      "figure_generated": false,
+      "result_sha256": "bce092e3648080704a60124bd8083969d4600606637d716170dd10f4fe87dbf3",
+      "numerical": {
+        "variance_max_abs_error": 2.220446049250313e-16,
+        "score_projection_max_abs_error": 2.6201263381153694e-14,
+        "orthogonality_max_abs_error": 8.881784197001252e-16,
+        "eigen_residual_relative": 2.8175813888720544e-15,
+        "PC1_fraction": 0.9702179707906333,
+        "shape": [
+          24,
+          8
+        ],
+        "center": false,
+        "scale": false,
+        "verified": true
+      }
+    },
+    {
+      "language": "r",
+      "center": true,
+      "scale": true,
+      "argv": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/center-True-scale-True/request.json"
+      ],
+      "exit_code": 0,
+      "figure_generated": false,
+      "result_sha256": "fee986b92007997d00921b1900fb3fb8ee7e78309f3230b892fa5024fffd34c0",
+      "numerical": {
+        "variance_max_abs_error": 1.1102230246251565e-16,
+        "score_projection_max_abs_error": 4.884981308350689e-15,
+        "orthogonality_max_abs_error": 1.3322676295501878e-15,
+        "eigen_residual_relative": 4.1962912095711815e-15,
+        "PC1_fraction": 0.6539973660424772,
+        "shape": [
+          24,
+          8
+        ],
+        "center": true,
+        "scale": true,
+        "verified": true
+      }
+    },
+    {
+      "language": "r",
+      "center": true,
+      "scale": false,
+      "argv": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/center-True-scale-False/request.json"
+      ],
+      "exit_code": 0,
+      "figure_generated": false,
+      "result_sha256": "a4820ea858823ec9d465d823d97f343a3787db52eb1cdf58b46a3769a93be6cc",
+      "numerical": {
+        "variance_max_abs_error": 9.71445146547012e-17,
+        "score_projection_max_abs_error": 4.218847493575595e-15,
+        "orthogonality_max_abs_error": 1.3322676295501878e-15,
+        "eigen_residual_relative": 1.3958962220820749e-15,
+        "PC1_fraction": 0.7746620596620519,
+        "shape": [
+          24,
+          8
+        ],
+        "center": true,
+        "scale": false,
+        "verified": true
+      }
+    },
+    {
+      "language": "r",
+      "center": false,
+      "scale": true,
+      "argv": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/center-False-scale-True/request.json"
+      ],
+      "exit_code": 0,
+      "figure_generated": false,
+      "result_sha256": "a5d2d74caeb9740c2772822e8315f6fd38024afe03807b7b44a577c1c6e74818",
+      "numerical": {
+        "variance_max_abs_error": 2.220446049250313e-16,
+        "score_projection_max_abs_error": 1.3322676295501878e-14,
+        "orthogonality_max_abs_error": 5.551115123125783e-16,
+        "eigen_residual_relative": 4.082256214759506e-16,
+        "PC1_fraction": 0.9684579992385153,
+        "shape": [
+          24,
+          8
+        ],
+        "center": false,
+        "scale": true,
+        "verified": true
+      }
+    },
+    {
+      "language": "r",
+      "center": false,
+      "scale": false,
+      "argv": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/center-False-scale-False/request.json"
+      ],
+      "exit_code": 0,
+      "figure_generated": false,
+      "result_sha256": "999d691800ac59d2e4b8fdb1d52bb47fb2186e3e534b25029cd41d755f809993",
+      "numerical": {
+        "variance_max_abs_error": 2.220446049250313e-16,
+        "score_projection_max_abs_error": 2.353672812205332e-14,
+        "orthogonality_max_abs_error": 6.661338147750939e-16,
+        "eigen_residual_relative": 2.682354973823733e-15,
+        "PC1_fraction": 0.9702179707906333,
+        "shape": [
+          24,
+          8
+        ],
+        "center": false,
+        "scale": false,
+        "verified": true
+      }
+    }
+  ],
+  "cross_language": [
+    {
+      "center": true,
+      "scale": true,
+      "variance_max_abs_difference": 1.3877787807814457e-16,
+      "score_gram_max_abs_difference": 3.108624468950438e-14
+    },
+    {
+      "center": true,
+      "scale": false,
+      "variance_max_abs_difference": 1.1102230246251565e-16,
+      "score_gram_max_abs_difference": 2.7400304247748863e-13
+    },
+    {
+      "center": false,
+      "scale": true,
+      "variance_max_abs_difference": 1.3877787807814457e-17,
+      "score_gram_max_abs_difference": 1.4210854715202004e-13
+    },
+    {
+      "center": false,
+      "scale": false,
+      "variance_max_abs_difference": 1.734723475976807e-17,
+      "score_gram_max_abs_difference": 2.5721647034515627e-12
+    }
+  ],
+  "external_operations": []
+}

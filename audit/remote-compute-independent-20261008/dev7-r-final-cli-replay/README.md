@@ -1,0 +1,1 @@
+Use science-workbench plot-replay BUNDLE NEW_DIRECTORY --execute --python EXECUTABLE or --r EXECUTABLE. Compare numerical results separately from image bytes. Compute snapshots contain the analysis lineage, plans, observations, bounded captured logs and remote references; credentials are excluded. No source data is recovered from pixels.

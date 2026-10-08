@@ -1,0 +1,251 @@
+{
+  "language": "python",
+  "plan": {
+    "spec": {
+      "backend_id": "compute-backend-local",
+      "code_id": "compute-code-1ed3bdba-3ded-478e-804f-7a6f43f9d7fd",
+      "input_ids": [],
+      "output_paths": [
+        "result.json"
+      ],
+      "resources": {
+        "cpus": 1,
+        "memory_mb": 512,
+        "gpus": 0,
+        "disk_mb": 16
+      },
+      "runtime_mode": "unbounded",
+      "wall_time_seconds": null,
+      "idempotency_key": "explicit-synthetic-demo",
+      "check_id": "software-check-74b0e176-459d-433b-9e4c-18da5d890f71",
+      "job_kind": "analysis",
+      "execution_version": "0.10.0-dev.7",
+      "runner_version": "compute-runner/2",
+      "project": "owned-local-example",
+      "session": "explicit-cli",
+      "code": "import json\nopen(\"result.json\",\"w\").write(json.dumps({\"synthetic_mean\":sum([1,2,3,4])/4,\"seed\":42}))",
+      "code_hash": "cb261cba316cb137fecd44d9f4e7c4689a7da11d0dd7e79f5a83fafa174519df",
+      "language": "python",
+      "packages": [],
+      "input_hashes": [],
+      "data_labels": [],
+      "code_review_id": "compute-code-review-e113bfd9-9e66-407b-9b66-24e66b37a3b4",
+      "environment": {
+        "fingerprint": "bbc9ca94126ff167fe72f127d225904d462660fdb7aefbecb29756470f4ad457",
+        "locked": {
+          "identity": {
+            "path": "/usr/bin/python3.10",
+            "sha256": "a2f33a6e006989270f4340528eb61f8f97366e00a5d1b602ac8672ea44fc56ae"
+          },
+          "version": "3.10.12",
+          "architecture": "x86_64",
+          "prefix": "/usr",
+          "packages": [],
+          "libraryPaths": [
+            "/tmp/ds-science-remote-dev6-host/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+home+crafy+media+sdb+dsh+ds-science+dist+dsh-_e5b2ae3b6540893df2e5f0d98c2d1d29/node_modules/dsh-science-workbench/workers",
+            "/usr/lib/python310.zip",
+            "/usr/lib/python3.10",
+            "/usr/lib/python3.10/lib-dynload",
+            "/usr/local/lib/python3.10/dist-packages",
+            "/usr/lib/python3/dist-packages"
+          ],
+          "executorPath": "/usr/bin/python3",
+          "enforcement": "none",
+          "language": "python",
+          "executionRole": "COMPUTE",
+          "fingerprint": "bbc9ca94126ff167fe72f127d225904d462660fdb7aefbecb29756470f4ad457"
+        },
+        "executable": "/usr/bin/python3",
+        "executable_hash": "a2f33a6e006989270f4340528eb61f8f97366e00a5d1b602ac8672ea44fc56ae",
+        "env": {}
+      },
+      "health_interval_seconds": 1,
+      "grant_id": "compute-grant-4fc84a04-89a1-47ec-8f94-6f7ed1fea077",
+      "external_limits": null
+    },
+    "spec_hash": "cdfd8a1b993ea6fdd60e682389addee82a79255150462853ea383da56447bc0d",
+    "transfer_evidence": null,
+    "status": "READY",
+    "scientific_review": "NOT_RUN",
+    "id": "compute-plan-d8c688b4-e523-44a6-8109-90bd64c7bc01",
+    "kind": "compute-plan",
+    "project": "owned-local-example",
+    "session": "explicit-cli",
+    "created": "2026-10-08T10:06:12.788Z"
+  },
+  "job": {
+    "backend_id": "compute-backend-local",
+    "grant_id": "compute-grant-4fc84a04-89a1-47ec-8f94-6f7ed1fea077",
+    "upload_grant_id": null,
+    "plan_id": "compute-plan-d8c688b4-e523-44a6-8109-90bd64c7bc01",
+    "plan_hash": "cdfd8a1b993ea6fdd60e682389addee82a79255150462853ea383da56447bc0d",
+    "spec_hash": "b6bd8fc115a79d67db6d4ab93f35d5454d8478f1f001a21e054712b01dc5b0c5",
+    "idempotency_key": "explicit-synthetic-demo",
+    "resources": {
+      "cpus": 1,
+      "memory_mb": 512,
+      "gpus": 0,
+      "disk_mb": 16
+    },
+    "status": "COMPLETED",
+    "remote_id": "ds-science-compute-job-1c3d6fad-cde3-4f7e-b232-fdcb09e64d93.service",
+    "health_interval_seconds": 1,
+    "next_poll_at": 1791453975528,
+    "scientific_review": "NOT_RUN",
+    "reservation": "RELEASED",
+    "outputs": [
+      "artifact-fb0fdbde-a083-4f9d-a33c-77c2fa69360f"
+    ],
+    "submitted": "2026-10-08T10:06:13.337Z",
+    "binding": null,
+    "updated": "2026-10-08T10:06:14.919Z",
+    "observation": {
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "termination_confirmed": true,
+      "supervised": true,
+      "signals": {
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryCurrent": "[not set]",
+        "CPUUsageNSec": "314490000",
+        "TasksCurrent": "[not set]",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryMax": "536870912",
+        "TasksMax": "128",
+        "KillMode": "control-group",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "heartbeat": {
+        "child_pid": 1524358,
+        "heartbeat_at": 1791453973.5760098,
+        "runner_pid": 1524334,
+        "scientific_progress": "NOT_OBSERVED",
+        "signals": {
+          "cpu.stat": "usage_usec 248806\nuser_usec 190851\nsystem_usec 57954\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "16822272\n"
+        }
+      },
+      "progress": 1791453973.6900976
+    },
+    "health": {
+      "status": "TERMINAL",
+      "at": 1791453974528,
+      "lastActivity": 1791453974528,
+      "signals": {
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryCurrent": "[not set]",
+        "CPUUsageNSec": "314490000",
+        "TasksCurrent": "[not set]",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryMax": "536870912",
+        "TasksMax": "128",
+        "KillMode": "control-group",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "progress": 1791453973.6900976
+    },
+    "monitoring_failures": 0,
+    "last_observed": "2026-10-08T10:06:14.528Z",
+    "termination_confirmed": true,
+    "summary_at": 1791453973427,
+    "summary": {
+      "status": "RUNNING",
+      "health": "QUIET",
+      "at": "2026-10-08T10:06:13.427Z",
+      "maximum_check_interval_seconds": 1
+    },
+    "remote_artifact_ids": [],
+    "collection_status": "VERIFIED",
+    "collected": "2026-10-08T10:06:14.836Z",
+    "log_snapshot": {
+      "stdout": "",
+      "stderr": "",
+      "sha256": "cf7c056fa32ec3b94f57da996711bbb842f44b36300fdeec9e78a60a6bbf1a1b",
+      "captured_at": "2026-10-08T10:06:14.919Z",
+      "coverage": "BOUNDED_TAIL; NOT_COMPLETE_LOG",
+      "status": "CAPTURED"
+    },
+    "id": "compute-job-1c3d6fad-cde3-4f7e-b232-fdcb09e64d93",
+    "kind": "compute-job",
+    "project": "owned-local-example",
+    "session": "explicit-cli",
+    "created": "2026-10-08T10:06:13.191Z"
+  },
+  "artifact": {
+    "name": "compute/compute-job-1c3d6fad-cde3-4f7e-b232-fdcb09e64d93/result.json",
+    "sha256": "5585d15a79df21f0953085abde659797cc6f4d10599a680fc106d2beb090f3c6",
+    "bytes": 35,
+    "mediaType": "application/json",
+    "source": {
+      "kind": "managed-compute",
+      "job_id": "compute-job-1c3d6fad-cde3-4f7e-b232-fdcb09e64d93",
+      "backend_id": "compute-backend-local",
+      "remote_path": "result.json",
+      "spec_hash": "b6bd8fc115a79d67db6d4ab93f35d5454d8478f1f001a21e054712b01dc5b0c5",
+      "exit_code": 0
+    },
+    "inputs": [],
+    "runId": null,
+    "notes": "",
+    "version": 1,
+    "previous": null,
+    "dependencyCapture": "DECLARED_INPUTS_ONLY",
+    "id": "artifact-fb0fdbde-a083-4f9d-a33c-77c2fa69360f",
+    "kind": "artifact",
+    "project": "owned-local-example",
+    "session": "explicit-cli",
+    "created": "2026-10-08T10:06:14.823Z"
+  },
+  "backend": [
+    {
+      "id": "compute-backend-local",
+      "type": "local",
+      "name": "Local Linux supervised",
+      "status": "PROBED",
+      "capabilities": {
+        "enforcement": {
+          "filesystem": true,
+          "network": true,
+          "process_tree": true,
+          "wall_time": true,
+          "cpu": true,
+          "memory": true,
+          "monitoring": true,
+          "gpu": false,
+          "disk": false,
+          "cost": true
+        },
+        "available_resources": {
+          "cpus": 96,
+          "memory_mb": 514587,
+          "gpus": 0
+        },
+        "persistent_supervisor": true,
+        "cpu_method": "INHERITED_CORE_MASK_AND_KERNEL_SECCOMP",
+        "memory_method": "CGROUP_MEMORY_MAX_AND_SWAP_MAX_ZERO",
+        "resume": false,
+        "r": "NOT_RUN",
+        "python": "NOT_RUN",
+        "disk": "ADMISSION_AND_COLLECTION_LIMIT_ONLY"
+      },
+      "external_limits": null,
+      "probeAt": "2026-10-08T10:06:11.409Z",
+      "requestable": true,
+      "usable": true,
+      "revocationPending": false,
+      "liveValidation": "NOT_RUN_UNLESS_RECORDED"
+    }
+  ],
+  "authorization": "EXPLICIT_LOCAL_CLI_SYNTHETIC_EXAMPLE; not remote authorization",
+  "scientific_review": "NOT_RUN",
+  "stateDirectory": "/tmp/science-demo-policy-URVb0o"
+}

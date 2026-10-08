@@ -47,6 +47,9 @@
     "parameters": {
       "type": "object",
       "additionalProperties": true
+    },
+    "backendId": {
+      "type": "string"
     }
   },
   "required": [

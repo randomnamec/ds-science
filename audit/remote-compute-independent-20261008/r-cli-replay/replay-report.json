@@ -1,0 +1,10 @@
+{
+  "status": "PASS_NUMERICAL_EQUIVALENCE",
+  "imageBytesEqual": true,
+  "numericalTolerance": {
+    "rtol": 1e-7,
+    "atol": 1e-9
+  },
+  "scientificValidation": "NOT_IMPLIED",
+  "originalRevision": "plot-revision-240f9914-7c6a-45d2-94fc-94c7547a3991"
+}

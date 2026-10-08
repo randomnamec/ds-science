@@ -1,0 +1,930 @@
+{
+  "status": "PASS",
+  "scope": "LIVE_NATIVE_R_AND_PYTHON_CONTROLLED_DATA; NOT_EXTERNAL_MODEL; NOT_EXPERIMENTAL_VALIDATION",
+  "records": [
+    {
+      "language": "python",
+      "type": "bar",
+      "label": "bar",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/bar/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/bar/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/bar/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "line",
+      "label": "line",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/line/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/line/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/line/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "scatter",
+      "label": "scatter",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/scatter/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/scatter/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/scatter/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "box",
+      "label": "box",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/box/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/box/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/box/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "violin",
+      "label": "violin",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/violin/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/violin/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/violin/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "correlation",
+      "label": "correlation",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/correlation/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/correlation/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/correlation/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "volcano",
+      "label": "volcano",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/volcano/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/volcano/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/volcano/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "heatmap",
+      "label": "heatmap",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/heatmap/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/heatmap/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/heatmap/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "pca",
+      "label": "pca",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "pca",
+      "label": "pca-style",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca-style/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca-style/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca-style/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "pca",
+      "label": "pca-recompute",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca-recompute/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca-recompute/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca-recompute/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "enrichment_dot",
+      "label": "enrichment_dot",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/enrichment_dot/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/enrichment_dot/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/enrichment_dot/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "enrichment_dot",
+      "label": "ora-background-recompute",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/ora-background-recompute/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/ora-background-recompute/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/ora-background-recompute/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "enrichment_bar",
+      "label": "enrichment_bar",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/enrichment_bar/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/enrichment_bar/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/enrichment_bar/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "gsea",
+      "label": "gsea",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/gsea/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/gsea/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/gsea/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "gsea",
+      "label": "gsea-recompute",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/gsea-recompute/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/gsea-recompute/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/gsea-recompute/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "umap",
+      "label": "umap",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/umap/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/umap/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/umap/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "umap",
+      "label": "umap-style",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/umap-style/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/umap-style/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/umap-style/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "umap",
+      "label": "umap-neighbors-recompute",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/umap-neighbors-recompute/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/umap-neighbors-recompute/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/umap-neighbors-recompute/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "tsne",
+      "label": "tsne",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/tsne/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/tsne/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/tsne/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "cell_proportion",
+      "label": "cell_proportion",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/cell_proportion/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/cell_proportion/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/cell_proportion/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "gene_expression",
+      "label": "gene_expression",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/gene_expression/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/gene_expression/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/gene_expression/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "cluster",
+      "label": "cluster",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/cluster/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/cluster/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/cluster/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "km",
+      "label": "km",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/km/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/km/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/km/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "forest",
+      "label": "forest",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/forest/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/forest/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/forest/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "roc",
+      "label": "roc",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/roc/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/roc/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/roc/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "pca",
+      "label": "pca-benchmark",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca-benchmark/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca-benchmark/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca-benchmark/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "pca",
+      "label": "pca-unit-scaling-without-centering",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca-unit-scaling-without-centering/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca-unit-scaling-without-centering/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/pca-unit-scaling-without-centering/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "roc",
+      "label": "roc-benchmark",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/roc-benchmark/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/roc-benchmark/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/roc-benchmark/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "km",
+      "label": "km-benchmark",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/km-benchmark/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/km-benchmark/figure.png",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/km-benchmark/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "scatter",
+      "label": "export-pdf",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/export-pdf/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/export-pdf/figure.pdf",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/export-pdf/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "scatter",
+      "label": "export-svg",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/export-svg/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/export-svg/figure.svg",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/export-svg/request.json"
+      ]
+    },
+    {
+      "language": "python",
+      "type": "scatter",
+      "label": "export-tiff",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/export-tiff/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/export-tiff/figure.tiff",
+      "command": [
+        "/home/crafy/miniforge3/bin/python3",
+        "-B",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/python/recipe.py",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/python/export-tiff/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "bar",
+      "label": "bar",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/bar/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/bar/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/bar/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "line",
+      "label": "line",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/line/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/line/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/line/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "scatter",
+      "label": "scatter",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/scatter/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/scatter/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/scatter/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "box",
+      "label": "box",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/box/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/box/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/box/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "violin",
+      "label": "violin",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/violin/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/violin/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/violin/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "correlation",
+      "label": "correlation",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/correlation/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/correlation/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/correlation/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "volcano",
+      "label": "volcano",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/volcano/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/volcano/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/volcano/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "heatmap",
+      "label": "heatmap",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/heatmap/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/heatmap/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/heatmap/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "pca",
+      "label": "pca",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "pca",
+      "label": "pca-style",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca-style/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca-style/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca-style/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "pca",
+      "label": "pca-recompute",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca-recompute/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca-recompute/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca-recompute/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "enrichment_dot",
+      "label": "enrichment_dot",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/enrichment_dot/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/enrichment_dot/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/enrichment_dot/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "enrichment_dot",
+      "label": "ora-background-recompute",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/ora-background-recompute/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/ora-background-recompute/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/ora-background-recompute/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "enrichment_bar",
+      "label": "enrichment_bar",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/enrichment_bar/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/enrichment_bar/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/enrichment_bar/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "gsea",
+      "label": "gsea",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/gsea/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/gsea/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/gsea/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "gsea",
+      "label": "gsea-recompute",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/gsea-recompute/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/gsea-recompute/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/gsea-recompute/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "umap",
+      "label": "umap",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/umap/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/umap/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/umap/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "umap",
+      "label": "umap-style",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/umap-style/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/umap-style/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/umap-style/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "umap",
+      "label": "umap-neighbors-recompute",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/umap-neighbors-recompute/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/umap-neighbors-recompute/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/umap-neighbors-recompute/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "tsne",
+      "label": "tsne",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/tsne/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/tsne/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/tsne/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "cell_proportion",
+      "label": "cell_proportion",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/cell_proportion/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/cell_proportion/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/cell_proportion/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "gene_expression",
+      "label": "gene_expression",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/gene_expression/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/gene_expression/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/gene_expression/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "cluster",
+      "label": "cluster",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/cluster/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/cluster/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/cluster/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "km",
+      "label": "km",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/km/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/km/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/km/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "forest",
+      "label": "forest",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/forest/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/forest/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/forest/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "roc",
+      "label": "roc",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/roc/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/roc/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/roc/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "pca",
+      "label": "pca-benchmark",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca-benchmark/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca-benchmark/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca-benchmark/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "pca",
+      "label": "pca-unit-scaling-without-centering",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca-unit-scaling-without-centering/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca-unit-scaling-without-centering/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/pca-unit-scaling-without-centering/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "roc",
+      "label": "roc-benchmark",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/roc-benchmark/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/roc-benchmark/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/roc-benchmark/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "km",
+      "label": "km-benchmark",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/km-benchmark/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/km-benchmark/figure.png",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/km-benchmark/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "scatter",
+      "label": "export-pdf",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/export-pdf/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/export-pdf/figure.pdf",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/export-pdf/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "scatter",
+      "label": "export-svg",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/export-svg/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/export-svg/figure.svg",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/export-svg/request.json"
+      ]
+    },
+    {
+      "language": "r",
+      "type": "scatter",
+      "label": "export-tiff",
+      "status": "PASS",
+      "result": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/export-tiff/results.json",
+      "figure": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/export-tiff/figure.tiff",
+      "command": [
+        "/usr/bin/Rscript",
+        "--vanilla",
+        "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/renderers/r/recipe.R",
+        "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.7/engines/r/export-tiff/request.json"
+      ]
+    }
+  ]
+}

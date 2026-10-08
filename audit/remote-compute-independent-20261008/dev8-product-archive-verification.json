@@ -1,0 +1,12 @@
+{
+  "kind": "product",
+  "archive": "/home/crafy/media/sdb/dsh/ds-science/dist/dsh-science-workbench-0.10.0-dev.8.tgz",
+  "manifest": "/home/crafy/media/sdb/dsh/ds-science/audit/workbench-history/0.10.0-dev.8/package.json",
+  "status": "PASS",
+  "sha256": "f44ee0a264395979b660b11c46893980400c950a5c069d22226c5d5d57838232",
+  "bytes": 8050693,
+  "regular_files": 2113,
+  "uncompressed_file_bytes": 24687544,
+  "issues": [],
+  "verification": "Independent read-only tarfile membership and full source byte comparison; no archived code execution."
+}

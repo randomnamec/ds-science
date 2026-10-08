@@ -37,7 +37,7 @@ export class Store {
       PRAGMA user_version=1;`);
     for (const row of this.db.prepare("SELECT * FROM records WHERE kind='run'").all()) {
       const data = JSON.parse(row.data);
-      if (data.status === 'RUNNING' || data.status === 'QUEUED') this.update(row.id, row.project, { status: 'INTERRUPTED', error: 'Host restarted; process result unknown', ended: now() }, 'recovery');
+      if (data.status === 'RUNNING' || data.status === 'QUEUED') this.update(row.id, row.project, data.computeJobIds?.length?{status:'HOST_DETACHED',error:'Host restarted; reconcile durable compute jobs; no replay'}:{ status: 'INTERRUPTED', error: 'Host restarted; process result unknown', ended: now() }, 'recovery');
     }
     for (const row of this.db.prepare("SELECT * FROM records WHERE kind IN ('review','continuation','plot-service','review-schedule','review-budget','plot-spec')").all()) {
       const data=JSON.parse(row.data);
@@ -75,7 +75,8 @@ export class Store {
   }
   update(id, project, patch, actor = 'agent') {
     const current = this.get(id, project);
-    if(['artifact','source','source-index','evidence-span','claim','search-log','search-gap','screening','synthesis','synthesis-check','plot-revision','analysis-recipe','analysis-result','version-decision','figure-reference','figure-recipe','figure-data-contract','figure-build','figure-source-attempt','figure-source-resolution','figure-validation','figure-repair','figure-digitization'].includes(current.kind))fail('SCIENCE_IMMUTABLE_RECORD_CREATE_REVISION');
+    if(current.kind==='compute-revocation-control'&&!['trusted-compute','trusted-monitor'].includes(actor))fail('SCIENCE_TRUSTED_REVOCATION_CONTROL_REQUIRED');
+    if(['compute-remote-artifact','compute-plan','compute-code','compute-code-review','compute-grant','compute-grant-request','compute-backend-request','compute-data-label','compute-revocation','artifact','source','source-index','evidence-span','claim','search-log','search-gap','screening','synthesis','synthesis-check','plot-revision','analysis-recipe','analysis-result','version-decision','figure-reference','figure-recipe','figure-data-contract','figure-build','figure-source-attempt','figure-source-resolution','figure-validation','figure-repair','figure-digitization'].includes(current.kind))fail('SCIENCE_IMMUTABLE_RECORD_CREATE_REVISION');
     if(current.kind==='finding'&&patch.status==='RESOLVED'&&actor!=='reviewer')fail('SCIENCE_REVIEWER_RESOLUTION_REQUIRED');
     const { id: _i, kind, project: _p, session, created: _c, ...data } = current;
     const next = { ...data, ...patch, updated: now() };
@@ -174,10 +175,11 @@ export class Store {
       (kind='review' AND json_extract(data,'$.status') IN ('RUNNING','INTERRUPTED')) OR
       (kind='finding' AND json_extract(data,'$.status')!='RESOLVED') OR
       (kind='plan' AND json_extract(data,'$.status')='AWAITING_APPROVAL') OR
+      (kind='compute-job' AND json_extract(data,'$.status') NOT IN ('COMPLETED','FAILED','CANCELLED','TIMEOUT','OUT_OF_MEMORY','PREEMPTED','BACKEND_TERMINATED')) OR
       (kind='remote-job' AND json_extract(data,'$.status') NOT IN ('COMPLETED','CANCELLED','FAILED')) OR
       (kind='continuation' AND json_extract(data,'$.status') IN ('READY','FAILED','INTERRUPTED')) OR (kind='synthesis' AND NOT EXISTS(SELECT 1 FROM records c WHERE c.project=records.project AND c.kind='synthesis-check' AND json_extract(c.data,'$.synthesisId')=records.id))
     ) ORDER BY rowid DESC LIMIT 101`).all(scope.project);
-    const actions = {synthesis:'FINALIZE_FIXED_REPORT_WITH_ACCURATE_REVIEW_STATUS',run:'INSPECT_CODE_AND_OUTPUTS_BEFORE_REPLAY',review:'RECHECK_REVIEW_RESULT',finding:'VERIFY_REPAIR_WITH_EVIDENCE',plan:'USER_DECISION', 'remote-job':'RECHECK_REMOTE_STATUS',continuation:'CONTINUE_FROM_PINNED_ARTIFACT'};
+    const actions = {synthesis:'FINALIZE_FIXED_REPORT_WITH_ACCURATE_REVIEW_STATUS',run:'INSPECT_CODE_AND_OUTPUTS_BEFORE_REPLAY',review:'RECHECK_REVIEW_RESULT',finding:'VERIFY_REPAIR_WITH_EVIDENCE',plan:'USER_DECISION', 'compute-job':'RECONCILE_MANAGED_JOB_NO_RESUBMIT','remote-job':'RECHECK_REMOTE_STATUS',continuation:'CONTINUE_FROM_PINNED_ARTIFACT'};
     const cursor = this.db.prepare('SELECT MAX(seq) AS seq FROM events WHERE project=?').get(scope.project).seq ?? 0;
     return {cursor, automaticReplay:false, kernelRestoration:'NEW_HOST_HAS_NO_LIVE_VARIABLES', truncated:rows.length>100,
       items:rows.slice(0,100).map(r=>{const d=JSON.parse(r.data);return {id:r.id,kind:r.kind,session:r.session,status:d.status,label:String(d.name??d.title??d.question??d.issue??d.language??d.remoteId??r.id).slice(0,200),next:actions[r.kind]};})};

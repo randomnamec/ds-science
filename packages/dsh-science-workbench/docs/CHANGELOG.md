@@ -1,3 +1,29 @@
+# 0.10.0-dev.8 提交准入竞态修复候选
+
+- 独立封包复核发现 dev.7 的 SUBMITTING/NOT_FOUND 可提前释放资源，保留 dev.7 包/缺陷证据并使用新版本修复。
+- compute-runner/3 增加签名关闭准入与受保护每作业锁；只有持久关闭且确认从未准入才释放未知提交预留，迟到提交拒绝。
+- 本进程提交期间不核实释放；取消请求持久化，接受后实际取消；owner缺失和普通NOT_FOUND保持UNKNOWN/HELD。
+- 真实共享scratch锁与网络恢复仍NOT_RUN，候选独立AI复核不等于人类/第三方认证。
+
+# 0.10.0-dev.7 独立复核候选
+
+- compute-runner/2 增加签名持久撤销账本、排队/运行复核、确认与有限重试；未确认撤销阻止新增准入。
+- 完整外发代码/固定文件/输入/依赖元数据需精确载荷分类与 upload 授权，所有远端环境 RPC 共用门。
+- dispatch 重查固定文件、包/环境与解释器；图稿导出保留复用分析运行链及不可变计算/监控/有界日志证据。
+- R 未中心化缩放改用样本 SD，与 Python 一致；代表例实际计算 mean。
+- 两个独立 AI 上下文复核，计算验证不代替生物学/人类认证；真实 SSH/Slurm/Colab 仍 NOT_RUN，历史包保留。
+
+# 0.10.0-dev.6 远程算力与权限候选
+
+- 现有 Store/VersionPolicy/PlotManager/workflow 接入项目授权、不可变 JobSpec、HMAC permit、原子资源预留及持久作业。
+- 固定 JSON SSH 运输、结构化 Slurm 提交、真实归属与终止查询；未知提交核实后恢复，禁止重复计算。
+- 内部 Google 官方 Colab MCP pin 与已安装源码哈希、动态工具/schema 白名单和 notebook/runtime 绑定；缺失隔离/取消能力时拒绝运行。
+- 本地 Bubblewrap + 用户级 systemd：只读输入、输出挂载、网络隔离、CPU/内存、进程树终止与独立心跳。
+- 分离分析和固定结果渲染；绘图 300/3600 秒，分析无限模式需明示授权；Shiny Apply/Figure Intelligence 共用门。
+- 认证授权与数据标签卡，分离代码安全审查和授权；退出 0、工件核验和科学 PASS 不混同。
+- 兼容变化：旧宿主持久内核执行关闭，science_run 使用冷隔离作业；默认拒绝取代省略授权。历史包/历史审查不修改。
+- 真实远端、费用/磁盘/GPU硬约束、Colab R、通用 checkpoint 和独立科学评审未验收或不支持；详见 REMOTE_COMPUTE 与仓库交付报告。
+
 # 0.10.0-dev.5 Figure Intelligence 本地候选
 
 - 复用 dev.4 PlotManager/20 原生适配器、软件门、认证 Shiny、workflow/review、Store 和数值 replay，增加参考图上游层。

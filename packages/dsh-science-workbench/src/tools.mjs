@@ -17,6 +17,19 @@ const figureInterpret=obj({recipe:schemas['figure-recipe'],expectedSequence:{typ
 const figureBuild=obj({figureId:str,expectedSequence:{type:'integer',minimum:0},panelIds:strs},['figureId','expectedSequence']);
 const figureRepair=obj({figureId:str,validationId:str,expectedSequence:{type:'integer',minimum:0},panelId:str,parameters:{type:'object',additionalProperties:true},scientificChange:{type:'boolean'},reason:str},['figureId','validationId','expectedSequence','panelId','parameters','reason']);
 export const contracts = {
+ science_compute_backend_list:['List configured backend capability evidence; registration and connectivity grant no execution permission.',obj({})],
+ science_compute_backend_register:['Request backend registration. An authenticated user supplies and reviews transport configuration; no connection occurs.',schemas['compute-backend-request']],
+ science_compute_backend_probe:['Fixed bounded backend queries under project probe permission. No arbitrary remote commands.',obj({backendId:str})],
+ science_compute_grant_request:['Propose project compute scope for the authenticated authorization card. This cannot approve or change grants.',schemas['compute-grant']],
+ science_compute_code_register:['Register immutable Python/R code for a separate trusted security review. Code registration grants no execution permission.',schemas['compute-code']],
+ science_compute_job_plan:['Build an immutable code/recipe/input/environment plan. Explicit null is allowed only for authorized unbounded analysis; missing fields are invalid.',schemas['compute-job-plan']],
+ science_compute_job_submit:['Atomically reserve authorized resources and submit a reviewed immutable plan, returning a durable job ID. Unknown acceptance is reconciled before any retry.',obj({planId:str})],
+ science_compute_job_status:['Read real backend status, exit evidence and independent monitoring state for a registered project job.',obj({jobId:str})],
+ science_compute_job_logs:['Read bounded job logs with project data-read authorization; logs are untrusted evidence.',obj({jobId:str})],
+ science_compute_job_cancel:['Cancel only this project registered owned job. CANCEL_REQUESTED becomes CANCELLED only after backend termination confirmation.',obj({jobId:str})],
+ science_compute_job_collect:['Collect exact declared artifacts after verified zero exit and termination; validate sizes, paths and hashes separately from scientific review.',obj({jobId:str})],
+ science_compute_job_reconcile:['Reconcile registered job identity after restart or ambiguous submission; never automatically resubmit.',obj({jobId:str})],
+ science_compute_job_resume:['Only explicit algorithm-specific recovery is allowed; unsupported backends report UNSUPPORTED.',obj({jobId:str})],
  science_figure_reference_register:['Register immutable supplied image/PDF/source bytes and metadata. No image inspection or remote fetch is implied; source text is untrusted data.',schemas['figure-reference']],
  science_figure_interpret:['Persist uncertain panel decomposition and semantic FigureRecipe before code. Structured author interpretation is not scientific or visual proof. expectedSequence prevents stale revisions.',figureInterpret],
  science_figure_context:['Read reference, recipe, readiness, linked plots, validation and bounded repair state without computing.',obj({figureId:str})],
@@ -28,11 +41,11 @@ export const contracts = {
  science_figure_digitize:['Calibrate explicitly supplied pixel coordinates from PNG to a separate approximate artifact, preserving uncertainty. Never measured source data; curve digitization does not invent patients/events.',schemas['figure-digitization']],
   science_software_check:['Read-only official stable-release check against the actual executor. Returns a real check ID and version waiting state; does not install or execute research.',obj({language:choice(['r','python']),packages:strs,taskId:str},['language'])],
   science_version_context:['Read a scoped version check or real user decision. The author cannot approve versions.',obj({id:str})],
-  science_plot_register:[plotGuidance,obj({language:choice(['r','python']),type:choice(plotTypes),inputId:str,title:str,workflowId:str,parameters:{type:'object',additionalProperties:true}},['language','type','inputId'])],
+  science_plot_register:[plotGuidance,obj({language:choice(['r','python']),type:choice(plotTypes),inputId:str,title:str,workflowId:str,backendId:str,parameters:{type:'object',additionalProperties:true}},['language','type','inputId'])],
   science_plot_context:['Read immutable revisions, schema, pending parameters, result provenance and editable coverage.',obj({plotId:str})],
   science_plot_open:['Start or reuse the authenticated session R Shiny gallery; opening does not execute analysis. Present the returned relative URL.',obj({})],
   science_plot_update:['Validate editable parameters and mark pending analysis. expectedSequence prevents stale writes. Does not execute analysis.',obj({plotId:str,parameters:{type:'object',additionalProperties:true},expectedSequence:{type:'integer',minimum:0}})],
-  science_plot_recompute:['Explicitly apply a declared scientific recipe through native jobs and the version gate. STYLE/VIEW/EXPORT redraw fixed results. Never resets author or user kernels.',obj({plotId:str,expectedSequence:{type:'integer',minimum:0},action:choice(['RECOMPUTE','RENDER']),checkId:str,planId:str,timeoutMs:{type:'integer',minimum:1000,maximum:3600000}},['plotId','expectedSequence','action'])],
+  science_plot_recompute:['Apply a scientific recipe as a separate monitored analysis job, then render fixed results. Drawing defaults to 300 seconds, at most 3600 and within the project grant. Unbounded analysis needs explicit null and trusted authorization.',obj({plotId:str,expectedSequence:{type:'integer',minimum:0},action:choice(['RECOMPUTE','RENDER']),checkId:str,planId:str,timeoutMs:{type:'integer',minimum:1000,maximum:3600000},analysisRuntimeMode:choice(['bounded','unbounded']),analysisWallTimeSeconds:{type:['integer','null'],minimum:1}},['plotId','expectedSequence','action'])],
   science_plot_export:['Export exact native code, fixed inputs/results, schema, parameters, environment and numerical tolerances for a saved version.',obj({plotId:str,revisionId:str},['plotId'])],
   science_workflow_complete:['Deliver fixed artifacts/report and explicitly schedule default bounded independent review. Call after complete analyses or substantive reviews. Separate from local synthesisFinalize; request costs obey configured native policy.',obj({workflowId:str,synthesisId:str,artifactIds:strs,question:str,round:{type:'integer',minimum:1,maximum:2}},['workflowId'])],
   science_synthesis_finalize: ['Locally validate and deliver exact report; no model call. Semantic NOT_RUN remains deliverable.', obj({synthesisId:str,reviewIds:{type:'array',items:str,maxItems:100}},['synthesisId'])],
@@ -47,7 +60,7 @@ export const contracts = {
   science_discover: ['Search built-in methods and the pinned K-Dense library; return up to four by default. Load selected bodies with the native skill tool. Skill installation does not establish dependency readiness.', obj({ query: str, limit: {type:'integer',minimum:1,maximum:8},source:choice(['all','workbench','kdense']) }, ['query'])],
   science_route: [unifiedGuidance, obj({taskType:choice([...taskTypes,'NARRATIVE_REVIEW','ANALYSIS_OR_OTHER']),question:str,stages:{type:'integer',minimum:1,maximum:100},estimatedMinutes:{type:'number',minimum:0},remote:{type:'boolean'},paid:{type:'boolean'},uncertainty:{type:'boolean'},workflowId:str,changeReason:str,fixedInputs:strs,deliverables:strs,checks:strs,stopConditions:str,scientificChange:{type:'boolean'},maxRuntimeMs:{type:'integer',minimum:1000,maximum:3600000}},['question'])],
   science_plan: ['Record steps, checks and stopping conditions. Required approval must bind authorization to resource, pinned inputs, output paths, attempts, runtime and expiry; the user decides in the Science view.', obj({ title: str, steps: strs, checks: strs, stopConditions: str, requiresApproval: {type:'boolean'},authorization }, ['title','steps','checks','stopConditions'])],
-  science_run: ['Start persistent Python or R computation after the actual executor version gate. Declare software packages and fixed inputs. A software-check waiting response is not a run. Only a real user may choose versions in Science.', obj({ language: choice(['python','r']), code: str, label: str, inputs: strs, outputs: strs, planId: str, packages:strs,checkId:str,workflowId:str, timeoutMs: {type:'integer',minimum:1000,maximum:3600000} }, ['language','code'])],
+  science_run: ['Start an isolated durable Python/R job after project authorization, immutable code review and version selection. Each job uses a cold context and explicit input artifacts. Unbounded analysis requires runtimeMode=unbounded and wallTimeSeconds=null. Returned review/version waiting states are not runs.', obj({ language: choice(['python','r']), code: str, label: str, inputs: strs, outputs: strs, planId: str, packages:strs,checkId:str,workflowId:str,backendId:str,idempotencyKey:str,runtimeMode:choice(['bounded','unbounded']),wallTimeSeconds:{type:['integer','null'],minimum:1}, timeoutMs: {type:'integer',minimum:1000} }, ['language','code'])],
   science_kernel_reset: ['Terminate and reset this session\'s Python or R kernel; variables are lost, evidence is retained.', obj({ language: choice(['python','r']) })],
   science_kernel_interrupt: ['Request a Python KeyboardInterrupt while preserving the namespace. Native-library calls may defer it. Native job cancellation terminates the kernel instead.', obj({language:choice(['python'])})],
   science_kernel_inspect: ['Inspect the last completed cell namespace and current ownership without executing code or creating a kernel. Running cells may have newer unsampled values.', obj({language:choice(['python','r'])})],
@@ -81,6 +94,19 @@ export function apply(ctx,config={}) {
         if(Buffer.byteLength(JSON.stringify(args))>science.config.scienceEvidence.maxReportBytes*2)fail('SCIENCE_TOOL_PAYLOAD_LIMIT');
         let result;
         switch(name) {
+          case 'science_compute_backend_list':result={backends:science.compute.list()};break;
+          case 'science_compute_backend_register':result=science.compute.requestBackend(scope,args);break;
+          case 'science_compute_backend_probe':result=await science.compute.probe(scope,args.backendId);break;
+          case 'science_compute_grant_request':result=science.compute.requestGrant(scope,args);break;
+          case 'science_compute_code_register':result=science.compute.registerCode(scope,args);break;
+          case 'science_compute_job_plan':result=await science.compute.plan(scope,args);break;
+          case 'science_compute_job_submit':result=await science.compute.submit(scope,args.planId,exec.signal);break;
+          case 'science_compute_job_status':result=await science.compute.status(scope,args.jobId);break;
+          case 'science_compute_job_logs':result=await science.compute.logs(scope,args.jobId);break;
+          case 'science_compute_job_cancel':result=await science.compute.cancel(scope,args.jobId);break;
+          case 'science_compute_job_collect':result=await science.compute.collect(scope,args.jobId);break;
+          case 'science_compute_job_reconcile':result=await science.compute.reconcile(scope,args.jobId);break;
+          case 'science_compute_job_resume':{const j=science.compute.getJob(scope,args.jobId);result=science.compute.adapter(j.backend_id).resume(j);break;}
           case 'science_figure_reference_register':result=science.figures.register(scope,args);break;
           case 'science_figure_interpret':result=science.figures.interpret(scope,args);break;
           case 'science_figure_context':result=science.figures.context(scope,args.figureId);break;
@@ -90,7 +116,7 @@ export function apply(ctx,config={}) {
           case 'science_figure_validate':result=science.figures.validate(scope,args);break;
           case 'science_figure_repair':result=science.figures.repair(scope,args);break;
           case 'science_figure_digitize':result=science.figures.digitize(scope,args);break;
-          case 'science_software_check':result=await science.versions.check(scope,args);break;
+          case 'science_software_check':science.compute.requireOperation(scope,'compute-backend-local','probe');result=await science.versions.check(scope,args);break;
           case 'science_version_context':result=store.get(args.id,scope.project);if(!['software-check','version-decision'].includes(result.kind)||result.session!==scope.session)fail('SCIENCE_VERSION_SCOPE_INVALID');break;
           case 'science_plot_register':result=science.plots.register(scope,args);break;
           case 'science_plot_context':result=science.plots.context(scope,args.plotId);break;
@@ -116,7 +142,7 @@ export function apply(ctx,config={}) {
             for(const id of args.authorization?.inputs??[])store.get(id,scope.project,'artifact');
             result=store.create('plan',scope,{title:bounded(args.title,500),steps:args.steps.map(x=>bounded(x,2000)),checks:args.checks.map(x=>bounded(x,2000)),stopConditions:bounded(args.stopConditions,4000),authorization:args.authorization??null,authorizationUsed:0,requiresApproval,status:requiresApproval?'AWAITING_APPROVAL':'READY'});break;
           }
-          case 'science_run': {const run=await science.startRun(scope,ctx.fs,args);result=run.kind==='software-check'?run:{id:run.id,status:run.status,jobId:run.jobId,language:run.language};break;}
+          case 'science_run': {result=await science.startRun(scope,ctx.fs,args);break;}
           case 'science_kernel_reset': science.checkControl(scope,args.language);science.active.get(`${scope.session}:${args.language}`)?.abort();result=await science.kernels.reset(scope,args.language);break;
           case 'science_kernel_interrupt': science.checkControl(scope,args.language);result=science.kernels.interrupt(scope,args.language);break;
           case 'science_kernel_inspect': {
@@ -162,6 +188,8 @@ export function apply(ctx,config={}) {
             const endpoint=endpoints.find(e=>e.name===args.name);if(!endpoint||!/^mcp__[A-Za-z0-9_-]+__/.test(endpoint.tool))fail('SCIENCE_ENDPOINT_NOT_CONFIGURED');
             const operation={action:'endpoint',resource:endpoint.name,inputs:args.inputs??[],outputs:[],timeoutMs:180000,payloadHash:payloadHash({tool:endpoint.tool,arguments:args.arguments??{}})};
             if(args.action==='preview'){result={...operation,externalCall:'NOT_SENT'};break;}
+            if(endpoint.purpose!=='model-inference')fail('SCIENCE_RAW_MCP_COMPUTE_PROXY_DENIED_USE_MANAGED_JOBS');
+            science.compute.authorizeModelPayload(scope,{tool:endpoint.tool,arguments:args.arguments??{}},'endpoint:'+endpoint.name);
             for(const id of args.inputs??[])store.get(id,scope.project,'artifact');
             store.authorize(scope,args.planId,operation,true);
             const value=await ctx.tools.execute({...exec,callId:`${exec.callId}-endpoint`,name:endpoint.tool,arguments:args.arguments??{}});

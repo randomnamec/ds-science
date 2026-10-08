@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "archiveSHA256": "8a060eae5d7a2872ced8fc1a2e00a4f3164f02e095e337b0cabfef2d200ac6c7",
+  "verifiedFileCount": 2115,
+  "embeddedProductCount": 2113,
+  "installedRoot": "/tmp/ds-science-dev8-root-extract-7i9akoci/package",
+  "issues": [],
+  "scope": "EXACT_OWN_ROOT_AND_PRODUCT_BYTES_AND_EXECUTABLE_MODES; native host tested separately; transitive dependency closure not certified"
+}

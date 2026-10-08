@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "all native computation defaults to deny",
+      "status": "PASS"
+    },
+    {
+      "name": "native scientific reviewer refuses an unclassified full payload before model egress",
+      "status": "PASS"
+    },
+    {
+      "name": "authenticated backend/grant/code review/version UI -> managed job -> automatic monitoring -> artifact verification -> revocation",
+      "status": "PASS",
+      "job_id": "compute-job-ed106f75-9019-4254-ae42-de1c0405a527",
+      "artifact_id": "artifact-ab15795a-772c-4239-b7c4-b565564708c3",
+      "review": "SIMULATED_USER_UI_ACTIONS; scientific review NOT_RUN",
+      "version_lookup": "MOCK_OFFICIAL",
+      "backend": "LIVE_LOCAL_BUBBLEWRAP_SYSTEMD"
+    }
+  ],
+  "paidModelCalls": 0,
+  "externalOperations": [],
+  "realRemote": "NOT_RUN"
+}

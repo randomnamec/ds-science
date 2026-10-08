@@ -1,0 +1,188 @@
+{
+  "schema_version": "independent-security-review/1",
+  "reviewed_at_utc": "2026-10-08T08:52:28Z",
+  "reviewer": {
+    "type": "INDEPENDENT_AI_SUBCONTEXT",
+    "independence": "Independent AI sub-context; separate from implementer. Not independent human review or third-party certification."
+  },
+  "repository_root": "/home/crafy/media/sdb/dsh/ds-science",
+  "base_commit": "65d40823d697e32f50caf2e98327a0cf962d95a4",
+  "head_commit": "65d40823d697e32f50caf2e98327a0cf962d95a4",
+  "branch": "codex/remote-compute-dev.6",
+  "candidate_version": "0.10.0-dev.6",
+  "working_tree": "UNCOMMITTED_CANDIDATE; source hash manifest accompanies this review",
+  "source_manifest": "source-sha256.txt",
+  "conclusion": "REQUEST_CHANGES",
+  "findings": [
+    {
+      "id": "RC-SEC-001",
+      "priority": "P1",
+      "status": "CONFIRMED_STATIC",
+      "title": "SSH/Slurm 撤销未同步到远端可信策略，排队任务仍可按旧授权启动",
+      "locations": [
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 65
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 192
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/workers/compute/runner.py",
+          "line": 354
+        }
+      ],
+      "problem": "revokeGrant 创建本地撤销记录，仅 local backend 更新 policy.revoked_grants；SSH/Slurm adapter 没有固定 revoke 操作。远端 dispatch 只检查本地远端 policy 的 revoked_grants。撤销路径依靠 cancel RPC，失败由 Promise.allSettled 接收；监控连续失败 5 次后停止自动查询。",
+      "impact": "传输暂时不可达或 Slurm 尚在排队时，用户撤销并不形成远端持久禁止启动的状态。恢复连接前或人工恢复前，已准入作业可能继续启动/消耗资源；本地停止新提交不补足此边界。未连接真实 SSH/Slurm，影响依据代码路径确认，未声称实际第三方事件。",
+      "recommendation": "增加固定、签名、backend/project/grant 绑定的撤销 RPC，原子持久化远端撤销账本，dispatch 与监督器共用它；撤销送达失败保存明确待同步/待清理状态，恢复连接先同步撤销再允许其他操作，只有停止证据齐备才宣称已停止。保留有界退避与用户恢复流程，避免无限提交/取消循环。",
+      "requirements": [
+        "附件 §5 撤销语义",
+        "附件 §7.1 撤销与最小清理权限",
+        "附件 §7.2 远端启动前再次检查 permit"
+      ]
+    },
+    {
+      "id": "RC-SEC-002",
+      "priority": "P1",
+      "status": "CONFIRMED_STATIC",
+      "title": "远端上传门只覆盖 input_ids，未覆盖 code 与 fixed_files",
+      "locations": [
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/policy.mjs",
+          "line": 49
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 99
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 127
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 148
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 68
+        }
+      ],
+      "problem": "JobSpec.data_labels 只由显式 input_ids 的工件标签产生；upload 操作只在 input_ids 非空时强制。实际 wire 始终包含 code，并可包含 request.json/fixed-results.json 等 fixed_files。代码安全审查仅登记 SECURITY_REVIEWED 与任务类型，不登记数据标签或出站字节的上传授权。",
+      "impact": "只有 execute/probe、没有 upload 的 SSH/Slurm 授权仍能发送没有显式 input_ids 的代码。嵌入代码或固定文件的 UNKNOWN/PRIVATE 内容没有可信 PUBLIC/SYNTHETIC 标签门；人工安全审查不等于独立数据传输授权。文档要求审查来源，但无法补足执行门中的字段与检查。Colab 当前强制拒绝执行，故该路径对当前 Colab submit 不可达。未运行实际外传。",
+      "recommendation": "远端 submit 始终要求 upload；将 code、固定输入/结果与必要元数据纳入完整出站内容或逐项不可变工件的可信分类和范围授权，绑定哈希、目标后端与来源，变更或撤销后在最终发送前再验证。内置 renderer 的公共代码可预分类，但用户数据和衍生结果不能因此获得公共标签。",
+      "requirements": [
+        "附件 §7.1 按操作分离传输权限",
+        "附件 §7.2 数据外传与代码/输入绑定",
+        "附件 §7.3 云端数据默认 PUBLIC/SYNTHETIC"
+      ]
+    },
+    {
+      "id": "RC-SEC-003",
+      "priority": "P2",
+      "status": "CONFIRMED_STATIC",
+      "title": "远端 dispatch 未重验签名环境包身份与落盘 fixed_files",
+      "locations": [
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 123
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/workers/compute/runner.py",
+          "line": 239
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/workers/compute/runner.py",
+          "line": 359
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/workers/compute/runner.py",
+          "line": 362
+        }
+      ],
+      "problem": "Workbench 提交前重探测完整 lockedEnvironment；runner 启动时仅重验 request spec、代码、解释器文件与显式 inputs。spec.environment.locked.packages 的 importFileSHA256/metadataMD5/identity 等证据未在 dispatch 再探测，fixed_files 写入 /inputs 后也未按已签名内容重新验字节。",
+      "impact": "排队/延迟启动期间软件包或固定 recipe 输入发生变化，作业仍可沿用旧版本 READY 和旧计划身份执行，结果环境记录与实际执行可能不一致。fixed_files 已包含在 wire HMAC 中，问题是使用落盘副本前缺少对应检查；不宣称存在无签名 permit 接受。",
+      "recommendation": "在计算副作用前使用与计划一致的固定探针对实际环境做结构化身份核验，并验证所有 fixed_files/recipe 落盘字节；不一致时停止并要求新计划与审查。控制 fingerprint 的稳定字段与 JS/Python 序列化协议，避免把 probe 时间等易变字段加入身份摘要。",
+      "requirements": [
+        "附件 §7.2 远端启动前再次检查环境与输入",
+        "附件 §8 最终发送/启动前核实 JobSpec",
+        "附件 §9 真实环境和复现证据"
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "command": "node --test tests/workbench/compute.test.mjs tests/workbench/compute-local.test.mjs",
+      "status": "PASS",
+      "tests": 22,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "compute-contract-tests.log",
+      "limitations": "Contains MOCK adapter/version gate fixtures. 3 LIVE_LOCAL tests establish controlled local OS behavior, not live remote or genuine VersionPolicy integration."
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 tests/workbench/compute_runner_test.py",
+      "status": "PASS",
+      "tests": 6,
+      "evidence": "runner-contract-tests.log",
+      "limitations": "Owned synthetic permit/protocol tests; no live scheduler or SSH."
+    },
+    {
+      "command": "Benign Node/Python canonical JSON digest cross-check, 2 fixtures",
+      "status": "PASS",
+      "tests": 2,
+      "evidence": "canonical-consistency.log",
+      "limitations": "Selected schema-compatible Unicode, control characters, integer, null and boolean fixtures; not a proof for arbitrary JSON."
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS"
+    }
+  ],
+  "not_run": [
+    "Real SSH configuration/host trust/runner installation/lifetime/termination/artifact acceptance",
+    "Real Slurm scheduler/node isolation/shared scratch/accounting/queue/cancel acceptance",
+    "Real personal Colab browser login/session/GPU/long-running/interruption/results/runtime restart/R/cross-device bridge",
+    "External model providers, fee metering or private/patient data transfer",
+    "Independent human or third-party security certification",
+    "Whole-host generic shell/MCP bypass prevention",
+    "Candidate package independent installation review"
+  ],
+  "review_scope": [
+    "src/compute/*",
+    "workers/compute/runner.py",
+    "tools.mjs",
+    "ui.mjs",
+    "index.mjs",
+    "executor.mjs",
+    "reviewer.mjs",
+    "review-v2.mjs",
+    "version-check.mjs",
+    "store.mjs",
+    "managed plot/Shiny/Figure and workflow call routing",
+    "schemas/compute-*",
+    "Implementation prompt and candidate remote-compute limitations"
+  ],
+  "positive_observations": [
+    "No model tool signs grants/permits or creates trusted data labels; browser path uses connection authorization plus Origin/CSRF checks.",
+    "Managed code/plans/reviews/grants/input identities use project-scoped immutable Store records.",
+    "Atomic single-host resource admission, bounded RPC, no-shell local transport and quoted fixed SSH entry are present.",
+    "Local controlled tests verify mount/network/env isolation, CPU affinity restriction, timeout/cancel of detached child processes and memory OOM enforcement.",
+    "Colab execution is explicitly disabled irrespective of enforcement configuration flags; dynamic tools remain internal.",
+    "Scientific review status remains NOT_RUN after execution; result collection requires termination, exit code, declared artifact path/size/hash checks."
+  ],
+  "implementation_limits": [
+    "GPU device isolation, disk hard quota, positive fee/cost enforcement, generic checkpoint/resume and managed Nextflow controller are intentionally unavailable and documented.",
+    "SSH/Slurm source adapters are present and potentially admissible; NOT_RUN does not excuse the confirmed static defects above.",
+    "Public database lookup and explicit user CLI/replay remain existing independent data/host boundaries; their end-to-end external privacy and host enforcement were not certified by this review."
+  ],
+  "external_actions": {
+    "third_party_connections": 0,
+    "account_or_credential_access": 0,
+    "code_uploads": 0,
+    "pushes": 0,
+    "product_source_edits": 0,
+    "writes": "Only independent report, source checksum manifest and local test logs under the specified audit directory."
+  }
+}

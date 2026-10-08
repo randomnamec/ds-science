@@ -1,20 +1,22 @@
+> 当前远程算力候选为 0.10.0-dev.8。[项目授权与受管作业](docs/REMOTE_COMPUTE.zh-CN.md)说明真实执行门、CPU/内存/隔离、绘图 300/3600 秒、无限分析与自动监控。SSH/Slurm/Colab 真实验收 NOT_RUN；science_run 的持久变量语义改为冷隔离作业，不能沿用旧内核教程的跨单元变量假设。
+
 # Science Workbench for DeepSeek Harness
 
 面向科研人员的原生 DSH 插件：在同一研究工作区中检索证据、运行 Python/R、保存成果版本、批注、复核和复跑。
 
 ## 安装
 
-0.10.0-dev.4 候选需要 Node.js ≥24 和 DeepSeek Harness **0.2.0-rc.2**。在自己的 DSH profile 安装发布包：
+0.10.0-dev.8 候选需要 Node.js ≥24 和 DeepSeek Harness **0.2.0-rc.2**。在自己的 DSH profile 安装发布包：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.5.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.8.tgz
 ```
 
 版本必须与宿主配套；不要使用风险豁免绕过 DSH 的兼容性预检：
 
 | Workbench | DSH | 状态 |
 |---|---|---|
-| 0.10.0-dev.4 | 0.2.0-rc.2 | 当前本地候选，实际验证范围见逐项验收报告 |
+| 0.10.0-dev.8 | 0.2.0-rc.2 | 独立 AI 复核候选，计算基准不等于生物学验证 |
 | 0.9.6 | 0.2.0-rc.2 | 不可变历史安装包与审计保留 |
 | 0.9.3 | 0.1.7-rc.2 | 不可变历史版本 |
 

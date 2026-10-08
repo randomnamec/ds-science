@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "ds-science-remote-compute-delivery/1",
+  "capturedUTC": "2026-10-08T10:40:32.493692+00:00",
+  "status": "LOCAL_CANDIDATE_VALIDATED; INDEPENDENT_AI_APPROVED_WITH_LIMITS; LIVE_REMOTE_NOT_RUN",
+  "baseCommit": "65d40823d697e32f50caf2e98327a0cf962d95a4",
+  "branch": "codex/remote-compute-audited-dev.8",
+  "version": "0.10.0-dev.8",
+  "taskSpec": "/home/crafy/.codex/attachments/36915252-5400-458d-b3bc-4038d68705b9/DS_Science_Remote_Compute_Implementation_Prompt.md",
+  "artifacts": [
+    {
+      "archive": "dist/dsh-science-workbench-0.10.0-dev.8.tgz",
+      "sha256": "f44ee0a264395979b660b11c46893980400c950a5c069d22226c5d5d57838232",
+      "bytes": 8050693,
+      "fileCount": 2113
+    },
+    {
+      "archive": "dist/dsh-science-workbench-0.10.0-dev.8-root.tgz",
+      "sha256": "8a060eae5d7a2872ced8fc1a2e00a4f3164f02e095e337b0cabfef2d200ac6c7",
+      "bytes": 8124709,
+      "fileCount": 2115
+    }
+  ],
+  "sha256sums": "dist/dsh-science-workbench-0.10.0-dev.8.SHA256SUMS",
+  "tests": {
+    "node": {
+      "tests": 130,
+      "pass": 130,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "status": "PASS",
+      "evidence": "audit/remote-compute-0.10.0-dev.8/node-final.log"
+    },
+    "python": {
+      "status": "PASS",
+      "tests": 121,
+      "evidence": "audit/remote-compute-0.10.0-dev.8/python-final.log"
+    },
+    "renderer": {
+      "status": "PASS",
+      "checks": 66,
+      "level": "LIVE_LOCAL_R_PYTHON_DEV7_RUN_REUSED_WITH_IDENTICAL_DEV8_RENDERER_BYTES",
+      "evidence": "audit/remote-compute-0.10.0-dev.7/engines/results.json",
+      "byteEquivalenceEvidence": "audit/remote-compute-independent-20261008/dev8-frozen-package-verification.json"
+    },
+    "managedPlots": {
+      "status": "PASS",
+      "languages": [
+        "python",
+        "r"
+      ],
+      "jobCount": 10,
+      "level": "LIVE_LOCAL_BUBBLEWRAP_SYSTEMD; VERSION_SELECTION_OWNED_SIMULATION",
+      "evidence": "audit/remote-compute-0.10.0-dev.8/managed-plots-final/report.json",
+      "runnerProtocol": "compute-runner/3"
+    },
+    "nativeCandidate": {
+      "status": "PASS",
+      "checks": 3,
+      "installedArchiveSHA256": "f44ee0a264395979b660b11c46893980400c950a5c069d22226c5d5d57838232",
+      "level": "LIVE_NATIVE_DSH_LOCAL_OS_COMPUTE; TRUSTED_UI_ACTIONS_SIMULATED; VERSION_SOURCE_MOCK",
+      "paidModelCalls": 0,
+      "evidence": "audit/remote-compute-0.10.0-dev.8/native-host/candidate-compute-report.json"
+    },
+    "representativeExamples": [
+      {
+        "language": "python",
+        "status": "PASS",
+        "level": "LIVE_LOCAL_INSTALLED_DEV8_CANDIDATE",
+        "scientificReview": "NOT_RUN",
+        "evidence": "audit/remote-compute-0.10.0-dev.8/candidate-examples/python/evidence.json",
+        "mean": 2.5
+      },
+      {
+        "language": "r",
+        "status": "PASS",
+        "level": "LIVE_LOCAL_INSTALLED_DEV8_CANDIDATE",
+        "scientificReview": "NOT_RUN",
+        "evidence": "audit/remote-compute-0.10.0-dev.8/candidate-examples/r/evidence.json",
+        "mean": 2.5
+      }
+    ]
+  },
+  "installation": {
+    "product": {
+      "status": "PASS",
+      "filesCompared": 2113,
+      "level": "ISOLATED_NATIVE_DSH_CLI_OFFLINE_INSTALL",
+      "evidence": "audit/remote-compute-0.10.0-dev.8/candidate-install-verified.json"
+    },
+    "root": {
+      "status": "PASS",
+      "filesCompared": 2115,
+      "level": "EXTRACTED_ROOT_OWN_FILES_AND_MODES; NATIVE_ROOT_INSTALL_NOT_RUN",
+      "evidence": "audit/remote-compute-0.10.0-dev.8/root-install-verified.json"
+    }
+  },
+  "codeReview": {
+    "status": "APPROVE_WITH_LIMITS",
+    "type": "INDEPENDENT_AI_SUBCONTEXT; NOT_HUMAN_OR_THIRD_PARTY_CERTIFICATION",
+    "securityEvidence": "audit/remote-compute-independent-20261008/security-dev8-review.json",
+    "scientificDecision": "APPROVE_CONDITIONAL_COMPUTATIONAL_EVIDENCE",
+    "scientificEvidence": "audit/remote-compute-independent-20261008/scientific-dev8-review.json",
+    "confirmedSecurityFindingsClosed": [
+      "RC-SEC-001",
+      "RC-SEC-002",
+      "RC-SEC-003",
+      "RC-SEC-004",
+      "RC-SEC-005"
+    ],
+    "confirmedScientificFindingsClosed": [
+      "SCI-01",
+      "SCI-02",
+      "SCI-03"
+    ],
+    "productionScientificConclusions": "NOT_RUN"
+  },
+  "sourceFrozen": {
+    "status": "PASS",
+    "checkedSourceFiles": 2113,
+    "productArchiveSHA256": "f44ee0a264395979b660b11c46893980400c950a5c069d22226c5d5d57838232",
+    "changedSincePackaging": []
+  },
+  "historicalPackages": {
+    "status": "PASS",
+    "priorFiles": 32,
+    "preservedDev6Dev7Candidates": 4,
+    "changed": [],
+    "originalBaseline": "audit/remote-compute-0.10.0-dev.6/historical-packages-before.json"
+  },
+  "notRun": [
+    {
+      "item": "LIVE_SSH",
+      "reason": "No configured server identity/policy/project grant; no real connection or remote installation attempted."
+    },
+    {
+      "item": "LIVE_SLURM",
+      "reason": "No authorized cluster or verified node isolation/shared scratch/accounting configuration; scheduler contract tests remain MOCK."
+    },
+    {
+      "item": "LIVE_COLAB",
+      "reason": "No authorized user runtime/browser tool manifest. Official private connector implemented; actual job execution/hard enforcement/monitoring/collection remain incomplete and submit is blocked."
+    },
+    {
+      "item": "REMOTE_TRANSFER_AND_INSTALL",
+      "reason": "No specific authorized target; PUBLIC/SYNTHETIC policy validated locally."
+    },
+    {
+      "item": "ACCOUNT_GPU_COST",
+      "reason": "No account compute used; GPU device isolation/disk hard quotas/cost metering unsupported and requested hard capabilities fail closed."
+    },
+    {
+      "item": "COLAB_R_CROSS_DEVICE_CHECKPOINT_RESUME",
+      "reason": "No implemented and verified runtime/algorithm recovery bridge."
+    },
+    {
+      "item": "MANAGED_NEXTFLOW_CONTROLLER",
+      "reason": "Standalone helper preserved for explicit human use; no managed adapter. Model fallback forbidden in owned skill guidance."
+    },
+    {
+      "item": "WHOLE_HOST_NON_BYPASSABILITY_AND_SUPPLY_CHAIN",
+      "reason": "Generic shell/SSH/raw MCP and explicit CLI are outside plugin contract; transitive dependencies/host closure not verified."
+    },
+    {
+      "item": "LEGACY_PERSISTENT_NAMESPACE_COMPATIBILITY",
+      "reason": "Cold managed job semantics are a documented change; real old user-session migration not exercised."
+    },
+    {
+      "item": "HUMAN_OR_THIRD_PARTY_CERTIFICATION",
+      "reason": "Independent AI context review is computational/static evidence, not human/third-party certification."
+    },
+    {
+      "item": "SLURM_CROSS_NODE_FILE_LOCK_SEMANTICS",
+      "reason": "Owned local flock tests do not validate a real shared scratch site."
+    }
+  ],
+  "sideEffects": {
+    "push": "AUTHORIZED_BRANCH_AND_PR_SUBMISSION; ACTUAL_OUTCOME_RECORDED_IN_GITHUB_DELIVERY",
+    "publish": false,
+    "historicalArchiveOverwrite": false,
+    "productionProfileModified": false,
+    "realRemoteConnections": 0,
+    "remoteInstallations": 0,
+    "remoteDataTransfers": 0,
+    "accountComputeCalls": 0,
+    "paidModelCalls": 0,
+    "localSyntheticCompute": "AUTHORIZED_AND_RUN",
+    "dependencyPreparation": "ISOLATED_CACHED_OFFLINE_DEV8_INSTALL; initial preparation preserved in dev6 history",
+    "testHost": "STOPPED",
+    "scientificRemoteTransfers": 0
+  },
+  "evidenceNotes": [
+    "NOT_RUN is not PASS. MOCK is not LIVE_REMOTE.",
+    "Exit zero, artifact hashes and engineering tests do not set SCIENTIFIC_PASS.",
+    "Before-packaging failure logs retained; authoritative final runs identified above.",
+    "No registry publication, signing, production deployment or full dependency closure verification.",
+    "dev6 and dev7 immutable packages and REQUEST_CHANGES reviews retained; dev8 is the delivery candidate.",
+    "GitHub source/evidence submission is separately authorized; no Release, main merge or deployment.",
+    "66 renderer runs are dev7 evidence with identical dev8 renderer bytes, not newly rerun dev8 inventory."
+  ]
+}

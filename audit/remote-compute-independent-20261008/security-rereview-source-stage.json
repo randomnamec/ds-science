@@ -1,0 +1,78 @@
+{
+  "schema_version": "independent-security-rereview/1",
+  "reviewer": {
+    "type": "INDEPENDENT_AI_SUBCONTEXT",
+    "certification": "NOT_HUMAN_OR_THIRD_PARTY_CERTIFICATION"
+  },
+  "candidate_version": "0.10.0-dev.7",
+  "runner_protocol": "compute-runner/2",
+  "stage": "SOURCE_REVIEW_IN_PROGRESS_AWAITING_METADATA_FIX_AND_FROZEN_PACKAGE",
+  "conclusion": "REQUEST_CHANGES",
+  "initial_review": "security-review.json",
+  "resolutions": [
+    {
+      "id": "RC-SEC-001",
+      "status": "RESOLVED_IN_SOURCE",
+      "evidence": "Fixed signed project revocation RPC, protected persistent ledger, dispatch and heartbeat re-read; bounded durable Workbench retry and admission block until cleanup confirmation."
+    },
+    {
+      "id": "RC-SEC-002",
+      "status": "RESOLVED_FOR_SCIENTIFIC_SUBMIT",
+      "evidence": "Complete submit wire classification and upload grant/hash binding. Exact remote metadata request coverage needs RC-SEC-004 below."
+    },
+    {
+      "id": "RC-SEC-003",
+      "status": "RESOLVED_IN_SOURCE",
+      "evidence": "Dispatch signature/code/input/fixed_files checks plus actual interpreter/package probe equality; queued dispatch does not reuse admission TTL as wall time."
+    }
+  ],
+  "remaining_findings": [
+    {
+      "id": "RC-SEC-004",
+      "priority": "P2",
+      "status": "CONFIRMED_STATIC",
+      "title": "metadata preflight omits the actual declared dependency list",
+      "locations": [
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 133
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 145
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 151
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 325
+        }
+      ],
+      "problem": "The preflight wire contains code but not compute-code.packages, while remote environment RPC sends the declared/inferred package list. Generic versionGate/probeEnvironment calls are not authorized against their own exact outbound RPC request.",
+      "impact": "A user-approved preflight content does not bind all actual outgoing metadata bytes. The package-list transfer is a visible policy gap; no sensitive payload or real remote transport was exercised. Native plot dependency names are fixed public constants, so no sensitive native plot egress incident is claimed.",
+      "recommendation": "Freeze/include all declared and inferred dependencies in preflight, and make versionGate/probeEnvironment enforce the same policy on the exact environment RPC request before adapter invocation; keep fixed public native metadata treatment explicit and scoped."
+    }
+  ],
+  "tests": [
+    {
+      "status": "PASS",
+      "command": "node --test tests/workbench/compute.test.mjs tests/workbench/compute-local.test.mjs",
+      "pass": 24,
+      "fail": 0,
+      "skipped": 0,
+      "evidence": "dev7-compute-contract-tests.log"
+    },
+    {
+      "status": "PASS",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 tests/workbench/compute_runner_test.py",
+      "pass": 9,
+      "fail": 0,
+      "evidence": "dev7-runner-contract-tests.log"
+    }
+  ],
+  "package_verification": "NOT_RUN_PACKAGE_NOT_YET_FROZEN",
+  "live_remote_verification": "NOT_RUN",
+  "external_actions": "No third-party target connections, credential/account access, code uploads, product edits or push."
+}

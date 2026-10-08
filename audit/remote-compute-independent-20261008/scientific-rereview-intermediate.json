@@ -1,0 +1,120 @@
+{
+  "schema": "ds-science-independent-scientific-rereview/1",
+  "review_kind": "INDEPENDENT_AI_CONTEXT_REVIEW",
+  "created_utc": "2026-10-08T09:51:52.852742+00:00",
+  "candidate": "0.10.0-dev.7",
+  "phase": "SOURCE_AND_INTERMEDIATE_EVIDENCE_REVIEW",
+  "verdict": "INCONCLUSIVE",
+  "verdict_reason": "Final frozen package, protocol2 managed evidence and candidate examples not yet available for independent verification. Source and intermediate evidence passed.",
+  "scope": "Controlled computational/method/provenance/reproduction evidence only; no overall biological scientific verdict",
+  "human_domain_or_experimental_certification": false,
+  "initial_review_preserved": "scientific-review.md/json; dev6 REQUEST_CHANGES",
+  "findings": [
+    {
+      "id": "SCI-01",
+      "initial_priority": "P2",
+      "source_intermediate_status": "VERIFIED_FIXED",
+      "final_candidate_status": "PENDING_RUNNER2_AND_PACKAGE"
+    },
+    {
+      "id": "SCI-02",
+      "initial_priority": "P2",
+      "source_intermediate_status": "VERIFIED_FIXED_BY_INDEPENDENT_NUMBERS",
+      "final_candidate_status": "PENDING_PACKAGE_CONTENT_MATCH"
+    },
+    {
+      "id": "SCI-03",
+      "initial_priority": "P3",
+      "source_intermediate_status": "SOURCE_FIX_VERIFIED",
+      "final_candidate_status": "PENDING_REAL_CANDIDATE_EXAMPLE"
+    }
+  ],
+  "new_confirmed_findings": [],
+  "verified": {
+    "engine_media_result_count": 66,
+    "pca_artifact_checks": 14,
+    "all_pca_checks": true,
+    "independent_local_analysisOnly_runs": 8,
+    "all_reruns_verified": true,
+    "cross_language": [
+      {
+        "center": true,
+        "scale": true,
+        "variance_max_abs_difference": 1.3877787807814457e-16,
+        "score_gram_max_abs_difference": 3.108624468950438e-14
+      },
+      {
+        "center": true,
+        "scale": false,
+        "variance_max_abs_difference": 1.1102230246251565e-16,
+        "score_gram_max_abs_difference": 2.7400304247748863e-13
+      },
+      {
+        "center": false,
+        "scale": true,
+        "variance_max_abs_difference": 1.3877787807814457e-17,
+        "score_gram_max_abs_difference": 1.4210854715202004e-13
+      },
+      {
+        "center": false,
+        "scale": false,
+        "variance_max_abs_difference": 1.734723475976807e-17,
+        "score_gram_max_abs_difference": 2.5721647034515627e-12
+      }
+    ],
+    "bundle_count": 4,
+    "artifact_declaration_count": 38,
+    "job_snapshot_count": 10,
+    "aggregate_and_artifact_hashes": true,
+    "plan_wire_code_log_hashes": true,
+    "chain_links_verified": true,
+    "actual_intermediate_runner_versions": [
+      "compute-runner/1"
+    ],
+    "independent_runner2_cache_hit": {
+      "status": "VERIFIED_LOCAL_CACHE_LINEAGE",
+      "scope": "SYNTHETIC FOUR BY TWO PCA ONLY",
+      "cached_run_job_count": 1,
+      "cache_hit": true,
+      "analysis_lineage_count": 2,
+      "evidence_job_count": 3,
+      "runner_versions": [
+        "compute-runner/2"
+      ],
+      "execution_versions": [
+        "0.10.0-dev.7"
+      ],
+      "all_job_outputs_verified": true,
+      "scientific_validation": "NOT_IMPLIED",
+      "paid_calls": 0,
+      "live_remote": "NOT_RUN",
+      "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/cache-hit-reproduction.json"
+    },
+    "independent_cache_chain_hashes_verified": true
+  },
+  "evidence_artifacts": [
+    "chain-verification-managed-plots-verified.json",
+    "numerical-rereview-managed-plots-verified.json",
+    "dev7-scientific-source-snapshot.json",
+    "cache-hit-reproduction.json",
+    "cache-hit-verification.json",
+    "chain-verification-cache-hit-reproduction.json"
+  ],
+  "not_run": [
+    "Real SSH/Slurm/Colab and account/paid resources",
+    "Hours/days sustained analysis monitoring",
+    "Full transitive/native dependency reconstruction",
+    "All random/statistical method correctness",
+    "Human domain/clinical/biological experiment validation"
+  ],
+  "paid_provider_calls": 0,
+  "external_operations": [],
+  "product_edits": false,
+  "push_performed": false,
+  "followup_required": [
+    "Final protocol2 managed artifacts",
+    "Frozen source/package content identity",
+    "Real Python/R candidate example hashes/numbers/exit/stop/collection",
+    "Actual small bundle replay"
+  ]
+}

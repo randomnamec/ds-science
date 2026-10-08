@@ -1,0 +1,1 @@
+{"terms":"age","beta":0.013480285274642663,"HR":1.0135715539684156,"lower":0.94554615703255862,"upper":1.086490899860507,"p":0.70371904888283987,"method":"Cox proportional hazards; Breslow ties; numeric covariates","n":24,"events":18}

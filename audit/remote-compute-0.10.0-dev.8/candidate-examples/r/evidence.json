@@ -1,0 +1,251 @@
+{
+  "language": "r",
+  "plan": {
+    "spec": {
+      "backend_id": "compute-backend-local",
+      "code_id": "compute-code-0ef961f5-ef99-4f4b-b54a-47060179acef",
+      "input_ids": [],
+      "output_paths": [
+        "result.json"
+      ],
+      "resources": {
+        "cpus": 1,
+        "memory_mb": 512,
+        "gpus": 0,
+        "disk_mb": 16
+      },
+      "runtime_mode": "unbounded",
+      "wall_time_seconds": null,
+      "idempotency_key": "explicit-synthetic-demo",
+      "check_id": "software-check-ef4db61c-68b9-423d-952c-39d8560e9627",
+      "job_kind": "analysis",
+      "execution_version": "0.10.0-dev.8",
+      "runner_version": "compute-runner/3",
+      "project": "owned-local-example",
+      "session": "explicit-cli",
+      "code": "x <- c(1,2,3,4); writeLines(sprintf('{\"synthetic_mean\":%.17g,\"seed\":42}',mean(x)),\"result.json\")",
+      "code_hash": "f5acddfbb4c118878e243564022d0137d38f2c28446c4829690e865fbda219fe",
+      "language": "r",
+      "packages": [],
+      "input_hashes": [],
+      "data_labels": [],
+      "code_review_id": "compute-code-review-a7d0c3ad-105c-4de0-82a1-57e6f4b0792f",
+      "environment": {
+        "fingerprint": "a2f4b3f91a1a1e364527f007a24afd6a321aa66352a7beb53a8f5a4f005fc69f",
+        "locked": {
+          "identity": {
+            "path": "/usr/lib/R/bin/Rscript",
+            "sha256": "826b274aa29f819f4644c19d8bbcb9889098a928e21ddd01190ed3c83aee23b6"
+          },
+          "version": "4.5.1",
+          "architecture": "x86_64",
+          "libraryPaths": [
+            "/home/crafy/R/x86_64-pc-linux-gnu-library/4.5",
+            "/usr/local/lib/R/site-library",
+            "/usr/lib/R/site-library",
+            "/usr/lib/R/library"
+          ],
+          "bioconductorRelease": "3.22",
+          "packages": [],
+          "executorPath": "/usr/bin/Rscript",
+          "enforcement": "none",
+          "language": "r",
+          "executionRole": "COMPUTE",
+          "fingerprint": "a2f4b3f91a1a1e364527f007a24afd6a321aa66352a7beb53a8f5a4f005fc69f"
+        },
+        "executable": "/usr/bin/Rscript",
+        "executable_hash": "826b274aa29f819f4644c19d8bbcb9889098a928e21ddd01190ed3c83aee23b6",
+        "env": {
+          "R_LIBS_USER": "/home/crafy/R/x86_64-pc-linux-gnu-library/4.5:/usr/local/lib/R/site-library:/usr/lib/R/site-library:/usr/lib/R/library"
+        }
+      },
+      "health_interval_seconds": 1,
+      "grant_id": "compute-grant-625ca35e-8526-431d-955f-8e9d8c79e665",
+      "external_limits": null
+    },
+    "spec_hash": "94f1915f824ff58e2f298ec15ac3e2de19a83d86afe2e49c1c3979b60445f2fd",
+    "transfer_evidence": null,
+    "status": "READY",
+    "scientific_review": "NOT_RUN",
+    "id": "compute-plan-0c055f45-c43f-46f5-a39f-e863d1d00f0b",
+    "kind": "compute-plan",
+    "project": "owned-local-example",
+    "session": "explicit-cli",
+    "created": "2026-10-08T10:27:08.575Z"
+  },
+  "job": {
+    "backend_id": "compute-backend-local",
+    "grant_id": "compute-grant-625ca35e-8526-431d-955f-8e9d8c79e665",
+    "upload_grant_id": null,
+    "plan_id": "compute-plan-0c055f45-c43f-46f5-a39f-e863d1d00f0b",
+    "plan_hash": "94f1915f824ff58e2f298ec15ac3e2de19a83d86afe2e49c1c3979b60445f2fd",
+    "spec_hash": "ba91ac18ffe8f2dbcc11fa606a3a798af72cdd3cafa6103c0892e778c768e3f8",
+    "idempotency_key": "explicit-synthetic-demo",
+    "resources": {
+      "cpus": 1,
+      "memory_mb": 512,
+      "gpus": 0,
+      "disk_mb": 16
+    },
+    "status": "COMPLETED",
+    "remote_id": "ds-science-compute-job-1d35be2f-ca9e-4e7c-aecf-d5656baf2d13.service",
+    "health_interval_seconds": 1,
+    "next_poll_at": 1791455231213,
+    "scientific_review": "NOT_RUN",
+    "reservation": "RELEASED",
+    "outputs": [
+      "artifact-7b302932-ca9f-4058-9bce-96cda81b4de4"
+    ],
+    "submitted": "2026-10-08T10:27:09.013Z",
+    "binding": null,
+    "updated": "2026-10-08T10:27:10.618Z",
+    "observation": {
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "termination_confirmed": true,
+      "supervised": true,
+      "signals": {
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryCurrent": "[not set]",
+        "CPUUsageNSec": "535314000",
+        "TasksCurrent": "[not set]",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryMax": "536870912",
+        "TasksMax": "128",
+        "KillMode": "control-group",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "heartbeat": {
+        "child_pid": 1590971,
+        "heartbeat_at": 1791455229.302643,
+        "runner_pid": 1590948,
+        "scientific_progress": "NOT_OBSERVED",
+        "signals": {
+          "cpu.stat": "usage_usec 304411\nuser_usec 217437\nsystem_usec 86974\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "11304960\n"
+        }
+      },
+      "progress": 1791455229.5673604
+    },
+    "health": {
+      "status": "TERMINAL",
+      "at": 1791455230213,
+      "lastActivity": 1791455230213,
+      "signals": {
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryCurrent": "[not set]",
+        "CPUUsageNSec": "535314000",
+        "TasksCurrent": "[not set]",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryMax": "536870912",
+        "TasksMax": "128",
+        "KillMode": "control-group",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "progress": 1791455229.5673604
+    },
+    "monitoring_failures": 0,
+    "last_observed": "2026-10-08T10:27:10.213Z",
+    "termination_confirmed": true,
+    "summary_at": 1791455229124,
+    "summary": {
+      "status": "RUNNING",
+      "health": "QUIET",
+      "at": "2026-10-08T10:27:09.124Z",
+      "maximum_check_interval_seconds": 1
+    },
+    "remote_artifact_ids": [],
+    "collection_status": "VERIFIED",
+    "collected": "2026-10-08T10:27:10.522Z",
+    "log_snapshot": {
+      "stdout": "",
+      "stderr": "During startup - Warning message:\nIn file(file, \"rt\") :\n  cannot open file '/usr/lib/R/etc/repositories': No such file or directory\n",
+      "sha256": "fb546859c63af551f7fd253f4e524615fde06585401e1e26f2baa573fca5df65",
+      "captured_at": "2026-10-08T10:27:10.618Z",
+      "coverage": "BOUNDED_TAIL; NOT_COMPLETE_LOG",
+      "status": "CAPTURED"
+    },
+    "id": "compute-job-1d35be2f-ca9e-4e7c-aecf-d5656baf2d13",
+    "kind": "compute-job",
+    "project": "owned-local-example",
+    "session": "explicit-cli",
+    "created": "2026-10-08T10:27:08.890Z"
+  },
+  "artifact": {
+    "name": "compute/compute-job-1d35be2f-ca9e-4e7c-aecf-d5656baf2d13/result.json",
+    "sha256": "2dc59e67d8d4d01e312bfab7304f6f88cf5df7f7873a8e7185057545e4b89cee",
+    "bytes": 33,
+    "mediaType": "application/json",
+    "source": {
+      "kind": "managed-compute",
+      "job_id": "compute-job-1d35be2f-ca9e-4e7c-aecf-d5656baf2d13",
+      "backend_id": "compute-backend-local",
+      "remote_path": "result.json",
+      "spec_hash": "ba91ac18ffe8f2dbcc11fa606a3a798af72cdd3cafa6103c0892e778c768e3f8",
+      "exit_code": 0
+    },
+    "inputs": [],
+    "runId": null,
+    "notes": "",
+    "version": 1,
+    "previous": null,
+    "dependencyCapture": "DECLARED_INPUTS_ONLY",
+    "id": "artifact-7b302932-ca9f-4058-9bce-96cda81b4de4",
+    "kind": "artifact",
+    "project": "owned-local-example",
+    "session": "explicit-cli",
+    "created": "2026-10-08T10:27:10.504Z"
+  },
+  "backend": [
+    {
+      "id": "compute-backend-local",
+      "type": "local",
+      "name": "Local Linux supervised",
+      "status": "PROBED",
+      "capabilities": {
+        "enforcement": {
+          "filesystem": true,
+          "network": true,
+          "process_tree": true,
+          "wall_time": true,
+          "cpu": true,
+          "memory": true,
+          "monitoring": true,
+          "gpu": false,
+          "disk": false,
+          "cost": true
+        },
+        "available_resources": {
+          "cpus": 96,
+          "memory_mb": 514587,
+          "gpus": 0
+        },
+        "persistent_supervisor": true,
+        "cpu_method": "INHERITED_CORE_MASK_AND_KERNEL_SECCOMP",
+        "memory_method": "CGROUP_MEMORY_MAX_AND_SWAP_MAX_ZERO",
+        "resume": false,
+        "r": "NOT_RUN",
+        "python": "NOT_RUN",
+        "disk": "ADMISSION_AND_COLLECTION_LIMIT_ONLY"
+      },
+      "external_limits": null,
+      "probeAt": "2026-10-08T10:27:07.568Z",
+      "requestable": true,
+      "usable": true,
+      "revocationPending": false,
+      "liveValidation": "NOT_RUN_UNLESS_RECORDED"
+    }
+  ],
+  "authorization": "EXPLICIT_LOCAL_CLI_SYNTHETIC_EXAMPLE; not remote authorization",
+  "scientific_review": "NOT_RUN",
+  "stateDirectory": "/tmp/science-demo-policy-0rf0kI"
+}

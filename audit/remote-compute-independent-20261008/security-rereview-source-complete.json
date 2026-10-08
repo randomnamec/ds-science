@@ -1,0 +1,90 @@
+{
+  "schema_version": "independent-security-rereview/1",
+  "reviewer": {
+    "type": "INDEPENDENT_AI_SUBCONTEXT",
+    "certification": "NOT_HUMAN_OR_THIRD_PARTY_CERTIFICATION"
+  },
+  "candidate_version": "0.10.0-dev.7",
+  "runner_protocol": "compute-runner/2",
+  "stage": "SOURCE_REVIEW_COMPLETE_AWAITING_FROZEN_PACKAGE",
+  "conclusion": "INCONCLUSIVE",
+  "initial_review": "security-review.json",
+  "resolutions": [
+    {
+      "id": "RC-SEC-001",
+      "status": "RESOLVED_IN_SOURCE",
+      "evidence": "Fixed signed project revocation RPC, protected persistent ledger, dispatch and heartbeat re-read; bounded durable Workbench retry and admission block until cleanup confirmation."
+    },
+    {
+      "id": "RC-SEC-002",
+      "status": "RESOLVED_FOR_SCIENTIFIC_SUBMIT",
+      "evidence": "Complete submit wire classification and upload grant/hash binding. Exact remote metadata request coverage needs RC-SEC-004 below."
+    },
+    {
+      "id": "RC-SEC-003",
+      "status": "RESOLVED_IN_SOURCE",
+      "evidence": "Dispatch signature/code/input/fixed_files checks plus actual interpreter/package probe equality; queued dispatch does not reuse admission TTL as wall time."
+    },
+    {
+      "id": "RC-SEC-004",
+      "status": "RESOLVED_IN_SOURCE",
+      "evidence": "All remote adapter.environment calls originate in remoteEnvironment, which authorizes exact action/language/packages before RPC and rechecks after. VersionPolicy.probe and probeEnvironment route there based on actual backend.type; plan includes declared dependencies.",
+      "locations": [
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 133
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 145
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 325
+        }
+      ]
+    }
+  ],
+  "remaining_findings": [],
+  "tests": [
+    {
+      "status": "PASS",
+      "command": "node --test tests/workbench/compute.test.mjs tests/workbench/compute-local.test.mjs",
+      "pass": 25,
+      "fail": 0,
+      "skipped": 0,
+      "evidence": "dev7-compute-contract-tests-metadata-final.log"
+    },
+    {
+      "status": "PASS",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 tests/workbench/compute_runner_test.py",
+      "pass": 9,
+      "fail": 0,
+      "evidence": "dev7-runner-contract-tests-metadata.log"
+    },
+    {
+      "status": "PASS",
+      "command": "git diff --check"
+    }
+  ],
+  "package_verification": "NOT_RUN_PACKAGE_NOT_YET_FROZEN",
+  "live_remote_verification": "NOT_RUN",
+  "external_actions": "No third-party target connections, credential/account access, code uploads, product edits or push.",
+  "reviewed_at_utc": "2026-10-08T09:59:04Z",
+  "source_decision": "APPROVE_WITH_LIMITS",
+  "source_manifest": "dev7-source-sha256.txt",
+  "prior_attempts": [
+    {
+      "evidence": "dev7-compute-contract-tests-metadata.log",
+      "pass": 24,
+      "fail": 1,
+      "reason": "Synthetic fixture had no host context for Python AST imports; the test failed before remote payload authorization. Test switched to real R string inference; final independent rerun passed. Product implementation was not altered for this fixture issue."
+    }
+  ],
+  "limitations": [
+    "Source review approval applies only to reviewed managed Workbench paths; entire-host generic shell/MCP bypass prevention is NOT_RUN.",
+    "Real SSH/Slurm/Colab acceptance, private data or account use, third-party security certification remain NOT_RUN.",
+    "GPU device isolation, disk hard quota, fee enforcement and general checkpoint/resume remain unavailable and must not be advertised as certified.",
+    "Package hash and package/source byte comparison are pending; no final packaged candidate approval yet."
+  ]
+}

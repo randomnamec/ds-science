@@ -1,0 +1,2913 @@
+{
+  "scope": "EXACT_SELECTED_REPOSITORY_CODE_AND_PUBLIC_SYNTHETIC_EVIDENCE; no host profiles/state/authenticated URLs or key/permit files",
+  "evidenceAndArtifactPaths": [
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/REVIEW.zh-CN.md",
+      "bytes": 7525,
+      "sha256": "2f49d4ee7ad0f31223eccb12ee03857f475fb6f3aabbf2c2333784b4cca50581"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/candidate-examples/python/evidence.json",
+      "bytes": 8391,
+      "sha256": "8a205bab0146327d68f19409180803c1e7f0d54f22c529a427551a4462ac70f3"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/candidate-examples/python/result.json",
+      "bytes": 35,
+      "sha256": "5585d15a79df21f0953085abde659797cc6f4d10599a680fc106d2beb090f3c6"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/candidate-examples/r/evidence.json",
+      "bytes": 8146,
+      "sha256": "c7188f3f7e5f84fd138cc06caa20076f7f8e8a2c7f7c00c3d1ca379fd72cab4c"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/candidate-examples/r/result.json",
+      "bytes": 33,
+      "sha256": "2dc59e67d8d4d01e312bfab7304f6f88cf5df7f7873a8e7185057545e4b89cee"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/candidate-install-verified.json",
+      "bytes": 1369,
+      "sha256": "4a5c915c325732aaba6d2d217b361b3c552d8e6593a8f58ac7462d1c97009f73"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/engines/results.json",
+      "bytes": 42803,
+      "sha256": "3bd0cf42be1fb1702004ef7475a7e7a1977af034a322665836dd6c8be2bfa769"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/final-results.json",
+      "bytes": 7298,
+      "sha256": "2d56a707b921b6f84ae99f122657782bfbc6da0f50d31d382e28c4c2a2877e9f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/historical-packages-before.json",
+      "bytes": 4916,
+      "sha256": "ea37e6c19e1bbdd2d0adbe212845cfa3b070378311b41cb679a2bab3b62dc1bf"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/historical-packages-verified.json",
+      "bytes": 5248,
+      "sha256": "b8f89dafcd82dadf7850141930a437d94463de9abf3337f075077fe38c76af47"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/managed-plots-final/python-figure.png",
+      "bytes": 34159,
+      "sha256": "caf307e554a95a3cd9de86a6be58121d5221e09e8146e86bbb051c7c5cccaeaa"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/managed-plots-final/python-reproduction.json",
+      "bytes": 173771,
+      "sha256": "f9b1a78a78af7c3e2181f540c40a7ff676d7dfc96d1ccfa8fe94bdfc2fda0210"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/managed-plots-final/r-figure.png",
+      "bytes": 37005,
+      "sha256": "33f2b89c7488d87540c7464e0fdc28240ea097d1a807379e8fa13a3c13fd2522"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/managed-plots-final/r-reproduction.json",
+      "bytes": 160614,
+      "sha256": "a84b59cbe0c36a61b4523c5c2697f2da01d8c48e2df217caa5e6ba19474c6e96"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/managed-plots-final/report.json",
+      "bytes": 146005,
+      "sha256": "cd5a87819f3e7245d9cd1d1b5ecb5808e719f45e87df8bd9632e7e4066684125"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/native-host/candidate-compute-report.json",
+      "bytes": 928,
+      "sha256": "a0cbb6e545820d4bd8b2fc5e6bda48128141e0d6b67eef53302dfde2ae4004d6"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/node-final-frozen.log",
+      "bytes": 17154,
+      "sha256": "ad5aab4482058674a63b05bb1aa6b396af2435145fc852ace881cccf83108839"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/product-source-frozen.json",
+      "bytes": 178,
+      "sha256": "39b5613a45637a62c1c886a832689298eb7a0c96222900e35f16211842087baf"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/python-final.log",
+      "bytes": 217,
+      "sha256": "dd395ed0293992add0ab75e8a0e7435930a278835c993c83f7c7e4f99f180fce"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/root-install-verified.json",
+      "bytes": 404,
+      "sha256": "073c1a2fa3f1af62223164e1817589a8a6bf0e6a6ea87efe8c1fd47b817f4084"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/source-changes.json",
+      "bytes": 11794,
+      "sha256": "943813fba3adefe4669ef68259b08337f42f987f70f394950b1a6a11501dc645"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/source-changes.patch",
+      "bytes": 331632,
+      "sha256": "9ae893b68bf02725ef225535c284a1e448f596737c0a892e6c37a2c7c55320b1"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.6/source-patch-verified.json",
+      "bytes": 257,
+      "sha256": "0688c5fb82688b1b4ec71f751211bd2b3e9f600f2f929df2addc94ec5efce141"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/candidate-examples/python/evidence.json",
+      "bytes": 8738,
+      "sha256": "491e158e38eae2bbd80fa720e29b0d435a455bb7ee203083992e91603e64d419"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/candidate-examples/python/result.json",
+      "bytes": 35,
+      "sha256": "5585d15a79df21f0953085abde659797cc6f4d10599a680fc106d2beb090f3c6"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/candidate-examples/r/evidence.json",
+      "bytes": 8721,
+      "sha256": "76ec0cadeac073742716ec6f116b5dd4b85208157f8d31af99beb8d633df55b2"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/candidate-examples/r/result.json",
+      "bytes": 33,
+      "sha256": "2dc59e67d8d4d01e312bfab7304f6f88cf5df7f7873a8e7185057545e4b89cee"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/candidate-install-verified.json",
+      "bytes": 1369,
+      "sha256": "98364ad7fe931d5f8163f6be108f2d13e3765b1b6ae62ddb0dd0bb49a9ad4eda"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/bar/execution.log",
+      "bytes": 458,
+      "sha256": "6a57812abde9bb5d4e6ee6d52b05e71c0da494e315f49d0d583882378b8fbb7f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/bar/figure.png",
+      "bytes": 21253,
+      "sha256": "0c4617eb2245195a9d951a76eb33fa4eae7f92b10f20749c499ac0feacef1fa8"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/bar/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/bar/request.json",
+      "bytes": 573,
+      "sha256": "d2cc7fb506d68785813fcd6740aa00e37c3bf68ab71561a52cdeaa3e8da46d13"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/bar/results.json",
+      "bytes": 6678,
+      "sha256": "44fbd3cd69fcebf807e9e57ee4cb4d9ba881c7aa027b43148248c4acf0aceeff"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/box/execution.log",
+      "bytes": 458,
+      "sha256": "5aad6e2aef2fd63925f61cf14b3d77446de5b9f83713f9c954f3ccda11e2515f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/box/figure.png",
+      "bytes": 11957,
+      "sha256": "55e97cd9cb7989be782e8d7a750360d51355f328fcee0900a6002901bc7edd4c"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/box/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/box/request.json",
+      "bytes": 585,
+      "sha256": "7bd9b283871ab1a3d964b3b7db2b04899262ef9b3dac29e48fce53741bce425c"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/box/results.json",
+      "bytes": 5715,
+      "sha256": "f3f64dd42a3ce30b68fa68703b3b40142004f343d9adf07114989412d8566e46"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/cell_proportion/execution.log",
+      "bytes": 496,
+      "sha256": "5181981b41834b7faecbd0fa854a0b7129ae7da11b1a5cc2df79a409bcd9813b"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/cell_proportion/figure.png",
+      "bytes": 20313,
+      "sha256": "c94c71f8ed20ea997d20c354f50110baab2e28b785d464deb788bb0091f9fa70"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/cell_proportion/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/cell_proportion/request.json",
+      "bytes": 564,
+      "sha256": "1cce1651cd8ad91e5396be96ee38e0277e1f7fa1543497fd46003c55b4e63de9"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/cell_proportion/results.json",
+      "bytes": 226,
+      "sha256": "9c8d18e4ddf80fc42929a75d15120dbcada8ef54a1844dd24a82e42e1e6c0c70"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/cluster/execution.log",
+      "bytes": 703,
+      "sha256": "c632e1dc41821c61f302ae57bd4ab7df3b2ba4879b66ef2380bfea168c295b1f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/cluster/figure.png",
+      "bytes": 19396,
+      "sha256": "c0d53e998fabbfa0f0f47c3207e013d0db87a5361427d6ab224397593bdfa188"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/cluster/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/cluster/request.json",
+      "bytes": 686,
+      "sha256": "b24097ebd37519d7cdfbbb516328324050c2b5958603a91cfab8652c5fd0d8fe"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/cluster/results.json",
+      "bytes": 3636,
+      "sha256": "7031460b75c53635efd312c91b209b59ef77313be2f0457c6b100d1ebfd7b20c"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/correlation/execution.log",
+      "bytes": 471,
+      "sha256": "fa450635de3252da92fed5e8df541f4d2e91dc08e4a88026f386ad8f65d6de16"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/correlation/figure.png",
+      "bytes": 38633,
+      "sha256": "a4458b8ac752b560d57af98dfa8a3e36db2688ab628f88d5c85be2dcc5ee918a"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/correlation/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/correlation/request.json",
+      "bytes": 551,
+      "sha256": "10265c722621c57980192f66cae57a205a1490827e37ed831c5222f9f12e080e"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/correlation/results.json",
+      "bytes": 2565,
+      "sha256": "875d1d9720f9bd702742d30656a7910b90ff68195e743c8a1a0dbd9ef7483d4f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/enrichment_bar/execution.log",
+      "bytes": 491,
+      "sha256": "c860722005972ad85d20a6dca13994b0b43c529458afa2f54d43091b7436b4f3"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/enrichment_bar/figure.png",
+      "bytes": 16507,
+      "sha256": "fe722efe9f3ad8e3a9930b652658169a1a34c4a3063a33f0d8cc5c3b3aa4cc4c"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/enrichment_bar/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/enrichment_bar/request.json",
+      "bytes": 726,
+      "sha256": "130feb40d735302b7c42c500c895c81dd5eb76325620248fa41ec345f015d397"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/enrichment_bar/results.json",
+      "bytes": 474,
+      "sha256": "24862f908eb3be1a9d6710eb53924612c1ca31d86bb12e87904c6199b3f21841"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/enrichment_dot/execution.log",
+      "bytes": 491,
+      "sha256": "028031f7f67dada627c9a4e66282bc6d2a9929740daff3a7021ed4318c4362b2"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/enrichment_dot/figure.png",
+      "bytes": 35222,
+      "sha256": "87f041e0f0875ecdad0df0e177921670ac5bbf425c2e85a19f28e52a56f1103d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/enrichment_dot/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/enrichment_dot/request.json",
+      "bytes": 756,
+      "sha256": "f1d54d8ff36adb0ce8c627e02b3fac3305e6c3498458862f80a3955659fd5c86"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/enrichment_dot/results.json",
+      "bytes": 474,
+      "sha256": "24862f908eb3be1a9d6710eb53924612c1ca31d86bb12e87904c6199b3f21841"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-pdf/execution.log",
+      "bytes": 480,
+      "sha256": "1c9e2aacda54b65ffd4adc84948da1e620fc1c13fa7ec57ee865b1486fa2573f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-pdf/figure.pdf",
+      "bytes": 9762,
+      "sha256": "35f5df0c18f08fa26281afc099eb930aa8df935cf3b0619c312f2e17349d18c9"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-pdf/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-pdf/preview.png",
+      "bytes": 19494,
+      "sha256": "d07e6024931a258e1780888f1f464442730ef26fe9ae3f2d8a686ed56297da12"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-pdf/request.json",
+      "bytes": 647,
+      "sha256": "0bd9e8cf38fbc115879b47bff8a06e18254c30af5e2f9d0340d5325eacb34694"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-pdf/results.json",
+      "bytes": 6497,
+      "sha256": "694b67b38c77b5cb02bd43ca843b9778bdf7db5f7747d80d2cf19232e5922ada"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-svg/execution.log",
+      "bytes": 480,
+      "sha256": "79eb3f30e51ede8236620f8a2a1188e2747ad486f502645f40d8319d84d69703"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-svg/figure.svg",
+      "bytes": 20482,
+      "sha256": "05f4e856d6e6bc93682fa9a1d7021b0fde3137bad490d91a497367088d3265d6"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-svg/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-svg/preview.png",
+      "bytes": 19494,
+      "sha256": "d07e6024931a258e1780888f1f464442730ef26fe9ae3f2d8a686ed56297da12"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-svg/request.json",
+      "bytes": 647,
+      "sha256": "22b70aed7dc62697d5bad84d1510b03719fdcc3dd31e38fb813b909770ebe863"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-svg/results.json",
+      "bytes": 6497,
+      "sha256": "694b67b38c77b5cb02bd43ca843b9778bdf7db5f7747d80d2cf19232e5922ada"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-tiff/execution.log",
+      "bytes": 484,
+      "sha256": "dc165aaaae64c1bb42dd6b61b29727b761933d9f9d9143d3a603f8ca853a46e2"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-tiff/figure.tiff",
+      "bytes": 3150206,
+      "sha256": "f07eba4399daa57a348c24ad75b321a3c40ddd0da95d6f4b5aa58de14fb61f47"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-tiff/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-tiff/preview.png",
+      "bytes": 19494,
+      "sha256": "d07e6024931a258e1780888f1f464442730ef26fe9ae3f2d8a686ed56297da12"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-tiff/request.json",
+      "bytes": 650,
+      "sha256": "4fdb3a562f9b03b3c20b8c030a093abdbce55234d5f6c453403d2fd9880e7f6d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/export-tiff/results.json",
+      "bytes": 6497,
+      "sha256": "694b67b38c77b5cb02bd43ca843b9778bdf7db5f7747d80d2cf19232e5922ada"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/forest/execution.log",
+      "bytes": 507,
+      "sha256": "6ebea3bc330c572a32c11d10f5cc1f9a15f67e8eee117e2f98e49db7133de1fe"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/forest/figure.png",
+      "bytes": 26308,
+      "sha256": "0ebe1cd4c7b87a20c717c7f56a5e27b46ada6473520b7f9970fa9708e4e077c8"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/forest/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/forest/request.json",
+      "bytes": 597,
+      "sha256": "8901b51db431808cf4800b3a41a258d7c1a657e0da6deb1b750be1c632e9c81e"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/forest/results.json",
+      "bytes": 262,
+      "sha256": "32385221f863a91d62b76075a4ef658c568aad754912ceca00df9b2b6cd513fd"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/gene_expression/execution.log",
+      "bytes": 496,
+      "sha256": "aa782396783f19b2d6ff8c63872dfd4306ef88bbae4a6cbefa500403fffc8572"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/gene_expression/figure.png",
+      "bytes": 25041,
+      "sha256": "0a2467d4fa0a875b9718903403c68ca51cf53a5e36e842f4596c31c600800e80"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/gene_expression/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/gene_expression/request.json",
+      "bytes": 608,
+      "sha256": "6a74f48b6a43a9a1473313268747741e44dfe277e7118d3581df19fe4c9bf89a"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/gene_expression/results.json",
+      "bytes": 1625,
+      "sha256": "02beea0473605b325148f6cfd8ad803010a466587abc30063c73e271da09395d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/gsea-recompute/execution.log",
+      "bytes": 552,
+      "sha256": "899afa28d0780bb26870d454c50a96363f1d02eb5ec43be711e07e38f70c3371"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/gsea-recompute/figure.png",
+      "bytes": 38378,
+      "sha256": "40e2414be23810260028ee249d6a7ecec8a4954ba6a6774665c25dc7f585a890"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/gsea-recompute/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/gsea-recompute/request.json",
+      "bytes": 719,
+      "sha256": "31822ba5b77524790e8bed47e3f5f491e1dcd3ac02dcce10f8a77ed9b2ae63e3"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/gsea-recompute/results.json",
+      "bytes": 1034,
+      "sha256": "7dc2b7c0eb5bc03666183987ad6fd3f76af367f0cba9dd5ecac9a88ee940253c"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/gsea/execution.log",
+      "bytes": 522,
+      "sha256": "9404b6faa0c15825623d3d9db1c0e813dcc64b97e21f755170e306dabac2876d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/gsea/figure.png",
+      "bytes": 46572,
+      "sha256": "9fd0cac56ce4c32dcb529efa24f987c4c311c6cf6f78ba27aafa761e095caade"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/gsea/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/gsea/request.json",
+      "bytes": 700,
+      "sha256": "380c86ad7b5dbf053d4bb84512aa0873ae938ef3a7bab53b7c31f11566783d3f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/gsea/results.json",
+      "bytes": 1165,
+      "sha256": "4c2d13f3f2ce8532b6508230ae551661eb420b326ca44f843a09817bbc4270cc"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/heatmap/execution.log",
+      "bytes": 472,
+      "sha256": "a38636548d1a88b8b00c2e21231f5b42e7f886ca3231aae59b272716c38a0b67"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/heatmap/figure.png",
+      "bytes": 52315,
+      "sha256": "2e73f4ab3ad578d7c907c5a4726f9e5829c92051d4987177d559b7e76b1bdd39"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/heatmap/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/heatmap/request.json",
+      "bytes": 630,
+      "sha256": "bf7fd25da5e7fbb149c54c5ba866a6d1fa021342e2ae437346314cee34c54c11"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/heatmap/results.json",
+      "bytes": 4613,
+      "sha256": "73dc1cccc879af682f8600598cdf25f4eef545e5e5060e3a2a4a4ada299ab0a1"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/km-benchmark/execution.log",
+      "bytes": 499,
+      "sha256": "9c7a3daeba3f7c64153948a99741dd37d0493d2f5b06c7626d1b213732251d71"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/km-benchmark/figure.png",
+      "bytes": 26327,
+      "sha256": "72b2a43363fbd34226d3e19777735e918dba0c05a268d642606829bf0d49acaa"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/km-benchmark/input.json",
+      "bytes": 5661,
+      "sha256": "4955fa9ffd580ae49253f688d6b2abe6d0cc147fad0cb87a66f9f008e9a747d8"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/km-benchmark/request.json",
+      "bytes": 619,
+      "sha256": "df107e29c54cfcdc1476a8e3945c95b5dd0b63999264a09293a04b0dac888b64"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/km-benchmark/results.json",
+      "bytes": 481,
+      "sha256": "6dfe41bc9c9f48831796e8a9bcec58e4f764168e57bbfdfd8e6333746860b540"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/km/execution.log",
+      "bytes": 469,
+      "sha256": "58ae5e9fdc3353a64db7fe642a8a111e6e6fb722fce027fed38832cee24385c5"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/km/figure.png",
+      "bytes": 27424,
+      "sha256": "f38fd95e66a46e0dad5ba8de6ef3eedd00cf8900cacc9710e9def38e49d1ab4b"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/km/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/km/request.json",
+      "bytes": 599,
+      "sha256": "d670698d26a90df39ce71190c0610408e251c088f82ebe7ec1e942a84cf416ed"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/km/results.json",
+      "bytes": 2478,
+      "sha256": "2e78b20b4d46909fbf0715e0fcd483de354d24928cb0e3d89a439b2adf41b9e1"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/line/execution.log",
+      "bytes": 461,
+      "sha256": "fb394ea925016033b2c2a91dc650c2db7f07b63f09c11e62d622fb6b4660a233"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/line/figure.png",
+      "bytes": 35271,
+      "sha256": "3ee57554cf69a82e61661c24011364da6f0ebd40e83c810ff9f1b3ba16d6f267"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/line/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/line/request.json",
+      "bytes": 613,
+      "sha256": "98a610708caa5a9598eae9b7fbdcae1f210f7d71b3411bef30c1026a2c217f90"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/line/results.json",
+      "bytes": 6497,
+      "sha256": "694b67b38c77b5cb02bd43ca843b9778bdf7db5f7747d80d2cf19232e5922ada"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/ora-background-recompute/execution.log",
+      "bytes": 521,
+      "sha256": "ee53be8f9ae22381cac46d09ccf94c3b09b2cb863ee2f0def87e06830badaea7"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/ora-background-recompute/figure.png",
+      "bytes": 28441,
+      "sha256": "4ce1af7da0648808716bbe99849fe4a4345f58fd969781d2ffa7326adae7d24b"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/ora-background-recompute/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/ora-background-recompute/request.json",
+      "bytes": 771,
+      "sha256": "cd23dff05fd3503bd6e553b84eb3ea99feed49929726081a3ad843f571023f15"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/ora-background-recompute/results.json",
+      "bytes": 474,
+      "sha256": "b4ab1ef1f97e49cdcca2023af8a19e5ca86dc1fd7df1134fe67185d31d6b2629"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-benchmark/execution.log",
+      "bytes": 473,
+      "sha256": "cf7188efa46518991a63e1a9dbc1cbd0ac60f5d8a5e45382aaf91adba6232176"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-benchmark/figure.png",
+      "bytes": 25536,
+      "sha256": "9975f8e3df2b2637496023ef53722b446bc4ec5e498ffce1843eb7f356103628"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-benchmark/input.json",
+      "bytes": 5693,
+      "sha256": "aa7da41992b9047ca0463287558c5267e8c19da0e36dfd7b2f237ddc8d79e919"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-benchmark/request.json",
+      "bytes": 675,
+      "sha256": "a47a2c268c78830ddbbf55eaf7cfd3ce84c927b7a8b961cb5b6f934a157d570e"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-benchmark/results.json",
+      "bytes": 312,
+      "sha256": "711e6a3d53086d402b7170aa6f7444f9aed99214bf631dcad8927857856ba5fb"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-recompute/execution.log",
+      "bytes": 473,
+      "sha256": "9150293102cb0d9515c5659db451ea819f57a808a10244d7d969c1987062c165"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-recompute/figure.png",
+      "bytes": 30093,
+      "sha256": "b21a387c8d99631d96562482b6cb8d2d3c9a5615c266d7787afc97be2de086e5"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-recompute/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-recompute/request.json",
+      "bytes": 705,
+      "sha256": "e5da394843602ab1beb0fe222cfa137aeb59c89ba506164764ecd3ffc6ac283f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-recompute/results.json",
+      "bytes": 2349,
+      "sha256": "1617ecd610e843ace8a855c5996c7406e6b77d4a6d74971af07f2a4b5082e1b9"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-style/execution.log",
+      "bytes": 461,
+      "sha256": "dcb67eb4822a2b8fbf37ebb9d523b245f2e397b2a03bcbb9b6851af97ca1c092"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-style/figure.png",
+      "bytes": 30544,
+      "sha256": "4a36f4849c51dbfb81835aab97c2cb5a9c39d08030eea06a3062b158aaf782f6"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-style/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-style/request.json",
+      "bytes": 826,
+      "sha256": "199eb1eb082494481610662a5fec2cd7d70c3b6116b3e344c04603af07eb5f22"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-style/results.json",
+      "bytes": 2340,
+      "sha256": "d6fdd74ae723b7c2085e0f65861dc9de7aee62530717d722074a0d591df956b1"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-unit-scaling-without-centering/execution.log",
+      "bytes": 536,
+      "sha256": "631c6f7523e4b66f4ad84d8642e710e23050b7fe87584a505f29d81e68908912"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-unit-scaling-without-centering/figure.png",
+      "bytes": 31111,
+      "sha256": "87d1f1dd336bd51733adfbd78eb4f9feb18663c3c8ee6b2b7cd2557f18b05e29"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-unit-scaling-without-centering/input.json",
+      "bytes": 5693,
+      "sha256": "aa7da41992b9047ca0463287558c5267e8c19da0e36dfd7b2f237ddc8d79e919"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-unit-scaling-without-centering/request.json",
+      "bytes": 717,
+      "sha256": "924547224c01c8c5762c12d469ac45df1ae17d16dc6c7069b141ce149fd7747c"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca-unit-scaling-without-centering/results.json",
+      "bytes": 349,
+      "sha256": "9f67be3bcf8e38d26ea3901ff6bc9b1d26230c7134f94b59d0c7d4f7acb90c03"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca/execution.log",
+      "bytes": 443,
+      "sha256": "16f72feb76ce53d54764fa741a8d342d1aa85aef6efcb6e7280f11171368f2a9"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca/figure.png",
+      "bytes": 29573,
+      "sha256": "f2a219f1d06bdb817eef7bee2c0624e2b29d0739c62a6c8e6132332d5bfe7d6f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca/request.json",
+      "bytes": 684,
+      "sha256": "58a19f8e8981b9ee3c826cc7c5113029acad734d35953a572e42edfa3fde7fed"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/pca/results.json",
+      "bytes": 2340,
+      "sha256": "d6fdd74ae723b7c2085e0f65861dc9de7aee62530717d722074a0d591df956b1"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/roc-benchmark/execution.log",
+      "bytes": 490,
+      "sha256": "c196c7916f1dc3e26d92050c229e63859a04ffbafd0a795d1eb62d9ff474c67f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/roc-benchmark/figure.png",
+      "bytes": 41988,
+      "sha256": "e9a5206ec62f293a1e27044711d8f0f1d2176b4d030da56dbe367b9b615b0562"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/roc-benchmark/input.json",
+      "bytes": 5661,
+      "sha256": "4955fa9ffd580ae49253f688d6b2abe6d0cc147fad0cb87a66f9f008e9a747d8"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/roc-benchmark/request.json",
+      "bytes": 601,
+      "sha256": "b283b95b65a5601e23f2a79e181ddf443405722b5c4c07e9cd59bd0356566a49"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/roc-benchmark/results.json",
+      "bytes": 180,
+      "sha256": "0fece75152bc872b431587a0c3c5d672fb5c8ff9ae334a8aec12533dcc3124b9"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/roc/execution.log",
+      "bytes": 460,
+      "sha256": "8960df5f518d30e64dfe6b1959bc81f6df6da381275041e32999b95bd238d2a5"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/roc/figure.png",
+      "bytes": 42444,
+      "sha256": "38db1e82026db2cee1698f1d6a12f3eb8f8a2f183fc7bcc1e4e923261c08e445"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/roc/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/roc/request.json",
+      "bytes": 581,
+      "sha256": "2a5596d92244c8d43e1fcac285766fbac516b9523fe9a26cf11672a8efcd6e8c"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/roc/results.json",
+      "bytes": 1190,
+      "sha256": "b17dcd5188fdf551a849b3c57a9fd6c11d451be2e54af6c95dac45166264e63d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/scatter/execution.log",
+      "bytes": 470,
+      "sha256": "aa049e47c29fddc2858907de796f6aa72470a60e2920efdc5348553fdc28694e"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/scatter/figure.png",
+      "bytes": 19494,
+      "sha256": "d07e6024931a258e1780888f1f464442730ef26fe9ae3f2d8a686ed56297da12"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/scatter/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/scatter/request.json",
+      "bytes": 641,
+      "sha256": "fb3a8480f1d8e00f22f06b66b9954f48169b4a566657deacae3c8109f277c6be"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/scatter/results.json",
+      "bytes": 6497,
+      "sha256": "694b67b38c77b5cb02bd43ca843b9778bdf7db5f7747d80d2cf19232e5922ada"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/tsne/execution.log",
+      "bytes": 447,
+      "sha256": "b3c4bbe53f6da80ab9b1b75c59c1269ee7f1090435e4d323c48e73e28d49f5ed"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/tsne/figure.png",
+      "bytes": 25352,
+      "sha256": "9639314c1f9e35034ff52ede45f494235b711919dff3a7df9b3a0e19aca9d8f3"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/tsne/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/tsne/request.json",
+      "bytes": 662,
+      "sha256": "49f9225ba0a069e4dccdbd968e884beee5131bb8486edddc177f0a1ea7fb1b3a"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/tsne/results.json",
+      "bytes": 3510,
+      "sha256": "a925b7df13a90e55913e3fc5c1b493651d342482672b1e27a1edcbfc6f48ccc4"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/umap-neighbors-recompute/execution.log",
+      "bytes": 714,
+      "sha256": "d0573cda1f4e21e5bab533f1157d91a132234eeb6742d7b582b81b558374e50d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/umap-neighbors-recompute/figure.png",
+      "bytes": 22181,
+      "sha256": "8c15980712b5269fa7bbc3787f8516db74be6eaf65426a8e2f5fe4ec82069479"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/umap-neighbors-recompute/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/umap-neighbors-recompute/request.json",
+      "bytes": 698,
+      "sha256": "63ababf3ea644810cbb1673d267aade93d9a500823ec2ff4f137b4a2deae0aeb"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/umap-neighbors-recompute/results.json",
+      "bytes": 3495,
+      "sha256": "35f91b4bda0d6ae7747855772258aa5b0b8196d941dc40b4f39c6c3d6f7524f0"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/umap-style/execution.log",
+      "bytes": 465,
+      "sha256": "f9135a454c66a0710f2317fb95e4d6bfb6e7d51573761d605df7c3f1dd6fbaf8"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/umap-style/figure.png",
+      "bytes": 19078,
+      "sha256": "e4dfc15a0581c24135882f8e4eeaf97c1da24a29b345028032ca0f92f8403dfa"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/umap-style/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/umap-style/request.json",
+      "bytes": 790,
+      "sha256": "97e880cda9cd0a1dfe037da25339ed1c2ab5974914d2630d4b80ab0f8ffa1a2b"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/umap-style/results.json",
+      "bytes": 3510,
+      "sha256": "fce6cbc23bb4641d0ac0ac8471b9de522e908eaeb5bac73ee4243d2b56c7550e"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/umap/execution.log",
+      "bytes": 654,
+      "sha256": "27829ce0cdcab505048ea7416e5881ff23342aeafe64c9f97e9a9259681159b6"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/umap/figure.png",
+      "bytes": 19409,
+      "sha256": "03171df823b0810f4636c0d339349ad44608b06cb6ae8ca4fd1269a516fb4f56"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/umap/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/umap/request.json",
+      "bytes": 659,
+      "sha256": "a978555d9e224e88a4ed5c117efe38c88fc1a260ea4fddb4c181423c81a5f48e"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/umap/results.json",
+      "bytes": 3510,
+      "sha256": "fce6cbc23bb4641d0ac0ac8471b9de522e908eaeb5bac73ee4243d2b56c7550e"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/violin/execution.log",
+      "bytes": 467,
+      "sha256": "39cf060890681579f215a6338711156e91ee66a74498b1ddb9aebf474f7a36d2"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/violin/figure.png",
+      "bytes": 18743,
+      "sha256": "e598c3529a2bde3b71f83bb199e385a192ac23855d976ee2f52ddd3520baa9e0"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/violin/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/violin/request.json",
+      "bytes": 597,
+      "sha256": "7dda105b5ecdd1070825cb08c6add17b2f57014544c885fe048e29d108e63360"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/violin/results.json",
+      "bytes": 5715,
+      "sha256": "f3f64dd42a3ce30b68fa68703b3b40142004f343d9adf07114989412d8566e46"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/volcano/execution.log",
+      "bytes": 491,
+      "sha256": "183cd15063ae2e56cec2646975390d472dc77516bf1183f6b13da35829f21453"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/volcano/figure.png",
+      "bytes": 38240,
+      "sha256": "261be77776a7a8f6367b576bc481c4df3eed2e33e9e16f10b25de227ac53191b"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/volcano/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/volcano/request.json",
+      "bytes": 661,
+      "sha256": "4679bd101c405b567bf659ac4bd4c2d3bea57b97210ebdfed4126d3588c52cfe"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/python/volcano/results.json",
+      "bytes": 694,
+      "sha256": "2849a54a58b10dc86bc38d989ca01d44ef20b90a23ea647ca0f4fa8cd3908ade"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/bar/execution.log",
+      "bytes": 424,
+      "sha256": "f43f2e7b4cfc61fec20767113e05e53a99692d2f7e87c55356168d7016526b32"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/bar/figure.png",
+      "bytes": 15517,
+      "sha256": "4c340b0fa6908fd163d752bd8efaf4a3704df06e1ef2a9e1db6d7dd3ced042b0"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/bar/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/bar/request.json",
+      "bytes": 563,
+      "sha256": "d5cad1be063b79c1189e2362e4836b116e4eeb3b02e88046fd47da7e3351f955"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/bar/results.json",
+      "bytes": 6272,
+      "sha256": "cc2af993ac5341372271ff043c38b57263bc04cc241858ca2f1b593ff97af1af"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/box/execution.log",
+      "bytes": 424,
+      "sha256": "ccd3994a63bc61908e1503b2041830e703b83745ff808aab5da3a1218364e6a4"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/box/figure.png",
+      "bytes": 16629,
+      "sha256": "cce84f0c40851df9b067ed3c7a726586db7b2e58e01cefd46e2b8a2dde63b6ce"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/box/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/box/request.json",
+      "bytes": 575,
+      "sha256": "2c9545801a13da769533c02ddc868dbec3c97d595a06935580f077695190ae87"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/box/results.json",
+      "bytes": 5399,
+      "sha256": "cb9d8b55820a3ff325c2af443fb1532fda0d69fb7cfbfe82e5cb41a02129d6fc"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/cell_proportion/execution.log",
+      "bytes": 462,
+      "sha256": "3f9568c709ab3d8749b591966b3cfb5766bebb79256f385694faa5bf66505051"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/cell_proportion/figure.png",
+      "bytes": 20477,
+      "sha256": "16152ae843e470cf8c0542c0f7a474b5b8c2eaf75cefe411c5b28ac1e011287b"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/cell_proportion/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/cell_proportion/request.json",
+      "bytes": 554,
+      "sha256": "27066470112a5221a3742b8ff5861df1e7c0fe99d8a0dc2be9201e218731ce34"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/cell_proportion/results.json",
+      "bytes": 213,
+      "sha256": "18192c8ece4f5855131fb8efed904f0575e0989e3827eb589ae62dd5fd0610da"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/cluster/execution.log",
+      "bytes": 462,
+      "sha256": "c05e9cad0f3600eaff57188e9e952c511e72780a78b308db80c0f23a68b39d5c"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/cluster/figure.png",
+      "bytes": 30844,
+      "sha256": "f1d84cfe32f5c791e0e2cea0aeccdb8f8b67b3a0281e9240b58b6e3e5b6b1d20"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/cluster/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/cluster/request.json",
+      "bytes": 676,
+      "sha256": "64376a7a875af6fef462f06049872cc4629c350b0ce787552c8f8980a6042ce8"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/cluster/results.json",
+      "bytes": 3540,
+      "sha256": "247382df96f5e540351103a62790019af736834037dfa79cddcabbf22051d969"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/correlation/execution.log",
+      "bytes": 437,
+      "sha256": "69106f3cd30535311e3b0b02cdab65d61d928a2e8ab20f13c622bf471b1ad80a"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/correlation/figure.png",
+      "bytes": 22234,
+      "sha256": "2f441220c7a97b626211af79c1786e00d2a2c3d9797fd30c8a2aa0b40d03bcb2"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/correlation/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/correlation/request.json",
+      "bytes": 541,
+      "sha256": "c9f051ec2145adc746a608368bb3f0d2ee24ee2e86f55712899148e399b793d4"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/correlation/results.json",
+      "bytes": 2452,
+      "sha256": "4a814ebd3efa9f174c8e00071c50bdbae268a242a39e8089edf198b83f27bd9f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/enrichment_bar/execution.log",
+      "bytes": 457,
+      "sha256": "e678a1c90aa80eb98e979b247d2ef66a1422c4fc8c800c58077137ed05ce55ef"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/enrichment_bar/figure.png",
+      "bytes": 22367,
+      "sha256": "98f7ac0052ef27e31621b91a832ca68f2dcd1ee1e3bc55eb7b5ca15ee14dbcb3"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/enrichment_bar/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/enrichment_bar/request.json",
+      "bytes": 716,
+      "sha256": "6119844259778816a7fea63c814b4028f9a06fd49cc98baf648429bf7f076184"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/enrichment_bar/results.json",
+      "bytes": 440,
+      "sha256": "cbfae014bb1e43a88e644ae33b67ebcbd1b56503e73a084b790c48e722b8a2e5"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/enrichment_dot/execution.log",
+      "bytes": 457,
+      "sha256": "10f1acb8c54241e2f8b57a59456ef8f4ef56c38c27479525d5b128553b699e17"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/enrichment_dot/figure.png",
+      "bytes": 40863,
+      "sha256": "ae68844ee1df3e088a21040ba5b0a2697e74bca1c69604545e628ce26f7b63ab"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/enrichment_dot/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/enrichment_dot/request.json",
+      "bytes": 746,
+      "sha256": "f8575118e5c3dd088f368822535397b671bd13b9fd602ad805aa01f46d17eabc"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/enrichment_dot/results.json",
+      "bytes": 440,
+      "sha256": "cbfae014bb1e43a88e644ae33b67ebcbd1b56503e73a084b790c48e722b8a2e5"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-pdf/execution.log",
+      "bytes": 446,
+      "sha256": "0906ff44b72b70bd134c26ed374f5d3fdd222940969ece5bc5258d9c20b1d8d5"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-pdf/figure.pdf",
+      "bytes": 6330,
+      "sha256": "1c74ffcb315d43720351a8b4c2eaec1a97936da8713d71aa752513390450389d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-pdf/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-pdf/preview.png",
+      "bytes": 38269,
+      "sha256": "1c95167184ca7d4a6c6abf4483004d4b2afdeecf145dbaad02e248f0658b509d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-pdf/request.json",
+      "bytes": 637,
+      "sha256": "24f972fce5a973201d9edeb6ea735781139a3eca9ceebf1df23ced9d3252bc45"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-pdf/results.json",
+      "bytes": 6056,
+      "sha256": "b6b3768cc231f9092d446d35b16a7f80d42ded46d0e39a8b94a79329a0fac705"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-svg/execution.log",
+      "bytes": 446,
+      "sha256": "4b501baf661d3d2586a059253dd98ea6cc3940fed7cff559aefc45659f2ea3ba"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-svg/figure.svg",
+      "bytes": 44538,
+      "sha256": "d81e8e39cdd17d2fdc42a7aa91bd362e65d0c6265216b738eda092e576474764"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-svg/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-svg/preview.png",
+      "bytes": 38269,
+      "sha256": "1c95167184ca7d4a6c6abf4483004d4b2afdeecf145dbaad02e248f0658b509d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-svg/request.json",
+      "bytes": 637,
+      "sha256": "39ab67f788da685d262896603fb2d2b372d96e8f7b8bda37903e77cb608db770"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-svg/results.json",
+      "bytes": 6056,
+      "sha256": "b6b3768cc231f9092d446d35b16a7f80d42ded46d0e39a8b94a79329a0fac705"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-tiff/execution.log",
+      "bytes": 450,
+      "sha256": "9e9dc3bdc66a1b9445336955f11d53be2d8a668391911277403b01080c66764a"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-tiff/figure.tiff",
+      "bytes": 2362704,
+      "sha256": "88cde580180cf490b5209fbe3cea012cd5831b6e845d51bab6a23f6aac260f19"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-tiff/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-tiff/preview.png",
+      "bytes": 38269,
+      "sha256": "1c95167184ca7d4a6c6abf4483004d4b2afdeecf145dbaad02e248f0658b509d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-tiff/request.json",
+      "bytes": 640,
+      "sha256": "41f48aca05333feddb0ba89185845c4ae26b04085f49112e20c44b3402894b09"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/export-tiff/results.json",
+      "bytes": 6056,
+      "sha256": "b6b3768cc231f9092d446d35b16a7f80d42ded46d0e39a8b94a79329a0fac705"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/forest/execution.log",
+      "bytes": 473,
+      "sha256": "9150aaa958d990df5f53b5b25b644eb82da3dbe8bfa81381215346fffb74f4b4"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/forest/figure.png",
+      "bytes": 16896,
+      "sha256": "75159af8232fa20bd58d30906df18e63a820372cfe0d75aecd99720be86a09ec"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/forest/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/forest/request.json",
+      "bytes": 587,
+      "sha256": "e38682106ce3ae8e1f5595ead3159a8a3c2e65cf005e72cf78d49e15e77ecb38"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/forest/results.json",
+      "bytes": 235,
+      "sha256": "752a16ce5ed6a34c1b657ada96452448214bbe632bb84b3d426502849c4d4891"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/gene_expression/execution.log",
+      "bytes": 462,
+      "sha256": "b239e9e780f17ced8695d1bd6626cb007f7253256c92749366c7b6120d5bd4e6"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/gene_expression/figure.png",
+      "bytes": 29570,
+      "sha256": "09812dd84800358148d7ad261936e1774eaec31a4d958733cc6c5921f9614e9b"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/gene_expression/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/gene_expression/request.json",
+      "bytes": 598,
+      "sha256": "3baf81bc30a1c563ebbce47af1f4a1c831b6a80b99e9498be30bcc597a32d49a"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/gene_expression/results.json",
+      "bytes": 1555,
+      "sha256": "8e2af067b25fafe3f629ebe8f688cb2b39d266a2023bec42daa48bd4885105c5"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/gsea-recompute/execution.log",
+      "bytes": 518,
+      "sha256": "91350681942a7e30a733a6a80ddb9d1a2fa1a2fb703492484b0a7e3d4f6ba370"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/gsea-recompute/figure.png",
+      "bytes": 43504,
+      "sha256": "9ac5ce557f408baf0d610d9785a07403ad2eead40c3159becce53b1ae13b32f8"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/gsea-recompute/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/gsea-recompute/request.json",
+      "bytes": 709,
+      "sha256": "7ca9f2f271f4c33f442aa518cc5cf673df00a3785fc9560cd8fca6e5b35f177d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/gsea-recompute/results.json",
+      "bytes": 1109,
+      "sha256": "4c47ac5a4d4299d80978324cb8427bc49b59ccb083802843d2d8c5160655ceed"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/gsea/execution.log",
+      "bytes": 488,
+      "sha256": "62c08c9581e5fc409481fb4dd89b85189d6ffc033999a44e3c4d916e055cc34f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/gsea/figure.png",
+      "bytes": 42409,
+      "sha256": "878a71a3fa5621d6b75d7a0b851f899cbb1e9f412b52a222576fcf15733ee489"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/gsea/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/gsea/request.json",
+      "bytes": 690,
+      "sha256": "46dc80ce1f374568029ec24be16d0900a8c98661285f0e8da71f9af27595a7ea"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/gsea/results.json",
+      "bytes": 1100,
+      "sha256": "964160c1a444b347f76758c56264e45f05ea7818b38625cbf4194e38d5b8499b"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/heatmap/execution.log",
+      "bytes": 438,
+      "sha256": "16ec7d5a270759f86da5ee50d3dcd818c3d18a23ae0cb9bcf4b902522c6f4b59"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/heatmap/figure.png",
+      "bytes": 31604,
+      "sha256": "71e1ab5599c773413c789f3524eecd3f7404752722d7ab72e5e86b6a8973a461"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/heatmap/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/heatmap/request.json",
+      "bytes": 620,
+      "sha256": "b4bd3a4f08bafad4a1fb67bc6adcdc1af4649a6e6dbe7609b8fe1c6e619d37ce"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/heatmap/results.json",
+      "bytes": 4411,
+      "sha256": "160716bdefcd66ec749ca992659bdf19b47cd341da399db5dc3bb944f8445b70"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/km-benchmark/execution.log",
+      "bytes": 465,
+      "sha256": "1b938a12f146adfb4847f88417b17938c696f5a187e27e894c66bc1673e1048e"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/km-benchmark/figure.png",
+      "bytes": 33184,
+      "sha256": "9371b3e0a3c639bbbec7be436629b6853cf7f425c1cf158211cef328d1d3471c"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/km-benchmark/input.json",
+      "bytes": 5661,
+      "sha256": "4955fa9ffd580ae49253f688d6b2abe6d0cc147fad0cb87a66f9f008e9a747d8"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/km-benchmark/request.json",
+      "bytes": 609,
+      "sha256": "69c4a6da84e26baaea585f3395f552d41f5ca7f62571787e3721552dcbe93e9c"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/km-benchmark/results.json",
+      "bytes": 403,
+      "sha256": "44449e2bc94ce3cbc4cc43e7678585ba602422629c9d625bb13774498e76c945"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/km/execution.log",
+      "bytes": 435,
+      "sha256": "e250a5e98a42fe4147a76736d0aac474b4bf2706557ac4c7c83bcf2d9785bf5a"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/km/figure.png",
+      "bytes": 49221,
+      "sha256": "725d0ea2e4452bd9ea96bd0c801e587d7562f571e85a7cf02fa14a6d97f261c0"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/km/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/km/request.json",
+      "bytes": 589,
+      "sha256": "ddcf089dbdb09a1a7e71d14f238f96751d26238c46bd584a023a4303f931a8ca"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/km/results.json",
+      "bytes": 2263,
+      "sha256": "148f44a86125bbe44fbc0ed98ef2a166cf5a1f84659feb8c586b1ed7e2e74f9c"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/line/execution.log",
+      "bytes": 427,
+      "sha256": "a0fa5f9944c12d817d3d9619786222cd1e30a31270daa43b61338a50eea53d47"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/line/figure.png",
+      "bytes": 46629,
+      "sha256": "5b755aabbdf5429bc11941aa038e439cbd964da62f48269097c413a257b95230"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/line/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/line/request.json",
+      "bytes": 603,
+      "sha256": "e7df04f3a090240e0c668602052edaf984cecdff54dbb7c41aef40212da69043"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/line/results.json",
+      "bytes": 6056,
+      "sha256": "b6b3768cc231f9092d446d35b16a7f80d42ded46d0e39a8b94a79329a0fac705"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/ora-background-recompute/execution.log",
+      "bytes": 487,
+      "sha256": "0d0e9df7e4b2d7c8e6d8b0929c054e001b9d3fe64af44e4604008f11af276429"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/ora-background-recompute/figure.png",
+      "bytes": 40842,
+      "sha256": "1870d74e63862cdbd0d7e828f9495c219710d4a51ed588623a5003c366049143"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/ora-background-recompute/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/ora-background-recompute/request.json",
+      "bytes": 761,
+      "sha256": "f3f435a77c6610314d0921f50ad25a22bff76aab8f2a4ce2569ffb5a7c0ae8cc"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/ora-background-recompute/results.json",
+      "bytes": 439,
+      "sha256": "a5ce5a9ef5c716bf8b4a189d52a526216b97f2ab45e6359b3712fcc6a45d5c55"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-benchmark/execution.log",
+      "bytes": 439,
+      "sha256": "8f13bb086babd466505040e010cd640affe423c961f185efc28c08b8f3145a71"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-benchmark/figure.png",
+      "bytes": 26201,
+      "sha256": "8e4e24982fd34ad666ceaece05e23e3baab230bfb4c470668bce2b985c94c982"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-benchmark/input.json",
+      "bytes": 5693,
+      "sha256": "aa7da41992b9047ca0463287558c5267e8c19da0e36dfd7b2f237ddc8d79e919"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-benchmark/request.json",
+      "bytes": 665,
+      "sha256": "37e5aa110c525bb108a1a5191c15945e0648904c33f03cbc73347814a2823c30"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-benchmark/results.json",
+      "bytes": 225,
+      "sha256": "0fb22d1a4e91a9563b35a2d75f1279d9acca242799023e68651d2a73ab30eb49"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-recompute/execution.log",
+      "bytes": 439,
+      "sha256": "0362f896e5169cb93187b486bc11d2cace4e1c0c4e235b6d119d4732ddaedc41"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-recompute/figure.png",
+      "bytes": 33988,
+      "sha256": "6c3b2df0a2586ffe995db1ca20a152eafdff312f48d107cf0261f52242ecbb7f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-recompute/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-recompute/request.json",
+      "bytes": 695,
+      "sha256": "7afee98fbceae85070c34adc016ecc96d09c070e5f715ed75ab7c5d55548e6b0"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-recompute/results.json",
+      "bytes": 2280,
+      "sha256": "a4820ea858823ec9d465d823d97f343a3787db52eb1cdf58b46a3769a93be6cc"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-style/execution.log",
+      "bytes": 427,
+      "sha256": "aecba46f2657f4d7de4ba245ab9747a1d0836cf61d7d12182e05fac9ce6932bf"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-style/figure.png",
+      "bytes": 36253,
+      "sha256": "115ed18241cba31739c31ea7ca22df013d94d430709b226767e530b0c36ddfa6"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-style/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-style/request.json",
+      "bytes": 811,
+      "sha256": "7cbfab2822f91c4abf237577dee6878c9effcdfe1f127279b1c520a2395ea0be"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-style/results.json",
+      "bytes": 2281,
+      "sha256": "fee986b92007997d00921b1900fb3fb8ee7e78309f3230b892fa5024fffd34c0"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-unit-scaling-without-centering/execution.log",
+      "bytes": 502,
+      "sha256": "3b590ac6baac0903b25510068f02f807ebd8ce13e44ba8cfbae04f8daa0c239a"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-unit-scaling-without-centering/figure.png",
+      "bytes": 24616,
+      "sha256": "5dc56d0a944f35499b4c82e474544e1b0e80eba14285eb209c229dee4ed19c24"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-unit-scaling-without-centering/input.json",
+      "bytes": 5693,
+      "sha256": "aa7da41992b9047ca0463287558c5267e8c19da0e36dfd7b2f237ddc8d79e919"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-unit-scaling-without-centering/request.json",
+      "bytes": 707,
+      "sha256": "9e7fad9c79000150c100d1fbd091521982bc5e1fe4f0edd1a1af9d08777e2a4b"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca-unit-scaling-without-centering/results.json",
+      "bytes": 333,
+      "sha256": "eb91b9a249fad4039a07bde4896013687b19eabca79f00e7963608a0f9c2fedb"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca/execution.log",
+      "bytes": 409,
+      "sha256": "ac0c5244d214447c9e4080a47062675082e8af0b5689e629645814e5d69c4db6"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca/figure.png",
+      "bytes": 37303,
+      "sha256": "0ebeb202cc1d1dbd12e11fb982879c92a6ab888951ea299d0fdb07c0acd13745"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca/request.json",
+      "bytes": 674,
+      "sha256": "b83e177fa08ac6ea2a5dc503c71587837ceff1bdd8b40a196628ba9aef435d28"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/pca/results.json",
+      "bytes": 2281,
+      "sha256": "fee986b92007997d00921b1900fb3fb8ee7e78309f3230b892fa5024fffd34c0"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/roc-benchmark/execution.log",
+      "bytes": 456,
+      "sha256": "5fb9b188a02ee3dde2a861854fb48ac3f2634538a9f695768ac5ee97cd004461"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/roc-benchmark/figure.png",
+      "bytes": 34334,
+      "sha256": "cf9f5922fbaf78e8c7fd3daa8d3acd167251372a68d03119b371a9a863cef238"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/roc-benchmark/input.json",
+      "bytes": 5661,
+      "sha256": "4955fa9ffd580ae49253f688d6b2abe6d0cc147fad0cb87a66f9f008e9a747d8"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/roc-benchmark/request.json",
+      "bytes": 591,
+      "sha256": "1a74f0e131da4bfc533702e1ed5023e5bdcebaeaa18b505b5eaf16fd27141e32"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/roc-benchmark/results.json",
+      "bytes": 207,
+      "sha256": "eb3adcda9200a8a122ba0385de491758b740685c1b2093e91b913d6f39170c6e"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/roc/execution.log",
+      "bytes": 426,
+      "sha256": "9484bc8f1f9111a4b4727b98769bf8c877a180a88f529de816a4613a37854e97"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/roc/figure.png",
+      "bytes": 35548,
+      "sha256": "5920ec66c51087e7b4ce3daae8213f6e97b370669c76e6925e401f7486e07abb"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/roc/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/roc/request.json",
+      "bytes": 571,
+      "sha256": "718e772f930a3d1b6e1d484de83148b4b7c5cd83947a450f1862c69b4dd827a0"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/roc/results.json",
+      "bytes": 1305,
+      "sha256": "bd49fb020675ecfecca94fe7a82dbe98424d5c7c4ea0af2d742ff4311d31598e"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/scatter/execution.log",
+      "bytes": 436,
+      "sha256": "bf07cd821aeac570f34f8d2a308a7d4caf61134f3ddb86ca2c91614f97d2438b"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/scatter/figure.png",
+      "bytes": 38269,
+      "sha256": "1c95167184ca7d4a6c6abf4483004d4b2afdeecf145dbaad02e248f0658b509d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/scatter/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/scatter/request.json",
+      "bytes": 631,
+      "sha256": "70bc69431a08ddaa49a5c9c04b3afc5fecfc235a335228371c87b9c4159d7524"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/scatter/results.json",
+      "bytes": 6056,
+      "sha256": "b6b3768cc231f9092d446d35b16a7f80d42ded46d0e39a8b94a79329a0fac705"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/tsne/execution.log",
+      "bytes": 413,
+      "sha256": "1e275f7215a45ebab704ab47159eee3779fc8c4a2a02188f00b43be051d1e79f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/tsne/figure.png",
+      "bytes": 31235,
+      "sha256": "1a0150a79b116b5986491308c51c45acba556063f2fce6776f4e5e7e88570eb3"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/tsne/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/tsne/request.json",
+      "bytes": 652,
+      "sha256": "ddcb9af18b402f4c0d0b294d14699c6dbda5201301520b9a03e9f7b8a9369585"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/tsne/results.json",
+      "bytes": 3411,
+      "sha256": "9e15183b41c2515117f50765705edc681610395c58e6abd20041f04ec55e817a"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/umap-neighbors-recompute/execution.log",
+      "bytes": 473,
+      "sha256": "50e854d1f63b89b466803bc917d4df71086422151a109fe703544ca501b16f49"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/umap-neighbors-recompute/figure.png",
+      "bytes": 29003,
+      "sha256": "247d8f05591f1b18d2195f0936827856877c092f62b170e750711e034ca05da0"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/umap-neighbors-recompute/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/umap-neighbors-recompute/request.json",
+      "bytes": 688,
+      "sha256": "63f4e28f29a7e8d66f487747115590080e391db498c1a4b31569bf6a97e8b9ee"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/umap-neighbors-recompute/results.json",
+      "bytes": 3423,
+      "sha256": "57d05b288ee4c4171619647dce50e1684f7bf78a993d8a0decece70e051b5a53"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/umap-style/execution.log",
+      "bytes": 431,
+      "sha256": "1718da43200064e8f41a462b4a17de5d17ee1845e5d6aeffc3dafb93ee65535b"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/umap-style/figure.png",
+      "bytes": 30776,
+      "sha256": "0b0b06fc8c1ef30225bda7c36fc5f5d3a79bea77af46e7f5082fed26009a2310"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/umap-style/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/umap-style/request.json",
+      "bytes": 775,
+      "sha256": "48db59d77cc3abd7e4e3aa8813134fdf4820411cd324604639954eaeddcf163d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/umap-style/results.json",
+      "bytes": 3439,
+      "sha256": "ff3d0ec2c6af2ce8d687d650c0c9e5d8d55bf199a9c23e79a51332224889d2d0"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/umap/execution.log",
+      "bytes": 413,
+      "sha256": "9945491d0f9796a7a99da4ce20071ef4bf2e8b2bb8ab358b6009002130a68807"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/umap/figure.png",
+      "bytes": 30715,
+      "sha256": "42b8d5587da754635d14d71a230a433020554956d4969fee9996ea77ce8a7e4f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/umap/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/umap/request.json",
+      "bytes": 649,
+      "sha256": "79acd6dcae5e0f8bd96dc901f7bc3677f5053c17a65b1c2e058642974817e179"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/umap/results.json",
+      "bytes": 3439,
+      "sha256": "ff3d0ec2c6af2ce8d687d650c0c9e5d8d55bf199a9c23e79a51332224889d2d0"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/violin/execution.log",
+      "bytes": 433,
+      "sha256": "746a6d7d287436d9eb85551ce6b006333dfca5db016a01a43cc6d57eefde99a9"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/violin/figure.png",
+      "bytes": 27858,
+      "sha256": "0f16f07f1ad4b46fc60e63cb3fcf6500c7202e18748f35815df0a31add3c23f4"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/violin/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/violin/request.json",
+      "bytes": 587,
+      "sha256": "0f23708877a3c738f757662503474bd481965d9a8b8aedf45c68b6bb1421c310"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/violin/results.json",
+      "bytes": 5399,
+      "sha256": "cb9d8b55820a3ff325c2af443fb1532fda0d69fb7cfbfe82e5cb41a02129d6fc"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/volcano/execution.log",
+      "bytes": 457,
+      "sha256": "8fe134971530ebfd53ea5d43b9ab2f3c9be783e62341e05e80bd311950652696"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/volcano/figure.png",
+      "bytes": 25422,
+      "sha256": "7ec0d149571d11832d60dbced96268d72b8ceec79bfbc3fca07cdb9a3d31b307"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/volcano/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/volcano/request.json",
+      "bytes": 651,
+      "sha256": "9fde881f9bd347f7a97cbd410e2c4b957f05b5141a57f911071c62f52e9b0786"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/r/volcano/results.json",
+      "bytes": 670,
+      "sha256": "3a64c92b94c4e7c23fec56b74e4f00c2ffeea17fe5d87f09ea6e364bc1c69143"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/engines/results.json",
+      "bytes": 44326,
+      "sha256": "e61932ed9231656671e488e6481a4d35c2f69411ca83393e6cae376094a193a6"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/final-results.json",
+      "bytes": 1144,
+      "sha256": "41370a71c2cf290583f7eb42e911b3d4ddbe1b50912918972ad2219bd92c71e1"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/historical-packages-verified.json",
+      "bytes": 183,
+      "sha256": "075ab5b5b6c60d7af604c338efb764f2f44de3ba116a2ddcdf7eefd5b427db38"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/managed-plots-final/python-figure.png",
+      "bytes": 34159,
+      "sha256": "caf307e554a95a3cd9de86a6be58121d5221e09e8146e86bbb051c7c5cccaeaa"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/managed-plots-final/python-reproduction.json",
+      "bytes": 389505,
+      "sha256": "f62d11819be1f2c999211ef93c97758f967b7504e3b7ccb9cb0516541ef5ed0b"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/managed-plots-final/python-style-reproduction.json",
+      "bytes": 605373,
+      "sha256": "0ab84b664f95b55e1c357ddacdd365c01f7fb2b5589f47038b51c773f92a1a7a"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/managed-plots-final/r-figure.png",
+      "bytes": 37005,
+      "sha256": "33f2b89c7488d87540c7464e0fdc28240ea097d1a807379e8fa13a3c13fd2522"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/managed-plots-final/r-reproduction.json",
+      "bytes": 350432,
+      "sha256": "da0fa816726709d70557cc961dd2849cf3d244f2a337ac3b9826d736c568ec00"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/managed-plots-final/r-style-reproduction.json",
+      "bytes": 572730,
+      "sha256": "a83e17536e4b37813c6688c6624888ffbc56083e5f92b9960638c47f4793e29c"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/managed-plots-final/report.json",
+      "bytes": 153650,
+      "sha256": "fed3902a24b74cfeda6bff26f625208c63448f8cdabad7dc758e0a4bde373f22"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/native-host/candidate-compute-report.json",
+      "bytes": 831,
+      "sha256": "9fe623f13eb2b3c3970034e0d7b74f89b9fea4af380d242c1361dae2d12bdb1e"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/node-final-all.log",
+      "bytes": 17502,
+      "sha256": "28e1105dcba61cb20e5d98d5a1f2df9e0a21a31d26a3edfa193b8edd47c9130d"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/product-source-frozen.json",
+      "bytes": 178,
+      "sha256": "67863303858b22237093f40af1e16c1e68b4271aac3f5526c616b92ab9102eda"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/python-final.log",
+      "bytes": 220,
+      "sha256": "7f402947e259aa3713e4d0bf7328ee88de0bf3cc2da3d080b4731fa235793cfd"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.7/root-install-verified.json",
+      "bytes": 404,
+      "sha256": "d34085ed97123450f5779e70620b35fddb55bb3e405cf414df16aa965d50d05c"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/candidate-examples/python/evidence.json",
+      "bytes": 8738,
+      "sha256": "d63c6cdee375fc22ab5d4ac03d17be274cadb8686068005a51dd6e6faa4478e7"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/candidate-examples/python/result.json",
+      "bytes": 35,
+      "sha256": "5585d15a79df21f0953085abde659797cc6f4d10599a680fc106d2beb090f3c6"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/candidate-examples/r/evidence.json",
+      "bytes": 8720,
+      "sha256": "ab598ee170631a2c5e09e356875153040b147e3dc0c1cfe82ff31c25805a072e"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/candidate-examples/r/result.json",
+      "bytes": 33,
+      "sha256": "2dc59e67d8d4d01e312bfab7304f6f88cf5df7f7873a8e7185057545e4b89cee"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/candidate-install-verified.json",
+      "bytes": 1369,
+      "sha256": "bac9ec14eff17d1b2243d5775ed37a2ba39d2d903de2e5fed8a5633c638ed177"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/final-results.json",
+      "bytes": 8015,
+      "sha256": "7477497195c0218890139d66904a86d5149b155611c77fcfb304db1d58dca833"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/historical-packages-verified.json",
+      "bytes": 187,
+      "sha256": "b7c2795f46d5899b678c27c15436337842aca89159476e0867602229b39ba464"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/managed-plots-final/python-figure.png",
+      "bytes": 34159,
+      "sha256": "caf307e554a95a3cd9de86a6be58121d5221e09e8146e86bbb051c7c5cccaeaa"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/managed-plots-final/python-reproduction.json",
+      "bytes": 389506,
+      "sha256": "583317dda209a34b34e38a9775644851c05c3648a2667ade8e794907bc90b66f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/managed-plots-final/python-style-reproduction.json",
+      "bytes": 605146,
+      "sha256": "3d04d0b608def08533784a4de38eca70c0de2dd27ec393d8a340194247a25dc9"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/managed-plots-final/r-figure.png",
+      "bytes": 37005,
+      "sha256": "33f2b89c7488d87540c7464e0fdc28240ea097d1a807379e8fa13a3c13fd2522"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/managed-plots-final/r-reproduction.json",
+      "bytes": 350431,
+      "sha256": "ce9f73b52dc2c83bbbc6283167f97e28940256631b11427077bebc0ba383b5b6"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/managed-plots-final/r-style-reproduction.json",
+      "bytes": 572733,
+      "sha256": "be4dbaf0cce50dbc61cae9ee306a733df65584200109481566067ee97161ba52"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/managed-plots-final/report.json",
+      "bytes": 153426,
+      "sha256": "1879553532f413971e8e8f25b19d22198fea95143ec45afe7582e5e1f756558b"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/native-host/candidate-compute-report.json",
+      "bytes": 831,
+      "sha256": "c81a83f3626254eec672d061f16f03909e51b1f9be7cdbb6f18a1ea587c8ced6"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/node-final.log",
+      "bytes": 17619,
+      "sha256": "08b897dbfb6f4e165841887967c62e9c9ebb1e4da0f5f23298bd040fccc8464e"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/product-source-frozen.json",
+      "bytes": 178,
+      "sha256": "e939b4416261d40492db8ee06bccb569c310542e7c883ece991728f3af26fa3f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/prompt-sync.log",
+      "bytes": 40,
+      "sha256": "6607b006efd4ab542700ddc353a0edb9345f04683917c7d66f8edac6c01627bb"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/python-final.log",
+      "bytes": 222,
+      "sha256": "e87f7befe4f7c221809a6e56444c45755dd5361738778989f20a15628b03b23c"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/root-install-verified.json",
+      "bytes": 404,
+      "sha256": "cd2f8e37b37eb406582e6eef6ca529d28ca3e97507228c10a217d29df6000e8f"
+    },
+    {
+      "path": "audit/remote-compute-0.10.0-dev.8/runner-final-closed.log",
+      "bytes": 110,
+      "sha256": "0c1272eae41bcc2b8bacbbdfd1d238ccb06b36a9f3c8dca30d8ef6a42a9c4a3f"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/cache-hit-reproduction.json",
+      "bytes": 575715,
+      "sha256": "b867a76aba09bf35f77ecc1dc557715a6eeec9151832b804600b094864da9121"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/cache-hit-verification.json",
+      "bytes": 547,
+      "sha256": "7f0ff98e792f948ff35f7f703cb2c7ef341ef16c9866128657539f25826105fe"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/canonical-consistency.log",
+      "bytes": 82,
+      "sha256": "f471eb5195dbcd6893273ea2ee501c88b9774865f1dafcb7073a3ee428e87e41"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/chain-verification-cache-hit-reproduction.json",
+      "bytes": 4901,
+      "sha256": "4341f7a2bf92d285b43cd49bba1d1b1347492e29d4b70b58aaa04004a7901080"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/chain-verification-dev8-managed-plots-final.json",
+      "bytes": 15851,
+      "sha256": "a5424ff593ee221dfcbb1d13e46b228b30276c8d8b1164008ba246dec3e2b78c"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/chain-verification-managed-plots-final.json",
+      "bytes": 15851,
+      "sha256": "a6d576c0aae69d6700767a9cfec76f688477232d34fc5e8e5e5bd9f76dc939e9"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/chain-verification-managed-plots-verified.json",
+      "bytes": 15866,
+      "sha256": "cfce33f5aa15dc6145e3e124936be17db6a5c4063ff46ac774f84460800fb413"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/compute-contract-tests.log",
+      "bytes": 2858,
+      "sha256": "1719822fea4909c1afdba5475d07528672e45bac577a0fb05f6126642f8aeb57"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-candidate-examples-verification.json",
+      "bytes": 3061,
+      "sha256": "2b23132525d7adad70227a96daa60bce6e07ad467c82a0f28464d430f6891514"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-candidate-plan-wire-verification.json",
+      "bytes": 436,
+      "sha256": "586fe5c9d92932574c8648f755242597ca450b81fec2212473afe06837719448"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-compute-contract-tests-metadata-final.log",
+      "bytes": 3200,
+      "sha256": "0b23aa64ca9f76cbfa5c92b722cf574da1acabf86891a9e253cf52f1c0b48c6e"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-compute-contract-tests-metadata.log",
+      "bytes": 4936,
+      "sha256": "f8603aad9b0b9e31b16b808b83392d822fde4c713ce6d45265adf670ce136c66"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-compute-contract-tests.log",
+      "bytes": 3092,
+      "sha256": "73241eef533d96ca9dbefa0173b2610d6370437f62c66f2cb4a115a55230ec68"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-frozen-package-verification.json",
+      "bytes": 1881,
+      "sha256": "2cca4929e2dd40d90bb64073e901f0650f8b9422124ddad9a0f41c0e9b583647"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-frozen-root-and-installed-verification.json",
+      "bytes": 1085,
+      "sha256": "c9637f88b950680d8360d05e84394cf76f8459e84801e3ee6ed1ab8352b269e1"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-inflight-reconciliation-evidence.json",
+      "bytes": 1468,
+      "sha256": "120a51edf8cb7977e6529886610c14cef8ae0eb2b5e1cfb1a53e5d657635c97f"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/center-False-scale-False/request.json",
+      "bytes": 882,
+      "sha256": "bd0d5042acfa62e7572e5f99e2e1a1939b26bd55a26bc933ec714cf30e5ccca2"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/center-False-scale-False/results.json",
+      "bytes": 2356,
+      "sha256": "bce092e3648080704a60124bd8083969d4600606637d716170dd10f4fe87dbf3"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/center-False-scale-True/request.json",
+      "bytes": 880,
+      "sha256": "c3bfb968e380a05ac7276996853034a80d3494aa45f442f4604919baf5ed66c9"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/center-False-scale-True/results.json",
+      "bytes": 2360,
+      "sha256": "5d9cdfeb4329c98b1186051aaadb5d42f66db0895839b19c6ac480c87a99261d"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/center-True-scale-False/request.json",
+      "bytes": 880,
+      "sha256": "5059a0e53700a37f67be0af8e1376cea48f95b514215acc2d3b4f7cab83101ea"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/center-True-scale-False/results.json",
+      "bytes": 2349,
+      "sha256": "1617ecd610e843ace8a855c5996c7406e6b77d4a6d74971af07f2a4b5082e1b9"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/center-True-scale-True/request.json",
+      "bytes": 878,
+      "sha256": "5fd2f9d67d61ca8cd90090235250fab417107944ecc80f424b0a90efb9d17382"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/center-True-scale-True/results.json",
+      "bytes": 2340,
+      "sha256": "d6fdd74ae723b7c2085e0f65861dc9de7aee62530717d722074a0d591df956b1"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/input.json",
+      "bytes": 10564,
+      "sha256": "a8806593d378d4e8401526fc23dbfbde047ef8a2f6bf023cdf02198a7caa507b"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-python-reruns/recipe.py",
+      "bytes": 23394,
+      "sha256": "9cf800a1b59c6cd117d6b3b6e4efb610847109d8b1a53252e561e68258aae339"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/center-False-scale-False/request.json",
+      "bytes": 872,
+      "sha256": "c7edd27f0c71814bd73f0adb26bdfd43878e7e1308c6151c4144bf2597e16384"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/center-False-scale-False/results.json",
+      "bytes": 2296,
+      "sha256": "999d691800ac59d2e4b8fdb1d52bb47fb2186e3e534b25029cd41d755f809993"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/center-False-scale-True/request.json",
+      "bytes": 870,
+      "sha256": "c0ad35afd13a9767fc9cd311ddb05e17dc9bc29948248b38ee51eec54b4476ae"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/center-False-scale-True/results.json",
+      "bytes": 2296,
+      "sha256": "a5d2d74caeb9740c2772822e8315f6fd38024afe03807b7b44a577c1c6e74818"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/center-True-scale-False/request.json",
+      "bytes": 870,
+      "sha256": "c96073fc800312cd7f07f563cac691fcf9fed396436ac7623b6b5eb95fd56ee9"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/center-True-scale-False/results.json",
+      "bytes": 2280,
+      "sha256": "a4820ea858823ec9d465d823d97f343a3787db52eb1cdf58b46a3769a93be6cc"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/center-True-scale-True/request.json",
+      "bytes": 868,
+      "sha256": "d50f107fb7150fbd545b9ca7a5889218285ed88b9d8b646e49377648a9b6ea1d"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/center-True-scale-True/results.json",
+      "bytes": 2281,
+      "sha256": "fee986b92007997d00921b1900fb3fb8ee7e78309f3230b892fa5024fffd34c0"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/input.json",
+      "bytes": 10564,
+      "sha256": "a8806593d378d4e8401526fc23dbfbde047ef8a2f6bf023cdf02198a7caa507b"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-managed-plots-verified-r-reruns/recipe.R",
+      "bytes": 18695,
+      "sha256": "a4c9534661eecb6b443eac2684c7685b3f5e127fad8cfed90e56f63024065aac"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-node-final-all-independent.log",
+      "bytes": 17506,
+      "sha256": "3faa8a8d33826541f1004282136b6a2c8ca0e9a334bcc220057c8a4e2d8e8a9a"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-package-verification.json",
+      "bytes": 1410,
+      "sha256": "596a226dff5bbd04f924342b2a44020153652ec1caaaab1ce47fe31ff681c77f"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-product-archive-files.json",
+      "bytes": 291192,
+      "sha256": "87531c9b023e847dcf22591d5ba3e45319433832d8c2476907d6f1587ff9ebf5"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-product-archive-verification.json",
+      "bytes": 620,
+      "sha256": "810b0f581e998b8fa83f2903ffcda5fc4a71cfd5d4affd4ceb6018fea15dc9d6"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-python-final-cli-replay/ParameterSchema.json",
+      "bytes": 14046,
+      "sha256": "d98723ad487eefd63fc57643d27653a4a969826404f8f7ece2a4ad31bb28f28b"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-python-final-cli-replay/README.md",
+      "bytes": 339,
+      "sha256": "8e85b43e34b89968b8ce415b56e7bf3141cebd4b119dfa0584b44be2e87e6698"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-python-final-cli-replay/environment.json",
+      "bytes": 2456,
+      "sha256": "cc1840199e85827ee67a645f3b87f2d6ac241b630c82bc8771371de08ddc9f56"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-python-final-cli-replay/figure.png",
+      "bytes": 34159,
+      "sha256": "caf307e554a95a3cd9de86a6be58121d5221e09e8146e86bbb051c7c5cccaeaa"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-python-final-cli-replay/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-python-final-cli-replay/parameters.json",
+      "bytes": 616,
+      "sha256": "d86cd45858183aa1efb75436908158fd81fcd51c0fd48a6e8393016d76508cbe"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-python-final-cli-replay/recipe.py",
+      "bytes": 23394,
+      "sha256": "9cf800a1b59c6cd117d6b3b6e4efb610847109d8b1a53252e561e68258aae339"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-python-final-cli-replay/replay-report.json",
+      "bytes": 254,
+      "sha256": "393be33cd970ce9d0b4cd0b1458654b7b657b81da7559c872c4bf9f4fae20de1"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-python-final-cli-replay/request.json",
+      "bytes": 739,
+      "sha256": "377fd172290fb0fc1d1edd29e259fe016cfbfdf9e215c84ac0f16d7556b92fb3"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-python-final-cli-replay/results.json",
+      "bytes": 2349,
+      "sha256": "1617ecd610e843ace8a855c5996c7406e6b77d4a6d74971af07f2a4b5082e1b9"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-r-final-cli-replay/ParameterSchema.json",
+      "bytes": 14046,
+      "sha256": "d98723ad487eefd63fc57643d27653a4a969826404f8f7ece2a4ad31bb28f28b"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-r-final-cli-replay/README.md",
+      "bytes": 339,
+      "sha256": "8e85b43e34b89968b8ce415b56e7bf3141cebd4b119dfa0584b44be2e87e6698"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-r-final-cli-replay/environment.json",
+      "bytes": 1116,
+      "sha256": "d141b56778159e35062457d0c843a939be40c6bfe48922be54eb1495e1a6aafb"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-r-final-cli-replay/figure.png",
+      "bytes": 37005,
+      "sha256": "33f2b89c7488d87540c7464e0fdc28240ea097d1a807379e8fa13a3c13fd2522"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-r-final-cli-replay/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-r-final-cli-replay/parameters.json",
+      "bytes": 616,
+      "sha256": "d86cd45858183aa1efb75436908158fd81fcd51c0fd48a6e8393016d76508cbe"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-r-final-cli-replay/recipe.R",
+      "bytes": 18695,
+      "sha256": "a4c9534661eecb6b443eac2684c7685b3f5e127fad8cfed90e56f63024065aac"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-r-final-cli-replay/replay-report.json",
+      "bytes": 254,
+      "sha256": "b5dc2902710c2a1771638db66f2b86f016cd09500136ed4ae0691ae134bed838"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-r-final-cli-replay/request.json",
+      "bytes": 729,
+      "sha256": "ead77f3664101453320517cc8241e99fa955e851d3c0a6178d58bf825665855f"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-r-final-cli-replay/results.json",
+      "bytes": 2280,
+      "sha256": "a4820ea858823ec9d465d823d97f343a3787db52eb1cdf58b46a3769a93be6cc"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-root-archive-files.json",
+      "bytes": 356864,
+      "sha256": "6ca989e2eabe487f18b386e9ab252b4a028c7132989b249ec24d03419bd1fe72"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-root-archive-verification.json",
+      "bytes": 617,
+      "sha256": "d6bf86e7040bafdf5203e341f02435769bcf2f501187afbdd3c2dd98307a0fb5"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-runner-contract-tests-metadata.log",
+      "bytes": 107,
+      "sha256": "932e74cd596972fb7a1d88a56d3af72341fe1a5db8680033ac69ca172c0785d4"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-runner-contract-tests.log",
+      "bytes": 107,
+      "sha256": "0630db32e377e6bcdffd1f18bc1c927585f65efe062837572e0bd2e846adea54"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-scientific-source-snapshot.json",
+      "bytes": 1089,
+      "sha256": "0fa0db3836868314b62cfb88586637d32bb4f515a48b88e60a8cc114dab265ea"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev7-source-sha256.txt",
+      "bytes": 2064,
+      "sha256": "81830ba7666401f95168f95e2b9b583d098737fc6d1c4a65459add896c847ff8"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-candidate-examples-verification.json",
+      "bytes": 2276,
+      "sha256": "5a593bf7fcec30557017328168a386f718b7bdb47c7bc8a0f87eb85cc272b30c"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-candidate-plan-wire-verification.json",
+      "bytes": 638,
+      "sha256": "22af9e61005aa5a16946f643915dedfc6fe736a724d96a2177bf3d971966ddf8"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-compute-contract-tests.log",
+      "bytes": 3319,
+      "sha256": "7b96519b846758ec86c091d1988043605d2adda06235aba7cf37bf780429efd6"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-frozen-package-verification.json",
+      "bytes": 2773,
+      "sha256": "ec513ae98d2f28113322a51b38e69223c8609a254979f3624abece58964b8ea8"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-managed-evidence-inspection.json",
+      "bytes": 1136,
+      "sha256": "532d39711770180aea7b35f6a43c23a0220054e89bea64509aa49b9be6750daa"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-node-final-all-independent.log",
+      "bytes": 17613,
+      "sha256": "efc2f99c65f86760e8b77f9526f6c1e4bde1c5eda5b6b2e33794e9ea7a091fc9"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-package-verification.json",
+      "bytes": 1547,
+      "sha256": "66846ab1a2d3b0f785e13042fce691d76d73cfbce4109b3c9fa72294eaecdd28"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-product-archive-files.json",
+      "bytes": 291192,
+      "sha256": "dd9e30ce8fb2638de3717813ef2580f70df9843d7430abe19465e74b6f8975ec"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-product-archive-verification.json",
+      "bytes": 548,
+      "sha256": "632207ab5ccc78676a8e75765efce985adf878eb71a2ddd99f26fcb6bfbb5bd1"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-python-cli-replay/ParameterSchema.json",
+      "bytes": 14046,
+      "sha256": "d98723ad487eefd63fc57643d27653a4a969826404f8f7ece2a4ad31bb28f28b"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-python-cli-replay/README.md",
+      "bytes": 339,
+      "sha256": "8e85b43e34b89968b8ce415b56e7bf3141cebd4b119dfa0584b44be2e87e6698"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-python-cli-replay/environment.json",
+      "bytes": 2456,
+      "sha256": "cc1840199e85827ee67a645f3b87f2d6ac241b630c82bc8771371de08ddc9f56"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-python-cli-replay/figure.png",
+      "bytes": 34159,
+      "sha256": "caf307e554a95a3cd9de86a6be58121d5221e09e8146e86bbb051c7c5cccaeaa"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-python-cli-replay/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-python-cli-replay/parameters.json",
+      "bytes": 616,
+      "sha256": "d86cd45858183aa1efb75436908158fd81fcd51c0fd48a6e8393016d76508cbe"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-python-cli-replay/recipe.py",
+      "bytes": 23394,
+      "sha256": "9cf800a1b59c6cd117d6b3b6e4efb610847109d8b1a53252e561e68258aae339"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-python-cli-replay/replay-report.json",
+      "bytes": 254,
+      "sha256": "88071a9c69e4d0ce7fb35d81bd67bf1b3c53b67a745968dfbdd304f6f496f481"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-python-cli-replay/request.json",
+      "bytes": 727,
+      "sha256": "4741bdfc281c2f600a1f41e731dd52b2f9229f5d8f84e49af6cde468192f3f6a"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-python-cli-replay/results.json",
+      "bytes": 2349,
+      "sha256": "1617ecd610e843ace8a855c5996c7406e6b77d4a6d74971af07f2a4b5082e1b9"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-r-cli-replay/ParameterSchema.json",
+      "bytes": 14046,
+      "sha256": "d98723ad487eefd63fc57643d27653a4a969826404f8f7ece2a4ad31bb28f28b"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-r-cli-replay/README.md",
+      "bytes": 339,
+      "sha256": "8e85b43e34b89968b8ce415b56e7bf3141cebd4b119dfa0584b44be2e87e6698"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-r-cli-replay/environment.json",
+      "bytes": 1116,
+      "sha256": "d141b56778159e35062457d0c843a939be40c6bfe48922be54eb1495e1a6aafb"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-r-cli-replay/figure.png",
+      "bytes": 37005,
+      "sha256": "33f2b89c7488d87540c7464e0fdc28240ea097d1a807379e8fa13a3c13fd2522"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-r-cli-replay/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-r-cli-replay/parameters.json",
+      "bytes": 616,
+      "sha256": "d86cd45858183aa1efb75436908158fd81fcd51c0fd48a6e8393016d76508cbe"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-r-cli-replay/recipe.R",
+      "bytes": 18695,
+      "sha256": "a4c9534661eecb6b443eac2684c7685b3f5e127fad8cfed90e56f63024065aac"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-r-cli-replay/replay-report.json",
+      "bytes": 254,
+      "sha256": "a80486d756177c19bf4194e0e50a520b5d3102b94d03ece84a5ba88209f42cad"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-r-cli-replay/request.json",
+      "bytes": 717,
+      "sha256": "e0bca3322c60fc0b66be47c80d978334a0a6903130ae16744a1a7e00759947cc"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-r-cli-replay/results.json",
+      "bytes": 2280,
+      "sha256": "a4820ea858823ec9d465d823d97f343a3787db52eb1cdf58b46a3769a93be6cc"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-root-archive-files.json",
+      "bytes": 356864,
+      "sha256": "cfb3428dfbea16346e10b3619054bcc3c5f2314d34b0ed4d10edad31d747c8b5"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-root-archive-verification.json",
+      "bytes": 545,
+      "sha256": "4e8ecc0f28a1b9bf4a93276f5f2471277de6411da5a3f9698c1d91b2812cd81b"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-runner-contract-tests-final.log",
+      "bytes": 110,
+      "sha256": "ae6ad4d8195d28d8d5037a0c8092615c1fc65b192c83c8e8409b83d58dc797b0"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-runner-contract-tests.log",
+      "bytes": 110,
+      "sha256": "96c7a5e003c4e2ed9c0efe678ca00ecb78625070f4d2489bdb9e40f036f8ca4b"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-scientific-source-snapshot.json",
+      "bytes": 1309,
+      "sha256": "442d53aaa13123b1ba516ea4b8a037c18f28867469c9a964935291b1d0db497f"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/dev8-source-sha256.txt",
+      "bytes": 2201,
+      "sha256": "ed5811598a69d7d9de175619db7242a5528158b8c9069886803d6da12e69bf0d"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/frozen-dev7/src/compute/service.mjs",
+      "bytes": 47230,
+      "sha256": "cb297d83c194cb825c235328f6c333fe46ea30fa2b345506138f7a68d0e6092b"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/frozen-dev7/workers/compute/runner.py",
+      "bytes": 38050,
+      "sha256": "7ccd42da51fffcc3711ac5ce5a9c586fb2ca7b7463fbf351abe73aed33727fac"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/frozen-dev8/src/compute/service.mjs",
+      "bytes": 48273,
+      "sha256": "851ab14455578bc4b8d07640da040ecc7d31e4b9640df47798597c0002a2dba4"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/frozen-dev8/workers/compute/runner.py",
+      "bytes": 41339,
+      "sha256": "dddfad582fd39015078c71aebd4a5f3ea65ac19d72b58db775f46eb0eeed2a0f"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/numerical-rereview-dev8-managed-plots-final.json",
+      "bytes": 28521,
+      "sha256": "38a236183a74a8151166b81744aa16aa3ed1cebed7266ae6ff628b6d33ccb106"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/numerical-rereview-managed-plots-final.json",
+      "bytes": 28315,
+      "sha256": "efa2d4ae0be247f838740d9989173b5300df82372805891e5e7ad94a59915884"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/numerical-rereview-managed-plots-verified.json",
+      "bytes": 37475,
+      "sha256": "6286a1c7f90ad5141a583cd5e1d35595fc5c36267ec30f8c502b00bb52b36533"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/python-analysis-only-rerun/input.json",
+      "bytes": 10564,
+      "sha256": "a8806593d378d4e8401526fc23dbfbde047ef8a2f6bf023cdf02198a7caa507b"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/python-analysis-only-rerun/recipe.py",
+      "bytes": 23394,
+      "sha256": "9cf800a1b59c6cd117d6b3b6e4efb610847109d8b1a53252e561e68258aae339"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/python-analysis-only-rerun/request.json",
+      "bytes": 826,
+      "sha256": "df7f37e289b73f760cce87a8bbf21a84b5097fe4fbbbc3cd67c9b677c039a972"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/python-analysis-only-rerun/results.json",
+      "bytes": 2349,
+      "sha256": "1617ecd610e843ace8a855c5996c7406e6b77d4a6d74971af07f2a4b5082e1b9"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/python-analysis-only-rerun/uncentered/request.json",
+      "bytes": 837,
+      "sha256": "0abd990c4fc8e9ab90552326cf614a6787d3566c62addf64a0097792a1585a17"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/python-analysis-only-rerun/uncentered/results.json",
+      "bytes": 2360,
+      "sha256": "5d9cdfeb4329c98b1186051aaadb5d42f66db0895839b19c6ac480c87a99261d"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/python-cli-replay/ParameterSchema.json",
+      "bytes": 14046,
+      "sha256": "d98723ad487eefd63fc57643d27653a4a969826404f8f7ece2a4ad31bb28f28b"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/python-cli-replay/README.md",
+      "bytes": 246,
+      "sha256": "664e275822cdc985d5d38f1203871bc1da354a4bf7d636c9f316f69a9a78e01b"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/python-cli-replay/environment.json",
+      "bytes": 2500,
+      "sha256": "4ef2bc1d06ee4e3869d9c0d782c67c5bbda6ec613bef03c8d0eb78d899a96035"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/python-cli-replay/figure.png",
+      "bytes": 34159,
+      "sha256": "caf307e554a95a3cd9de86a6be58121d5221e09e8146e86bbb051c7c5cccaeaa"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/python-cli-replay/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/python-cli-replay/parameters.json",
+      "bytes": 616,
+      "sha256": "d86cd45858183aa1efb75436908158fd81fcd51c0fd48a6e8393016d76508cbe"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/python-cli-replay/recipe.py",
+      "bytes": 23394,
+      "sha256": "9cf800a1b59c6cd117d6b3b6e4efb610847109d8b1a53252e561e68258aae339"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/python-cli-replay/replay-report.json",
+      "bytes": 254,
+      "sha256": "72fda569a715155f7edae63b47edca983c53d1095f225375d556094d76a91d35"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/python-cli-replay/request.json",
+      "bytes": 717,
+      "sha256": "8251f6e633ab4f9bc4ceb38e82793b996d74ec0e75eae09af7147c8c9a9f4256"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/python-cli-replay/results.json",
+      "bytes": 2349,
+      "sha256": "1617ecd610e843ace8a855c5996c7406e6b77d4a6d74971af07f2a4b5082e1b9"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/r-analysis-only-rerun/input.json",
+      "bytes": 10564,
+      "sha256": "a8806593d378d4e8401526fc23dbfbde047ef8a2f6bf023cdf02198a7caa507b"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/r-analysis-only-rerun/recipe.R",
+      "bytes": 18627,
+      "sha256": "1f17114fae4d09e1e6ec20987595ec11b191077b448646c6fba5931b66f004c2"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/r-analysis-only-rerun/request.json",
+      "bytes": 816,
+      "sha256": "bc758795036a2e2e0eaef2e6f2f31bbcd570ee4db6ebee4d205dabcd553aadc2"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/r-analysis-only-rerun/results.json",
+      "bytes": 2280,
+      "sha256": "a4820ea858823ec9d465d823d97f343a3787db52eb1cdf58b46a3769a93be6cc"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/r-analysis-only-rerun/uncentered/request.json",
+      "bytes": 827,
+      "sha256": "654acbc98fd4575643383cb2e485769dd05fc20d6e82f75355fbcee79280b54d"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/r-analysis-only-rerun/uncentered/results.json",
+      "bytes": 2315,
+      "sha256": "069083a565b89fb0d037587bdc45cb75ab69d2d05f236f087b9162fc52e052f6"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/r-cli-replay/ParameterSchema.json",
+      "bytes": 14046,
+      "sha256": "d98723ad487eefd63fc57643d27653a4a969826404f8f7ece2a4ad31bb28f28b"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/r-cli-replay/README.md",
+      "bytes": 246,
+      "sha256": "664e275822cdc985d5d38f1203871bc1da354a4bf7d636c9f316f69a9a78e01b"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/r-cli-replay/environment.json",
+      "bytes": 1116,
+      "sha256": "d141b56778159e35062457d0c843a939be40c6bfe48922be54eb1495e1a6aafb"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/r-cli-replay/figure.png",
+      "bytes": 37005,
+      "sha256": "33f2b89c7488d87540c7464e0fdc28240ea097d1a807379e8fa13a3c13fd2522"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/r-cli-replay/input.json",
+      "bytes": 9620,
+      "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/r-cli-replay/parameters.json",
+      "bytes": 616,
+      "sha256": "d86cd45858183aa1efb75436908158fd81fcd51c0fd48a6e8393016d76508cbe"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/r-cli-replay/recipe.R",
+      "bytes": 18627,
+      "sha256": "1f17114fae4d09e1e6ec20987595ec11b191077b448646c6fba5931b66f004c2"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/r-cli-replay/replay-report.json",
+      "bytes": 254,
+      "sha256": "416db015f870afa3c87134909999496ee01c39c24b1b9dee1837e50d1b09c5d1"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/r-cli-replay/request.json",
+      "bytes": 707,
+      "sha256": "aa75791c703321146cda32e09f38cd42416b61c17d73007d77f36768171a9b72"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/r-cli-replay/results.json",
+      "bytes": 2280,
+      "sha256": "a4820ea858823ec9d465d823d97f343a3787db52eb1cdf58b46a3769a93be6cc"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/runner-contract-tests.log",
+      "bytes": 104,
+      "sha256": "76a627dc0c83de80f402ea8c61f5b96b63e1ce8f974c5281be26653fef5c77c6"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/scientific-dev8-review.json",
+      "bytes": 11331,
+      "sha256": "5e9091f966c0e22eb449ba2226c46682d5312cfafe48bf34aa36a478286b665c"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/scientific-dev8-review.md",
+      "bytes": 5015,
+      "sha256": "d85a29ac2296bf4b5c3ed94ab658e290fcdb20edb67c901bf99170fcb69aec37"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/scientific-rereview-dev7.json",
+      "bytes": 12799,
+      "sha256": "53c6670524ce876de6ede3c276f8444ffe59b5b212ccf8cd436f8962e2e535f6"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/scientific-rereview-dev7.md",
+      "bytes": 6582,
+      "sha256": "41ee6209926c69a1aff0d336ba1db58f37dad145ca3efa7840da79a687a07262"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/scientific-rereview-intermediate.json",
+      "bytes": 4276,
+      "sha256": "f8402f1aa92f938064414ca659e7ab5e791c74cf140e37e63b187630ec51ee62"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/scientific-rereview-intermediate.md",
+      "bytes": 4726,
+      "sha256": "6ae531b9070b7c36b37ec322114018de854542d89a1be063dcbc9c4be2ac54c8"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/scientific-rereview.json",
+      "bytes": 12799,
+      "sha256": "53c6670524ce876de6ede3c276f8444ffe59b5b212ccf8cd436f8962e2e535f6"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/scientific-rereview.md",
+      "bytes": 6582,
+      "sha256": "41ee6209926c69a1aff0d336ba1db58f37dad145ca3efa7840da79a687a07262"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/scientific-review.json",
+      "bytes": 9512,
+      "sha256": "519e4f98840b6778c186e30e3c3df354d1dd109deabb2776d635b3bc6c649c95"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/scientific-review.md",
+      "bytes": 10675,
+      "sha256": "8001001a5ca7202255fb72ce8a1dea9d53a3c4b0a91a971bd9993a50118d475f"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/scientific-verification-results.json",
+      "bytes": 46099,
+      "sha256": "16b7864b56423dc0678d2f03aef85085c67affcb3ce312c714c598a4119401f3"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/security-dev8-review.json",
+      "bytes": 10687,
+      "sha256": "49e669179d02b8dcde682ad67d5c332f4af8788eb06cc394b48a54eeab327a9e"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/security-dev8-review.md",
+      "bytes": 5832,
+      "sha256": "d777fb0fe785f44eb2f85e9c287ad44a6865df5228815bf49521a5cd5f331812"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/security-rereview-source-complete.json",
+      "bytes": 3968,
+      "sha256": "9a8157b58f4347ead103a5feac2cbc524f13291f4d8a35f1ee5fac61f78bf764"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/security-rereview-source-stage.json",
+      "bytes": 3654,
+      "sha256": "a6d4724f4274b06a1ed0b6b07b7023c8906741f0b8212d70f1652e7c9931f1ef"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/security-rereview.json",
+      "bytes": 9254,
+      "sha256": "ac8af73bd8f1975b5c8c0f7f56c2e922a7e56f59c8f8bf6e8cccbe9301e97050"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/security-rereview.md",
+      "bytes": 5636,
+      "sha256": "2776999f4e86e53ed21abf7e5ab70ad0569211c9d9109708208de1506642afaa"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/security-review.json",
+      "bytes": 10979,
+      "sha256": "d0969174a7d3f183fa8e361b3781f92773c7d00b560e120e6ab471499dc7a564"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/security-review.md",
+      "bytes": 10259,
+      "sha256": "1355a0781900bd1bebb53ad8fdba07f422e21e0d3f749dd5f332a1b5b499cf9c"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/source-sha256.txt",
+      "bytes": 1749,
+      "sha256": "4aba709b9a5ec0aef8187cbcaa69564322bb39c77e2b7d1eb65153954018d504"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/verify-cache-lineage.mjs",
+      "bytes": 2874,
+      "sha256": "e9729e396d1aa41f11f2cf065869447a198b85dd0cb2b6ec016a2a84573990ab"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/verify-rereview-chain.mjs",
+      "bytes": 5053,
+      "sha256": "0ad43cdab31e5ee16f5259c4b70f353cf8090bcde946e6d9f142539f94cc16b8"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/verify-rereview-numbers.py",
+      "bytes": 5840,
+      "sha256": "27a908a98b96ad9e1d8c46500f28b29087cf78110f68d05c4b4c45f77936b541"
+    },
+    {
+      "path": "audit/remote-compute-independent-20261008/verify-scientific-evidence.py",
+      "bytes": 9985,
+      "sha256": "183d299fff0511c65eada808e41d4e7a8b8547010fd77270b1499879d6dd27a8"
+    },
+    {
+      "path": "audit/upgrade-0.10.0-dev.6/root-package.json",
+      "bytes": 527163,
+      "sha256": "b146409cf1fb13fe344fc599d03f316b8fb62042e304fcc3caa6d2cd691ea847"
+    },
+    {
+      "path": "audit/upgrade-0.10.0-dev.7/root-package.json",
+      "bytes": 527163,
+      "sha256": "b15b4c05c942be69b0ee06d9544263319dff74c0f27c9be370df50b5babc6623"
+    },
+    {
+      "path": "audit/upgrade-0.10.0-dev.8/root-package.json",
+      "bytes": 527163,
+      "sha256": "7dc48c76436357e4caa0aa2375afe308e30b245ea3b8251478b28bdcc1993353"
+    },
+    {
+      "path": "audit/workbench-history/0.10.0-dev.6/package.json",
+      "bytes": 297961,
+      "sha256": "345c291e20371d954afcf2ddd114c818d93ee2b1fde59da25c8a4bbdca4f015b"
+    },
+    {
+      "path": "audit/workbench-history/0.10.0-dev.7/package.json",
+      "bytes": 297961,
+      "sha256": "fad3e762afe60e73d27971da11314e8ddf80e98a4e222f7d6362090743d6a57b"
+    },
+    {
+      "path": "audit/workbench-history/0.10.0-dev.8/package.json",
+      "bytes": 297961,
+      "sha256": "ee75a5ae575d50dc5572d65e62c42ee8068c878dd6759c9471a712bda0701646"
+    },
+    {
+      "path": "dist/dsh-science-workbench-0.10.0-dev.6-root.tgz",
+      "bytes": 8118842,
+      "sha256": "d37eb22ae5fe05853e40cbe5c289f912a6a7b337669853283789337cfcd3d24f"
+    },
+    {
+      "path": "dist/dsh-science-workbench-0.10.0-dev.6.SHA256SUMS",
+      "bytes": 215,
+      "sha256": "a0eec0da054e19b0f1d34daa619a73161a3fd05cb125df036e644c8e14117a22"
+    },
+    {
+      "path": "dist/dsh-science-workbench-0.10.0-dev.6.tgz",
+      "bytes": 8045182,
+      "sha256": "aec4f45f3d5a48489726287a66739f87df294405ed928b53de37bb1655f6f2e7"
+    },
+    {
+      "path": "dist/dsh-science-workbench-0.10.0-dev.7-root.tgz",
+      "bytes": 8122397,
+      "sha256": "70fb0872df38c4f4dac3bf55f18842020b4db6967d661e9a8079497083c49ecb"
+    },
+    {
+      "path": "dist/dsh-science-workbench-0.10.0-dev.7.SHA256SUMS",
+      "bytes": 215,
+      "sha256": "20624fa9547ff126da898e93c7a7ced1771089fb8d805e98181d7097928fbe83"
+    },
+    {
+      "path": "dist/dsh-science-workbench-0.10.0-dev.7.tgz",
+      "bytes": 8048911,
+      "sha256": "0184c7c30a067392125b52ad72186e6adfa77ffcd368e306e21b67254665d33e"
+    },
+    {
+      "path": "dist/dsh-science-workbench-0.10.0-dev.8-root.tgz",
+      "bytes": 8124709,
+      "sha256": "8a060eae5d7a2872ced8fc1a2e00a4f3164f02e095e337b0cabfef2d200ac6c7"
+    },
+    {
+      "path": "dist/dsh-science-workbench-0.10.0-dev.8.SHA256SUMS",
+      "bytes": 215,
+      "sha256": "126a169b4c95562f4c2c3ae3c1b44f3e223e3ee4d1c51ff0fe53a3d5c9ceb922"
+    },
+    {
+      "path": "dist/dsh-science-workbench-0.10.0-dev.8.tgz",
+      "bytes": 8050693,
+      "sha256": "f44ee0a264395979b660b11c46893980400c950a5c069d22226c5d5d57838232"
+    }
+  ],
+  "credentialFormatScan": {
+    "filesOrArchiveMembers": 13258,
+    "potentialCredentialPaths": [],
+    "coverage": "Known token/PEM patterns plus explicit path selection; not universal secret certification"
+  },
+  "selfHashExcluded": true,
+  "githubRelease": false,
+  "productionDeploy": false
+}

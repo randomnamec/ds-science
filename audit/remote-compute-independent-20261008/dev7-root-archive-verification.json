@@ -1,0 +1,16 @@
+{
+  "kind": "root",
+  "archive": "/home/crafy/media/sdb/dsh/ds-science/dist/dsh-science-workbench-0.10.0-dev.7-root.tgz",
+  "manifest": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.7/root-package.json",
+  "status": "PASS",
+  "sha256": "70fb0872df38c4f4dac3bf55f18842020b4db6967d661e9a8079497083c49ecb",
+  "bytes": 8122397,
+  "regular_files": 2115,
+  "directories": 0,
+  "uncompressed_file_bytes": 24694841,
+  "manifest_match": true,
+  "source_byte_match": true,
+  "unsafe_member_count": 0,
+  "issues": [],
+  "verification": "Independent Python tarfile read only; no extraction or code execution."
+}

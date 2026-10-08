@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "verified_at_utc": "2026-10-08T10:34:36.695062+00:00",
+  "archives": [
+    {
+      "kind": "product",
+      "archive": "/home/crafy/media/sdb/dsh/ds-science/dist/dsh-science-workbench-0.10.0-dev.8.tgz",
+      "manifest": "/home/crafy/media/sdb/dsh/ds-science/audit/workbench-history/0.10.0-dev.8/package.json",
+      "status": "PASS",
+      "sha256": "f44ee0a264395979b660b11c46893980400c950a5c069d22226c5d5d57838232",
+      "bytes": 8050693,
+      "regular_files": 2113,
+      "uncompressed_file_bytes": 24687544,
+      "issues": [],
+      "verification": "Independent read-only tarfile membership and full source byte comparison; no archived code execution."
+    },
+    {
+      "kind": "root",
+      "archive": "/home/crafy/media/sdb/dsh/ds-science/dist/dsh-science-workbench-0.10.0-dev.8-root.tgz",
+      "manifest": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.8/root-package.json",
+      "status": "PASS",
+      "sha256": "8a060eae5d7a2872ced8fc1a2e00a4f3164f02e095e337b0cabfef2d200ac6c7",
+      "bytes": 8124709,
+      "regular_files": 2115,
+      "uncompressed_file_bytes": 24701508,
+      "issues": [],
+      "verification": "Independent read-only tarfile membership and full source byte comparison; no archived code execution."
+    }
+  ],
+  "publication_set_match": true,
+  "product_root_correspondence": true,
+  "reviewed_source_no_drift": true,
+  "scope": "Package identity and declared publication/source byte completeness; no full runtime dependency or third-party security certification."
+}

@@ -10,7 +10,7 @@ export class ShinyService {
  async open(scope){if(this.opening.has(scope.session))return this.opening.get(scope.session);const pending=this.start(scope);this.opening.set(scope.session,pending);try{return await pending;}finally{this.opening.delete(scope.session);}}
  async start(scope){
   if(this.live.has(scope.session))return {status:'RUNNING',url:this.live.get(scope.session).url};
-  const s=this.service;const check=await s.versions.gate(scope,{language:'r',packages:['jsonlite','shiny','httpuv','curl'],taskId:'shiny:'+scope.session,role:'UI'});if(check.status!=='READY')return {status:check.status,checkId:check.id,url:`/science?session=${encodeURIComponent(scope.session)}#${check.id}`,software:check.software};
+  const s=this.service;if(!s.compute)fail('SCIENCE_COMPUTE_SERVICE_REQUIRED');s.compute.requireOperation(scope,'compute-backend-local','port_forward');const check=await s.versions.gate(scope,{language:'r',packages:['jsonlite','shiny','httpuv','curl'],taskId:'shiny:'+scope.session,role:'UI'});if(check.status!=='READY')return {status:check.status,checkId:check.id,url:`/science?session=${encodeURIComponent(scope.session)}#${check.id}`,software:check.software};
   const secret=randomBytes(32).toString('hex');const shinyPort=await port();
   const record=s.store.create('plot-service',scope,{status:'STARTING',url:`/science/plots/${encodeURIComponent(scope.session)}/`,engine:'R_SHINY',started:now()});
   // Private control channel: ephemeral credential in process memory only, session-scoped.

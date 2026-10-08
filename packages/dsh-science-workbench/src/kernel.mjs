@@ -48,6 +48,7 @@ export class Kernels {
     return kernel;
   }
   async execute(scope, language, code, signal, timeoutMs = 120000, inputs=[]) {
+    fail('SCIENCE_LEGACY_KERNEL_EXECUTION_DISABLED_USE_MANAGED_COMPUTE_JOB');
     const kernel = await this.get(scope, language);
     if (kernel.pending) fail('SCIENCE_KERNEL_BUSY');
     if(kernel.history.length>=128||kernel.history.reduce((n,c)=>n+Buffer.byteLength(c.code),0)+Buffer.byteLength(code)>2*1024*1024)fail('SCIENCE_KERNEL_HISTORY_LIMIT_EXPORT_AND_RESET');

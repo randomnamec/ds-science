@@ -4,6 +4,7 @@ import { claimRegister,gapRegister,searchScreen,synthesisRegister,synthesisFinal
 import { Service } from '@deepseek-ai/cordis';
 import { Store, fail, now, bounded, hash } from './store.mjs';
 import { Kernels } from './kernel.mjs';
+import { ComputeService } from './compute/service.mjs';
 import { review } from './reviewer.mjs';
 import { resolve, extname, isAbsolute } from 'node:path';
 import { catalog, query } from '../mcp/catalog.mjs';
@@ -32,9 +33,9 @@ export class ScienceWorkbench extends Service {
     for(const key of ['reviewerProvider','reviewerModel'])if(typeof this.config[key]!=='string'||!this.config[key]||this.config[key].length>200)fail(`SCIENCE_CONFIG_INVALID:${key}`);
     this.config.scienceEvidence=evidenceConfig(config.scienceEvidence);
     this.store = new Store(config.stateRoot); this.kernels = new Kernels(ctx, this.config); this.active = new Map();this.tasks=new Set();
-    this.versions=new VersionPolicy(this);this.workflows=new AutoWorkflow(this);this.autoReview=new AutoReview(this);this.reviewBudget=new ReviewBudget(this);this.plots=new PlotManager(this);this.figures=new FigureManager(this);
+    this.versions=new VersionPolicy(this);this.workflows=new AutoWorkflow(this);this.autoReview=new AutoReview(this);this.reviewBudget=new ReviewBudget(this);this.plots=new PlotManager(this);this.figures=new FigureManager(this);this.compute=new ComputeService(this,config.compute??{});
     ctx.on('session/event',(session,event)=>{if(event.type==='user/message'&&event.data?.source?.kind==='user')this.versions.observeUser(this.scope(session.id),event);});
-    ctx.effect(() => async () => { this.reviewBudget.close();for (const controller of this.active.values()) controller.abort(); await this.plots.close();await this.kernels.close();await Promise.allSettled([...this.tasks]); this.store.close(); });
+    ctx.effect(() => async () => { this.reviewBudget.close();await this.compute.close();for (const controller of this.active.values()) controller.abort(); await this.plots.close();await this.kernels.close();await Promise.allSettled([...this.tasks]); this.store.close(); });
   }
   scope(session) {
     const host = this.ctx.sessions.get(session); const root = host?.header?.cwd;
@@ -52,7 +53,7 @@ export class ScienceWorkbench extends Service {
       kernels:['python','r'].map(language=>{const {namespace,...state}=this.kernelStatus(scope,language);return state;}),
       researchFocus:this.store.list(scope.project,'continuation',20).filter(x=>x.session===scope.session&&x.status==='READY').map(({id,artifactId,question})=>({id,artifactId,question})),
       connectors: catalog().map(({group,title})=>({group,title})), scienceEvidence:this.config.scienceEvidence, reviewer: { enabled: this.config.reviewerEnabled, model: this.config.reviewerModel,policy:this.config.reviewPolicy,migration:this.config.reviewMigration },
-      capabilities: { execution: 'LOCAL_PERSISTENT_PYTHON_R', dependencies: 'DECLARED_INPUTS_ONLY', remote: 'NATIVE_TERMINAL_AND_JOB_LEDGER', scientificValidation: 'NOT_IMPLIED' },
+      computeBackends:this.compute.list(), capabilities: { execution: 'MANAGED_PYTHON_R_PROJECT_GRANTS', dependencies: 'DECLARED_INPUTS_ONLY', remote: 'SSH_SLURM_COLAB_CONTROLLED_ADAPTERS', scientificValidation: 'NOT_IMPLIED' },
       gettingStarted: ['检索一个问题的原始文献并保存证据', '分析工作区数据并生成可复查的图表', '核查已有结论与统计设计'] };
   }
   async snapshot(scope, fs, args, signal) {
@@ -91,58 +92,8 @@ export class ScienceWorkbench extends Service {
     }catch(error){this.store.update(pending.id,scope.project,{status:'FAILED',error:String(error.message).slice(0,1000)});throw error;}
   }
   async startRun(scope, fs, args, actor='agent') {
-    this.workflows.assertWritable(scope,args.workflowId);
-    bounded(args.code, 131072); this.store.checkPlan(scope, args.planId);
-    this.checkControl(scope,args.language,actor);
-    const versionGate=await this.versions.gate(scope,{language:args.language,code:args.code,packages:args.packages??[],checkId:args.checkId,taskId:args.workflowId??args.planId});
-    if(versionGate.status!=='READY')return {id:versionGate.id,kind:'software-check',status:versionGate.status,checkId:versionGate.id,software:versionGate.software,workbench:`/science?session=${encodeURIComponent(scope.session)}#${versionGate.id}`};
-    const execution=this.versions.execution(scope,args.language);
-    if ((args.outputs?.length ?? 0) > 24 || (args.inputs?.length ?? 0) > 24) fail('SCIENCE_INPUT_OUTPUT_LIMIT');
-    for (const id of args.inputs ?? []) {
-      const input=this.store.get(id, scope.project, 'artifact');
-      if(input.source?.kind==='workspace'){
-        const target=await fs.resolve(input.source.path,{cwd:scope.root});
-        const root=await fs.resolve(scope.root);
-        if(!fs.contains(root,target))fail('SCIENCE_INPUT_OUTSIDE_WORKSPACE');
-        if(hash(await fs.readBytes(target,undefined,32*1024*1024))!==input.sha256)fail('SCIENCE_INPUT_CHANGED_REGISTER_NEW_VERSION');
-      }
-    }
-    const activeKey = `${scope.session}:${args.language}`;
-    this.checkControl(scope,args.language,actor);
-    if (this.active.has(activeKey)) fail('SCIENCE_KERNEL_BUSY');
-    this.kernels.select(scope,args.language,{...execution,fingerprint:execution.id??payloadHash({identity:versionGate.lockedEnvironment.identity,libraries:versionGate.lockedEnvironment.libraryPaths,prefix:versionGate.lockedEnvironment.prefix,version:versionGate.lockedEnvironment.version})});
-    this.store.authorize(scope,args.planId,{action:'run',resource:args.language,inputs:args.inputs??[],outputs:args.outputs??[],timeoutMs:args.timeoutMs??120000});
-    const record = this.store.create('run', scope, { actor, language: args.language, code: args.code, inputs: args.inputs ?? [], outputs: [], declaredOutputs: args.outputs ?? [], planId: args.planId ?? null, workflowId:args.workflowId??null,softwareCheckId:versionGate.id,lockedEnvironment:versionGate.lockedEnvironment,selectedVersions:versionGate.selectedVersions,status: 'QUEUED', reproducibility: 'NOT_RUN', dependencyCapture: 'DECLARED_INPUTS_ONLY' });
-    const controller = new AbortController(); this.active.set(activeKey, controller);
-    let jobId;
-    try {
-      jobId = this.ctx.jobs.start({ kind: 'science', label: `${args.language}: ${args.label ?? record.id}`, owner: scope.session, outputLimitBytes: 12000,
-        run: job => {
-          const done = (async () => {
-            try {
-              this.store.update(record.id, scope.project, { status: 'RUNNING', started: now() });
-              const observed=await this.versions.probe(scope,args.language,versionGate.lockedEnvironment.packages.map(p=>p.ecosystem==='cli'?'cli:'+p.name:p.importName??p.name));if(observed.fingerprint!==versionGate.lockedEnvironment.fingerprint)fail('SCIENCE_EXECUTOR_DRIFTED_BEFORE_DISPATCH');
-              const result = await this.kernels.execute(scope, args.language, args.code, controller.signal, Math.min(Math.max(args.timeoutMs ?? 120000, 1000), 3600000),args.inputs??[]);
-              const outputs = []; const captureErrors = [];
-              if (result.ok) for (const path of args.outputs ?? []) {
-                try { outputs.push(await this.snapshot(scope, fs, { path, inputs: args.inputs ?? [], runId: record.id }, controller.signal)); }
-                catch (error) { captureErrors.push({ path, error: error.code ?? error.message }); }
-              }
-              const status = controller.signal.aborted ? 'CANCELLED' : result.interrupted ? 'INTERRUPTED' : (!result.ok || captureErrors.length ? 'FAILED' : 'COMPLETED');
-              const complete = this.store.update(record.id, scope.project, { ...result, status, ended: now(), outputs: outputs.map(a => a.id), captureErrors });
-              job.append(result.stdout ?? ''); if (result.stderr) job.append(result.stderr, { channel: 'stderr' });
-              return { status: status === 'COMPLETED' ? 'completed' : status === 'CANCELLED' ? 'killed' : 'failed', result: JSON.stringify({ runId: record.id, status, outputs: complete.outputs, error: result.error, captureErrors }) };
-            } catch (error) {
-              const status = controller.signal.aborted ? 'CANCELLED' : 'FAILED';
-              this.store.update(record.id, scope.project, { status, error: String(error.message).slice(0, 4000), ended: now() });
-              return { status: status === 'CANCELLED' ? 'killed' : 'failed', detail: String(error.message).slice(0, 200) };
-            } finally { this.active.delete(activeKey); }
-          })();
-          this.tasks.add(done);done.then(()=>this.tasks.delete(done),()=>this.tasks.delete(done));
-          return { done, cancel: () => controller.abort() };
-        } });
-    } catch (error) { this.active.delete(activeKey); this.store.update(record.id, scope.project, { status: 'FAILED', error: error.message }); throw error; }
-    return this.store.update(record.id, scope.project, { jobId });
+    this.workflows.assertWritable(scope,args.workflowId);this.checkControl(scope,args.language,actor);
+    return this.compute.startRun(scope,args,actor);
   }
   async publicQuery(scope, args, signal) {
     const calls=this.store.all(scope.project,'public-query-call').filter(c=>c.session===scope.session);
@@ -164,13 +115,13 @@ export class ScienceWorkbench extends Service {
     return operations[operation](this.store,scope,args,this.config.scienceEvidence);
   }
   readArtifact(scope,args){return readArtifact(this.store,scope,args,this.config.scienceEvidence);}
-  review(scope,args,signal,budgetContext){const done=this.reviewBudget.invoke(scope,args,signal,(sc,a,sg,metadata)=>review(this.ctx,this.store,sc,this.config,{...a,...metadata},sg),budgetContext);this.tasks.add(done);done.finally(()=>this.tasks.delete(done)).catch(()=>{});return done;}
+  async review(scope,args,signal,budgetContext){const config={...this.config,authorizeReviewPayload:payload=>this.compute.authorizeModelPayload(scope,payload,'reviewer:'+this.config.reviewerProvider+'/'+this.config.reviewerModel)};const payload=await review(this.ctx,this.store,scope,config,args,signal,true);config.authorizeReviewPayload(payload);const done=this.reviewBudget.invoke(scope,args,signal,(sc,a,sg,metadata)=>review(this.ctx,this.store,sc,config,{...a,...metadata},sg),budgetContext);this.tasks.add(done);done.finally(()=>this.tasks.delete(done)).catch(()=>{});return done;}
   export(scope, runId) {
     const run = this.store.get(runId, scope.project, 'run');
     const cells = [...(run.priorCells ?? []), { code: run.code, cellId: run.cellId }];
     const replayInputs=[...new Set([...(run.priorCells??[]).flatMap(c=>c.inputs??[]),...(run.inputs??[])])];
     const artifacts = [...new Set([...replayInputs, ...(run.outputs ?? [])])].map(id => this.store.get(id, scope.project, 'artifact'));
-    return { format: 'science-reproduction-bundle/1', captured: now(), run, cells, replayInputs, artifacts, blobs: artifacts.map(a => ({ sha256: a.sha256, base64: this.store.readBlob(a.sha256).toString('base64') })),
+    return { format: 'science-reproduction-bundle/1', captured: now(), run, cells, replayInputs, computeEvidence:this.compute?.evidenceSnapshot(scope,run.computeJobIds??[])??{status:'NOT_AVAILABLE_LEGACY_RECORD'},artifacts, blobs: artifacts.map(a => ({ sha256: a.sha256, base64: this.store.readBlob(a.sha256).toString('base64') })),
       reproducibility: 'NOT_RUN', caveats: ['Exact submitted cells, including earlier failed cells, are recorded; external reads and hidden mutable inputs may be missing.', 'Package versions describe the observed runtime, not a complete environment lock.', 'Re-run in a new directory and compare outputs before claiming reproduction.'] };
   }
 }
