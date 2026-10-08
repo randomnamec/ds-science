@@ -1,0 +1,38 @@
+{
+  "identity": {
+    "path": "/usr/lib/R/bin/Rscript",
+    "sha256": "826b274aa29f819f4644c19d8bbcb9889098a928e21ddd01190ed3c83aee23b6"
+  },
+  "version": "4.5.1",
+  "architecture": "x86_64",
+  "libraryPaths": [
+    "/home/crafy/R/x86_64-pc-linux-gnu-library/4.5",
+    "/usr/local/lib/R/site-library",
+    "/usr/lib/R/site-library",
+    "/usr/lib/R/library"
+  ],
+  "bioconductorRelease": "3.22",
+  "packages": [
+    {
+      "id": "cran:jsonlite",
+      "name": "jsonlite",
+      "ecosystem": "cran",
+      "version": "2.0.0",
+      "location": "/home/crafy/R/x86_64-pc-linux-gnu-library/4.5/jsonlite",
+      "metadataMD5": "b47664797b5db8b47bc4cdc6c7a8c771"
+    },
+    {
+      "id": "cran:ggplot2",
+      "name": "ggplot2",
+      "ecosystem": "cran",
+      "version": "4.0.2",
+      "location": "/home/crafy/R/x86_64-pc-linux-gnu-library/4.5/ggplot2",
+      "metadataMD5": "fb29eadb5c0bfb133b0bd570c00949e1"
+    }
+  ],
+  "executorPath": "/usr/bin/Rscript",
+  "enforcement": "none",
+  "language": "r",
+  "executionRole": "COMPUTE",
+  "fingerprint": "f5210e70fbfdf29d106c256b68b05f194089aedc4f29cb3447fa0a29b803cf38"
+}

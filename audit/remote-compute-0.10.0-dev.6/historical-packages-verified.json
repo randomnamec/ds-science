@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "checkedFiles": 32,
+  "changed": [],
+  "files": {
+    "ds-science-0.10.0-dev.4-source-changes.patch": {
+      "bytes": 887547,
+      "sha256": "d63dda5c4cd183d02a3a441a8b9253147dd7ec02c15597c47cff7dbeff79676d"
+    },
+    "dsh-lab-science-0.3.1-phase3b.14.tgz": {
+      "bytes": 120795,
+      "sha256": "9c39d5bf5606e8d87899205549a7991e6341cc88df329ac7ad2ac310222bfdab"
+    },
+    "dsh-lab-science-0.3.1-phase3b.16.tgz": {
+      "bytes": 121527,
+      "sha256": "832526b04c9b0778851cd3638fc60a7e896a7db49d61b78e83e2435456ddc22d"
+    },
+    "dsh-lab-science-domains-0.4.0-alpha.3.tgz": {
+      "bytes": 10646,
+      "sha256": "b513bd993a3fd5a4903ea1482c643d7a41414810b3f5a9eb348b36870c2de508"
+    },
+    "dsh-science-workbench-0.10.0-dev.1-root-attempt1.tgz": {
+      "bytes": 7953340,
+      "sha256": "f08e748f977917b38960a08e640dd54f9d9722f4ac70c2773c7cf760577a1117"
+    },
+    "dsh-science-workbench-0.10.0-dev.1-root.tgz": {
+      "bytes": 7492363,
+      "sha256": "26f25aeff666b2e66530ba40f365aa09240029aa3f0655a4c57bea9cea7ef631"
+    },
+    "dsh-science-workbench-0.10.0-dev.1.SHA256SUMS": {
+      "bytes": 215,
+      "sha256": "dbe5736afacd06f2772f5e767eb7fe9037cfa8bdc9b4f73d0acc16dc566d6743"
+    },
+    "dsh-science-workbench-0.10.0-dev.1.SHA256SUMS.attempt1": {
+      "bytes": 215,
+      "sha256": "7f5723c52e8461faca638c23cdcc100ce15b011eb182eeaf5ed6f872c2f9c9ea"
+    },
+    "dsh-science-workbench-0.10.0-dev.1.tgz": {
+      "bytes": 7419834,
+      "sha256": "7a20cf163dd4e1fd717515a65218ae9cf779a6d9c638d983ba6d4abd0a9ee25e"
+    },
+    "dsh-science-workbench-0.10.0-dev.2-root.tgz": {
+      "bytes": 7493415,
+      "sha256": "7f6a83b9629f14aafae7a179e3a5133dce228c46feb044fa099ff536a358e38f"
+    },
+    "dsh-science-workbench-0.10.0-dev.2.SHA256SUMS": {
+      "bytes": 215,
+      "sha256": "2cbd6c6c43f4a2a04c112f0bb26d29701a8ef2bb3ae5c1240b5a666f7c35958a"
+    },
+    "dsh-science-workbench-0.10.0-dev.2.tgz": {
+      "bytes": 7420889,
+      "sha256": "9f18f59a00a8896c7473a98e65a10668a51ef3bc8641dce6c7df7195de71a1f1"
+    },
+    "dsh-science-workbench-0.10.0-dev.3-root.tgz": {
+      "bytes": 7494310,
+      "sha256": "9c8ea72b5694752c2548313067ae493b784fa6407b5162b63c3923d139a67616"
+    },
+    "dsh-science-workbench-0.10.0-dev.3.SHA256SUMS": {
+      "bytes": 215,
+      "sha256": "884b0e265ac6391c0efdcb7950e45ae2c7fbb3cfb655b356ccdbb0aaa218e72d"
+    },
+    "dsh-science-workbench-0.10.0-dev.3.tgz": {
+      "bytes": 7421534,
+      "sha256": "028639be8ed4fd2575c69170b8a5c2ad32e9c7b7d44400c090d3870394eade5a"
+    },
+    "dsh-science-workbench-0.10.0-dev.4-root.tgz": {
+      "bytes": 7497480,
+      "sha256": "7d56d4a453a6803b512cc74e8607f6d73238b273451e1939f94e8bdc6393006c"
+    },
+    "dsh-science-workbench-0.10.0-dev.4.SHA256SUMS": {
+      "bytes": 215,
+      "sha256": "9777e6e03943c5ec8ed417dd7b37bc45eec1aed63302f708fb991cfd0f6dc199"
+    },
+    "dsh-science-workbench-0.10.0-dev.4.tgz": {
+      "bytes": 7423809,
+      "sha256": "092c33d4282622c94b5f3cf2d4eceda01a3885ef5dc100c1b0e71443c54c8a77"
+    },
+    "dsh-science-workbench-0.10.0-dev.5-root.tgz": {
+      "bytes": 8074969,
+      "sha256": "ec6ead58fdb9369202f259a8e91b8b02bd73450668049824a5eae6c111ab28ef"
+    },
+    "dsh-science-workbench-0.10.0-dev.5.SHA256SUMS": {
+      "bytes": 215,
+      "sha256": "c7862b228173401f080055a6f48aa747fe1db7615ead0479b58372c3272ce54f"
+    },
+    "dsh-science-workbench-0.10.0-dev.5.tgz": {
+      "bytes": 8002119,
+      "sha256": "76f6400544e9489086495ba15c95444dac9243cae210c60d760725f7c8e6c6b0"
+    },
+    "dsh-science-workbench-0.5.1.tgz": {
+      "bytes": 59881,
+      "sha256": "56a91352bd3642da5de57e22b81803d3b59b54573a3e6d315efe880cd7a250e5"
+    },
+    "dsh-science-workbench-0.6.0.tgz": {
+      "bytes": 74322,
+      "sha256": "06fd6a689f692158caa092f63443547294a7077177e5bc015b6a667398b7d4ab"
+    },
+    "dsh-science-workbench-0.7.0.tgz": {
+      "bytes": 99347,
+      "sha256": "1663423a33ef3a7f9aa39bfeb5e2e243fb4e683fc828ea63af55a7f9f4a9bea5"
+    },
+    "dsh-science-workbench-0.8.0.tgz": {
+      "bytes": 110370,
+      "sha256": "8f75b4884b8e1b942964cd83a68a88d94b1627cd21c2b974eefe7323792cab89"
+    },
+    "dsh-science-workbench-0.9.2.tgz": {
+      "bytes": 7293792,
+      "sha256": "42bdff652e4fb8f34d372ea0583196974836a41d524c1d658c7fca640a283a68"
+    },
+    "dsh-science-workbench-0.9.3.tgz": {
+      "bytes": 7294119,
+      "sha256": "bf65385d54bb4c2c5a78e48a85686b04a8a486971767650889f16c57602a24bc"
+    },
+    "dsh-science-workbench-0.9.4.tgz": {
+      "bytes": 7294503,
+      "sha256": "e03ee20ed76e010486f8b745b01f724ffd4e7e376252cd4d3c7b9f0c5ffb5120"
+    },
+    "dsh-science-workbench-0.9.5.tgz": {
+      "bytes": 7331651,
+      "sha256": "5a3da4a2110843ae73dcec2dc1e9e00bbe0c1aca844d41726ea3a99d2b8290e0"
+    },
+    "dsh-science-workbench-0.9.6-root.tgz": {
+      "bytes": 7808374,
+      "sha256": "4c29c228a20a738030a9d8f2e480820045742cfa0acd28e380bc543702b04db8"
+    },
+    "dsh-science-workbench-0.9.6.sha256": {
+      "bytes": 98,
+      "sha256": "2738e6f7da26b591d280a1225f390c00125898e5f3e9591d1f94ccf5e4691703"
+    },
+    "dsh-science-workbench-0.9.6.tgz": {
+      "bytes": 7331958,
+      "sha256": "314d04f8d4b2adcf0fc2c87a35785f0f9d2cbabb504fb79fe9105a5c586b1832"
+    }
+  }
+}

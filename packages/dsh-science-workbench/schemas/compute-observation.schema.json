@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "compute-observation/1",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "SUBMITTED",
+        "PENDING",
+        "RUNNING",
+        "COMPLETING",
+        "UNKNOWN",
+        "CANCEL_REQUESTED",
+        "COMPLETED",
+        "FAILED",
+        "CANCELLED",
+        "TIMEOUT",
+        "OUT_OF_MEMORY",
+        "DISK_FULL",
+        "PREEMPTED",
+        "BACKEND_TERMINATED",
+        "NOT_FOUND",
+        "SUBMISSION_UNKNOWN"
+      ]
+    },
+    "exit_code": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "termination_confirmed": {
+      "type": "boolean"
+    },
+    "supervised": {
+      "type": "boolean"
+    },
+    "cpu_active": {
+      "type": "boolean"
+    },
+    "gpu_active": {
+      "type": "boolean"
+    },
+    "io_active": {
+      "type": "boolean"
+    },
+    "checkpoint_changed": {
+      "type": "boolean"
+    },
+    "progress_changed": {
+      "type": "boolean"
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 4096
+    },
+    "signals": {
+      "type": "object",
+      "properties": {
+        "LoadState": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "ActiveState": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "SubState": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "Result": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "ExecMainStatus": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "TasksCurrent": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "CPUUsageNSec": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "MemoryCurrent": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "ControlGroup": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "MemoryMax": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "CPUQuotaPerSecUSec": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "TasksMax": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "KillMode": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "heartbeat": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "heartbeat_at": {
+          "type": "number"
+        },
+        "runner_pid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "child_pid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "signals": {
+          "type": "object",
+          "properties": {
+            "cpu.stat": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 4096
+            },
+            "memory.current": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 4096
+            },
+            "io.stat": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 4096
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "scientific_progress": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "heartbeat_at",
+        "runner_pid",
+        "child_pid",
+        "signals",
+        "scientific_progress"
+      ],
+      "additionalProperties": false
+    },
+    "progress": {
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
+    },
+    "remote_id": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "verified_absence": {
+      "type": "boolean"
+    },
+    "admission_closed": {
+      "type": "boolean"
+    },
+    "job_id": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "spec_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "project": {
+      "type": "string",
+      "maxLength": 256
+    }
+  },
+  "required": [
+    "status"
+  ],
+  "additionalProperties": false
+}

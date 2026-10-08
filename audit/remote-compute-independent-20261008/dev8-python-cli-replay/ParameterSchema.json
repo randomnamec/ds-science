@@ -1,0 +1,604 @@
+{
+  "schemaVersion": "parameter/1",
+  "adapterVersion": "1",
+  "type": "pca",
+  "parameters": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "string",
+      "default": "pca",
+      "group": "外观",
+      "effect": "STYLE",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": false,
+      "maxLength": 200,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "string",
+      "default": "viridis",
+      "group": "外观",
+      "effect": "STYLE",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": false,
+      "enum": [
+        "viridis",
+        "magma",
+        "coolwarm"
+      ],
+      "control": "select",
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "fontSize",
+      "label": "字体大小",
+      "type": "number",
+      "default": 12,
+      "group": "外观",
+      "effect": "STYLE",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": false,
+      "minimum": 6,
+      "maximum": 32,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "fontFamily",
+      "label": "字体",
+      "type": "string",
+      "default": "sans",
+      "group": "外观",
+      "effect": "STYLE",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": true,
+      "enum": [
+        "sans",
+        "serif",
+        "monospace"
+      ],
+      "control": "select",
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "pointSize",
+      "label": "点大小",
+      "type": "number",
+      "default": 3,
+      "group": "外观",
+      "effect": "STYLE",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": false,
+      "minimum": 0.5,
+      "maximum": 20,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "lineWidth",
+      "label": "线宽",
+      "type": "number",
+      "default": 1.5,
+      "group": "外观",
+      "effect": "STYLE",
+      "explanation": "复用固定科学结果重绘。 仅 ellipse=true 时影响椭圆边线",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": true,
+      "minimum": 0.1,
+      "maximum": 10,
+      "applicability": "仅 ellipse=true 时影响椭圆边线",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "alpha",
+      "label": "透明度",
+      "type": "number",
+      "default": 0.8,
+      "group": "外观",
+      "effect": "STYLE",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": true,
+      "minimum": 0.05,
+      "maximum": 1,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "xLabel",
+      "label": "横轴标题",
+      "type": "string",
+      "default": "",
+      "group": "外观",
+      "effect": "STYLE",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": false,
+      "maxLength": 200,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "yLabel",
+      "label": "纵轴标题",
+      "type": "string",
+      "default": "",
+      "group": "外观",
+      "effect": "STYLE",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": false,
+      "maxLength": 200,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "legend",
+      "label": "图例",
+      "type": "boolean",
+      "default": true,
+      "group": "外观",
+      "effect": "STYLE",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": false,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "logX",
+      "label": "对数横轴",
+      "type": "boolean",
+      "default": false,
+      "group": "展示内容",
+      "effect": "VIEW",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": true,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "logY",
+      "label": "对数纵轴",
+      "type": "boolean",
+      "default": false,
+      "group": "展示内容",
+      "effect": "VIEW",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": true,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "width",
+      "label": "宽度",
+      "type": "number",
+      "default": 7,
+      "group": "导出",
+      "effect": "EXPORT",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": "inch",
+      "advanced": false,
+      "minimum": 2,
+      "maximum": 20,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "height",
+      "label": "高度",
+      "type": "number",
+      "default": 5,
+      "group": "导出",
+      "effect": "EXPORT",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": "inch",
+      "advanced": false,
+      "minimum": 2,
+      "maximum": 20,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "dpi",
+      "label": "分辨率",
+      "type": "integer",
+      "default": 150,
+      "group": "导出",
+      "effect": "EXPORT",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": true,
+      "minimum": 72,
+      "maximum": 600,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "format",
+      "label": "格式",
+      "type": "string",
+      "default": "png",
+      "group": "导出",
+      "effect": "EXPORT",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": false,
+      "enum": [
+        "png",
+        "pdf",
+        "svg",
+        "tiff"
+      ],
+      "control": "select",
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "exportBackground",
+      "label": "背景",
+      "type": "string",
+      "default": "white",
+      "group": "导出",
+      "effect": "EXPORT",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": true,
+      "enum": [
+        "white",
+        "transparent"
+      ],
+      "control": "select",
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "xLimits",
+      "label": "横轴范围",
+      "type": [
+        "array",
+        "null"
+      ],
+      "default": null,
+      "group": "展示内容",
+      "effect": "VIEW",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": false,
+      "control": "range",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "yLimits",
+      "label": "纵轴范围",
+      "type": [
+        "array",
+        "null"
+      ],
+      "default": null,
+      "group": "展示内容",
+      "effect": "VIEW",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": false,
+      "control": "range",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "features",
+      "label": "使用特征",
+      "type": "array",
+      "default": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8"
+      ],
+      "group": "统计/分析",
+      "effect": "ANALYSIS",
+      "explanation": "修改后等待应用；重新运行科学配方。",
+      "nodes": [
+        "analyze",
+        "render",
+        "claims",
+        "report",
+        "review"
+      ],
+      "unit": null,
+      "advanced": false,
+      "items": {
+        "type": "string",
+        "enum": [
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6",
+          "g7",
+          "g8"
+        ]
+      },
+      "maxItems": 100000,
+      "uniqueItems": true,
+      "control": "multiselect",
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "center",
+      "label": "中心化",
+      "type": "boolean",
+      "default": true,
+      "group": "统计/分析",
+      "effect": "ANALYSIS",
+      "explanation": "修改后等待应用；重新运行科学配方。",
+      "nodes": [
+        "analyze",
+        "render",
+        "claims",
+        "report",
+        "review"
+      ],
+      "unit": null,
+      "advanced": false,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "scale",
+      "label": "单位方差缩放",
+      "type": "boolean",
+      "default": true,
+      "group": "统计/分析",
+      "effect": "ANALYSIS",
+      "explanation": "修改后等待应用；重新运行科学配方。",
+      "nodes": [
+        "analyze",
+        "render",
+        "claims",
+        "report",
+        "review"
+      ],
+      "unit": null,
+      "advanced": false,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "minVariance",
+      "label": "最小方差",
+      "type": "number",
+      "default": 0,
+      "group": "统计/分析",
+      "effect": "ANALYSIS",
+      "explanation": "修改后等待应用；重新运行科学配方。",
+      "nodes": [
+        "analyze",
+        "render",
+        "claims",
+        "report",
+        "review"
+      ],
+      "unit": null,
+      "advanced": true,
+      "minimum": 0,
+      "maximum": 1000000000000,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "components",
+      "label": "PCA 主成分数",
+      "type": "integer",
+      "default": 3,
+      "group": "统计/分析",
+      "effect": "ANALYSIS",
+      "explanation": "修改后等待应用；重新运行科学配方。",
+      "nodes": [
+        "analyze",
+        "render",
+        "claims",
+        "report",
+        "review"
+      ],
+      "unit": null,
+      "advanced": false,
+      "minimum": 2,
+      "maximum": 8,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "pcX",
+      "label": "横轴 PC",
+      "type": "integer",
+      "default": 1,
+      "group": "展示内容",
+      "effect": "VIEW",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": false,
+      "minimum": 1,
+      "maximum": 8,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "pcY",
+      "label": "纵轴 PC",
+      "type": "integer",
+      "default": 2,
+      "group": "展示内容",
+      "effect": "VIEW",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": false,
+      "minimum": 1,
+      "maximum": 8,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "ellipse",
+      "label": "分组协方差椭圆",
+      "type": "boolean",
+      "default": false,
+      "group": "展示内容",
+      "effect": "VIEW",
+      "explanation": "复用固定科学结果重绘。",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": false,
+      "applicability": "适用于此 adapter",
+      "editable": true,
+      "fixedReason": null
+    },
+    {
+      "key": "ellipseLevel",
+      "label": "椭圆置信水平",
+      "type": "number",
+      "default": 0.95,
+      "group": "展示内容",
+      "effect": "VIEW",
+      "explanation": "复用固定科学结果重绘。 仅 ellipse=true 时生效",
+      "nodes": [
+        "render"
+      ],
+      "unit": null,
+      "advanced": true,
+      "minimum": 0.5,
+      "maximum": 0.999,
+      "applicability": "仅 ellipse=true 时生效",
+      "editable": true,
+      "fixedReason": null
+    }
+  ],
+  "unsupported": [
+    "color: not applicable to this geometry",
+    "arbitrary function ellipsis",
+    "manual statistical value overrides",
+    "undeclared code execution"
+  ],
+  "analysisFallback": "FULL_RECIPE_RECOMPUTATION"
+}

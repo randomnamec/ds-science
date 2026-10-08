@@ -1,0 +1,35 @@
+{
+  "source": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.8/managed-plots-final/report.json",
+  "source_sha256": "1879553532f413971e8e8f25b19d22198fea95143ec45afe7582e5e1f756558b",
+  "inspection": "Independent read of implementation-produced benign local managed evidence; not an independently executed remote/physical experiment.",
+  "summary": [
+    {
+      "language": "python",
+      "reported_status": "PASS",
+      "evidence_level": "LIVE_LOCAL_BUBBLEWRAP_SYSTEMD",
+      "jobs": 5,
+      "all_completed": true,
+      "all_confirmed": true,
+      "all_exit_zero": true,
+      "all_collection_verified": true,
+      "premature_absence_then_accepted": [],
+      "scientific_review_states": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "language": "r",
+      "reported_status": "PASS",
+      "evidence_level": "LIVE_LOCAL_BUBBLEWRAP_SYSTEMD",
+      "jobs": 5,
+      "all_completed": true,
+      "all_confirmed": true,
+      "all_exit_zero": true,
+      "all_collection_verified": true,
+      "premature_absence_then_accepted": [],
+      "scientific_review_states": [
+        "NOT_RUN"
+      ]
+    }
+  ]
+}

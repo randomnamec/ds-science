@@ -1,0 +1,19 @@
+{
+  "status": "VERIFIED_LOCAL_CACHE_LINEAGE",
+  "scope": "SYNTHETIC FOUR BY TWO PCA ONLY",
+  "cached_run_job_count": 1,
+  "cache_hit": true,
+  "analysis_lineage_count": 2,
+  "evidence_job_count": 3,
+  "runner_versions": [
+    "compute-runner/2"
+  ],
+  "execution_versions": [
+    "0.10.0-dev.7"
+  ],
+  "all_job_outputs_verified": true,
+  "scientific_validation": "NOT_IMPLIED",
+  "paid_calls": 0,
+  "live_remote": "NOT_RUN",
+  "bundle": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/cache-hit-reproduction.json"
+}

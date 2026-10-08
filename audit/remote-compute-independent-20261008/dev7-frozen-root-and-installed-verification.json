@@ -1,0 +1,26 @@
+{
+  "archive": "dist/dsh-science-workbench-0.10.0-dev.7-root.tgz",
+  "sha256": "70fb0872df38c4f4dac3bf55f18842020b4db6967d661e9a8079497083c49ecb",
+  "bytes": 8122397,
+  "file_count": 2115,
+  "all_member_hash_size_mode_match_manifest": true,
+  "archive_identity_matches_manifest": true,
+  "embedded_product_2113_hashes_match_product_manifest": true,
+  "installed_trees": [
+    {
+      "origin_report": "candidate-install-verified.json",
+      "installed_root": "/tmp/ds-science-remote-dev6-host/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+home+crafy+media+sdb+dsh+ds-science+dist+dsh-_e5b2ae3b6540893df2e5f0d98c2d1d29/node_modules/dsh-science-workbench",
+      "independently_hashed_files": 2113,
+      "all_match": true,
+      "failures": []
+    },
+    {
+      "origin_report": "root-install-verified.json",
+      "installed_root": "/tmp/ds-science-dev7-root-extract-ftlxqo0e/package",
+      "independently_hashed_files": 2115,
+      "all_match": true,
+      "failures": []
+    }
+  ],
+  "captured_utc": "2026-10-08T10:08:41.957299+00:00"
+}

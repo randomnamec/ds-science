@@ -1,0 +1,477 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "compute-backend-config/1",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^compute-backend-[A-Za-z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "local",
+        "ssh",
+        "slurm",
+        "colab"
+      ]
+    },
+    "paid": {
+      "type": "boolean"
+    },
+    "executables": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "maxItems": 100
+    },
+    "runtime_roots": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "maxItems": 100
+    },
+    "alias": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,120}$"
+    },
+    "reviewed_config": {
+      "type": "boolean"
+    },
+    "config_path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "config_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "runner_path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "policy_path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "permit_key_path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "home": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "scheduler_policy": {
+      "type": "object",
+      "properties": {
+        "account": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "maxItems": 100
+        },
+        "partition": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "maxItems": 100
+        },
+        "qos": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "maxItems": 100
+        },
+        "max_time_seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "environment_env": {
+      "type": "object",
+      "properties": {
+        "R_LIBS_USER": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "R_LIBS": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "PYTHONPATH": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "CONDA_PREFIX": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "max_concurrent": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64
+    },
+    "max_health_interval_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600
+    },
+    "commit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "installed_executable": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "installed_source_root": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "args": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "maxItems": 100
+    },
+    "browser_env": {
+      "type": "object",
+      "properties": {
+        "DISPLAY": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "WAYLAND_DISPLAY": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "XDG_RUNTIME_DIR": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "DBUS_SESSION_BUS_ADDRESS": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "HOME": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "BROWSER": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "rpc_timeout_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120
+    },
+    "local_bridge": {
+      "type": "boolean"
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "notebook_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "runtime_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "project",
+        "notebook_id",
+        "runtime_id"
+      ],
+      "additionalProperties": false
+    },
+    "verified_enforcement": {
+      "type": "object",
+      "properties": {
+        "filesystem": {
+          "type": "boolean"
+        },
+        "network": {
+          "type": "boolean"
+        },
+        "process_tree": {
+          "type": "boolean"
+        },
+        "wall_time": {
+          "type": "boolean"
+        },
+        "cpu": {
+          "type": "boolean"
+        },
+        "memory": {
+          "type": "boolean"
+        },
+        "gpu": {
+          "type": "boolean"
+        },
+        "disk": {
+          "type": "boolean"
+        },
+        "cost": {
+          "type": "boolean"
+        },
+        "monitoring": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "reviewed_tools": {
+      "type": "object",
+      "properties": {
+        "connect": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "schema_hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "name",
+            "schema_hash"
+          ],
+          "additionalProperties": false
+        },
+        "identity": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "schema_hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "name",
+            "schema_hash"
+          ],
+          "additionalProperties": false
+        },
+        "environment": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "schema_hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "name",
+            "schema_hash"
+          ],
+          "additionalProperties": false
+        },
+        "submit": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "schema_hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "name",
+            "schema_hash"
+          ],
+          "additionalProperties": false
+        },
+        "status": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "schema_hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "name",
+            "schema_hash"
+          ],
+          "additionalProperties": false
+        },
+        "logs": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "schema_hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "name",
+            "schema_hash"
+          ],
+          "additionalProperties": false
+        },
+        "cancel": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "schema_hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "name",
+            "schema_hash"
+          ],
+          "additionalProperties": false
+        },
+        "collect": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "schema_hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "name",
+            "schema_hash"
+          ],
+          "additionalProperties": false
+        },
+        "reconcile": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "schema_hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "name",
+            "schema_hash"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "min_health_interval_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600
+    }
+  },
+  "required": [
+    "type",
+    "paid"
+  ],
+  "additionalProperties": false
+}

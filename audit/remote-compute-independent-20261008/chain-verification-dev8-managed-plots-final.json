@@ -1,0 +1,444 @@
+{
+  "scope": "INDEPENDENT_OFFLINE_CHAIN_AND_HASH_VERIFICATION",
+  "source_directory": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.8/managed-plots-final",
+  "bundles": [
+    {
+      "path": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.8/managed-plots-final/python-style-reproduction.json",
+      "bundle_sha256": "3d04d0b608def08533784a4de38eca70c0de2dd27ec393d8a340194247a25dc9",
+      "language": "python",
+      "style": true,
+      "artifact_checks": [
+        {
+          "id": "artifact-4117bec0-6eb8-423b-b797-52f7df4deb74",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-fee110f6-5260-464b-ac44-dded4d6cdf50",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-5331a65b-442c-49ca-910a-78c089fdcdbd",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-b3f7d192-0cdf-4d9d-81d2-9ba0b6c67231",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-a4b7aa8f-fafe-4549-b257-b69d68628de2",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-a58b013e-ceba-4374-a689-c465c44189ad",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-a8c76224-82ea-442a-961f-0acd829db533",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-d4bd3378-24e5-4b53-af31-e0847f2b98f1",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-35db14c0-803d-44af-9f0b-498e82dbd73f",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-de7b76b6-3280-4523-99fb-5399b59c2692",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-11099653-e2a9-4fb2-8a33-968ed4a2426a",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-cf152fdd-44f9-4cd5-988d-33dd6b9df52b",
+          "hash_verified": true,
+          "size_verified": true
+        }
+      ],
+      "records": [
+        {
+          "job_id": "compute-job-69433515-0b8f-42d3-99cd-09451ce610d5",
+          "job_kind": "plot",
+          "runner_version": "compute-runner/3",
+          "execution_version": "0.10.0-dev.8",
+          "plan_hash_verified": true,
+          "wire_hash_verified": true,
+          "code_hash_verified": true,
+          "review_binding_verified": true,
+          "input_hashes_verified": true,
+          "outputs_present": true,
+          "zero_exit_and_confirmed": true,
+          "logs_captured": true,
+          "logs_hash_verified": true,
+          "scientific_review": "NOT_RUN",
+          "remote_artifacts": [],
+          "fixed_result_sha256": "d6fdd74ae723b7c2085e0f65861dc9de7aee62530717d722074a0d591df956b1",
+          "fixed_results_have_original_analysis_artifact": true,
+          "rendered_result_semantically_equal": true
+        },
+        {
+          "job_id": "compute-job-824f2c5d-b464-4703-8997-dab95e873114",
+          "job_kind": "analysis",
+          "runner_version": "compute-runner/3",
+          "execution_version": "0.10.0-dev.8",
+          "plan_hash_verified": true,
+          "wire_hash_verified": true,
+          "code_hash_verified": true,
+          "review_binding_verified": true,
+          "input_hashes_verified": true,
+          "outputs_present": true,
+          "zero_exit_and_confirmed": true,
+          "logs_captured": true,
+          "logs_hash_verified": true,
+          "scientific_review": "NOT_RUN",
+          "remote_artifacts": []
+        },
+        {
+          "job_id": "compute-job-544c30ca-85de-48fa-ad0f-e940e21cf397",
+          "job_kind": "plot",
+          "runner_version": "compute-runner/3",
+          "execution_version": "0.10.0-dev.8",
+          "plan_hash_verified": true,
+          "wire_hash_verified": true,
+          "code_hash_verified": true,
+          "review_binding_verified": true,
+          "input_hashes_verified": true,
+          "outputs_present": true,
+          "zero_exit_and_confirmed": true,
+          "logs_captured": true,
+          "logs_hash_verified": true,
+          "scientific_review": "NOT_RUN",
+          "remote_artifacts": [],
+          "fixed_result_sha256": "d6fdd74ae723b7c2085e0f65861dc9de7aee62530717d722074a0d591df956b1",
+          "fixed_results_have_original_analysis_artifact": true,
+          "rendered_result_semantically_equal": true
+        }
+      ],
+      "aggregate_hash_verified": true,
+      "run_jobs_covered": true,
+      "analysis_lineage_runs_covered": true,
+      "managed_source_links_verified": true,
+      "credential_keys_absent": true
+    },
+    {
+      "path": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.8/managed-plots-final/python-reproduction.json",
+      "bundle_sha256": "583317dda209a34b34e38a9775644851c05c3648a2667ade8e794907bc90b66f",
+      "language": "python",
+      "style": false,
+      "artifact_checks": [
+        {
+          "id": "artifact-4117bec0-6eb8-423b-b797-52f7df4deb74",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-8492ce8a-3d71-4b01-941d-3fcc357d1aab",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-70960ef9-28db-4a33-9c48-e0b0a7f1a81e",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-c5396d7e-9b7d-418e-8be2-58fe0de812ff",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-a728b9dd-a915-4006-aa72-723724fb3f47",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-907c9259-354d-4315-973b-c8089f297ad3",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-692386c6-7f45-4c16-9772-3f864f1c0023",
+          "hash_verified": true,
+          "size_verified": true
+        }
+      ],
+      "records": [
+        {
+          "job_id": "compute-job-f61da800-ea7a-4fce-9dbc-6f9b2c0ad6b8",
+          "job_kind": "analysis",
+          "runner_version": "compute-runner/3",
+          "execution_version": "0.10.0-dev.8",
+          "plan_hash_verified": true,
+          "wire_hash_verified": true,
+          "code_hash_verified": true,
+          "review_binding_verified": true,
+          "input_hashes_verified": true,
+          "outputs_present": true,
+          "zero_exit_and_confirmed": true,
+          "logs_captured": true,
+          "logs_hash_verified": true,
+          "scientific_review": "NOT_RUN",
+          "remote_artifacts": []
+        },
+        {
+          "job_id": "compute-job-c9ba9ae2-7e0b-4e1d-a78f-a0d10c6a7729",
+          "job_kind": "plot",
+          "runner_version": "compute-runner/3",
+          "execution_version": "0.10.0-dev.8",
+          "plan_hash_verified": true,
+          "wire_hash_verified": true,
+          "code_hash_verified": true,
+          "review_binding_verified": true,
+          "input_hashes_verified": true,
+          "outputs_present": true,
+          "zero_exit_and_confirmed": true,
+          "logs_captured": true,
+          "logs_hash_verified": true,
+          "scientific_review": "NOT_RUN",
+          "remote_artifacts": [],
+          "fixed_result_sha256": "1617ecd610e843ace8a855c5996c7406e6b77d4a6d74971af07f2a4b5082e1b9",
+          "fixed_results_have_original_analysis_artifact": true,
+          "rendered_result_semantically_equal": true
+        }
+      ],
+      "aggregate_hash_verified": true,
+      "run_jobs_covered": true,
+      "analysis_lineage_runs_covered": true,
+      "managed_source_links_verified": true,
+      "credential_keys_absent": true
+    },
+    {
+      "path": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.8/managed-plots-final/r-style-reproduction.json",
+      "bundle_sha256": "be4dbaf0cce50dbc61cae9ee306a733df65584200109481566067ee97161ba52",
+      "language": "r",
+      "style": true,
+      "artifact_checks": [
+        {
+          "id": "artifact-4117bec0-6eb8-423b-b797-52f7df4deb74",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-339a408a-93b5-4516-bceb-7be8a11ed2ba",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-f3ec00de-41d7-4ecc-a65c-6512f594d4a8",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-2c9c89fa-60dd-4c8f-932a-1ff07ef10767",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-7d3370c5-6bd0-4ade-9681-362a9221b6b5",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-2a558b9e-846d-4bb0-b06c-dc5635a8c73f",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-9a3c6a33-2577-4fb4-85d0-c9863e70c55f",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-5b7b6b92-ec6c-4669-a03b-c45478c3aee0",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-2d24dfde-33c7-4b65-b736-f1a1563e64bd",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-95f17788-0d4f-41a3-b7ad-4e69452909a5",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-7bb2e126-3659-4cf4-ba0f-d436131c14f0",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-0c5ccfd3-a1e8-4d87-8fca-6ef57fbadd8f",
+          "hash_verified": true,
+          "size_verified": true
+        }
+      ],
+      "records": [
+        {
+          "job_id": "compute-job-3116c1ec-6ebc-47db-8be9-d3c4e968e9bb",
+          "job_kind": "plot",
+          "runner_version": "compute-runner/3",
+          "execution_version": "0.10.0-dev.8",
+          "plan_hash_verified": true,
+          "wire_hash_verified": true,
+          "code_hash_verified": true,
+          "review_binding_verified": true,
+          "input_hashes_verified": true,
+          "outputs_present": true,
+          "zero_exit_and_confirmed": true,
+          "logs_captured": true,
+          "logs_hash_verified": true,
+          "scientific_review": "NOT_RUN",
+          "remote_artifacts": [],
+          "fixed_result_sha256": "fee986b92007997d00921b1900fb3fb8ee7e78309f3230b892fa5024fffd34c0",
+          "fixed_results_have_original_analysis_artifact": true,
+          "rendered_result_semantically_equal": true
+        },
+        {
+          "job_id": "compute-job-35a1c2c2-d2df-482c-80e8-7c969010b0ce",
+          "job_kind": "analysis",
+          "runner_version": "compute-runner/3",
+          "execution_version": "0.10.0-dev.8",
+          "plan_hash_verified": true,
+          "wire_hash_verified": true,
+          "code_hash_verified": true,
+          "review_binding_verified": true,
+          "input_hashes_verified": true,
+          "outputs_present": true,
+          "zero_exit_and_confirmed": true,
+          "logs_captured": true,
+          "logs_hash_verified": true,
+          "scientific_review": "NOT_RUN",
+          "remote_artifacts": []
+        },
+        {
+          "job_id": "compute-job-d0d9b87b-6988-4417-8996-3195d728ba0b",
+          "job_kind": "plot",
+          "runner_version": "compute-runner/3",
+          "execution_version": "0.10.0-dev.8",
+          "plan_hash_verified": true,
+          "wire_hash_verified": true,
+          "code_hash_verified": true,
+          "review_binding_verified": true,
+          "input_hashes_verified": true,
+          "outputs_present": true,
+          "zero_exit_and_confirmed": true,
+          "logs_captured": true,
+          "logs_hash_verified": true,
+          "scientific_review": "NOT_RUN",
+          "remote_artifacts": [],
+          "fixed_result_sha256": "fee986b92007997d00921b1900fb3fb8ee7e78309f3230b892fa5024fffd34c0",
+          "fixed_results_have_original_analysis_artifact": true,
+          "rendered_result_semantically_equal": true
+        }
+      ],
+      "aggregate_hash_verified": true,
+      "run_jobs_covered": true,
+      "analysis_lineage_runs_covered": true,
+      "managed_source_links_verified": true,
+      "credential_keys_absent": true
+    },
+    {
+      "path": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.8/managed-plots-final/r-reproduction.json",
+      "bundle_sha256": "ce9f73b52dc2c83bbbc6283167f97e28940256631b11427077bebc0ba383b5b6",
+      "language": "r",
+      "style": false,
+      "artifact_checks": [
+        {
+          "id": "artifact-4117bec0-6eb8-423b-b797-52f7df4deb74",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-e886b253-b7fc-40e2-b553-df806f525017",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-63eb33e1-95e6-4faf-936c-1db19ed4dc03",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-79a4ab28-1289-4f89-b6f9-67022914fd67",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-1937ccc5-52bf-42c7-afad-9cd93d8b2daf",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-5d19c16e-577a-40fe-a630-4acaa70ee21d",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-21ce0555-6d9f-4293-95f7-8f0ac40c632d",
+          "hash_verified": true,
+          "size_verified": true
+        }
+      ],
+      "records": [
+        {
+          "job_id": "compute-job-5108b823-5e34-41d4-8e7f-40e05fb02c6c",
+          "job_kind": "analysis",
+          "runner_version": "compute-runner/3",
+          "execution_version": "0.10.0-dev.8",
+          "plan_hash_verified": true,
+          "wire_hash_verified": true,
+          "code_hash_verified": true,
+          "review_binding_verified": true,
+          "input_hashes_verified": true,
+          "outputs_present": true,
+          "zero_exit_and_confirmed": true,
+          "logs_captured": true,
+          "logs_hash_verified": true,
+          "scientific_review": "NOT_RUN",
+          "remote_artifacts": []
+        },
+        {
+          "job_id": "compute-job-d9ba529e-c8ac-410c-8893-b67915b80501",
+          "job_kind": "plot",
+          "runner_version": "compute-runner/3",
+          "execution_version": "0.10.0-dev.8",
+          "plan_hash_verified": true,
+          "wire_hash_verified": true,
+          "code_hash_verified": true,
+          "review_binding_verified": true,
+          "input_hashes_verified": true,
+          "outputs_present": true,
+          "zero_exit_and_confirmed": true,
+          "logs_captured": true,
+          "logs_hash_verified": true,
+          "scientific_review": "NOT_RUN",
+          "remote_artifacts": [],
+          "fixed_result_sha256": "a4820ea858823ec9d465d823d97f343a3787db52eb1cdf58b46a3769a93be6cc",
+          "fixed_results_have_original_analysis_artifact": true,
+          "rendered_result_semantically_equal": true
+        }
+      ],
+      "aggregate_hash_verified": true,
+      "run_jobs_covered": true,
+      "analysis_lineage_runs_covered": true,
+      "managed_source_links_verified": true,
+      "credential_keys_absent": true
+    }
+  ]
+}

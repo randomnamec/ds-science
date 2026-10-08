@@ -72,7 +72,7 @@ export function validatePacketCoverage(value,packet) {
   if(value.verdict==='PASS'&&(value.unregisteredClaims.length||value.findings.length))fail('SCIENCE_REVIEW_INCONSISTENT');
   return value;
 }
-export async function reviewV2(ctx,store,scope,config,args,signal) {
+export async function reviewV2(ctx,store,scope,config,args,signal,prepareOnly=false) {
   if(config.reviewerEnabled!==true)fail('SCIENCE_REVIEWER_DISABLED_CONFIGURE_NATIVE_PROVIDER');
   const c=config.scienceEvidence??evidenceDefaults;if(!c.enabled)fail('SCIENCE_EVIDENCE_DISABLED');
   const previous=store.all(scope.project,'review').filter(r=>r.synthesisId===args.synthesisId);
@@ -80,6 +80,8 @@ export async function reviewV2(ctx,store,scope,config,args,signal) {
   const packet=buildReviewPacket(store,scope,args.synthesisId,c,args.reviewScope);
     const userInput=JSON.stringify({packet,outputSchema:schemas['review-v2'],question:bounded(args.question??'Check scoped support and reverse-scan supplied body.',8000)});
     if(Buffer.byteLength(userInput)+Buffer.byteLength(scientificReview+independentReviewGuidance)>c.maxReviewInputBytes)fail('SCIENCE_REVIEW_INPUT_LIMIT');
+  if(prepareOnly)return {system:scientificReview+'\n'+independentReviewGuidance,user:userInput};
+    config.authorizeReviewPayload?.({system:scientificReview+'\n'+independentReviewGuidance,user:userInput});
   const record=store.create('review',scope,{reviewBudgetId:args.reviewBudgetId??null,schemaVersion:'science-review-v2',mode:'LITERATURE_V2',status:'RUNNING',synthesisId:packet.synthesisId,artifactIds:[packet.reportArtifactId,packet.manifestArtifactId],reportSha256:packet.reportSha256,manifestSha256:packet.manifestSha256,provider:config.reviewerProvider,model:config.reviewerModel,modelVersion:'PROVIDER_REPORTED_ONLY',actualRequestOrdinal:previous.length+1,packet,independence:'SEPARATE_CONTEXT_NO_AUTHOR_HISTORY_NO_TOOLS',verdict:'INCONCLUSIVE'});
   let text='',finish,usage;
   try {

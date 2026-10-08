@@ -2,7 +2,11 @@
 
 Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作台。它把科研技能发现、公开数据检索、Python/R 计算、成果版本、独立复核、复跑和 nf-core 生物信息学流程接入同一个可追溯工作区。
 
-当前本地升级候选版本为 **0.10.0-dev.5**，包含 **196 项技能**：34 项工作台与 nf-core 方法，以及固定版本的 162 项 K-Dense 科研技能。当前入口是 `packages/dsh-science-workbench/`，不是旧的 `dsh-lab-science` Phase3B 启动器。
+当前独立复核候选版本为 **0.10.0-dev.8**，包含 **196 项技能**：34 项工作台与 nf-core 方法，以及固定版本的 162 项 K-Dense 科研技能。当前入口是 `packages/dsh-science-workbench/`，不是旧的 `dsh-lab-science` Phase3B 启动器。
+
+> 0.10.0-dev.8 在独立安全与科学复核后修复远端撤销同步、完整代码/固定数据/依赖元数据上传授权、排队后的软件与文件漂移、图稿导出证据链及 R 未中心化缩放；独立 AI 复核范围与剩余 NOT_RUN 见 [复核交付报告](docs/REMOTE_COMPUTE_AUDITED.zh-CN.md)。它包含 dev.6 增加的项目限额授权、统一受管作业、Linux/SSH 与 Slurm 适配及官方 Colab MCP 内部桥接。绘图默认 300 秒、最高 3600 秒；明确授权的分析可无限时长并自动监控。真实 SSH/Slurm/Colab 验收为 NOT_RUN。`science_run` 改为隔离作业，变量不跨作业保留；本地数据与中间结果通过不可变 artifact 连接。详见 [远程算力与权限说明](packages/dsh-science-workbench/docs/REMOTE_COMPUTE.zh-CN.md) 和 [本轮交付报告](docs/REMOTE_COMPUTE_IMPLEMENTATION.zh-CN.md)。
+
+> dev.8 候选安装入口是 `dist/dsh-science-workbench-0.10.0-dev.8.tgz`，根组合包另见交付索引。GitHub 审查分支为 `codex/remote-compute-audited-dev.8`；PR 合并前，下面历史安装示例的 `#main` 不包含此候选。
 
 > 0.9.6 可以开展有人协助的内测，但不是“科研人员无需协助即可稳定用于实际课题”的正式结论。0.9.6 已在 DSH 0.2.0-rc.2 完成安装与原生回归；真实 Docker、本地 FASTQ 的完整 nf-core/rnaseq 和科学复核证据来自不可变的 0.9.3 验收，未冒充本轮重跑。真实 DeepSeek 科研流程和独立研究者试用仍未完成。当前样本缺少主实验设计表，因此现有生物学解释不能作为确认性结论。
 

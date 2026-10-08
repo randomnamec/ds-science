@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "archiveSHA256": "70fb0872df38c4f4dac3bf55f18842020b4db6967d661e9a8079497083c49ecb",
+  "verifiedFileCount": 2115,
+  "embeddedProductCount": 2113,
+  "installedRoot": "/tmp/ds-science-dev7-root-extract-ftlxqo0e/package",
+  "issues": [],
+  "scope": "EXACT_OWN_ROOT_AND_PRODUCT_BYTES_AND_EXECUTABLE_MODES; native host tested separately; transitive dependency closure not certified"
+}

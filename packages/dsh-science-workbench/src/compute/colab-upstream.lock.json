@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/googlecolab/colab-mcp",
+  "commit": "b9ab3899e0f1fa493390b1fd6d54aa2e464ecdf1",
+  "version": "1.0.1",
+  "files": {
+    "src/colab_mcp/__init__.py": "2487d593bf29859772a2e51de6502ecafb8f63d2e09028a3b05ce90b139f98c0",
+    "src/colab_mcp/session.py": "89c4986f90f3d12b5ca4baa0806ed13c954478e9e8b6d95dd38fb669cf457a96",
+    "src/colab_mcp/websocket_server.py": "c3e208e8af183409f2b2d44030f550ab21ccfea900b63d9c4c98ddf4beb1f1ce",
+    "pyproject.toml": "b5b7fea9ec0c979bea9f2f9571a9d15796725fd44f53b03f0a49a0cd37d3a59a",
+    "uv.lock": "70d40c68681cb9204c7abc2485cc1f3a8c544ade20abdafea3df9c25589bcb85"
+  },
+  "verification": "PUBLIC_SOURCE_REVIEW_ONLY; installed/browser/runtime NOT_RUN"
+}

@@ -1,0 +1,288 @@
+{
+  "schema": "ds-science-independent-scientific-review/1",
+  "review_kind": "INDEPENDENT_AI_CONTEXT_REVIEW",
+  "created_utc": "2026-10-08T10:32:16.282405+00:00",
+  "candidate": "0.10.0-dev.8",
+  "runner_protocol": "compute-runner/3",
+  "phase": "FROZEN_PACKAGE_FINAL_COMPUTATIONAL_EVIDENCE_REVIEW",
+  "verdict": "APPROVE_CONDITIONAL_COMPUTATIONAL_EVIDENCE",
+  "verdict_scope": "Pinned synthetic controlled computation, tested method branches, provenance and local reproduction only",
+  "human_domain_or_experimental_certification": false,
+  "overall_biological_scientific_approval": false,
+  "product_release_or_security_approval": false,
+  "production_scientific_state": "NOT_RUN",
+  "prior_scientific_review": "scientific-rereview-dev7.md/json remains pinned to dev7",
+  "initial_dev6_review_preserved": true,
+  "initial_findings": [
+    {
+      "id": "SCI-01",
+      "original_priority": "P2",
+      "status": "CLOSED_VERIFIED_DEV8",
+      "basis": "Runner3 final exported full analysis source chain and hashes verified"
+    },
+    {
+      "id": "SCI-02",
+      "original_priority": "P2",
+      "status": "CLOSED_VERIFIED_DEV8_IDENTITY_AND_NUMBERS",
+      "basis": "Adapter exactly equals corrected dev7 frozen bytes; independent dev8 bundle numbers verified; prior four-combination reruns retained as dev7 runs"
+    },
+    {
+      "id": "SCI-03",
+      "original_priority": "P3",
+      "status": "CLOSED_VERIFIED_DEV8",
+      "basis": "Installed dev8 R code actually computes mean; code/hash/output/exit/stop/collection verified"
+    }
+  ],
+  "new_confirmed_scientific_findings": [],
+  "frozen_package_and_installed_verification": {
+    "candidate": "0.10.0-dev.8",
+    "scope": "INDEPENDENT_FROZEN_ARCHIVE_AND_ROOT_EXTRACTED_BYTE_VERIFICATION",
+    "captured_utc": "2026-10-08T10:27:28.647062+00:00",
+    "product": {
+      "archive": "dist/dsh-science-workbench-0.10.0-dev.8.tgz",
+      "sha256": "f44ee0a264395979b660b11c46893980400c950a5c069d22226c5d5d57838232",
+      "bytes": 8050693,
+      "files": 2113,
+      "all_member_hashes_match_manifest": true,
+      "archive_identity_matches_manifest": true
+    },
+    "root": {
+      "archive": "dist/dsh-science-workbench-0.10.0-dev.8-root.tgz",
+      "sha256": "8a060eae5d7a2872ced8fc1a2e00a4f3164f02e095e337b0cabfef2d200ac6c7",
+      "bytes": 8124709,
+      "files": 2115,
+      "all_member_hash_size_mode_match_manifest": true,
+      "archive_identity_matches_manifest": true,
+      "embedded_product_matches_product_manifest": true
+    },
+    "adapter_hashes_identical_to_dev7": {
+      "renderers/python/recipe.py": true,
+      "renderers/r/recipe.R": true
+    },
+    "source_matches_frozen_members": [
+      {
+        "file": "renderers/r/recipe.R",
+        "sha256": "a4c9534661eecb6b443eac2684c7685b3f5e127fad8cfed90e56f63024065aac",
+        "verified": true
+      },
+      {
+        "file": "renderers/python/recipe.py",
+        "sha256": "9cf800a1b59c6cd117d6b3b6e4efb610847109d8b1a53252e561e68258aae339",
+        "verified": true
+      },
+      {
+        "file": "src/plots.mjs",
+        "sha256": "53c51244c80bb338b0cc2ca932c59b3bc296c51789c0c27f03a3afedee73840d",
+        "verified": true
+      },
+      {
+        "file": "src/compute/service.mjs",
+        "sha256": "851ab14455578bc4b8d07640da040ecc7d31e4b9640df47798597c0002a2dba4",
+        "verified": true
+      },
+      {
+        "file": "workers/compute/runner.py",
+        "sha256": "dddfad582fd39015078c71aebd4a5f3ea65ac19d72b58db775f46eb0eeed2a0f",
+        "verified": true
+      },
+      {
+        "file": "examples/remote-compute/local-demo.mjs",
+        "sha256": "79e390a29771273dcfe6f6762b3b8546949718ed4d2de7915ec01011508dab23",
+        "verified": true
+      },
+      {
+        "file": "bin/science.mjs",
+        "sha256": "ede2302cbe445ed5d4c28aa08c585909aec1cdf67168d2035eca0e19a5e1315a",
+        "verified": true
+      }
+    ],
+    "installed_trees": [
+      {
+        "report": "candidate-install-verified.json",
+        "installed_root": "/tmp/ds-science-remote-dev6-host/dsh-home/profiles/workbench/node_modules/.pnpm/dsh-science-workbench@file+..+..+..+..+..+home+crafy+media+sdb+dsh+ds-science+dist+dsh-_77208aa80ff7b9dba9be428a9e7f00c9/node_modules/dsh-science-workbench",
+        "independently_hashed_files": 2113,
+        "all_match": true,
+        "issues": []
+      },
+      {
+        "report": "root-install-verified.json",
+        "installed_root": "/tmp/ds-science-dev8-root-extract-7i9akoci/package",
+        "independently_hashed_files": 2115,
+        "all_match": true,
+        "issues": []
+      }
+    ]
+  },
+  "final_runner3_chain": {
+    "directory": "audit/remote-compute-0.10.0-dev.8/managed-plots-final",
+    "bundles": 4,
+    "artifact_declarations": 38,
+    "job_snapshots": 10,
+    "actual_versions": [
+      [
+        "0.10.0-dev.8",
+        "compute-runner/3"
+      ]
+    ],
+    "all_hashes_verified": true,
+    "all_source_lineage_links_verified": true,
+    "all_real_exit_stop_collection_verified": true,
+    "all_final_job_code_hashes_match_frozen_adapter": true,
+    "scientific_review_remains_NOT_RUN": true
+  },
+  "numerical_validation": {
+    "dev8_new_pca_bundle_checks": 4,
+    "dev8_new_checks_all_verified": true,
+    "dev8_new_max_errors": {
+      "variance_max_abs_error": 1.1796119636642288e-16,
+      "score_projection_max_abs_error": 4.884981308350689e-15,
+      "orthogonality_max_abs_error": 1.9984014443252818e-15,
+      "eigen_residual_relative": 4.429045150840279e-15
+    },
+    "dev7_reused_engine_inventory_records": 66,
+    "dev7_reused_pca_engine_checks": 10,
+    "engine_actual_run_candidate": "0.10.0-dev.7",
+    "engines_not_claimed_as_new_dev8_runs": true,
+    "reuse_justified_by_frozen_adapter_exact_byte_identity": true,
+    "prior_four_combinations_analysisOnly_runs": {
+      "actual_candidate": "0.10.0-dev.7",
+      "count": 8,
+      "source": "numerical-rereview-managed-plots-verified.json"
+    },
+    "prior_cache_hit_actual_candidate": "0.10.0-dev.7",
+    "cache_not_claimed_as_new_dev8_test": true
+  },
+  "dev8_actual_cli_replays": {
+    "python": {
+      "status": "PASS_NUMERICAL_EQUIVALENCE",
+      "imageBytesEqual": true,
+      "numericalTolerance": {
+        "rtol": 1e-07,
+        "atol": 1e-09
+      },
+      "scientificValidation": "NOT_IMPLIED",
+      "originalRevision": "plot-revision-cf10aa90-dd9a-474e-9681-062102ef3547"
+    },
+    "r": {
+      "status": "PASS_NUMERICAL_EQUIVALENCE",
+      "imageBytesEqual": true,
+      "numericalTolerance": {
+        "rtol": 1e-07,
+        "atol": 1e-09
+      },
+      "scientificValidation": "NOT_IMPLIED",
+      "originalRevision": "plot-revision-9be0e7ed-d9f4-49e6-80b1-5ff4676f820f"
+    }
+  },
+  "installed_candidate_examples": {
+    "candidate": "0.10.0-dev.8",
+    "scope": "INDEPENDENT_INSTALLED_CANDIDATE_CODES_NUMBERS_HASH_EXIT_REVIEW",
+    "captured_utc": "2026-10-08T10:30:29.739550+00:00",
+    "cases": [
+      {
+        "language": "python",
+        "registered_code": "import json\nopen(\"result.json\",\"w\").write(json.dumps({\"synthetic_mean\":sum([1,2,3,4])/4,\"seed\":42}))",
+        "code_hash_verified": true,
+        "result_sha256": "5585d15a79df21f0953085abde659797cc6f4d10599a680fc106d2beb090f3c6",
+        "artifact_hash_verified": true,
+        "artifact_bytes_verified": true,
+        "actual_result": {
+          "synthetic_mean": 2.5,
+          "seed": 42
+        },
+        "independent_expected_mean": 2.5,
+        "mean_verified": true,
+        "execution_version": "0.10.0-dev.8",
+        "runner_version": "compute-runner/3",
+        "exit_code": 0,
+        "termination_confirmed": true,
+        "collection_status": "VERIFIED",
+        "scientific_review": "NOT_RUN",
+        "artifact_source_job": "compute-job-1dc52445-ecf6-4adb-85d3-a5869020cc94",
+        "job_id": "compute-job-1dc52445-ecf6-4adb-85d3-a5869020cc94",
+        "evidence_sha256": "d63c6cdee375fc22ab5d4ac03d17be274cadb8686068005a51dd6e6faa4478e7"
+      },
+      {
+        "language": "r",
+        "registered_code": "x <- c(1,2,3,4); writeLines(sprintf('{\"synthetic_mean\":%.17g,\"seed\":42}',mean(x)),\"result.json\")",
+        "code_hash_verified": true,
+        "result_sha256": "2dc59e67d8d4d01e312bfab7304f6f88cf5df7f7873a8e7185057545e4b89cee",
+        "artifact_hash_verified": true,
+        "artifact_bytes_verified": true,
+        "actual_result": {
+          "synthetic_mean": 2.5,
+          "seed": 42
+        },
+        "independent_expected_mean": 2.5,
+        "mean_verified": true,
+        "execution_version": "0.10.0-dev.8",
+        "runner_version": "compute-runner/3",
+        "exit_code": 0,
+        "termination_confirmed": true,
+        "collection_status": "VERIFIED",
+        "scientific_review": "NOT_RUN",
+        "artifact_source_job": "compute-job-1d35be2f-ca9e-4e7c-aecf-d5656baf2d13",
+        "job_id": "compute-job-1d35be2f-ca9e-4e7c-aecf-d5656baf2d13",
+        "evidence_sha256": "ab598ee170631a2c5e09e356875153040b147e3dc0c1cfe82ff31c25805a072e"
+      }
+    ],
+    "external_operations": [],
+    "paid_provider_calls": 0,
+    "biological_scientific_validation": "NOT_IMPLIED"
+  },
+  "candidate_plan_wire_hashes": {
+    "scope": "INDEPENDENT_CANDIDATE_PLAN_AND_WIRE_HASH_REVIEW",
+    "records": [
+      {
+        "language": "python",
+        "plan_hash_valid": true,
+        "wire_hash_valid": true,
+        "artifact_source_matches": true,
+        "actual_execution_version": "0.10.0-dev.8",
+        "actual_runner_version": "compute-runner/3",
+        "scientific_review": "NOT_RUN"
+      },
+      {
+        "language": "r",
+        "plan_hash_valid": true,
+        "wire_hash_valid": true,
+        "artifact_source_matches": true,
+        "actual_execution_version": "0.10.0-dev.8",
+        "actual_runner_version": "compute-runner/3",
+        "scientific_review": "NOT_RUN"
+      }
+    ]
+  },
+  "conditions": [
+    "Only pinned dev8 packages and observed synthetic controlled evidence are accepted",
+    "Keep production scientific review NOT_RUN until separate scientific claim review",
+    "No implied biological/clinical/experimental, all-method, live-remote or human-domain certification",
+    "Changed future code/version/input/environment requires newly bound evidence"
+  ],
+  "known_limitations_and_not_run": [
+    "Real SSH/Slurm/Colab and account/paid resources",
+    "Hours/days sustained analysis monitoring",
+    "Full transitive/native dependency reconstruction",
+    "All random/statistical method correctness",
+    "Human domain/clinical/biological experiment validation"
+  ],
+  "separate_security_review": {
+    "responsibility": "RC-SEC-005 admission/reservation race fix and security release acceptance handled by independent security reviewer",
+    "scientific_reviewer_did_not_certify_security_fix": true
+  },
+  "paid_provider_calls": 0,
+  "real_remote_or_account_compute": false,
+  "external_operations": [],
+  "product_source_version_package_edits": false,
+  "push_performed": false,
+  "scientific_scope_followup_required": [],
+  "evidence_artifacts": [
+    "dev8-frozen-package-verification.json",
+    "chain-verification-dev8-managed-plots-final.json",
+    "numerical-rereview-dev8-managed-plots-final.json",
+    "dev8-candidate-examples-verification.json",
+    "dev8-candidate-plan-wire-verification.json",
+    "dev8-python-cli-replay/replay-report.json",
+    "dev8-r-cli-replay/replay-report.json"
+  ]
+}

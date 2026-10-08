@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "archiveSHA256": "d37eb22ae5fe05853e40cbe5c289f912a6a7b337669853283789337cfcd3d24f",
+  "verifiedFileCount": 2115,
+  "embeddedProductCount": 2113,
+  "installedRoot": "/tmp/ds-science-dev6-root-extract-xr92w92y/package",
+  "issues": [],
+  "scope": "EXACT_OWN_ROOT_AND_PRODUCT_BYTES_AND_EXECUTABLE_MODES; native host tested separately; transitive dependency closure not certified"
+}

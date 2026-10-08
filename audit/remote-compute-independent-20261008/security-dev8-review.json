@@ -1,0 +1,216 @@
+{
+  "schema_version": "independent-security-review/1",
+  "reviewer": {
+    "type": "INDEPENDENT_AI_SUBCONTEXT",
+    "independence": "Separate AI review context from implementation. Not independent human review or third-party security certification."
+  },
+  "reviewed_at_utc": "2026-10-08T10:37:17.899774+00:00",
+  "repository_root": "/home/crafy/media/sdb/dsh/ds-science",
+  "base_commit": "65d40823d697e32f50caf2e98327a0cf962d95a4",
+  "candidate_version": "0.10.0-dev.8",
+  "runner_protocol": "compute-runner/3",
+  "stage": "FROZEN_CANDIDATE_REVIEW_COMPLETE",
+  "conclusion": "APPROVE_WITH_LIMITS",
+  "open_findings": [],
+  "approval_scope": "Frozen dev.8 product/root archive identities and the managed Workbench authorization, transmission, immutable spec/permit, admission, cancellation, result verification and monitored local execution paths inspected/tested. No live remote or whole-host security certification.",
+  "prior_reports_preserved": [
+    "security-review.md",
+    "security-review.json",
+    "security-rereview.md",
+    "security-rereview.json",
+    "security-rereview-source-stage.json",
+    "security-rereview-source-complete.json"
+  ],
+  "resolutions": [
+    {
+      "id": "RC-SEC-001",
+      "original_priority": "P1",
+      "status": "RESOLVED_IN_REVIEWED_DEV8",
+      "evidence": "Signed project revocation RPC, protected persistent ledger, dispatch/active-heartbeat re-read, bounded durable synchronization/cleanup recovery and admission block."
+    },
+    {
+      "id": "RC-SEC-002",
+      "original_priority": "P1",
+      "status": "RESOLVED_IN_REVIEWED_DEV8",
+      "evidence": "Remote execution always requires upload; complete outgoing code/fixed data/metadata wire has exact trusted classification and scoped upload permission; permit binds complete hash and upload grant; its revocation links jobs."
+    },
+    {
+      "id": "RC-SEC-003",
+      "original_priority": "P2",
+      "status": "RESOLVED_IN_REVIEWED_DEV8",
+      "evidence": "Dispatch verifies code/input/fixed files and actual locked interpreter/package identity; admission TTL is distinct from delayed runtime duration."
+    },
+    {
+      "id": "RC-SEC-004",
+      "original_priority": "P2",
+      "status": "RESOLVED_IN_REVIEWED_DEV8",
+      "evidence": "VersionPolicy/plot/direct remote environment calls share exact action/language/packages authorization before and after the actual RPC, including inferred dependencies."
+    },
+    {
+      "id": "RC-SEC-005",
+      "original_priority": "P1",
+      "status": "RESOLVED_IN_REVIEWED_DEV8",
+      "evidence": "Live in-flight submit cannot be reconciled into released absence. Cross-restart reconciliation requests a signed admission closure under the same bounded protected per-job lock as submit; a persistent tombstone prevents late acceptance. Only bound closed-absence or verified terminal outcome releases quota; absent owner/request remains ambiguous. Pending user cancellation is durable and runs after acceptance.",
+      "locations": [
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 200
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 205
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 231
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/workers/compute/runner.py",
+          "line": 149
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/workers/compute/runner.py",
+          "line": 294
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/workers/compute/runner.py",
+          "line": 424
+        }
+      ]
+    }
+  ],
+  "source_manifest": "dev8-source-sha256.txt",
+  "package_verification": {
+    "status": "PASS",
+    "verified_at_utc": "2026-10-08T10:34:36.695062+00:00",
+    "archives": [
+      {
+        "kind": "product",
+        "archive": "/home/crafy/media/sdb/dsh/ds-science/dist/dsh-science-workbench-0.10.0-dev.8.tgz",
+        "manifest": "/home/crafy/media/sdb/dsh/ds-science/audit/workbench-history/0.10.0-dev.8/package.json",
+        "status": "PASS",
+        "sha256": "f44ee0a264395979b660b11c46893980400c950a5c069d22226c5d5d57838232",
+        "bytes": 8050693,
+        "regular_files": 2113,
+        "uncompressed_file_bytes": 24687544,
+        "issues": [],
+        "verification": "Independent read-only tarfile membership and full source byte comparison; no archived code execution."
+      },
+      {
+        "kind": "root",
+        "archive": "/home/crafy/media/sdb/dsh/ds-science/dist/dsh-science-workbench-0.10.0-dev.8-root.tgz",
+        "manifest": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.8/root-package.json",
+        "status": "PASS",
+        "sha256": "8a060eae5d7a2872ced8fc1a2e00a4f3164f02e095e337b0cabfef2d200ac6c7",
+        "bytes": 8124709,
+        "regular_files": 2115,
+        "uncompressed_file_bytes": 24701508,
+        "issues": [],
+        "verification": "Independent read-only tarfile membership and full source byte comparison; no archived code execution."
+      }
+    ],
+    "publication_set_match": true,
+    "product_root_correspondence": true,
+    "reviewed_source_no_drift": true,
+    "scope": "Package identity and declared publication/source byte completeness; no full runtime dependency or third-party security certification."
+  },
+  "independent_validation": [
+    {
+      "command": "node --test tests/workbench/*.test.mjs",
+      "status": "PASS",
+      "pass": 130,
+      "fail": 0,
+      "skipped": 0,
+      "evidence": "dev8-node-final-all-independent.log"
+    },
+    {
+      "command": "node --test tests/workbench/compute.test.mjs tests/workbench/compute-local.test.mjs",
+      "status": "PASS",
+      "pass": 26,
+      "fail": 0,
+      "skipped": 0,
+      "evidence": "dev8-compute-contract-tests.log",
+      "counting": "Subset of complete Node suite, not additional 26 unique tests."
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 tests/workbench/compute_runner_test.py",
+      "status": "PASS",
+      "pass": 11,
+      "fail": 0,
+      "evidence": "dev8-runner-contract-tests-final.log"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS"
+    },
+    {
+      "command": "Independent tarfile archive/member/manifest/source/publication comparison",
+      "status": "PASS",
+      "evidence": "dev8-package-verification.json",
+      "product_files": 2113,
+      "root_files": 2115
+    }
+  ],
+  "secondary_evidence_inspected": [
+    {
+      "evidence": "dev8-managed-evidence-inspection.json",
+      "provenance": "Independent inspection of implementer-produced controlled local managed Python/R evidence, not a separate remote experiment.",
+      "observed": "10 jobs completed, termination confirmed, exit zero, artifacts verified; no verified_absence followed by submitted entry; scientific review remains NOT_RUN."
+    },
+    {
+      "source": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-0.10.0-dev.8/native-host/candidate-compute-report.json",
+      "source_sha256": "c81a83f3626254eec672d061f16f03909e51b1f9be7cdbb6f18a1ea587c8ced6",
+      "provenance": "Implementer-produced native candidate report, independently read; not an independent rerun.",
+      "observed_checks": [
+        {
+          "name": "all native computation defaults to deny",
+          "status": "PASS"
+        },
+        {
+          "name": "native scientific reviewer refuses an unclassified full payload before model egress",
+          "status": "PASS"
+        },
+        {
+          "name": "authenticated backend/grant/code review/version UI -> managed job -> automatic monitoring -> artifact verification -> revocation",
+          "status": "PASS",
+          "job_id": "compute-job-23e2ed80-bb75-48fa-b18b-eac61339ae21",
+          "artifact_id": "artifact-d08d0680-468a-4b79-8cc4-2651ba7be90b",
+          "review": "SIMULATED_USER_UI_ACTIONS; scientific review NOT_RUN",
+          "version_lookup": "MOCK_OFFICIAL",
+          "backend": "LIVE_LOCAL_BUBBLEWRAP_SYSTEMD"
+        }
+      ],
+      "paid_model_calls": 0,
+      "real_remote": "NOT_RUN"
+    }
+  ],
+  "implementation_limits": [
+    "Disk hard quota, GPU device isolation, fee/cost metering, general checkpoint/resume, managed Nextflow controller and cross-device Colab bridge remain unavailable; projects requiring unavailable enforcement must be rejected.",
+    "Colab execution remains explicitly disabled; dynamic MCP discovery/private bridge does not certify execution, interruption or resource enforcement.",
+    "Single-host Store admission assumes the declared host ownership boundary; whole-host generic shell/MCP and explicit user CLI/replay are outside this plugin gate.",
+    "Runtime library mounts must be trusted dedicated credential-free environments. Direct environment identity checks are not a full transitive dependency/supply-chain or scientific validity guarantee."
+  ],
+  "not_run": [
+    "Real SSH host trust/runner installation/lifetime/termination/artifact acceptance",
+    "Real Slurm node isolation/shared scratch and cross-node flock semantics/accounting/queue/cancel/limits acceptance",
+    "Real personal Colab login/GPU/long run/interruption/result collection/runtime restart/R/cross-device bridge",
+    "Real model provider/fee/private or patient data transfer acceptance",
+    "Independent human/third-party security certification",
+    "Whole-host unavoidable enforcement against generic shell/raw MCP",
+    "Independent installation of the frozen package in a separate native profile; implementer candidate installation evidence was inspected, not rerun"
+  ],
+  "required_before_expanding_claims": [
+    "Complete explicitly authorized real SSH/Slurm/Colab acceptance before claiming LIVE_REMOTE_PASS.",
+    "Validate shared-filesystem lock and durable admission-tombstone semantics for the actual Slurm deployment; keep current shared-site status NOT_RUN.",
+    "Retain the unsupported enforcement fail-closed behavior and the host-tool boundary in product claims."
+  ],
+  "external_actions": {
+    "third_party_target_connections": 0,
+    "credential_or_account_access": 0,
+    "local_code_uploads": 0,
+    "product_source_edits": 0,
+    "product_version_or_archive_edits": 0,
+    "pushes": 0,
+    "writes": "Independent audit reports, logs, hashes and exact frozen code evidence under audit/remote-compute-independent-20261008 only."
+  }
+}

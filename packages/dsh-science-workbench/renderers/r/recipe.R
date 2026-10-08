@@ -8,7 +8,9 @@ adjust <- function(p,method) p.adjust(p,method=if(method=="none") "none" else me
 prepare_matrix <- function(d,p) {
  x <- mat(d$matrix)[,match(vec(p$features),vec(d$features)),drop=FALSE];keep<-apply(x,2,var)>p$minVariance;x<-x[,keep,drop=FALSE]
  if(nrow(x)<3 || ncol(x)<2) stop("PCA/embedding requires at least 3 samples and 2 varying features")
- list(x=scale(x,center=p$center,scale=p$scale),features=vec(p$features)[keep])
+ if(isTRUE(p$center)) x<-sweep(x,2,colMeans(x),"-")
+ if(isTRUE(p$scale)) x<-sweep(x,2,apply(x,2,sd),"/")
+ list(x=x,features=vec(p$features)[keep])
 }
 pca <- function(d,p) {
  a<-prepare_matrix(d,p);sv<-svd(a$x);k<-min(p$components,length(sv$d));list(scores=sv$u[,seq_len(k),drop=FALSE]%*%diag(sv$d[seq_len(k)],nrow=k),loadings=sv$v[,seq_len(k),drop=FALSE],variance=sv$d^2/sum(sv$d^2),features=a$features,method="SVD",n=nrow(a$x))
@@ -140,6 +142,8 @@ render <- function(t,d,r,p,path) {
 }
 args<-commandArgs(TRUE);req<-fromJSON(args[1],simplifyVector=FALSE);d<-fromJSON(req$input,simplifyVector=FALSE);p<-modifyList(list(color="#285d49",palette="viridis",pointSize=3,lineWidth=1.5,alpha=.8,legend=FALSE,logX=FALSE,logY=FALSE,sort="input",seed=42),req$parameters);t<-req$type;if(t %in% c("box","violin"))p$x<-p$group;dir.create(req$directory,recursive=TRUE,showWarnings=FALSE)
 r<-if(!is.null(req$fixedResults))fromJSON(req$fixedResults,simplifyVector=FALSE) else analyze(t,d,p)
-resultPath<-file.path(req$directory,"results.json");figurePath<-file.path(req$directory,paste0("figure.",p$format));write_json(r,resultPath,auto_unbox=TRUE,null="null",digits=16,na="null");render(t,d,r,p,figurePath)
+resultPath<-file.path(req$directory,"results.json");figurePath<-file.path(req$directory,paste0("figure.",p$format));write_json(r,resultPath,auto_unbox=TRUE,null="null",digits=16,na="null")
+if(isTRUE(req$analysisOnly)){cat(toJSON(list(ok=TRUE,resultPath=resultPath,adapterVersion="1",language="r",scientificMethod=r$method %||% "fixed cohort summary"),auto_unbox=TRUE));quit(status=0)}
+render(t,d,r,p,figurePath)
 previewPath<-if(p$format=="png")figurePath else file.path(req$directory,"preview.png");if(p$format!="png"){previewParams<-p;previewParams$format<-"png";render(t,d,r,previewParams,previewPath)}
 cat(toJSON(list(previewPath=previewPath,ok=TRUE,resultPath=resultPath,figurePath=figurePath,adapterVersion="1",language="r",scientificMethod=r$method %||% "fixed cohort summary"),auto_unbox=TRUE))

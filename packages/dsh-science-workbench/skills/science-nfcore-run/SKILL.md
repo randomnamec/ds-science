@@ -5,6 +5,8 @@ description: "调用 Nextflow 执行固定版本的 nf-core 流程，保存实�
 
 # Execute and recover nf-core work
 
+For 0.10.0-dev.6, model-driven execution must use the managed ComputeService permission and monitoring path. This candidate has Python/R adapters but no managed Nextflow controller adapter. Do not launch or resume this CLI through unrestricted shell/SSH/MCP as a fallback. Report managed nf-core execution as UNSUPPORTED and preserve the prepared plan. The commands below describe the existing standalone route for an explicitly authorized human operator; its native job and helper limits do not establish the new project grant or hard resource contract.
+
 Use the frozen run directory from `science-nfcore-prepare`. For existing runs, recover their directory, Nextflow run name/session, executor and task IDs before making a new plan. Read [commands and state handling](../science-nfcore/references/commands.md). The invocation helper is the `scripts/nfcore.py` resource of `science-nfcore`.
 
 ## Before submitting

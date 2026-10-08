@@ -1,0 +1,344 @@
+{
+  "baseCommit": "65d40823d697e32f50caf2e98327a0cf962d95a4",
+  "branch": "codex/remote-compute-dev.6",
+  "trackedChangedCount": 29,
+  "newFileCount": 27,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "fa428b9a26ed70be94e3aa1a1b77718736e3cdfa33257aa63f460810ebb66a62",
+      "bytes": 10114,
+      "mode": "0o664"
+    },
+    {
+      "path": "docs/DELIVERY_INDEX.md",
+      "sha256": "fad861a2ec8cad557f3ddf1cd49de5d85191882c5c55742fdafb2400eddea72b",
+      "bytes": 10032,
+      "mode": "0o664"
+    },
+    {
+      "path": "docs/REMOTE_COMPUTE_IMPLEMENTATION.zh-CN.md",
+      "sha256": "b4b600d469d3f410534f6719905dc9f6623b21e64c641c5ecebb1a48f03fac8d",
+      "bytes": 11940,
+      "mode": "0o664"
+    },
+    {
+      "path": "package.json",
+      "sha256": "ba5ae6ddc6f871b9611ba8979ff18a7d041ad72f3df31644cfb85df1f38c271b",
+      "bytes": 3279,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/README.md",
+      "sha256": "c78a3e7dc722b6f70b57b373b544d9c9e72796a216a9247b5c479c546c93df02",
+      "bytes": 9677,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/cordis.patch.yml",
+      "sha256": "acc557210cf1ed878e7a95fdc0ce367b4a9972112ed26c2d03a1dec4afbe3bbb",
+      "bytes": 20017,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/docs/CHANGELOG.md",
+      "sha256": "d26311ed7722030b21b638197aef98ca3e9a35dec171c8472e0d4cb14c522e66",
+      "bytes": 3519,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/docs/KNOWN_LIMITATIONS.zh-CN.md",
+      "sha256": "18ccea71b7d6196bbdaa8e103d7c299109cddc68bbf518a1e31604a0fe746b55",
+      "bytes": 8254,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/docs/REMOTE_COMPUTE.zh-CN.md",
+      "sha256": "610f96a4b3a68e82e5d189ef9c6f1fae13e17ca4edbd3fd3117350c8fb64cfc7",
+      "bytes": 14164,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/examples/remote-compute/README.md",
+      "sha256": "7b58c60bba7e9fb19168a4f1a3c3c6881bd0a220577916b96bc76fc0ef748189",
+      "bytes": 1082,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/examples/remote-compute/local-demo.mjs",
+      "sha256": "447619a1f4b67c5188325921389582eac2657d5bf9de90828f739d5b483cf29b",
+      "bytes": 4050,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/package.json",
+      "sha256": "f8155d9ffec283587b457df272464ebfb25a285e30fd48b6ba141a5360dfdd8f",
+      "bytes": 1254,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/renderers/python/recipe.py",
+      "sha256": "9cf800a1b59c6cd117d6b3b6e4efb610847109d8b1a53252e561e68258aae339",
+      "bytes": 23394,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/renderers/r/recipe.R",
+      "sha256": "1f17114fae4d09e1e6ec20987595ec11b191077b448646c6fba5931b66f004c2",
+      "bytes": 18627,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/schemas/compute-backend-config.schema.json",
+      "sha256": "4e0877f9839fa438f9b8e1ba3e57d5281d9a890a7597e768a190d563fe13e33c",
+      "bytes": 10605,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/schemas/compute-backend-request.schema.json",
+      "sha256": "3b79dc5bb02a3b0ae3fae42b046d08e5edd7e6c8079f0b24e2def6f14ddf804f",
+      "bytes": 536,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/schemas/compute-code.schema.json",
+      "sha256": "b7d3649d8e8cd9023d641b80fafd37244c85f10c979d2202e98dde78c9e75a8b",
+      "bytes": 706,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/schemas/compute-environment.schema.json",
+      "sha256": "bde0d142f2e1d29ca60976fe3a32075ff2e1cd8549852bd79e2476ed2f47f05d",
+      "bytes": 3503,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/schemas/compute-grant.schema.json",
+      "sha256": "daf22885161a572a7983552bff9c63a737fe6c1c476534792f322c8400b7dd6f",
+      "bytes": 3602,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/schemas/compute-job-plan.schema.json",
+      "sha256": "1515b403960c90dc7637af5237140a28d1e5c56f5627af815b1d4dba4039b995",
+      "bytes": 2705,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/schemas/compute-observation.schema.json",
+      "sha256": "c85e22be7ceb9d0f42bae60e9afb9af04c3e3f7f26b0d9781acf00ca6fb2b39f",
+      "bytes": 4054,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/schemas/compute-resources.schema.json",
+      "sha256": "746540761792c985e6b3a4acf38bf8fa059dddf2172359153ed92a453d00e49b",
+      "bytes": 618,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/schemas/plot-spec.schema.json",
+      "sha256": "8eafdc981b4f10c3f31e2f6bcba65f407c700c3287cc84b4410f47ad9fd00559",
+      "bytes": 1053,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/skills/science-nfcore-run/SKILL.md",
+      "sha256": "aa249112bd0ff0037fad7864f1bd063980a489ec0b47477536e46b325b4bb1fa",
+      "bytes": 6040,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/compute/colab-upstream.lock.json",
+      "sha256": "f2651bc0fd3a4923d531d2a36b36b65e8c71b68b1fd09a34cd1a34a6e9d99f68",
+      "bytes": 723,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/compute/colab.mjs",
+      "sha256": "1aeed677a8d0ee73401d9fabaf7c9c1317d496c0d8b626e51141164d7fcae956",
+      "bytes": 8490,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/compute/local.mjs",
+      "sha256": "b3f19752e3e6929ce3b2a88c6232acdecb924dd25140e35599b74da9f59f4968",
+      "bytes": 462,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/compute/policy.mjs",
+      "sha256": "ca62b35256e5b802e03ed4ca335cd57034b4f90617071e960d4c5229796411e9",
+      "bytes": 5270,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/compute/service.mjs",
+      "sha256": "232bb917a256fad445fc8e4196e7e1fd5e8b54b67668209d18a67fcb22ef3dab",
+      "bytes": 38662,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/compute/slurm.mjs",
+      "sha256": "184f1e664ea13663b8d4d5cb69c8f2427974c3743a4fc268a193d6e741689712",
+      "bytes": 1522,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/compute/ssh.mjs",
+      "sha256": "c377d1f67587c7afc7c0d261c670632c31758dbb7395ce64b4b42a06631f886a",
+      "bytes": 1611,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/compute/transport.mjs",
+      "sha256": "f4da4543fb83cde042ef3a00e530003c9717d0d2bed582796a29484488626e8f",
+      "bytes": 3851,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/contracts.mjs",
+      "sha256": "bc4859c21d80d2b29327873831404c8c529c98acfe53ca843279b11a95510491",
+      "bytes": 3971,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/executor.mjs",
+      "sha256": "a7f23513c187fc8acf2accf2e1e4d36e1ed0c8e00c688cba4ba7305df323bc6e",
+      "bytes": 2337,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/index.mjs",
+      "sha256": "9ec426e0819cb06059b13057a2a2a1973af654f356a1ca8f763cc144a1f1892b",
+      "bytes": 14119,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/kernel.mjs",
+      "sha256": "2fa37e4a52343f8418941a21245f2490347973487d69bd9b76c4f28459a79eae",
+      "bytes": 6713,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/plots.mjs",
+      "sha256": "4055213314dba1960fc7204af76c77562475602cc5fcf232ba4adbcd823e8b88",
+      "bytes": 15385,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/prompts/unified-workbench.mjs",
+      "sha256": "bf1a7ab4077a2d4a89bec7af73d4401dec15048e8397e3ee38b72c6aa988d456",
+      "bytes": 11657,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/review-v2.mjs",
+      "sha256": "d88c0ae125981b7cbeae9cdb2eee9e461943fb41f45d32109735204fc8d2eb6a",
+      "bytes": 11236,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/reviewer.mjs",
+      "sha256": "98b79498032f42530f8ae88eda5fe7eff9168b7072a798c029e457a7e5460bcc",
+      "bytes": 6918,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/shiny-service.mjs",
+      "sha256": "f3a907ccb2856d3d52f69ce089f6bcc115db26e44b66f9a7b3c6185304a515fd",
+      "bytes": 8723,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/store.mjs",
+      "sha256": "be581795a6acf8f27aa45a67fb960ed8ba1e0145bc5e163cf3cade42012640f9",
+      "bytes": 16370,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/tools.mjs",
+      "sha256": "74c931627a12eb0ad5d5681be7e3d8f88ec34d13742eefb8e8dca6d7844c5d11",
+      "bytes": 29013,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/ui.mjs",
+      "sha256": "9d8324dca0acc810247c941658f1867820a410e605874fe45d49bde3f83ce4f6",
+      "bytes": 34955,
+      "mode": "0o664"
+    },
+    {
+      "path": "packages/dsh-science-workbench/workers/compute/runner.py",
+      "sha256": "fae92fa37a0b269b71012518db25499aef036fa8a515f1e6ee6d3b170fa208ae",
+      "bytes": 32395,
+      "mode": "0o664"
+    },
+    {
+      "path": "scripts/workbench/native_host.py",
+      "sha256": "cec871d120d26fb46b47ebf95b27bd4efac7d782d1abb2497ae5a3fc5b2070b8",
+      "bytes": 30544,
+      "mode": "0o664"
+    },
+    {
+      "path": "tests/workbench/compute-fixture.mjs",
+      "sha256": "ac58f13447066a752f42ca2a35b39822b6c7f37568c528a38b428386fff6398a",
+      "bytes": 3876,
+      "mode": "0o664"
+    },
+    {
+      "path": "tests/workbench/compute-host.mjs",
+      "sha256": "78cd967b46dba0a318bb4de7bdcc55a8f0c30266d880c438fd968e37acfc339e",
+      "bytes": 6806,
+      "mode": "0o664"
+    },
+    {
+      "path": "tests/workbench/compute-local.test.mjs",
+      "sha256": "cfca27405b5b0bbf34ec833d90f2ead86f979e91ad0bffbe1c796e07137dd979",
+      "bytes": 5509,
+      "mode": "0o664"
+    },
+    {
+      "path": "tests/workbench/compute-plot-native.mjs",
+      "sha256": "4031a8fb233a700d134cce75c97629b9e08dbecdd32de6a4a68b111348307b32",
+      "bytes": 3608,
+      "mode": "0o664"
+    },
+    {
+      "path": "tests/workbench/compute.test.mjs",
+      "sha256": "10f38a348ab509204362d2ede61f3823951041f825af6c6c31683884af7d4a93",
+      "bytes": 17832,
+      "mode": "0o664"
+    },
+    {
+      "path": "tests/workbench/compute_runner_test.py",
+      "sha256": "b3bddafed1002d7c93d4410d460ee118dd6e549c7a8a21aedefe47ede3bd420a",
+      "bytes": 5560,
+      "mode": "0o664"
+    },
+    {
+      "path": "tests/workbench/dsh-0.2-compatibility.test.mjs",
+      "sha256": "19f09748f0b3904d9659b8e0cf109b2db30899a7495c06d5cdabfe7f27a08333",
+      "bytes": 1520,
+      "mode": "0o664"
+    },
+    {
+      "path": "tests/workbench/executor.test.mjs",
+      "sha256": "5b0b4caeab08213ede585f92b157d65284402af1c9e636e894e2d5a082f69221",
+      "bytes": 1713,
+      "mode": "0o664"
+    },
+    {
+      "path": "tests/workbench/figure-local-harness.mjs",
+      "sha256": "aef7a2c31cef9b4bdfdadd51f881e86c46fc49504e72b8876e3cfc6f100ab0d1",
+      "bytes": 4592,
+      "mode": "0o664"
+    },
+    {
+      "path": "tests/workbench/review-v2.test.mjs",
+      "sha256": "bb2acfb12687319b8ec05c15a1dcc3a3420155e3bef64d83e2255c3adcb9a48e",
+      "bytes": 9623,
+      "mode": "0o664"
+    }
+  ]
+}

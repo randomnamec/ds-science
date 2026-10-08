@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "archives": [
+    {
+      "kind": "product",
+      "archive": "/home/crafy/media/sdb/dsh/ds-science/dist/dsh-science-workbench-0.10.0-dev.7.tgz",
+      "manifest": "/home/crafy/media/sdb/dsh/ds-science/audit/workbench-history/0.10.0-dev.7/package.json",
+      "status": "PASS",
+      "sha256": "0184c7c30a067392125b52ad72186e6adfa77ffcd368e306e21b67254665d33e",
+      "bytes": 8048911,
+      "regular_files": 2113,
+      "directories": 0,
+      "uncompressed_file_bytes": 24681124,
+      "manifest_match": true,
+      "source_byte_match": true,
+      "unsafe_member_count": 0,
+      "issues": [],
+      "verification": "Independent Python tarfile read only; no extraction or code execution."
+    },
+    {
+      "kind": "root",
+      "archive": "/home/crafy/media/sdb/dsh/ds-science/dist/dsh-science-workbench-0.10.0-dev.7-root.tgz",
+      "manifest": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.7/root-package.json",
+      "status": "PASS",
+      "sha256": "70fb0872df38c4f4dac3bf55f18842020b4db6967d661e9a8079497083c49ecb",
+      "bytes": 8122397,
+      "regular_files": 2115,
+      "directories": 0,
+      "uncompressed_file_bytes": 24694841,
+      "manifest_match": true,
+      "source_byte_match": true,
+      "unsafe_member_count": 0,
+      "issues": [],
+      "verification": "Independent Python tarfile read only; no extraction or code execution."
+    }
+  ]
+}

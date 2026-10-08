@@ -1,0 +1,138 @@
+{
+  "scope": "INDEPENDENT_OFFLINE_CHAIN_AND_HASH_VERIFICATION",
+  "source_directory": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008",
+  "bundles": [
+    {
+      "path": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/cache-hit-reproduction.json",
+      "bundle_sha256": "b867a76aba09bf35f77ecc1dc557715a6eeec9151832b804600b094864da9121",
+      "language": "python",
+      "style": false,
+      "artifact_checks": [
+        {
+          "id": "artifact-dcd57237-a735-4179-97e6-0680077771a7",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-7938163c-d6c0-4b72-a131-33588acd3750",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-4b88dc96-90b9-4d26-9446-729926acb94a",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-cc15e3fb-dc6d-45c8-8d30-4b3ab1772a39",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-930b9f2e-2a3c-4502-ba04-e8f0f8c48a82",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-6bd613e9-1b59-44dc-954e-342b6e128401",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-000a72d2-9ecc-42a8-ba58-b530e1da7fa0",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-ab7586ec-aac3-4d20-b519-420dbceabd87",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-cf8a4822-3eb5-4b2a-91f8-01e17e9a032d",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-1e08260f-e483-4ca7-85cf-d6e74505697e",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-342c9e50-0316-43a0-b306-d4da2ca6c10d",
+          "hash_verified": true,
+          "size_verified": true
+        },
+        {
+          "id": "artifact-cc934743-0ebe-4deb-bd75-b5fd73dc7e3f",
+          "hash_verified": true,
+          "size_verified": true
+        }
+      ],
+      "records": [
+        {
+          "job_id": "compute-job-056d7231-ee42-4b7f-aa31-2e1f33fbbeb9",
+          "job_kind": "plot",
+          "runner_version": "compute-runner/2",
+          "execution_version": "0.10.0-dev.7",
+          "plan_hash_verified": true,
+          "wire_hash_verified": true,
+          "code_hash_verified": true,
+          "review_binding_verified": true,
+          "input_hashes_verified": true,
+          "outputs_present": true,
+          "zero_exit_and_confirmed": true,
+          "logs_captured": true,
+          "logs_hash_verified": true,
+          "scientific_review": "NOT_RUN",
+          "remote_artifacts": [],
+          "fixed_result_sha256": "26d7aa1c3abce1cdf0cf518b15df2c26bc774647830cc6750569a66f64ee639d",
+          "fixed_results_have_original_analysis_artifact": true,
+          "rendered_result_semantically_equal": true
+        },
+        {
+          "job_id": "compute-job-ae3efcd0-bbde-4446-886c-661358679aa2",
+          "job_kind": "analysis",
+          "runner_version": "compute-runner/2",
+          "execution_version": "0.10.0-dev.7",
+          "plan_hash_verified": true,
+          "wire_hash_verified": true,
+          "code_hash_verified": true,
+          "review_binding_verified": true,
+          "input_hashes_verified": true,
+          "outputs_present": true,
+          "zero_exit_and_confirmed": true,
+          "logs_captured": true,
+          "logs_hash_verified": true,
+          "scientific_review": "NOT_RUN",
+          "remote_artifacts": []
+        },
+        {
+          "job_id": "compute-job-1199c70d-1e20-483e-a846-6855f7f81932",
+          "job_kind": "plot",
+          "runner_version": "compute-runner/2",
+          "execution_version": "0.10.0-dev.7",
+          "plan_hash_verified": true,
+          "wire_hash_verified": true,
+          "code_hash_verified": true,
+          "review_binding_verified": true,
+          "input_hashes_verified": true,
+          "outputs_present": true,
+          "zero_exit_and_confirmed": true,
+          "logs_captured": true,
+          "logs_hash_verified": true,
+          "scientific_review": "NOT_RUN",
+          "remote_artifacts": [],
+          "fixed_result_sha256": "26d7aa1c3abce1cdf0cf518b15df2c26bc774647830cc6750569a66f64ee639d",
+          "fixed_results_have_original_analysis_artifact": true,
+          "rendered_result_semantically_equal": true
+        }
+      ],
+      "aggregate_hash_verified": true,
+      "run_jobs_covered": true,
+      "analysis_lineage_runs_covered": true,
+      "managed_source_links_verified": true,
+      "credential_keys_absent": true
+    }
+  ]
+}

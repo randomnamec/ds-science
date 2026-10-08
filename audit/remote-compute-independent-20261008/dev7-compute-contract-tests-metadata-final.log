@@ -1,0 +1,37 @@
+(node:1500363) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ LIVE_LOCAL Python/R planned jobs enforce isolated files/network/env and preserve real result hashes (5315.97386ms)
+✔ LIVE_LOCAL unbounded analysis survives until explicit cancel; cgroup timeout stops owned detached children (5260.00402ms)
+✔ LIVE_LOCAL MemoryMax enforces OOM and never certifies a scientific or artifact pass (2069.492867ms)
+(node:1500364) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ default deny and spoofed approval cause zero compute/transfer side effects (379.626076ms)
+✔ full model context requires trusted exact-payload classification and scoped destination upload (728.429347ms)
+✔ revocation synchronizes the protected policy of a configured local backend (437.460498ms)
+✔ MOCK_SSH full code and fixed-data payload needs exact trusted classification even with zero input IDs (626.710341ms)
+✔ MOCK_SSH signed revocation persists retry state, blocks admissions and requires confirmed cleanup (694.02056ms)
+✔ MOCK_SSH all metadata queries authorize the exact inferred dependency payload before RPC (756.098452ms)
+✔ trusted grants, data labels, plans and code reviews are immutable and project scoped (417.98488ms)
+✔ runtime contracts distinguish 300/3600 drawing and explicit authorized unbounded analysis (0.960508ms)
+✔ generic code classified as drawing by the trusted reviewer cannot bypass the plot cap (425.795324ms)
+✔ unknown data, unsupported isolation, missing upload and grant timeout are blocked before dispatch (271.235001ms)
+✔ atomic admission reserves all resources and concurrent identical submissions are idempotent (797.897526ms)
+✔ GPU reservations and the default backend concurrency limit apply across projects (1617.935492ms)
+✔ backend hard enforcement and trusted policy fields reject unknown or disabled monitoring settings (0.792842ms)
+✔ cancellation and code reclassification during preflight are rechecked before any submit (471.438101ms)
+✔ read-only reviewer presets and unrecognized upstream credential fields cannot cross the execution boundary (389.465712ms)
+✔ ambiguous submit survives Store restart and never automatically repeats submission (754.388816ms)
+✔ cancel request is not termination; cleanup remains possible after revoke, downloads do not (695.651027ms)
+✔ monitoring distinguishes queue, silent activity, suspected stall, disconnection and terminal faults (0.735487ms)
+✔ unconfirmed completion, missing artifact and altered bytes never become verified results (407.608272ms)
+✔ Slurm states and structured scheduling preserve external MaxTime and never request time=0 (1.799174ms)
+✔ SSH strictly verifies hosts, disables agent forwarding and quotes remote shell arguments (2.741902ms)
+✔ official Colab MCP dynamic tools stay private and schema/session changes block calls (3.82368ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12950.970391

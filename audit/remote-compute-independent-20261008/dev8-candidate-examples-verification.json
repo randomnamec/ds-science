@@ -1,0 +1,56 @@
+{
+  "candidate": "0.10.0-dev.8",
+  "scope": "INDEPENDENT_INSTALLED_CANDIDATE_CODES_NUMBERS_HASH_EXIT_REVIEW",
+  "captured_utc": "2026-10-08T10:30:29.739550+00:00",
+  "cases": [
+    {
+      "language": "python",
+      "registered_code": "import json\nopen(\"result.json\",\"w\").write(json.dumps({\"synthetic_mean\":sum([1,2,3,4])/4,\"seed\":42}))",
+      "code_hash_verified": true,
+      "result_sha256": "5585d15a79df21f0953085abde659797cc6f4d10599a680fc106d2beb090f3c6",
+      "artifact_hash_verified": true,
+      "artifact_bytes_verified": true,
+      "actual_result": {
+        "synthetic_mean": 2.5,
+        "seed": 42
+      },
+      "independent_expected_mean": 2.5,
+      "mean_verified": true,
+      "execution_version": "0.10.0-dev.8",
+      "runner_version": "compute-runner/3",
+      "exit_code": 0,
+      "termination_confirmed": true,
+      "collection_status": "VERIFIED",
+      "scientific_review": "NOT_RUN",
+      "artifact_source_job": "compute-job-1dc52445-ecf6-4adb-85d3-a5869020cc94",
+      "job_id": "compute-job-1dc52445-ecf6-4adb-85d3-a5869020cc94",
+      "evidence_sha256": "d63c6cdee375fc22ab5d4ac03d17be274cadb8686068005a51dd6e6faa4478e7"
+    },
+    {
+      "language": "r",
+      "registered_code": "x <- c(1,2,3,4); writeLines(sprintf('{\"synthetic_mean\":%.17g,\"seed\":42}',mean(x)),\"result.json\")",
+      "code_hash_verified": true,
+      "result_sha256": "2dc59e67d8d4d01e312bfab7304f6f88cf5df7f7873a8e7185057545e4b89cee",
+      "artifact_hash_verified": true,
+      "artifact_bytes_verified": true,
+      "actual_result": {
+        "synthetic_mean": 2.5,
+        "seed": 42
+      },
+      "independent_expected_mean": 2.5,
+      "mean_verified": true,
+      "execution_version": "0.10.0-dev.8",
+      "runner_version": "compute-runner/3",
+      "exit_code": 0,
+      "termination_confirmed": true,
+      "collection_status": "VERIFIED",
+      "scientific_review": "NOT_RUN",
+      "artifact_source_job": "compute-job-1d35be2f-ca9e-4e7c-aecf-d5656baf2d13",
+      "job_id": "compute-job-1d35be2f-ca9e-4e7c-aecf-d5656baf2d13",
+      "evidence_sha256": "ab598ee170631a2c5e09e356875153040b147e3dc0c1cfe82ff31c25805a072e"
+    }
+  ],
+  "external_operations": [],
+  "paid_provider_calls": 0,
+  "biological_scientific_validation": "NOT_IMPLIED"
+}

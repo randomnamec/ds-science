@@ -1,0 +1,207 @@
+{
+  "schema": "ds-science-independent-scientific-review/1",
+  "created_utc": "2026-10-08T09:05:56.771404+00:00",
+  "review_kind": "INDEPENDENT_AI_CONTEXT_REVIEW",
+  "reviewer_identity": "independent_scientific_review subagent; separate implementation context",
+  "human_domain_or_experimental_certification": false,
+  "verdict": "REQUEST_CHANGES",
+  "verdict_scope": "Controlled computational, method-contract, provenance and reproduction evidence only",
+  "candidate": "0.10.0-dev.6",
+  "base_commit": "65d40823d697e32f50caf2e98327a0cf962d95a4",
+  "branch": "codex/remote-compute-dev.6",
+  "snapshot_scope": "Initial dev.6 source and frozen dev.6 audit artifacts. Subsequent working tree fixes excluded until separate re-review.",
+  "finding_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 2,
+    "P3": 1
+  },
+  "findings": [
+    {
+      "id": "SCI-01",
+      "priority": "P2",
+      "title": "Exported reproduction bundles omit verifiable compute chain snapshots",
+      "origin": "NEW_COMPUTE_CHAIN_EXPORT_COVERAGE_GAP",
+      "status": "OPEN_IN_DEV6_INITIAL_REVIEW",
+      "location": {
+        "file": "packages/dsh-science-workbench/src/plots.mjs",
+        "start": 81,
+        "end": 85
+      },
+      "related_locations": [
+        {
+          "file": "packages/dsh-science-workbench/src/index.mjs",
+          "start": 119,
+          "end": 125
+        }
+      ],
+      "impact": "Offline bundle cannot verify the registered compute job/plan, real exit, resource/version/monitoring provenance or original analysis of style/cache runs after Store loss.",
+      "evidence": [
+        "Both managed-plots-final reproduction bundles contain computeJobIds only; no compute jobs/plans/exit/log snapshots",
+        "Five jobs per language in report but only two first-run specs",
+        "Eight blob hashes and numerical replay pass; those do not reconstruct execution provenance"
+      ],
+      "recommendation": "Export verified job/plan/backend/resource/version/exit/monitoring/log snapshots and complete original-analysis lineage without permit/key/credentials."
+    },
+    {
+      "id": "SCI-02",
+      "priority": "P2",
+      "title": "R uncentered scale=true uses RMS contrary to declared unit-variance scaling",
+      "origin": "PREEXISTING_IN_BASE_65d40823d697e32f50caf2e98327a0cf962d95a4",
+      "status": "OPEN_IN_DEV6_INITIAL_REVIEW",
+      "location": {
+        "file": "packages/dsh-science-workbench/renderers/r/recipe.R",
+        "start": 8,
+        "end": 14
+      },
+      "related_locations": [
+        {
+          "file": "packages/dsh-science-workbench/src/plot-parameters.mjs",
+          "start": 17,
+          "end": 24
+        },
+        {
+          "file": "packages/dsh-science-workbench/renderers/python/recipe.py",
+          "start": 20,
+          "end": 31
+        }
+      ],
+      "impact": "Exposed equal parameters imply differing scientific preprocessing across languages for PCA/embedding/clustering.",
+      "evidence": {
+        "synthetic_shape": [
+          24,
+          8
+        ],
+        "python_PC1": 0.9684579992385153,
+        "r_PC1": 0.9681516649135589,
+        "variance_max_abs_difference": 0.0024049529815458985,
+        "r_score_projection_error_against_sample_sd_reference": 8.943666224769688
+      },
+      "recommendation": "Center explicitly and divide by sample SD, or restrict and describe the combination; independently retest all center/scale combinations.",
+      "primary_source": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/scale.html"
+    },
+    {
+      "id": "SCI-03",
+      "priority": "P3",
+      "title": "R representative example emits hardcoded mean rather than computing it",
+      "origin": "NEW_EXAMPLE_EVIDENCE_INSUFFICIENCY",
+      "status": "OPEN_IN_DEV6_INITIAL_REVIEW",
+      "location": {
+        "file": "packages/dsh-science-workbench/examples/remote-compute/local-demo.mjs",
+        "start": 21,
+        "end": 21
+      },
+      "impact": "Valid execution/artifact smoke cannot independently demonstrate R analysis computation or input-sensitive results. Actual managed PCA remains genuine numerical evidence.",
+      "evidence": "Registered R code is writeLines of a constant JSON; hash, exit and collection are real; scientific_review remains NOT_RUN. Seed is metadata in both deterministic examples.",
+      "recommendation": "Compute mean(c(1,2,3,4)) or a small meaningful analysis and retain independent expected values."
+    }
+  ],
+  "verified": {
+    "engine_outputs_exists_parseable_and_valid_media_signature": 64,
+    "bundles": 2,
+    "bundle_blobs": 8,
+    "bundle_hashes_verified": true,
+    "candidate_example_code_and_result_hashes_verified": true,
+    "independent_pca_checks": 8,
+    "independent_pca_all_verified": true,
+    "max_pca_variance_abs_error": 1.1796119636642288e-16,
+    "max_pca_score_projection_abs_error": 4.884981308350689e-15,
+    "roc_auc_pairwise": 0.75,
+    "km_survival_point_estimates": [
+      1,
+      0.75,
+      0.375,
+      0
+    ],
+    "analysisOnly_language_reruns": [
+      {
+        "language": "python",
+        "mode": "analysisOnly",
+        "argv": [
+          "/home/crafy/miniforge3/bin/python3",
+          "-B",
+          "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/python-analysis-only-rerun/recipe.py",
+          "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/python-analysis-only-rerun/request.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"ok\": true, \"resultPath\": \"/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/python-analysis-only-rerun/results.json\", \"adapterVersion\": \"1\", \"language\": \"python\", \"scientificMethod\": \"SVD\"}\n",
+        "stderr": "",
+        "figure_generated": false,
+        "results_semantic_equal_to_bundle": true,
+        "result_sha256": "1617ecd610e843ace8a855c5996c7406e6b77d4a6d74971af07f2a4b5082e1b9"
+      },
+      {
+        "language": "r",
+        "mode": "analysisOnly",
+        "argv": [
+          "/usr/bin/Rscript",
+          "--vanilla",
+          "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/r-analysis-only-rerun/recipe.R",
+          "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/r-analysis-only-rerun/request.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"ok\":true,\"resultPath\":\"/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/r-analysis-only-rerun/results.json\",\"adapterVersion\":\"1\",\"language\":\"r\",\"scientificMethod\":\"SVD\"}",
+        "stderr": "",
+        "figure_generated": false,
+        "results_semantic_equal_to_bundle": true,
+        "result_sha256": "a4820ea858823ec9d465d823d97f343a3787db52eb1cdf58b46a3769a93be6cc"
+      }
+    ],
+    "cli_replays": {
+      "python": {
+        "status": "PASS_NUMERICAL_EQUIVALENCE",
+        "imageBytesEqual": true,
+        "numericalTolerance": {
+          "rtol": 1e-07,
+          "atol": 1e-09
+        },
+        "scientificValidation": "NOT_IMPLIED",
+        "originalRevision": "plot-revision-e605365a-fddc-4db8-827a-cb681331bb14"
+      },
+      "r": {
+        "status": "PASS_NUMERICAL_EQUIVALENCE",
+        "imageBytesEqual": true,
+        "numericalTolerance": {
+          "rtol": 1e-07,
+          "atol": 1e-09
+        },
+        "scientificValidation": "NOT_IMPLIED",
+        "originalRevision": "plot-revision-240f9914-7c6a-45d2-94fc-94c7547a3991"
+      }
+    }
+  },
+  "method_review": {
+    "analysis_render_separation": "Verified from initial ComputeService flow and local audit job counts; analysisOnly reruns generate results only",
+    "cache_binding": "Input/adapter/ANALYSIS parameters including random seed/observed environment fingerprint bound; original-analysis evidence absent from exported dev.6 bundle",
+    "scientific_state": "Managed jobs and candidates retain NOT_RUN; zero exit is not SCIENTIFIC_PASS",
+    "pca_supportable_claim": "Tested controlled inputs, centered scaling branches, recorded adapter/environment, numeric method invariants and local small rerun support",
+    "pca_unsupported_claims": [
+      "All parameter combinations",
+      "All statistical methods",
+      "Biological causal or clinical conclusions",
+      "Real remote execution",
+      "Long sustained run health",
+      "Human experiment certification"
+    ]
+  },
+  "known_limitations_and_not_run": [
+    "Real SSH/Slurm/personal Colab, paid/account resources and remote transmission NOT_RUN",
+    "Hours/days sustained monitoring and scientific stage progress NOT_RUN",
+    "Human scientific/experimental/domain review NOT_RUN",
+    "Full CI/Cox/GSEA/ORA/UMAP/cluster method validation NOT_RUN",
+    "Complete transitive/native environment reconstruction NOT_RUN",
+    "Security isolation/permission/resource/cancellation stress tests not independently re-executed by this reviewer; separate security audit applies",
+    "Existing standalone plot-replay 120 second limit not accepted as long analysis replay validation"
+  ],
+  "external_operations": [],
+  "paid_provider_calls": 0,
+  "product_source_or_version_or_package_edits": false,
+  "push_performed": false,
+  "evidence_artifacts": [
+    "scientific-verification-results.json",
+    "verify-scientific-evidence.py",
+    "python-cli-replay/replay-report.json",
+    "r-cli-replay/replay-report.json"
+  ],
+  "followup": "Root reported in-progress source fixes for a new dev.7 candidate. Findings remain open until frozen candidate re-review."
+}

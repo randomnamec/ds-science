@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "compute-grant/1",
+  "type": "object",
+  "properties": {
+    "backend_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "connect",
+          "probe",
+          "execute",
+          "read",
+          "upload",
+          "download",
+          "install",
+          "network",
+          "port_forward",
+          "cancel",
+          "cleanup"
+        ]
+      },
+      "maxItems": 24,
+      "uniqueItems": true
+    },
+    "input_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "maxItems": 1000,
+      "uniqueItems": true
+    },
+    "output_paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "maxItems": 1000,
+      "uniqueItems": true
+    },
+    "resources": {
+      "type": "object",
+      "properties": {
+        "cpus": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "memory_mb": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 16777216
+        },
+        "gpus": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1024
+        },
+        "disk_mb": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16777216
+        }
+      },
+      "required": [
+        "cpus",
+        "memory_mb",
+        "gpus",
+        "disk_mb"
+      ],
+      "additionalProperties": false
+    },
+    "max_concurrent": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64
+    },
+    "max_plot_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600
+    },
+    "unbounded_analysis": {
+      "type": "boolean"
+    },
+    "max_analysis_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 315360000
+    },
+    "health_interval_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600
+    },
+    "expires_at": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "required_enforcement": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "filesystem",
+          "network",
+          "process_tree",
+          "wall_time",
+          "cpu",
+          "memory",
+          "gpu",
+          "disk",
+          "cost",
+          "monitoring"
+        ]
+      },
+      "maxItems": 24,
+      "uniqueItems": true
+    },
+    "data_labels": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "PUBLIC",
+          "SYNTHETIC",
+          "PRIVATE"
+        ]
+      },
+      "maxItems": 24,
+      "uniqueItems": true
+    },
+    "network_destinations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "maxItems": 24,
+      "uniqueItems": true
+    },
+    "cost_usd": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000
+    }
+  },
+  "required": [
+    "backend_id",
+    "operations",
+    "input_ids",
+    "output_paths",
+    "resources",
+    "max_concurrent",
+    "max_plot_seconds",
+    "unbounded_analysis",
+    "max_analysis_seconds",
+    "health_interval_seconds",
+    "expires_at",
+    "required_enforcement",
+    "data_labels",
+    "network_destinations",
+    "cost_usd"
+  ],
+  "additionalProperties": false
+}

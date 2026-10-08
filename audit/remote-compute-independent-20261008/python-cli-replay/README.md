@@ -1,0 +1,1 @@
+Use science-workbench plot-replay BUNDLE NEW_DIRECTORY --execute --python EXECUTABLE or --r EXECUTABLE. Compare numerical results separately from image bytes. This runs the actual versioned native adapter; no source data is recovered from pixels.

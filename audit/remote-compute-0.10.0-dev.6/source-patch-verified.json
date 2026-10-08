@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "baseCommit": "65d40823d697e32f50caf2e98327a0cf962d95a4",
+  "checkedPatch": "audit/remote-compute-0.10.0-dev.6/source-changes.patch",
+  "exitCode": 0,
+  "stderr": "",
+  "checkDirectory": "/tmp/ds-science-dev6-patch-check-_33w3hd9"
+}

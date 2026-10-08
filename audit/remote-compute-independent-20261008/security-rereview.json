@@ -1,0 +1,175 @@
+{
+  "schema_version": "independent-security-rereview/1",
+  "reviewer": {
+    "type": "INDEPENDENT_AI_SUBCONTEXT",
+    "certification": "NOT_HUMAN_OR_THIRD_PARTY_CERTIFICATION"
+  },
+  "candidate_version": "0.10.0-dev.7",
+  "runner_protocol": "compute-runner/2",
+  "stage": "FROZEN_DEV7_REVIEW_COMPLETE",
+  "conclusion": "REQUEST_CHANGES",
+  "initial_review": "security-review.json",
+  "resolutions": [
+    {
+      "id": "RC-SEC-001",
+      "status": "RESOLVED_IN_SOURCE",
+      "evidence": "Fixed signed project revocation RPC, protected persistent ledger, dispatch and heartbeat re-read; bounded durable Workbench retry and admission block until cleanup confirmation."
+    },
+    {
+      "id": "RC-SEC-002",
+      "status": "RESOLVED_FOR_SCIENTIFIC_SUBMIT",
+      "evidence": "Complete submit wire classification and upload grant/hash binding. Exact remote metadata request coverage needs RC-SEC-004 below."
+    },
+    {
+      "id": "RC-SEC-003",
+      "status": "RESOLVED_IN_SOURCE",
+      "evidence": "Dispatch signature/code/input/fixed_files checks plus actual interpreter/package probe equality; queued dispatch does not reuse admission TTL as wall time."
+    },
+    {
+      "id": "RC-SEC-004",
+      "status": "RESOLVED_IN_SOURCE",
+      "evidence": "All remote adapter.environment calls originate in remoteEnvironment, which authorizes exact action/language/packages before RPC and rechecks after. VersionPolicy.probe and probeEnvironment route there based on actual backend.type; plan includes declared dependencies.",
+      "locations": [
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 133
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 145
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 325
+        }
+      ]
+    }
+  ],
+  "remaining_findings": [
+    {
+      "id": "RC-SEC-005",
+      "priority": "P1",
+      "status": "CONFIRMED_STATIC_AND_OBSERVED_BENIGN_EVIDENCE",
+      "title": "In-flight submit can be reconciled as absent and release a live reservation prematurely",
+      "locations": [
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 194,
+          "frozen_snapshot": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/frozen-dev7/src/compute/service.mjs"
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 200,
+          "frozen_snapshot": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/frozen-dev7/src/compute/service.mjs"
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 203,
+          "frozen_snapshot": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/frozen-dev7/src/compute/service.mjs"
+        },
+        {
+          "file": "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/src/compute/service.mjs",
+          "line": 249,
+          "frozen_snapshot": "/home/crafy/media/sdb/dsh/ds-science/audit/remote-compute-independent-20261008/frozen-dev7/src/compute/service.mjs"
+        }
+      ],
+      "problem": "After a SUBMITTING/HELD job is created, submit awaits the transport. During that await, automatic tick or explicit reconcile sees remote_id=null and may ask the runner before the original submit has created its directory. Plain NOT_FOUND with verified_absence=true changes the registered job to FAILED/RELEASED. The original request can then be accepted and set SUBMITTED without restoring its reservation.",
+      "impact": "Another resource admission may use the prematurely freed quota while the original job is still capable of acceptance/running. This violates atomic resource reservation and no-release-without-conclusive-outcome invariants. Two existing benign local managed jobs carry both verified_absence and subsequent submitted timestamps; actual over-allocation was not exercised or claimed.",
+      "evidence": "dev7-inflight-reconciliation-evidence.json",
+      "recommendation": "Prevent reconciliation of a live local in-flight submit from releasing a reservation. Across restart/unknown requests, establish a signed backend/project/job/spec-bound admission-close proof with a protected per-job lock and durable tombstone that late submit checks atomically. If scheduler acceptance is already possible (request directory exists but owner is absent), keep UNKNOWN/HELD; plain NOT_FOUND must not suffice. Release only on bound irreversible admission-closed absence or verified termination. Use a new immutable candidate/protocol version; keep dev.7 packages untouched.",
+      "requirements": [
+        "Attachment §7.2 atomic actual resource admission, unknown submission reconcile before retry, confirmed absence/termination before quota release",
+        "Attachment §11 concurrent resource and fault testing"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "status": "PASS",
+      "command": "node --test tests/workbench/compute.test.mjs tests/workbench/compute-local.test.mjs",
+      "pass": 25,
+      "fail": 0,
+      "skipped": 0,
+      "evidence": "dev7-compute-contract-tests-metadata-final.log"
+    },
+    {
+      "status": "PASS",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 tests/workbench/compute_runner_test.py",
+      "pass": 9,
+      "fail": 0,
+      "evidence": "dev7-runner-contract-tests-metadata.log"
+    },
+    {
+      "status": "PASS",
+      "command": "git diff --check"
+    },
+    {
+      "status": "PASS",
+      "command": "node --test tests/workbench/*.test.mjs",
+      "pass": 129,
+      "fail": 0,
+      "skipped": 0,
+      "evidence": "dev7-node-final-all-independent.log",
+      "limitations": "Does not cover RC-SEC-005; passing all existing tests does not certify this asynchronous reservation path."
+    }
+  ],
+  "package_verification": {
+    "status": "PASS",
+    "archives": [
+      {
+        "kind": "product",
+        "archive": "/home/crafy/media/sdb/dsh/ds-science/dist/dsh-science-workbench-0.10.0-dev.7.tgz",
+        "manifest": "/home/crafy/media/sdb/dsh/ds-science/audit/workbench-history/0.10.0-dev.7/package.json",
+        "status": "PASS",
+        "sha256": "0184c7c30a067392125b52ad72186e6adfa77ffcd368e306e21b67254665d33e",
+        "bytes": 8048911,
+        "regular_files": 2113,
+        "directories": 0,
+        "uncompressed_file_bytes": 24681124,
+        "manifest_match": true,
+        "source_byte_match": true,
+        "unsafe_member_count": 0,
+        "issues": [],
+        "verification": "Independent Python tarfile read only; no extraction or code execution."
+      },
+      {
+        "kind": "root",
+        "archive": "/home/crafy/media/sdb/dsh/ds-science/dist/dsh-science-workbench-0.10.0-dev.7-root.tgz",
+        "manifest": "/home/crafy/media/sdb/dsh/ds-science/audit/upgrade-0.10.0-dev.7/root-package.json",
+        "status": "PASS",
+        "sha256": "70fb0872df38c4f4dac3bf55f18842020b4db6967d661e9a8079497083c49ecb",
+        "bytes": 8122397,
+        "regular_files": 2115,
+        "directories": 0,
+        "uncompressed_file_bytes": 24694841,
+        "manifest_match": true,
+        "source_byte_match": true,
+        "unsafe_member_count": 0,
+        "issues": [],
+        "verification": "Independent Python tarfile read only; no extraction or code execution."
+      }
+    ],
+    "publication_set_match": true,
+    "product_root_correspondence": true
+  },
+  "live_remote_verification": "NOT_RUN",
+  "external_actions": "No third-party target connections, credential/account access, code uploads, product edits or push.",
+  "reviewed_at_utc": "2026-10-08T10:15:34.508614+00:00",
+  "source_decision": "REQUEST_CHANGES_AFTER_FINAL_BENIGN_EVIDENCE_RECONCILIATION",
+  "source_manifest": "dev7-source-sha256.txt",
+  "prior_attempts": [
+    {
+      "evidence": "dev7-compute-contract-tests-metadata.log",
+      "pass": 24,
+      "fail": 1,
+      "reason": "Synthetic fixture had no host context for Python AST imports; the test failed before remote payload authorization. Test switched to real R string inference; final independent rerun passed. Product implementation was not altered for this fixture issue."
+    }
+  ],
+  "limitations": [
+    "Source review approval applies only to reviewed managed Workbench paths; entire-host generic shell/MCP bypass prevention is NOT_RUN.",
+    "Real SSH/Slurm/Colab acceptance, private data or account use, third-party security certification remain NOT_RUN.",
+    "GPU device isolation, disk hard quota, fee enforcement and general checkpoint/resume remain unavailable and must not be advertised as certified.",
+    "All frozen archive members match manifests and reviewed/current dev.7 bytes at verification; this proves packaging identity, not absence of the confirmed RC-SEC-005 defect or full dependency supply-chain safety."
+  ],
+  "source_manifest_verified_no_drift": true
+}

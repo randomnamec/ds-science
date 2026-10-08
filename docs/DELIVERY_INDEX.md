@@ -1,3 +1,21 @@
+# 独立复核候选 0.10.0-dev.8（2026-10-08）
+
+- [独立复核、修复与交付](REMOTE_COMPUTE_AUDITED.zh-CN.md) · [实际实现映射（dev.6 历史）](REMOTE_COMPUTE_IMPLEMENTATION.zh-CN.md)
+- [产品候选](../dist/dsh-science-workbench-0.10.0-dev.8.tgz) · [根组合候选](../dist/dsh-science-workbench-0.10.0-dev.8-root.tgz) · [摘要](../dist/dsh-science-workbench-0.10.0-dev.8.SHA256SUMS)
+- [最终工程结果](../audit/remote-compute-0.10.0-dev.8/final-results.json) · [独立安全复核](../audit/remote-compute-independent-20261008/security-dev8-review.md) · [独立科学复核](../audit/remote-compute-independent-20261008/scientific-dev8-review.md)
+
+按照用户后续指令，完成独立 AI 上下文审计、必要修复与新候选构建后提交 GitHub。真实远端与独立人类认证仍为 NOT_RUN；没有 GitHub Release、部署或历史安装包覆盖。下文 dev.6 是首次本地交付时的记录，其无 push/独立审查 NOT_RUN 不代表本轮最终状态。
+
+# 远程算力候选 0.10.0-dev.6（2026-10-08）
+
+- [本轮实际修改与验收](REMOTE_COMPUTE_IMPLEMENTATION.zh-CN.md) · [权限/工具合同/能力矩阵](../packages/dsh-science-workbench/docs/REMOTE_COMPUTE.zh-CN.md)
+- [产品候选](../dist/dsh-science-workbench-0.10.0-dev.6.tgz) · [根组合候选](../dist/dsh-science-workbench-0.10.0-dev.6-root.tgz) · [SHA-256](../dist/dsh-science-workbench-0.10.0-dev.6.SHA256SUMS)
+- [最终测试证据](../audit/remote-compute-0.10.0-dev.6/final-results.json) · [代码与权限审查](../audit/remote-compute-0.10.0-dev.6/REVIEW.zh-CN.md) · [候选原生宿主](../audit/remote-compute-0.10.0-dev.6/native-host/candidate-compute-report.json)
+
+Node 126/126、Python 116/116，64 条真实 R/Python renderer 检查与两语言受管绘图通过。产品候选隔离安装 2,113 文件核验、root 解压 2,115 文件核验，候选原生权限/监控/收集与代表例通过。真实 SSH/Slurm/Colab 为 NOT_RUN；Colab 实际执行与受管 Nextflow 尚未完成，缺失硬能力在代码中拒绝。旧跨作业变量不再保留。整个宿主不可绕过与独立科学审查 NOT_RUN；测试宿主已停止。本轮无 push、发布、生产 profile 修改或历史安装包覆盖。
+
+下面保留历史交付记录，不能作为本轮重跑证据。
+
 # 本地升级候选 0.10.0-dev.4（2026-10-07）
 
 - [实施报告和完整路径](UPGRADE_IMPLEMENTATION_REPORT.zh-CN.md)

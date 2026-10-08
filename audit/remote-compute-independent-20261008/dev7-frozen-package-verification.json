@@ -1,0 +1,53 @@
+{
+  "scope": "INDEPENDENT_FROZEN_PACKAGE_BYTE_AND_MEMBER_HASH_VERIFICATION",
+  "archive": "dist/dsh-science-workbench-0.10.0-dev.7.tgz",
+  "archive_sha256": "0184c7c30a067392125b52ad72186e6adfa77ffcd368e306e21b67254665d33e",
+  "bytes": 8048911,
+  "files": 2113,
+  "all_member_hashes_match_manifest": true,
+  "archive_hash_matches_manifest": true,
+  "bytes_and_filecount_match_manifest": true,
+  "key_files": [
+    {
+      "path": "renderers/r/recipe.R",
+      "sha256": "a4c9534661eecb6b443eac2684c7685b3f5e127fad8cfed90e56f63024065aac",
+      "matches_current_workspace": true
+    },
+    {
+      "path": "renderers/python/recipe.py",
+      "sha256": "9cf800a1b59c6cd117d6b3b6e4efb610847109d8b1a53252e561e68258aae339",
+      "matches_current_workspace": true
+    },
+    {
+      "path": "src/plots.mjs",
+      "sha256": "53c51244c80bb338b0cc2ca932c59b3bc296c51789c0c27f03a3afedee73840d",
+      "matches_current_workspace": true
+    },
+    {
+      "path": "src/compute/service.mjs",
+      "sha256": "cb297d83c194cb825c235328f6c333fe46ea30fa2b345506138f7a68d0e6092b",
+      "matches_current_workspace": true
+    },
+    {
+      "path": "examples/remote-compute/local-demo.mjs",
+      "sha256": "79e390a29771273dcfe6f6762b3b8546949718ed4d2de7915ec01011508dab23",
+      "matches_current_workspace": true
+    },
+    {
+      "path": "workers/compute/runner.py",
+      "sha256": "7ccd42da51fffcc3711ac5ce5a9c586fb2ca7b7463fbf351abe73aed33727fac",
+      "matches_current_workspace": true
+    },
+    {
+      "path": "package.json",
+      "sha256": "6740618bde7ad12548268e992c033d6ebf10c565a4ca6dbe84d96c9205708ab2",
+      "matches_current_workspace": true
+    },
+    {
+      "path": "bin/science.mjs",
+      "sha256": "ede2302cbe445ed5d4c28aa08c585909aec1cdf67168d2035eca0e19a5e1315a",
+      "matches_current_workspace": true
+    }
+  ],
+  "captured_utc": "2026-10-08T10:07:19.560646+00:00"
+}

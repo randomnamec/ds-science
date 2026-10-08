@@ -1,0 +1,41 @@
+// Credential-free native DSH + authenticated UI protocol test, no real provider.
+import { readFileSync,writeFileSync,mkdirSync } from 'node:fs';
+import { resolve,join } from 'node:path';
+import assert from 'node:assert/strict';
+const layout=JSON.parse(readFileSync(process.env.SCIENCE_COMPUTE_LAYOUT??'/tmp/ds-science-remote-dev6-layout.json'));
+const base='http://127.0.0.1:'+layout.port,audit=resolve(layout.auditRoot,'compute');mkdirSync(audit,{recursive:true});const checks=[];
+const request=async input=>{const r=await fetch(base+'/science-test',{method:'POST',headers:{'x-science-test':'owned-isolated-fixture'},body:JSON.stringify(input)});const v=await r.json();if(!r.ok)throw Error(JSON.stringify(v));return v;};
+const call=async(session,name,args={})=>{const v=await request({op:'call',session,name,args});if(v.isError)throw Error(JSON.stringify(v));return JSON.parse(v.content.filter(c=>c.type==='text').map(c=>c.text).join('')).data;};
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+try{
+  const session=(await request({op:'create',path:join(layout.area,'project')})).sessionId;
+  const browser=new URL((await request({op:'browser',session,port:layout.port})).url);browser.pathname='/';browser.searchParams.delete('session');
+  const auth=await fetch(browser,{redirect:'manual'}),cookie=auth.headers.get('set-cookie').split(';')[0];
+  const ui=base+'/science?session='+session;
+  const form=async(action,id,fields={})=>{const page=await (await fetch(ui,{headers:{Cookie:cookie}})).text(),csrf=page.match(/name="csrf" value="([^"]+)"/)[1];const r=await fetch(ui,{method:'POST',redirect:'manual',headers:{Cookie:cookie,Origin:base},body:new URLSearchParams({action,id,csrf,...fields})});assert.equal(r.status,303,await r.text());};
+  const deny=await request({op:'call',session,name:'science_run',args:{language:'python',code:'print(1)'}});assert.equal(deny.isError,true);checks.push({name:'all native computation defaults to deny',status:'PASS'});
+  const b=await call(session,'science_compute_backend_register',{type:'local',name:'owned-native-compute'});
+  await form('compute-backend-configure',b.id,{configuration:JSON.stringify({type:'local',paid:false,executables:[layout.python,layout.r],runtime_roots:[resolve(layout.python,'../..'),layout.rLibrary]})});
+  const backend=(await call(session,'science_compute_backend_list')).backends.findLast(b=>b.name==='owned-native-compute');assert.ok(backend);
+  writeFileSync(join(layout.area,'project','synthetic.json'),'[1,2,3,4]');const input=await call(session,'science_artifact',{path:'synthetic.json'});
+  const reviewDenied=await request({op:'call',session,name:'science_review',args:{artifactIds:[input.id]}});assert.equal(reviewDenied.isError,true);assert.ok(JSON.stringify(reviewDenied).includes('CLASSIFICATION_REQUIRED'));assert.equal((await request({op:'calls'})).length,0);checks.push({name:'native scientific reviewer refuses an unclassified full payload before model egress',status:'PASS'});
+  await form('compute-data-label',input.id,{label:'SYNTHETIC',sourceRef:'owned native test numeric fixture [1,2,3,4]'});
+  const g=await call(session,'science_compute_grant_request',{backend_id:backend.id,operations:['probe','execute','read','download','cancel','cleanup'],input_ids:[input.id],output_paths:['result.json','results.json','figure.png'],resources:{cpus:2,memory_mb:4096,gpus:0,disk_mb:128},max_concurrent:2,max_plot_seconds:3600,unbounded_analysis:true,max_analysis_seconds:7200,health_interval_seconds:1,expires_at:new Date(Date.now()+3600000).toISOString(),required_enforcement:['filesystem','network','process_tree','cpu','memory','wall_time','monitoring'],data_labels:['SYNTHETIC'],network_destinations:[],cost_usd:0});
+  await form('compute-grant-approve',g.id);await call(session,'science_compute_backend_probe',{backendId:backend.id});
+  const c=await call(session,'science_compute_code_register',{language:'python',code:`import json\nx=json.load(open('/inputs/${input.id}'))\nopen('result.json','w').write(json.dumps({'mean':sum(x)/len(x),'seed':42}))`});
+  const args={backend_id:backend.id,code_id:c.id,input_ids:[input.id],output_paths:['result.json'],resources:{cpus:1,memory_mb:512,gpus:0,disk_mb:16},runtime_mode:'unbounded',wall_time_seconds:null,idempotency_key:'owned-native-host-'+session};
+  assert.equal((await call(session,'science_compute_job_plan',args)).status,'BLOCKED');await form('compute-code-review',c.id,{jobKind:'analysis'});await request({op:'version-fixture'});
+  let p=await call(session,'science_compute_job_plan',args);assert.equal(p.status,'AWAITING_VERSION_DECISION');
+  const check=await call(session,'science_record',{id:p.check_id});await form('version-decide',check.id,Object.fromEntries(check.software.map((v,i)=>['choice-'+i,'KEEP'])));
+  p=await call(session,'science_compute_job_plan',{...args,check_id:check.id});assert.equal(p.status,'READY');
+  const job=await call(session,'science_compute_job_submit',{planId:p.id});assert.ok(job.id);const repeated=await call(session,'science_compute_job_submit',{planId:p.id});assert.equal(repeated.id,job.id);
+  let observed;for(let i=0;i<80;i++){observed=await call(session,'science_record',{id:job.id});if(observed.status==='COMPLETED')break;await pause(250);}assert.equal(observed.status,'COMPLETED',JSON.stringify(observed));
+  assert.equal(observed.termination_confirmed,true);assert.equal(observed.observation.exit_code,0);
+  const collected=await call(session,'science_compute_job_collect',{jobId:job.id});assert.equal(collected.collection_status,'VERIFIED');
+  const artifact=await call(session,'science_artifact_read',{id:collected.outputs[0]});assert.ok(artifact.preview.includes('2.5'));
+  const page=await (await fetch(ui,{headers:{Cookie:cookie}})).text();assert.ok(page.includes('计算后端与能力证据'));assert.ok(page.includes(job.id));
+  const all=await request({op:'snapshot',session}),granted=all.findLast(r=>r.kind==='compute-grant'&&r.terms.backend_id===backend.id);await form('compute-grant-revoke',granted.id);
+  const after=await request({op:'call',session,name:'science_compute_job_collect',args:{jobId:job.id}});assert.equal(after.isError,true);
+  checks.push({name:'authenticated backend/grant/code review/version UI -> managed job -> automatic monitoring -> artifact verification -> revocation',status:'PASS',job_id:job.id,artifact_id:collected.outputs[0],review:'SIMULATED_USER_UI_ACTIONS; scientific review NOT_RUN',version_lookup:'MOCK_OFFICIAL',backend:'LIVE_LOCAL_BUBBLEWRAP_SYSTEMD'});
+  writeFileSync(join(audit,'report.json'),JSON.stringify({status:'PASS',checks,paidModelCalls:0,externalOperations:[],realRemote:'NOT_RUN'},null,2));console.log(JSON.stringify({status:'PASS',checks}));
+}catch(e){writeFileSync(join(audit,'failure.json'),JSON.stringify({checks,error:e.stack},null,2));throw e;}

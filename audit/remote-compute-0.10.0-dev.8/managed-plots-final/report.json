@@ -1,0 +1,1596 @@
+{
+  "status": "PASS",
+  "records": [
+    {
+      "language": "python",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_BUBBLEWRAP_SYSTEMD",
+      "firstRun": "run-af8fb138-fd9c-49d5-9005-d4641a79dd3e",
+      "styledRun": "run-f37b05cf-85ed-4558-8faf-3bb6bfad927f",
+      "recomputedRun": "run-24240997-3d29-440e-b089-afb0746a9e6f",
+      "jobs": [
+        {
+          "backend_id": "compute-backend-local",
+          "grant_id": "compute-grant-5c8057bb-8c22-499f-8956-4cdc7662d8fc",
+          "upload_grant_id": null,
+          "plan_id": "compute-plan-e4abf35a-27aa-44ba-9b2a-60000779af49",
+          "plan_hash": "13b8f902c53bc5067e5ca082bd8fa00275491fa06b60dea35bed1fda2b9e51d3",
+          "spec_hash": "59bc945c4b4a6d5c0fcba84daa69d69b441aa93b4305970696f35714fe0f435b",
+          "idempotency_key": "plot-plot-spec-3cfcf539-983a-4765-b95f-17e162154194-0-run-af8fb138-fd9c-49d5-9005-d4641a79dd3e-analysis",
+          "resources": {
+            "cpus": 1,
+            "memory_mb": 2048,
+            "gpus": 0,
+            "disk_mb": 64
+          },
+          "status": "COMPLETED",
+          "remote_id": "ds-science-compute-job-824f2c5d-b464-4703-8997-dab95e873114.service",
+          "health_interval_seconds": 1,
+          "next_poll_at": 1791454653591,
+          "scientific_review": "NOT_RUN",
+          "reservation": "RELEASED",
+          "outputs": [
+            "artifact-de7b76b6-3280-4523-99fb-5399b59c2692"
+          ],
+          "submitted": "2026-10-08T10:17:26.338Z",
+          "binding": null,
+          "updated": "2026-10-08T10:17:33.304Z",
+          "observation": {
+            "status": "COMPLETED",
+            "exit_code": 0,
+            "termination_confirmed": true,
+            "supervised": true,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "5244094000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "heartbeat": {
+              "child_pid": 1559327,
+              "heartbeat_at": 1791454651.451571,
+              "runner_pid": 1559306,
+              "scientific_progress": "NOT_OBSERVED",
+              "signals": {
+                "cpu.stat": "usage_usec 5103350\nuser_usec 4624786\nsystem_usec 478563\ncore_sched.force_idle_usec 0\n",
+                "io.stat": null,
+                "memory.current": "167329792\n"
+              }
+            },
+            "progress": 1791454651.5849721
+          },
+          "health": {
+            "status": "TERMINAL",
+            "at": 1791454652591,
+            "lastActivity": 1791454652591,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "5244094000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "progress": 1791454651.5849721
+          },
+          "monitoring_failures": 0,
+          "last_observed": "2026-10-08T10:17:32.591Z",
+          "termination_confirmed": true,
+          "summary_at": 1791454646589,
+          "summary": {
+            "status": "RUNNING",
+            "health": "QUIET",
+            "at": "2026-10-08T10:17:26.589Z",
+            "maximum_check_interval_seconds": 1
+          },
+          "remote_artifact_ids": [],
+          "collection_status": "VERIFIED",
+          "collected": "2026-10-08T10:17:33.065Z",
+          "log_snapshot": {
+            "stdout": "{\"ok\": true, \"resultPath\": \"/outputs/results.json\", \"adapterVersion\": \"1\", \"language\": \"python\", \"scientificMethod\": \"SVD\"}\n",
+            "stderr": "",
+            "sha256": "ce417066149887dbf3c6f251b895eb057497e7dbf435df1a40653c469687aa5c",
+            "captured_at": "2026-10-08T10:17:33.303Z",
+            "coverage": "BOUNDED_TAIL; NOT_COMPLETE_LOG",
+            "status": "CAPTURED"
+          },
+          "id": "compute-job-824f2c5d-b464-4703-8997-dab95e873114",
+          "kind": "compute-job",
+          "project": "owned-figure-acceptance",
+          "session": "owned-figure-session",
+          "created": "2026-10-08T10:17:25.915Z"
+        },
+        {
+          "backend_id": "compute-backend-local",
+          "grant_id": "compute-grant-5c8057bb-8c22-499f-8956-4cdc7662d8fc",
+          "upload_grant_id": null,
+          "plan_id": "compute-plan-320a8d7b-3ee1-4778-bdc6-1c70bd634dd1",
+          "plan_hash": "5c5b66dda301f864d7c1453d5afce6c0f68ef238fc5946945bad9ecdd03938a9",
+          "spec_hash": "e43a491652892477fd483e787096f694a66827c0728ff566e4a91115f829228c",
+          "idempotency_key": "plot-plot-spec-3cfcf539-983a-4765-b95f-17e162154194-0-run-af8fb138-fd9c-49d5-9005-d4641a79dd3e-render",
+          "resources": {
+            "cpus": 1,
+            "memory_mb": 2048,
+            "gpus": 0,
+            "disk_mb": 64
+          },
+          "status": "COMPLETED",
+          "remote_id": "ds-science-compute-job-544c30ca-85de-48fa-ad0f-e940e21cf397.service",
+          "health_interval_seconds": 1,
+          "next_poll_at": 1791454664876,
+          "scientific_review": "NOT_RUN",
+          "reservation": "RELEASED",
+          "outputs": [
+            "artifact-11099653-e2a9-4fb2-8a33-968ed4a2426a",
+            "artifact-cf152fdd-44f9-4cd5-988d-33dd6b9df52b"
+          ],
+          "submitted": "2026-10-08T10:17:37.642Z",
+          "binding": null,
+          "updated": "2026-10-08T10:17:44.681Z",
+          "observation": {
+            "status": "COMPLETED",
+            "exit_code": 0,
+            "termination_confirmed": true,
+            "supervised": true,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "5212023000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "heartbeat": {
+              "child_pid": 1559984,
+              "heartbeat_at": 1791454662.7019405,
+              "runner_pid": 1559969,
+              "scientific_progress": "NOT_OBSERVED",
+              "signals": {
+                "cpu.stat": "usage_usec 5079945\nuser_usec 4596855\nsystem_usec 483090\ncore_sched.force_idle_usec 0\n",
+                "io.stat": null,
+                "memory.current": "169357312\n"
+              }
+            },
+            "progress": 1791454662.8161323
+          },
+          "health": {
+            "status": "TERMINAL",
+            "at": 1791454663876,
+            "lastActivity": 1791454663876,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "5212023000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "progress": 1791454662.8161323
+          },
+          "monitoring_failures": 0,
+          "last_observed": "2026-10-08T10:17:43.876Z",
+          "termination_confirmed": true,
+          "summary_at": 1791454657908,
+          "summary": {
+            "status": "RUNNING",
+            "health": "QUIET",
+            "at": "2026-10-08T10:17:37.908Z",
+            "maximum_check_interval_seconds": 1
+          },
+          "remote_artifact_ids": [],
+          "collection_status": "VERIFIED",
+          "collected": "2026-10-08T10:17:44.494Z",
+          "log_snapshot": {
+            "stdout": "{\"previewPath\": \"/outputs/figure.png\", \"ok\": true, \"resultPath\": \"/outputs/results.json\", \"figurePath\": \"/outputs/figure.png\", \"adapterVersion\": \"1\", \"language\": \"python\", \"scientificMethod\": \"SVD\"}\n",
+            "stderr": "",
+            "sha256": "d4e5839b259d9d2c8b1b8d6a6e957898f88b3d4675a7877c8c9918f6dbb4eedc",
+            "captured_at": "2026-10-08T10:17:44.680Z",
+            "coverage": "BOUNDED_TAIL; NOT_COMPLETE_LOG",
+            "status": "CAPTURED"
+          },
+          "id": "compute-job-544c30ca-85de-48fa-ad0f-e940e21cf397",
+          "kind": "compute-job",
+          "project": "owned-figure-acceptance",
+          "session": "owned-figure-session",
+          "created": "2026-10-08T10:17:37.263Z"
+        },
+        {
+          "backend_id": "compute-backend-local",
+          "grant_id": "compute-grant-5c8057bb-8c22-499f-8956-4cdc7662d8fc",
+          "upload_grant_id": null,
+          "plan_id": "compute-plan-b0e74883-fcf0-4d6a-8d9b-c9dadd72c409",
+          "plan_hash": "88a2a90a2420c2c8e62f7c327865642af713a3ff42fd1431ed75441f6ae15394",
+          "spec_hash": "ace663e3543ff15ef856153ae8439cb733717cfdd16ac9b372f54f85033c46d8",
+          "idempotency_key": "plot-plot-spec-3cfcf539-983a-4765-b95f-17e162154194-1-run-f37b05cf-85ed-4558-8faf-3bb6bfad927f-render",
+          "resources": {
+            "cpus": 1,
+            "memory_mb": 2048,
+            "gpus": 0,
+            "disk_mb": 64
+          },
+          "status": "COMPLETED",
+          "remote_id": "ds-science-compute-job-69433515-0b8f-42d3-99cd-09451ce610d5.service",
+          "health_interval_seconds": 1,
+          "next_poll_at": 1791454679277,
+          "scientific_review": "NOT_RUN",
+          "reservation": "RELEASED",
+          "outputs": [
+            "artifact-d4bd3378-24e5-4b53-af31-e0847f2b98f1",
+            "artifact-35db14c0-803d-44af-9f0b-498e82dbd73f"
+          ],
+          "submitted": "2026-10-08T10:17:52.338Z",
+          "binding": null,
+          "updated": "2026-10-08T10:17:58.696Z",
+          "observation": {
+            "status": "COMPLETED",
+            "exit_code": 0,
+            "termination_confirmed": true,
+            "supervised": true,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "5250228000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "heartbeat": {
+              "child_pid": 1560927,
+              "heartbeat_at": 1791454677.4574285,
+              "runner_pid": 1560819,
+              "scientific_progress": "NOT_OBSERVED",
+              "signals": {
+                "cpu.stat": "usage_usec 5140614\nuser_usec 4653651\nsystem_usec 486963\ncore_sched.force_idle_usec 0\n",
+                "io.stat": null,
+                "memory.current": "169893888\n"
+              }
+            },
+            "progress": 1791454677.5720017
+          },
+          "health": {
+            "status": "TERMINAL",
+            "at": 1791454678277,
+            "lastActivity": 1791454678277,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "5250228000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "progress": 1791454677.5720017
+          },
+          "monitoring_failures": 0,
+          "last_observed": "2026-10-08T10:17:58.277Z",
+          "termination_confirmed": true,
+          "summary_at": 1791454672613,
+          "summary": {
+            "status": "RUNNING",
+            "health": "QUIET",
+            "at": "2026-10-08T10:17:52.613Z",
+            "maximum_check_interval_seconds": 1
+          },
+          "remote_artifact_ids": [],
+          "collection_status": "VERIFIED",
+          "collected": "2026-10-08T10:17:58.608Z",
+          "log_snapshot": {
+            "stdout": "{\"previewPath\": \"/outputs/figure.png\", \"ok\": true, \"resultPath\": \"/outputs/results.json\", \"figurePath\": \"/outputs/figure.png\", \"adapterVersion\": \"1\", \"language\": \"python\", \"scientificMethod\": \"SVD\"}\n",
+            "stderr": "",
+            "sha256": "d4e5839b259d9d2c8b1b8d6a6e957898f88b3d4675a7877c8c9918f6dbb4eedc",
+            "captured_at": "2026-10-08T10:17:58.696Z",
+            "coverage": "BOUNDED_TAIL; NOT_COMPLETE_LOG",
+            "status": "CAPTURED"
+          },
+          "id": "compute-job-69433515-0b8f-42d3-99cd-09451ce610d5",
+          "kind": "compute-job",
+          "project": "owned-figure-acceptance",
+          "session": "owned-figure-session",
+          "created": "2026-10-08T10:17:52.001Z"
+        },
+        {
+          "backend_id": "compute-backend-local",
+          "grant_id": "compute-grant-5c8057bb-8c22-499f-8956-4cdc7662d8fc",
+          "upload_grant_id": null,
+          "plan_id": "compute-plan-9aaac3ca-f950-47b5-aa7c-0464f17d33d1",
+          "plan_hash": "d8d3c254bf90d62254f252539f7700fb36109a7aaaa9395e9950a8cd3a0c2a8e",
+          "spec_hash": "ff16fdd7e4c6803d304839c69e479bfe7965e09e68a592715c5a00ce9c7029b6",
+          "idempotency_key": "plot-plot-spec-3cfcf539-983a-4765-b95f-17e162154194-2-run-24240997-3d29-440e-b089-afb0746a9e6f-analysis",
+          "resources": {
+            "cpus": 1,
+            "memory_mb": 2048,
+            "gpus": 0,
+            "disk_mb": 64
+          },
+          "status": "COMPLETED",
+          "remote_id": "ds-science-compute-job-f61da800-ea7a-4fce-9dbc-6f9b2c0ad6b8.service",
+          "health_interval_seconds": 1,
+          "next_poll_at": 1791454691806,
+          "scientific_review": "NOT_RUN",
+          "reservation": "RELEASED",
+          "outputs": [
+            "artifact-a728b9dd-a915-4006-aa72-723724fb3f47"
+          ],
+          "submitted": "2026-10-08T10:18:05.112Z",
+          "binding": null,
+          "updated": "2026-10-08T10:18:11.200Z",
+          "observation": {
+            "status": "COMPLETED",
+            "exit_code": 0,
+            "termination_confirmed": true,
+            "supervised": true,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "5085965000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "heartbeat": {
+              "child_pid": 1561519,
+              "heartbeat_at": 1791454689.1856375,
+              "runner_pid": 1561502,
+              "scientific_progress": "NOT_OBSERVED",
+              "signals": {
+                "cpu.stat": "usage_usec 4092247\nuser_usec 3705413\nsystem_usec 386834\ncore_sched.force_idle_usec 0\n",
+                "io.stat": null,
+                "memory.current": "113852416\n"
+              }
+            },
+            "progress": 1791454690.1531155
+          },
+          "health": {
+            "status": "TERMINAL",
+            "at": 1791454690806,
+            "lastActivity": 1791454690806,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "5085965000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "progress": 1791454690.1531155
+          },
+          "monitoring_failures": 0,
+          "last_observed": "2026-10-08T10:18:10.806Z",
+          "termination_confirmed": true,
+          "summary_at": 1791454685209,
+          "summary": {
+            "status": "RUNNING",
+            "health": "QUIET",
+            "at": "2026-10-08T10:18:05.209Z",
+            "maximum_check_interval_seconds": 1
+          },
+          "remote_artifact_ids": [],
+          "collection_status": "VERIFIED",
+          "collected": "2026-10-08T10:18:11.116Z",
+          "log_snapshot": {
+            "stdout": "{\"ok\": true, \"resultPath\": \"/outputs/results.json\", \"adapterVersion\": \"1\", \"language\": \"python\", \"scientificMethod\": \"SVD\"}\n",
+            "stderr": "",
+            "sha256": "ce417066149887dbf3c6f251b895eb057497e7dbf435df1a40653c469687aa5c",
+            "captured_at": "2026-10-08T10:18:11.200Z",
+            "coverage": "BOUNDED_TAIL; NOT_COMPLETE_LOG",
+            "status": "CAPTURED"
+          },
+          "id": "compute-job-f61da800-ea7a-4fce-9dbc-6f9b2c0ad6b8",
+          "kind": "compute-job",
+          "project": "owned-figure-acceptance",
+          "session": "owned-figure-session",
+          "created": "2026-10-08T10:18:04.771Z"
+        },
+        {
+          "backend_id": "compute-backend-local",
+          "grant_id": "compute-grant-5c8057bb-8c22-499f-8956-4cdc7662d8fc",
+          "upload_grant_id": null,
+          "plan_id": "compute-plan-4bafc6c8-81c7-4ec5-a2a7-53ed95383ead",
+          "plan_hash": "3203107d4f16f83d7d0a0741e6f6eeed50395db7b76984c2fb57085ee93cb9d9",
+          "spec_hash": "a66b595c48e33d70201589fcd96f247ccd1a315bc8f4456bbfe197016c45dc91",
+          "idempotency_key": "plot-plot-spec-3cfcf539-983a-4765-b95f-17e162154194-2-run-24240997-3d29-440e-b089-afb0746a9e6f-render",
+          "resources": {
+            "cpus": 1,
+            "memory_mb": 2048,
+            "gpus": 0,
+            "disk_mb": 64
+          },
+          "status": "COMPLETED",
+          "remote_id": "ds-science-compute-job-c9ba9ae2-7e0b-4e1d-a78f-a0d10c6a7729.service",
+          "health_interval_seconds": 1,
+          "next_poll_at": 1791454701454,
+          "scientific_review": "NOT_RUN",
+          "reservation": "RELEASED",
+          "outputs": [
+            "artifact-907c9259-354d-4315-973b-c8089f297ad3",
+            "artifact-692386c6-7f45-4c16-9772-3f864f1c0023"
+          ],
+          "submitted": "2026-10-08T10:18:14.720Z",
+          "binding": null,
+          "updated": "2026-10-08T10:18:21.217Z",
+          "observation": {
+            "status": "COMPLETED",
+            "exit_code": 0,
+            "termination_confirmed": true,
+            "supervised": true,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "5304543000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "heartbeat": {
+              "child_pid": 1561968,
+              "heartbeat_at": 1791454699.804216,
+              "runner_pid": 1561934,
+              "scientific_progress": "NOT_OBSERVED",
+              "signals": {
+                "cpu.stat": "usage_usec 5080478\nuser_usec 4581725\nsystem_usec 498752\ncore_sched.force_idle_usec 0\n",
+                "io.stat": null,
+                "memory.current": "175788032\n"
+              }
+            },
+            "progress": 1791454700.069234
+          },
+          "health": {
+            "status": "TERMINAL",
+            "at": 1791454700454,
+            "lastActivity": 1791454700454,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "5304543000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "progress": 1791454700.069234
+          },
+          "monitoring_failures": 0,
+          "last_observed": "2026-10-08T10:18:20.454Z",
+          "termination_confirmed": true,
+          "summary_at": 1791454694854,
+          "summary": {
+            "status": "RUNNING",
+            "health": "QUIET",
+            "at": "2026-10-08T10:18:14.854Z",
+            "maximum_check_interval_seconds": 1
+          },
+          "remote_artifact_ids": [],
+          "collection_status": "VERIFIED",
+          "collected": "2026-10-08T10:18:21.061Z",
+          "log_snapshot": {
+            "stdout": "{\"previewPath\": \"/outputs/figure.png\", \"ok\": true, \"resultPath\": \"/outputs/results.json\", \"figurePath\": \"/outputs/figure.png\", \"adapterVersion\": \"1\", \"language\": \"python\", \"scientificMethod\": \"SVD\"}\n",
+            "stderr": "",
+            "sha256": "d4e5839b259d9d2c8b1b8d6a6e957898f88b3d4675a7877c8c9918f6dbb4eedc",
+            "captured_at": "2026-10-08T10:18:21.217Z",
+            "coverage": "BOUNDED_TAIL; NOT_COMPLETE_LOG",
+            "status": "CAPTURED"
+          },
+          "id": "compute-job-c9ba9ae2-7e0b-4e1d-a78f-a0d10c6a7729",
+          "kind": "compute-job",
+          "project": "owned-figure-acceptance",
+          "session": "owned-figure-session",
+          "created": "2026-10-08T10:18:14.432Z"
+        }
+      ],
+      "specs": [
+        {
+          "backend_id": "compute-backend-local",
+          "code_id": "compute-code-96d45971-e257-4a35-be06-9cfb7fcc7ce2",
+          "recipe_id": "analysis-recipe-c45e0ea5-5851-4a3f-bfad-614fc266d84c",
+          "input_ids": [
+            "artifact-4117bec0-6eb8-423b-b797-52f7df4deb74"
+          ],
+          "output_paths": [
+            "results.json"
+          ],
+          "resources": {
+            "cpus": 1,
+            "memory_mb": 2048,
+            "gpus": 0,
+            "disk_mb": 64
+          },
+          "runtime_mode": "unbounded",
+          "wall_time_seconds": null,
+          "check_id": "software-check-8420be2c-8ddf-426e-911b-5af37d1bf4ec",
+          "idempotency_key": "plot-plot-spec-3cfcf539-983a-4765-b95f-17e162154194-0-run-af8fb138-fd9c-49d5-9005-d4641a79dd3e-analysis",
+          "job_kind": "analysis",
+          "execution_version": "0.10.0-dev.8",
+          "runner_version": "compute-runner/3",
+          "project": "owned-figure-acceptance",
+          "session": "owned-figure-session",
+          "code": "\"\"\"Versioned native Python analysis/render adapter. No parameter is executed as code.\"\"\"\nimport json, sys, pathlib, math, warnings\nimport numpy as np\nfrom scipy import stats, cluster, spatial, optimize\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom matplotlib.patches import Ellipse\nfrom sklearn import metrics, manifold\n\nVERSION='1'\n\ndef adjust(p, method):\n    p=np.asarray(p,float); n=len(p)\n    if method=='none':return p\n    if method=='bonferroni':return np.minimum(1,p*n)\n    ix=np.argsort(p); q=np.minimum.accumulate((p[ix]*n/np.arange(1,n+1))[::-1])[::-1]\n    result=np.empty(n);result[ix]=np.minimum(q,1);return result\n\ndef matrix(data,p):\n    x=np.array(data['matrix'],float); indices=[data['features'].index(g) for g in p['features']]\n    x=x[:,indices]; features=np.array(p['features']); keep=np.var(x,axis=0,ddof=1)>p.get('minVariance',-1)\n    x=x[:,keep]; features=features[keep]\n    if x.shape[1]<2 or x.shape[0]<3:raise ValueError('PCA/embedding needs at least 3 samples and 2 varying features')\n    if p.get('center'):x=x-x.mean(axis=0)\n    if p.get('scale'):x=x/np.std(x,axis=0,ddof=1)\n    return x,features.tolist()\n\ndef pca(data,p):\n    x,features=matrix(data,p);u,s,vt=np.linalg.svd(x,full_matrices=False);k=min(p['components'],len(s))\n    return {'scores':(u[:,:k]*s[:k]).tolist(),'loadings':vt[:k].T.tolist(),'variance':(s*s/(s*s).sum()).tolist(),'features':features,'method':'SVD','n':len(x)}\n\ndef enrichment_score(names,scores,members,weight):\n    hits=np.array([g in members for g in names]);nh=int(hits.sum())\n    if not nh or nh==len(names):raise ValueError('Gene set must overlap some but not all ranked genes')\n    w=np.abs(scores)**weight;total=w[hits].sum()\n    increments=np.where(hits,w/(total or nh),-1/(len(names)-nh));curve=np.cumsum(increments)\n    return float(curve[np.argmax(np.abs(curve))]),curve,hits\n\ndef analyze(t,d,p):\n    rng=np.random.default_rng(p.get('seed',42));rows=d.get('rows',[])\n    if t in ['bar','line','scatter','box','violin']:\n        records=[dict(r) for r in rows]\n        for r in records:\n            y=float(r[p['y']]);r['_y']=math.log1p(y) if p['transform']=='log1p' else y\n        out={'rows':records,'n':len(records),'summary':[],'method':'fixed data mapping'}\n        keys=list(dict.fromkeys((str(r[p['x']]),str(r[p['group']]),str(r.get(p['facet'],'')) if p['facet']!='none' else '') for r in records))\n        for x,g,f in keys:\n            vals=np.array([r['_y'] for r in records if str(r[p['x']])==x and str(r[p['group']])==g and (p['facet']=='none' or str(r[p['facet']])==f)])\n            sd=float(np.std(vals,ddof=1)) if len(vals)>1 else 0;se=sd/math.sqrt(len(vals));mean=float(np.median(vals) if p.get('summary')=='median' else np.mean(vals))\n            error={'none':0,'sd':sd,'se':se,'ci95':se*stats.t.ppf(.975,max(1,len(vals)-1))}.get(p.get('error'),0)\n            out['summary'].append({'x':x,'group':g,'facet':f,'n':len(vals),'value':mean,'error':float(error)})\n        groups=list(dict.fromkeys(str(r[p['group']]) for r in records))\n        if t in ['box','violin'] and len(groups)==2:\n            a,b=[np.array([r['_y'] for r in records if str(r[p['group']])==g]) for g in groups]\n            if p['paired'] and len(a)!=len(b):raise ValueError('Paired groups require equal observations in declared order')\n            test=(stats.ttest_rel(a,b) if p['paired'] else stats.ttest_ind(a,b,equal_var=False)) if p['test']=='welch' else (stats.wilcoxon(a,b) if p['paired'] else stats.mannwhitneyu(a,b))\n            out['test']={'statistic':float(test.statistic),'p':float(test.pvalue),'paired':p['paired'],'method':p['test']}\n        return out\n    if t=='correlation':\n        x=np.array([[r[c] for c in p['columns']] for r in rows],float);n=x.shape[1];corr=np.eye(n);pv=np.zeros((n,n))\n        for i in range(n):\n            for j in range(i+1,n):corr[i,j],pv[i,j]=(stats.pearsonr if p['method']=='pearson' else stats.spearmanr)(x[:,i],x[:,j]);corr[j,i]=corr[i,j];pv[j,i]=pv[i,j]\n        return {'matrix':corr.tolist(),'p':pv.tolist(),'columns':p['columns'],'method':p['method'],'n':len(x)}\n    if t=='volcano':\n        if d.get('differential'):\n            rows=d['differential']\n            return {'genes':[r['gene'] for r in rows],'logFC':[r['logFC'] for r in rows],'p':[r['p'] for r in rows],'padj':[r['padj'] for r in rows],'method':'provided differential statistics; upstream statistical test NOT_RUN'}\n        x=np.asarray(d['matrix'],float);groups=np.asarray(d['groups']);a=x[groups==p['groupA']];b=x[groups==p['groupB']]\n        if len(a)<2 or len(b)<2:raise ValueError('Differential test requires replicate observations')\n        test=stats.ttest_rel(b,a,axis=0) if p['paired'] else stats.ttest_ind(b,a,axis=0,equal_var=False)\n        pv=np.nan_to_num(test.pvalue,nan=1);keep=x.mean(axis=0)>=p['minMean'];adj=adjust(pv[keep],p['adjust']);fc=np.log2((b.mean(axis=0)+1)/(a.mean(axis=0)+1))\n        return {'genes':np.asarray(d['features'])[keep].tolist(),'logFC':fc[keep].tolist(),'p':pv[keep].tolist(),'padj':adj.tolist(),'method':'paired t' if p['paired'] else 'Welch t on supplied preprocessed matrix','contrast':[p['groupB'],p['groupA']]}\n    if t=='heatmap':\n        x=np.array(d['matrix'],float)[:,[d['features'].index(g) for g in p['features']]].T\n        axis=1 if p['standardize']=='row' else 0\n        if p['standardize']!='none':x=(x-x.mean(axis=axis,keepdims=True))/np.maximum(x.std(axis=axis,ddof=1,keepdims=True),1e-12)\n        order=lambda a:cluster.hierarchy.leaves_list(cluster.hierarchy.linkage(spatial.distance.pdist(a,metric=p['distance']),method=p['linkage'])).tolist()\n        ri=order(x) if p['clusterRows'] else list(range(len(x)));ci=order(x.T) if p['clusterColumns'] else list(range(x.shape[1]))\n        return {'matrix':x.tolist(),'rowOrder':ri,'columnOrder':ci,'features':p['features'],'samples':d['samples'],'groups':d.get('groups',[])}\n    if t=='pca':return pca(d,p)\n    if t in ['umap','tsne','cluster']:\n        if t in ['umap','tsne'] and d.get('fixedEmbedding'):\n            return {'embedding':d['embedding'],'groups':d['groups'],'method':'fixed embedding; upstream embedding computation NOT_RUN'}\n        base=pca(d,p);x=np.array(base['scores'])\n        if t=='tsne':embedding=manifold.TSNE(n_components=2,perplexity=p['perplexity'],max_iter=p['iterations'],random_state=p['seed'],init='pca',learning_rate='auto').fit_transform(x)\n        else:\n            import umap\n            embedding=umap.UMAP(n_neighbors=p['neighbors'],min_dist=p['minDist'],random_state=p['seed'],n_jobs=1).fit_transform(x)\n        out={'embedding':embedding.tolist(),'pca':base,'groups':d.get('groups',[]),'method':t}\n        if t=='cluster':\n            import networkx as nx\n            from sklearn.neighbors import kneighbors_graph\n            adj=kneighbors_graph(x,p['neighbors'],mode='connectivity',include_self=False);g=nx.from_scipy_sparse_array(adj.maximum(adj.T));parts=nx.community.louvain_communities(g,resolution=p['resolution'],seed=p['seed']);labels=np.zeros(len(x),int)\n            for i,part in enumerate(parts):labels[list(part)]=i+1\n            out['clusters']=labels.tolist();out['method']='PCA -> kNN -> Louvain; UMAP visual embedding'\n        return out\n    if t in ['enrichment_dot','enrichment_bar']:\n        universe=set(p['background']);genes=set(p['genes']);out=[]\n        for name,gs in d['geneSets'].items():\n            members=set(gs)&universe\n            if not p['minSize']<=len(members)<=p['maxSize']:continue\n            k=len(genes&members);pv=stats.hypergeom.sf(k-1,len(universe),len(members),len(genes))\n            out.append({'name':name,'overlap':k,'size':len(members),'p':float(pv),'ratio':k/max(1,len(genes))})\n        if not out:raise ValueError('No gene set satisfies the declared universe and size constraints')\n        for row,q in zip(out,adjust([r['p'] for r in out],p['adjust'])):row['padj']=float(q)\n        return {'sets':out,'background':len(universe),'inputGenes':len(genes),'geneSetVersion':p['geneSetVersion'],'method':'hypergeometric ORA'}\n    if t=='gsea':\n        ranked={}\n        for row in d['ranked']:\n            if row['gene'] in ranked and p['duplicates']=='error':raise ValueError('Duplicate ranked gene')\n            if row['gene'] not in ranked or abs(row['score'])>abs(ranked[row['gene']]):ranked[row['gene']]=row['score']\n        pairs=sorted(ranked.items(),key=lambda r:(r[1],r[0]),reverse=p['direction']=='descending');names=[r[0] for r in pairs];scores=np.array([r[1] for r in pairs]);out=[]\n        for name,gs in d['geneSets'].items():\n            members=set(gs)&set(names)\n            if not p['minSize']<=len(members)<=p['maxSize'] or len(members)==len(names):continue\n            es,curve,hits=enrichment_score(names,scores,members,p['weight']);null=np.array([enrichment_score(names,scores,set(rng.choice(names,len(members),replace=False)),p['weight'])[0] for _ in range(p['permutations'])]);same=null[null*es>=0];pv=(1+sum(abs(same)>=abs(es)))/(1+len(same));nes=es/(np.mean(abs(same)) if len(same) else 1)\n            out.append({'name':name,'ES':es,'NES':float(nes),'p':float(pv),'curve':curve.tolist(),'hits':np.where(hits)[0].tolist(),'size':len(members)})\n        if not out:raise ValueError('No valid ranked gene sets')\n        for row,q in zip(out,adjust([r['p'] for r in out],p['adjust'])):row['padj']=float(q)\n        return {'sets':out,'rankedGenes':names,'geneSetVersion':p['geneSetVersion'],'method':'weighted preranked GSEA; gene-label permutation; sign-specific null; plus-one p'}\n    if t=='cell_proportion':\n        groups=list(dict.fromkeys(str(r[p['group']]) for r in rows));cats=list(dict.fromkeys(str(r[p['category']]) for r in rows));counts=np.array([[sum(str(r[p['group']])==g and str(r[p['category']])==c for r in rows) for c in cats] for g in groups]);values=counts/counts.sum(axis=1,keepdims=True) if p['normalize'] else counts\n        return {'groups':groups,'categories':cats,'counts':counts.tolist(),'values':values.tolist()}\n    if t=='gene_expression':\n        x=np.array(d['matrix'])[:,d['features'].index(p['gene'])];x=np.log1p(x) if p['transform']=='log1p' else x\n        return {'values':x.tolist(),'groups':d['groups'],'gene':p['gene'],'embedding':d.get('embedding'),'n':len(x)}\n    if t=='km':\n        output=[];z=stats.norm.ppf((1+p['confidence'])/2)\n        for g in dict.fromkeys(str(r[p['group']]) for r in rows):\n            subset=[r for r in rows if str(r[p['group']])==g];times=np.array([r[p['time']] for r in subset]);events=np.array([r[p['event']]==p['eventValue'] for r in subset]);s=1.;green=0.;curve=[{'time':0.,'survival':1.,'lower':1.,'upper':1.,'atRisk':len(times),'events':0}]\n            for time in sorted(set(times[events])):\n                n=sum(times>=time);e=sum((times==time)&events);s*=1-e/n;green+=e/(n*(n-e)) if n>e else 0\n                se=s*math.sqrt(green);curve.append({'time':float(time),'survival':s,'lower':max(0,s-z*se),'upper':min(1,s+z*se),'atRisk':int(n),'events':int(e)})\n            output.append({'group':g,'curve':curve,'n':len(times)})\n        return {'strata':output,'method':'Kaplan-Meier; Greenwood plain CI','eventValue':p['eventValue']}\n    if t=='forest':\n        x=np.array([[r[c] for c in p['covariates']] for r in rows],float);time=np.array([r[p['time']] for r in rows]);event=np.array([r[p['event']]==p['eventValue'] for r in rows]);xmean=x.mean(axis=0);x=x-xmean\n        def likelihood(beta):\n            eta=x@beta;loss=0.;grad=np.zeros(x.shape[1]);hess=np.zeros((x.shape[1],x.shape[1]))\n            for t0 in set(time[event]):\n                deaths=(time==t0)&event;risk=time>=t0;k=deaths.sum();xr=x[risk];shift=max(eta[risk]);w=np.exp(eta[risk]-shift);s=w.sum();mu=(xr*w[:,None]).sum(axis=0)/s\n                loss+=k*(math.log(s)+shift)-eta[deaths].sum();grad+=k*mu-x[deaths].sum(axis=0);hess+=k*((xr.T*w)@xr/s-np.outer(mu,mu))\n            return loss,grad,hess\n        opt=optimize.minimize(lambda b:likelihood(b)[:2],np.zeros(x.shape[1]),jac=True,method='BFGS');beta=opt.x;se=np.sqrt(np.diag(np.linalg.inv(likelihood(beta)[2])));z=stats.norm.ppf((1+p['confidence'])/2)\n        if not opt.success and np.linalg.norm(likelihood(beta)[1])>1e-5:raise ValueError('Cox optimizer did not converge')\n        return {'terms':p['covariates'],'beta':beta.tolist(),'HR':np.exp(beta).tolist(),'lower':np.exp(beta-z*se).tolist(),'upper':np.exp(beta+z*se).tolist(),'p':(2*stats.norm.sf(abs(beta/se))).tolist(),'method':'Cox proportional hazards; Breslow ties; numeric covariates','n':len(x),'events':int(event.sum())}\n    if t=='roc':\n        y=np.array([r[p['label']]==p['positive'] for r in rows]);score=np.array([r[p['score']] for r in rows]);score=score if p['scoreDirection']=='higher' else -score\n        if len(set(y))!=2:raise ValueError('ROC requires positive and negative samples')\n        fpr,tpr,threshold=metrics.roc_curve(y,score);return {'fpr':fpr.tolist(),'tpr':tpr.tolist(),'thresholds':[None if not np.isfinite(t) else float(t) for t in threshold],'AUC':float(metrics.auc(fpr,tpr)),'positive':p['positive'],'validation':p['validation'],'n':len(y)}\n    raise ValueError('Unsupported adapter '+t)\n\ndef render(t,d,r,p,path):\n    plt.rcParams.update({'font.size':p['fontSize'],'font.family':{'sans':'sans-serif','serif':'serif','monospace':'monospace'}[p['fontFamily']]})\n    fig,ax=plt.subplots(figsize=(p['width'],p['height']));col=p['color'];cmap=p['palette'];alpha=p['alpha'];lw=p['lineWidth'];size=p['pointSize']**2\n    if t in ['bar','line','scatter','box','violin']:\n        rows=r['rows'];groups=list(dict.fromkeys(str(row[p['group']]) for row in rows));facets=list(dict.fromkeys(str(row[p['facet']]) for row in rows)) if p['facet']!='none' else ['']\n        if len(facets)>1:\n            plt.close(fig);fig,axes=plt.subplots(1,len(facets),figsize=(p['width'],p['height']),squeeze=False);axes=axes[0]\n        else:axes=[ax]\n        rng=np.random.default_rng(p['seed'])\n        for ax,facet in zip(axes,facets):\n            subset=[row for row in rows if p['facet']=='none' or str(row[p['facet']])==facet]\n            if t=='bar':\n                bars=[s for s in r['summary'] if s['facet']==facet];bars=sorted(bars,key=lambda s:s['value'],reverse=p['sort']=='descending') if p['sort']!='input' else bars\n                ax.bar(range(len(bars)),[b['value'] for b in bars],yerr=[b['error'] for b in bars],color=col,alpha=alpha);ax.set_xticks(range(len(bars)),[b['x']+' / '+b['group'] for b in bars],rotation=45)\n            elif t in ['box','violin']:\n                values=[[row['_y'] for row in subset if str(row[p['group']])==g] for g in groups]\n                if t=='box':ax.boxplot(values,tick_labels=groups,patch_artist=True,boxprops={'facecolor':col,'alpha':alpha})\n                else:\n                    parts=ax.violinplot(values,showmedians=True)\n                    for part in parts['bodies']:part.set_facecolor(col);part.set_alpha(alpha)\n                    ax.set_xticks(range(1,len(groups)+1),groups)\n                if p['jitter']:\n                    for i,vs in enumerate(values):ax.scatter(i+1+rng.uniform(-p['jitter'],p['jitter'],len(vs)),vs,s=size,c=col,alpha=alpha)\n            else:\n                for i,g in enumerate(groups):\n                    rec=[row for row in subset if str(row[p['group']])==g];rec=sorted(rec,key=lambda row:row[p['x']],reverse=p['sort']=='descending') if p['sort']!='input' else rec;x=[row[p['x']] for row in rec];y=[row['_y'] for row in rec]\n                    if p['jitter'] and all(isinstance(v,(float,int)) for v in x):x=np.array(x)+rng.uniform(-p['jitter'],p['jitter'],len(x))\n                    color=plt.get_cmap(cmap)(i/max(1,len(groups)-1)) if len(groups)>1 else col\n                    if t=='line':ax.plot(x,y,label=g,color=color,linewidth=lw,alpha=alpha)\n                    else:ax.scatter(x,y,label=g,color=color,s=size,alpha=alpha,edgecolors=col,linewidths=.5)\n                if p['legend']:ax.legend()\n            if facet:ax.set_title(facet)\n    elif t in ['correlation','heatmap']:\n        x=np.array(r['matrix']);x=x[np.ix_(r['rowOrder'],r['columnOrder'])] if t=='heatmap' else x;image=ax.imshow(x,aspect='auto',cmap=cmap);fig.colorbar(image,ax=ax)\n        labels=np.array(r['features'])[r['rowOrder']] if t=='heatmap' else r['columns'];ax.set_yticks(range(len(labels)),labels)\n        xlabels=np.array(r['samples'])[r['columnOrder']] if t=='heatmap' else labels;ax.set_xticks(range(len(xlabels)),xlabels,rotation=90)\n        if t=='heatmap' and p['annotation']:ax.set_xlabel('Samples / groups: '+', '.join(map(str,r['groups'])))\n    elif t=='volcano':\n        y=-np.log10(np.maximum(r[p['pField']],1e-300));fc=np.array(r['logFC']);highlight=(np.array(r[p['pField']])<=p['highlightP'])&(abs(fc)>=p['highlightFC']);ax.scatter(fc,y,c=np.where(highlight,col,'#aaaaaa'),s=size,alpha=alpha);ax.axhline(-math.log10(max(p['highlightP'],1e-300)),ls='--',lw=lw);ax.axvline(p['highlightFC'],ls='--',lw=lw);ax.axvline(-p['highlightFC'],ls='--',lw=lw)\n        for i in np.argsort(y)[-p['topN']:] if p['topN'] else []:ax.annotate(r['genes'][i],(fc[i],y[i]))\n        if p['legend']:\n            from matplotlib.lines import Line2D\n            ax.legend(handles=[Line2D([0],[0],marker='o',color=col,linestyle='',label='Within highlight thresholds'),Line2D([0],[0],marker='o',color='#aaaaaa',linestyle='',label='Other observations')])\n    elif t in ['pca','umap','tsne','cluster']:\n        x=np.array(r['scores'] if t=='pca' else r['embedding']);x=x[:,[p['pcX']-1,p['pcY']-1]] if t=='pca' else x;groups=r.get('clusters',d.get('groups',['all']*len(x)))\n        for i,g in enumerate(dict.fromkeys(groups)):\n            points=x[np.array(groups)==g];color=col if len(set(groups))==1 else plt.get_cmap(cmap)(i/max(1,len(set(groups))-1));ax.scatter(*points.T,label=str(g),s=size,color=color,alpha=alpha)\n            if t=='pca' and p['ellipse'] and len(points)>2:\n                v,w=np.linalg.eigh(np.cov(points.T));width,height=2*np.sqrt(np.maximum(v,0)*stats.chi2.ppf(p['ellipseLevel'],2));angle=np.degrees(np.arctan2(w[1,0],w[0,0]));ax.add_patch(Ellipse(points.mean(axis=0),width,height,angle=angle,fill=False,edgecolor=color,linewidth=lw))\n        if p['legend']:ax.legend()\n        if t=='pca':ax.set_xlabel(f\"PC{p['pcX']} ({r['variance'][p['pcX']-1]:.1%})\");ax.set_ylabel(f\"PC{p['pcY']} ({r['variance'][p['pcY']-1]:.1%})\")\n    elif t in ['enrichment_dot','enrichment_bar']:\n        sets=sorted(r['sets'],key=lambda s:s['padj'])[:p['topN']];ys=np.arange(len(sets));labels=[s['name'] for s in sets]\n        if t=='enrichment_bar':ax.barh(ys,[-math.log10(max(s['padj'],1e-300)) for s in sets],color=col,alpha=alpha)\n        else:\n            im=ax.scatter([s['ratio'] for s in sets],ys,s=[max(1,s['overlap'])*size for s in sets],c=[-math.log10(max(s['padj'],1e-300)) for s in sets],cmap=cmap,alpha=alpha);fig.colorbar(im,ax=ax) if p['legend'] else None\n        ax.set_yticks(ys,labels)\n    elif t=='gsea':\n        s=next((s for s in r['sets'] if s['name']==p['geneSet']),None)\n        if s is None:raise ValueError('Selected gene set absent in fixed result; select an eligible gene set')\n        ax.plot(s['curve'],color=col,lw=lw);ax.scatter(s['hits'],np.zeros(len(s['hits'])),marker='|',c=col);ax.set_title(f\"{p['geneSet']} ES={s['ES']:.3g} NES={s['NES']:.3g} q={s['padj']:.3g}\")\n    elif t=='cell_proportion':\n        values=np.array(r['values']);bottom=np.zeros(len(values))\n        for i,cat in enumerate(r['categories']):ax.bar(r['groups'],values[:,i],bottom=bottom,label=cat,color=plt.get_cmap(cmap)(i/max(1,len(r['categories'])-1)),alpha=alpha);bottom+=values[:,i]\n        if p['legend']:ax.legend()\n    elif t=='gene_expression':\n        groups=r['groups'];vals=np.array(r['values']);unique=list(dict.fromkeys(groups))\n        if p['display']=='feature':\n            if not r.get('embedding'):raise ValueError('Feature display needs a fixed input embedding')\n            im=ax.scatter(*np.array(r['embedding']).T,c=vals,cmap=cmap,s=size,alpha=alpha);fig.colorbar(im,ax=ax)\n        elif p['display']=='dot':ax.scatter(range(len(unique)),[vals[np.array(groups)==g].mean() for g in unique],s=[max(1,sum(vals[np.array(groups)==g]>0))*size for g in unique],c=col,alpha=alpha);ax.set_xticks(range(len(unique)),unique)\n        else:\n            parts=ax.violinplot([vals[np.array(groups)==g] for g in unique],showmedians=True)\n            for body in parts['bodies']:body.set_facecolor(col);body.set_alpha(alpha)\n            ax.set_xticks(range(1,len(unique)+1),unique)\n    elif t=='km':\n        for i,s in enumerate(r['strata']):\n            x=[c['time'] for c in s['curve']];y=[c['survival'] for c in s['curve']];ax.step(x,y,where='post',label=s['group'],lw=lw);ax.fill_between(x,[c['lower'] for c in s['curve']],[c['upper'] for c in s['curve']],step='post',alpha=alpha*.2)\n        ax.set_xlabel(p['timeUnit']);ax.set_ylabel('Survival probability');ax.set_ylim(0,1.05)\n        if p['legend']:ax.legend()\n    elif t=='forest':\n        hr=np.array(r['HR']);ax.errorbar(hr,range(len(hr)),xerr=[hr-np.array(r['lower']),np.array(r['upper'])-hr],fmt='o',color=col,linewidth=lw,markersize=p['pointSize']);ax.axvline(1,ls='--');ax.set_yticks(range(len(hr)),r['terms']);ax.set_xscale('log');ax.set_xlabel('Hazard ratio (reference: covariate +1 unit)')\n    elif t=='roc':ax.plot(r['fpr'],r['tpr'],color=col,lw=lw,label=f\"AUC={r['AUC']:.4f}\");ax.plot([0,1],[0,1],ls='--',color='#888888');ax.set_xlabel('False positive rate');ax.set_ylabel('True positive rate');ax.set_title(f\"AUC={r['AUC']:.4f}\")\n    for ax in fig.axes[:len(facets)] if t in ['bar','line','scatter','box','violin'] else [ax]:\n        if p['xLabel']:ax.set_xlabel(p['xLabel'])\n        if p['yLabel']:ax.set_ylabel(p['yLabel'])\n        if p.get('xLimits'):ax.set_xlim(p['xLimits'])\n        if p.get('yLimits'):ax.set_ylim(p['yLimits'])\n        if p['logX']:ax.set_xscale('log')\n        if p['logY']:ax.set_yscale('log')\n    fig.suptitle(p['title']);fig.tight_layout();fig.savefig(path,format=p['format'],dpi=p['dpi'],transparent=p['exportBackground']=='transparent',facecolor=p['exportBackground'] if p['exportBackground']!='transparent' else 'none');plt.close(fig)\n\ndef main():\n    req=json.load(open(sys.argv[1]));d=json.load(open(req['input']));p={'color':'#285d49','palette':'viridis','pointSize':3,'lineWidth':1.5,'alpha':.8,'legend':False,'logX':False,'logY':False,'sort':'input','seed':42,**req['parameters']};t=req['type'];out=pathlib.Path(req['directory']);\n    if t in ['box','violin']:p['x']=p['group']\n    out.mkdir(parents=True,exist_ok=True)\n    result=json.load(open(req['fixedResults'])) if req.get('fixedResults') else analyze(t,d,p)\n    json.dump(result,open(out/'results.json','w'),sort_keys=True,allow_nan=False)\n    if req.get('analysisOnly'):\n        print(json.dumps({'ok':True,'resultPath':str(out/'results.json'),'adapterVersion':VERSION,'language':'python','scientificMethod':result.get('method','fixed cohort summary')}))\n        return\n    render(t,d,result,p,out/('figure.'+p['format']))\n    previewPath=out/('figure.png' if p['format']=='png' else 'preview.png')\n    if p['format']!='png':render(t,d,result,{**p,'format':'png'},previewPath)\n    print(json.dumps({'previewPath':str(previewPath),'ok':True,'resultPath':str(out/'results.json'),'figurePath':str(out/('figure.'+p['format'])),'adapterVersion':VERSION,'language':'python','scientificMethod':result.get('method','fixed cohort summary')}))\nif __name__=='__main__':main()\n",
+          "code_hash": "9cf800a1b59c6cd117d6b3b6e4efb610847109d8b1a53252e561e68258aae339",
+          "language": "python",
+          "packages": [
+            "numpy",
+            "scipy",
+            "matplotlib",
+            "sklearn"
+          ],
+          "input_hashes": [
+            {
+              "id": "artifact-4117bec0-6eb8-423b-b797-52f7df4deb74",
+              "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d",
+              "bytes": 9620
+            }
+          ],
+          "data_labels": [
+            "SYNTHETIC"
+          ],
+          "code_review_id": "compute-code-review-5b62b8bc-75bd-4c1e-9257-9c00488d5b84",
+          "environment": {
+            "fingerprint": "111a1478fb6e2c980dd55498d0d98bf097c133e0603a73e584771090d0a96456",
+            "locked": {
+              "identity": {
+                "path": "/home/crafy/miniforge3/bin/python3.12",
+                "sha256": "e2be599a3b7ca8c410ca4f4729d7af830c60e2b9b3610c41ac96f30eb00ed43a"
+              },
+              "version": "3.12.10",
+              "architecture": "x86_64",
+              "prefix": "/home/crafy/miniforge3",
+              "packages": [
+                {
+                  "importPath": "/home/crafy/miniforge3/lib/python3.12/site-packages/numpy/__init__.py",
+                  "importFileSHA256": "22cd1535fa14d74ef6f457cca149ffdc80875f460be313b8f895273f78bc402e",
+                  "id": "pypi:numpy",
+                  "name": "numpy",
+                  "importName": "numpy",
+                  "version": "1.26.4",
+                  "location": "/home/crafy/miniforge3/lib/python3.12/site-packages",
+                  "ecosystem": "pypi"
+                },
+                {
+                  "importPath": "/home/crafy/miniforge3/lib/python3.12/site-packages/scipy/__init__.py",
+                  "importFileSHA256": "185913aa107512fafd5cf89dfd452a8719b45a6eba833e2dcee2cbfd18b4bbe5",
+                  "id": "pypi:scipy",
+                  "name": "scipy",
+                  "importName": "scipy",
+                  "version": "1.15.3",
+                  "location": "/home/crafy/miniforge3/lib/python3.12/site-packages",
+                  "ecosystem": "pypi"
+                },
+                {
+                  "importPath": "/home/crafy/miniforge3/lib/python3.12/site-packages/matplotlib/__init__.py",
+                  "importFileSHA256": "6e7ff7e8eb59e13097db5ba3e3d8e575c6795616e03a0a561b0428972383a26d",
+                  "id": "pypi:matplotlib",
+                  "name": "matplotlib",
+                  "importName": "matplotlib",
+                  "version": "3.10.3",
+                  "location": "/home/crafy/miniforge3/lib/python3.12/site-packages",
+                  "ecosystem": "pypi"
+                },
+                {
+                  "importPath": "/home/crafy/miniforge3/lib/python3.12/site-packages/sklearn/__init__.py",
+                  "importFileSHA256": "7952f97d2bbf6c6198720837079bf0e33edfe621e096129ac26c3747da254311",
+                  "id": "pypi:scikit-learn",
+                  "name": "scikit-learn",
+                  "importName": "sklearn",
+                  "version": "1.7.0",
+                  "location": "/home/crafy/miniforge3/lib/python3.12/site-packages",
+                  "ecosystem": "pypi"
+                }
+              ],
+              "libraryPaths": [
+                "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/workers",
+                "/home/crafy/miniforge3/lib/python312.zip",
+                "/home/crafy/miniforge3/lib/python3.12",
+                "/home/crafy/miniforge3/lib/python3.12/lib-dynload",
+                "/home/crafy/miniforge3/lib/python3.12/site-packages"
+              ],
+              "executorPath": "/home/crafy/miniforge3/bin/python3",
+              "enforcement": "none",
+              "language": "python",
+              "executionRole": "COMPUTE",
+              "fingerprint": "111a1478fb6e2c980dd55498d0d98bf097c133e0603a73e584771090d0a96456"
+            },
+            "executable": "/home/crafy/miniforge3/bin/python3",
+            "executable_hash": "e2be599a3b7ca8c410ca4f4729d7af830c60e2b9b3610c41ac96f30eb00ed43a",
+            "env": {}
+          },
+          "health_interval_seconds": 1,
+          "grant_id": "compute-grant-5c8057bb-8c22-499f-8956-4cdc7662d8fc",
+          "external_limits": null
+        },
+        {
+          "backend_id": "compute-backend-local",
+          "code_id": "compute-code-f131f2f3-564f-4505-8e8a-952878072592",
+          "recipe_id": "analysis-recipe-c45e0ea5-5851-4a3f-bfad-614fc266d84c",
+          "input_ids": [
+            "artifact-4117bec0-6eb8-423b-b797-52f7df4deb74"
+          ],
+          "output_paths": [
+            "results.json",
+            "figure.png"
+          ],
+          "resources": {
+            "cpus": 1,
+            "memory_mb": 2048,
+            "gpus": 0,
+            "disk_mb": 64
+          },
+          "runtime_mode": "bounded",
+          "wall_time_seconds": 300,
+          "check_id": "software-check-8420be2c-8ddf-426e-911b-5af37d1bf4ec",
+          "idempotency_key": "plot-plot-spec-3cfcf539-983a-4765-b95f-17e162154194-0-run-af8fb138-fd9c-49d5-9005-d4641a79dd3e-render",
+          "job_kind": "plot",
+          "execution_version": "0.10.0-dev.8",
+          "runner_version": "compute-runner/3",
+          "project": "owned-figure-acceptance",
+          "session": "owned-figure-session",
+          "code": "\"\"\"Versioned native Python analysis/render adapter. No parameter is executed as code.\"\"\"\nimport json, sys, pathlib, math, warnings\nimport numpy as np\nfrom scipy import stats, cluster, spatial, optimize\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom matplotlib.patches import Ellipse\nfrom sklearn import metrics, manifold\n\nVERSION='1'\n\ndef adjust(p, method):\n    p=np.asarray(p,float); n=len(p)\n    if method=='none':return p\n    if method=='bonferroni':return np.minimum(1,p*n)\n    ix=np.argsort(p); q=np.minimum.accumulate((p[ix]*n/np.arange(1,n+1))[::-1])[::-1]\n    result=np.empty(n);result[ix]=np.minimum(q,1);return result\n\ndef matrix(data,p):\n    x=np.array(data['matrix'],float); indices=[data['features'].index(g) for g in p['features']]\n    x=x[:,indices]; features=np.array(p['features']); keep=np.var(x,axis=0,ddof=1)>p.get('minVariance',-1)\n    x=x[:,keep]; features=features[keep]\n    if x.shape[1]<2 or x.shape[0]<3:raise ValueError('PCA/embedding needs at least 3 samples and 2 varying features')\n    if p.get('center'):x=x-x.mean(axis=0)\n    if p.get('scale'):x=x/np.std(x,axis=0,ddof=1)\n    return x,features.tolist()\n\ndef pca(data,p):\n    x,features=matrix(data,p);u,s,vt=np.linalg.svd(x,full_matrices=False);k=min(p['components'],len(s))\n    return {'scores':(u[:,:k]*s[:k]).tolist(),'loadings':vt[:k].T.tolist(),'variance':(s*s/(s*s).sum()).tolist(),'features':features,'method':'SVD','n':len(x)}\n\ndef enrichment_score(names,scores,members,weight):\n    hits=np.array([g in members for g in names]);nh=int(hits.sum())\n    if not nh or nh==len(names):raise ValueError('Gene set must overlap some but not all ranked genes')\n    w=np.abs(scores)**weight;total=w[hits].sum()\n    increments=np.where(hits,w/(total or nh),-1/(len(names)-nh));curve=np.cumsum(increments)\n    return float(curve[np.argmax(np.abs(curve))]),curve,hits\n\ndef analyze(t,d,p):\n    rng=np.random.default_rng(p.get('seed',42));rows=d.get('rows',[])\n    if t in ['bar','line','scatter','box','violin']:\n        records=[dict(r) for r in rows]\n        for r in records:\n            y=float(r[p['y']]);r['_y']=math.log1p(y) if p['transform']=='log1p' else y\n        out={'rows':records,'n':len(records),'summary':[],'method':'fixed data mapping'}\n        keys=list(dict.fromkeys((str(r[p['x']]),str(r[p['group']]),str(r.get(p['facet'],'')) if p['facet']!='none' else '') for r in records))\n        for x,g,f in keys:\n            vals=np.array([r['_y'] for r in records if str(r[p['x']])==x and str(r[p['group']])==g and (p['facet']=='none' or str(r[p['facet']])==f)])\n            sd=float(np.std(vals,ddof=1)) if len(vals)>1 else 0;se=sd/math.sqrt(len(vals));mean=float(np.median(vals) if p.get('summary')=='median' else np.mean(vals))\n            error={'none':0,'sd':sd,'se':se,'ci95':se*stats.t.ppf(.975,max(1,len(vals)-1))}.get(p.get('error'),0)\n            out['summary'].append({'x':x,'group':g,'facet':f,'n':len(vals),'value':mean,'error':float(error)})\n        groups=list(dict.fromkeys(str(r[p['group']]) for r in records))\n        if t in ['box','violin'] and len(groups)==2:\n            a,b=[np.array([r['_y'] for r in records if str(r[p['group']])==g]) for g in groups]\n            if p['paired'] and len(a)!=len(b):raise ValueError('Paired groups require equal observations in declared order')\n            test=(stats.ttest_rel(a,b) if p['paired'] else stats.ttest_ind(a,b,equal_var=False)) if p['test']=='welch' else (stats.wilcoxon(a,b) if p['paired'] else stats.mannwhitneyu(a,b))\n            out['test']={'statistic':float(test.statistic),'p':float(test.pvalue),'paired':p['paired'],'method':p['test']}\n        return out\n    if t=='correlation':\n        x=np.array([[r[c] for c in p['columns']] for r in rows],float);n=x.shape[1];corr=np.eye(n);pv=np.zeros((n,n))\n        for i in range(n):\n            for j in range(i+1,n):corr[i,j],pv[i,j]=(stats.pearsonr if p['method']=='pearson' else stats.spearmanr)(x[:,i],x[:,j]);corr[j,i]=corr[i,j];pv[j,i]=pv[i,j]\n        return {'matrix':corr.tolist(),'p':pv.tolist(),'columns':p['columns'],'method':p['method'],'n':len(x)}\n    if t=='volcano':\n        if d.get('differential'):\n            rows=d['differential']\n            return {'genes':[r['gene'] for r in rows],'logFC':[r['logFC'] for r in rows],'p':[r['p'] for r in rows],'padj':[r['padj'] for r in rows],'method':'provided differential statistics; upstream statistical test NOT_RUN'}\n        x=np.asarray(d['matrix'],float);groups=np.asarray(d['groups']);a=x[groups==p['groupA']];b=x[groups==p['groupB']]\n        if len(a)<2 or len(b)<2:raise ValueError('Differential test requires replicate observations')\n        test=stats.ttest_rel(b,a,axis=0) if p['paired'] else stats.ttest_ind(b,a,axis=0,equal_var=False)\n        pv=np.nan_to_num(test.pvalue,nan=1);keep=x.mean(axis=0)>=p['minMean'];adj=adjust(pv[keep],p['adjust']);fc=np.log2((b.mean(axis=0)+1)/(a.mean(axis=0)+1))\n        return {'genes':np.asarray(d['features'])[keep].tolist(),'logFC':fc[keep].tolist(),'p':pv[keep].tolist(),'padj':adj.tolist(),'method':'paired t' if p['paired'] else 'Welch t on supplied preprocessed matrix','contrast':[p['groupB'],p['groupA']]}\n    if t=='heatmap':\n        x=np.array(d['matrix'],float)[:,[d['features'].index(g) for g in p['features']]].T\n        axis=1 if p['standardize']=='row' else 0\n        if p['standardize']!='none':x=(x-x.mean(axis=axis,keepdims=True))/np.maximum(x.std(axis=axis,ddof=1,keepdims=True),1e-12)\n        order=lambda a:cluster.hierarchy.leaves_list(cluster.hierarchy.linkage(spatial.distance.pdist(a,metric=p['distance']),method=p['linkage'])).tolist()\n        ri=order(x) if p['clusterRows'] else list(range(len(x)));ci=order(x.T) if p['clusterColumns'] else list(range(x.shape[1]))\n        return {'matrix':x.tolist(),'rowOrder':ri,'columnOrder':ci,'features':p['features'],'samples':d['samples'],'groups':d.get('groups',[])}\n    if t=='pca':return pca(d,p)\n    if t in ['umap','tsne','cluster']:\n        if t in ['umap','tsne'] and d.get('fixedEmbedding'):\n            return {'embedding':d['embedding'],'groups':d['groups'],'method':'fixed embedding; upstream embedding computation NOT_RUN'}\n        base=pca(d,p);x=np.array(base['scores'])\n        if t=='tsne':embedding=manifold.TSNE(n_components=2,perplexity=p['perplexity'],max_iter=p['iterations'],random_state=p['seed'],init='pca',learning_rate='auto').fit_transform(x)\n        else:\n            import umap\n            embedding=umap.UMAP(n_neighbors=p['neighbors'],min_dist=p['minDist'],random_state=p['seed'],n_jobs=1).fit_transform(x)\n        out={'embedding':embedding.tolist(),'pca':base,'groups':d.get('groups',[]),'method':t}\n        if t=='cluster':\n            import networkx as nx\n            from sklearn.neighbors import kneighbors_graph\n            adj=kneighbors_graph(x,p['neighbors'],mode='connectivity',include_self=False);g=nx.from_scipy_sparse_array(adj.maximum(adj.T));parts=nx.community.louvain_communities(g,resolution=p['resolution'],seed=p['seed']);labels=np.zeros(len(x),int)\n            for i,part in enumerate(parts):labels[list(part)]=i+1\n            out['clusters']=labels.tolist();out['method']='PCA -> kNN -> Louvain; UMAP visual embedding'\n        return out\n    if t in ['enrichment_dot','enrichment_bar']:\n        universe=set(p['background']);genes=set(p['genes']);out=[]\n        for name,gs in d['geneSets'].items():\n            members=set(gs)&universe\n            if not p['minSize']<=len(members)<=p['maxSize']:continue\n            k=len(genes&members);pv=stats.hypergeom.sf(k-1,len(universe),len(members),len(genes))\n            out.append({'name':name,'overlap':k,'size':len(members),'p':float(pv),'ratio':k/max(1,len(genes))})\n        if not out:raise ValueError('No gene set satisfies the declared universe and size constraints')\n        for row,q in zip(out,adjust([r['p'] for r in out],p['adjust'])):row['padj']=float(q)\n        return {'sets':out,'background':len(universe),'inputGenes':len(genes),'geneSetVersion':p['geneSetVersion'],'method':'hypergeometric ORA'}\n    if t=='gsea':\n        ranked={}\n        for row in d['ranked']:\n            if row['gene'] in ranked and p['duplicates']=='error':raise ValueError('Duplicate ranked gene')\n            if row['gene'] not in ranked or abs(row['score'])>abs(ranked[row['gene']]):ranked[row['gene']]=row['score']\n        pairs=sorted(ranked.items(),key=lambda r:(r[1],r[0]),reverse=p['direction']=='descending');names=[r[0] for r in pairs];scores=np.array([r[1] for r in pairs]);out=[]\n        for name,gs in d['geneSets'].items():\n            members=set(gs)&set(names)\n            if not p['minSize']<=len(members)<=p['maxSize'] or len(members)==len(names):continue\n            es,curve,hits=enrichment_score(names,scores,members,p['weight']);null=np.array([enrichment_score(names,scores,set(rng.choice(names,len(members),replace=False)),p['weight'])[0] for _ in range(p['permutations'])]);same=null[null*es>=0];pv=(1+sum(abs(same)>=abs(es)))/(1+len(same));nes=es/(np.mean(abs(same)) if len(same) else 1)\n            out.append({'name':name,'ES':es,'NES':float(nes),'p':float(pv),'curve':curve.tolist(),'hits':np.where(hits)[0].tolist(),'size':len(members)})\n        if not out:raise ValueError('No valid ranked gene sets')\n        for row,q in zip(out,adjust([r['p'] for r in out],p['adjust'])):row['padj']=float(q)\n        return {'sets':out,'rankedGenes':names,'geneSetVersion':p['geneSetVersion'],'method':'weighted preranked GSEA; gene-label permutation; sign-specific null; plus-one p'}\n    if t=='cell_proportion':\n        groups=list(dict.fromkeys(str(r[p['group']]) for r in rows));cats=list(dict.fromkeys(str(r[p['category']]) for r in rows));counts=np.array([[sum(str(r[p['group']])==g and str(r[p['category']])==c for r in rows) for c in cats] for g in groups]);values=counts/counts.sum(axis=1,keepdims=True) if p['normalize'] else counts\n        return {'groups':groups,'categories':cats,'counts':counts.tolist(),'values':values.tolist()}\n    if t=='gene_expression':\n        x=np.array(d['matrix'])[:,d['features'].index(p['gene'])];x=np.log1p(x) if p['transform']=='log1p' else x\n        return {'values':x.tolist(),'groups':d['groups'],'gene':p['gene'],'embedding':d.get('embedding'),'n':len(x)}\n    if t=='km':\n        output=[];z=stats.norm.ppf((1+p['confidence'])/2)\n        for g in dict.fromkeys(str(r[p['group']]) for r in rows):\n            subset=[r for r in rows if str(r[p['group']])==g];times=np.array([r[p['time']] for r in subset]);events=np.array([r[p['event']]==p['eventValue'] for r in subset]);s=1.;green=0.;curve=[{'time':0.,'survival':1.,'lower':1.,'upper':1.,'atRisk':len(times),'events':0}]\n            for time in sorted(set(times[events])):\n                n=sum(times>=time);e=sum((times==time)&events);s*=1-e/n;green+=e/(n*(n-e)) if n>e else 0\n                se=s*math.sqrt(green);curve.append({'time':float(time),'survival':s,'lower':max(0,s-z*se),'upper':min(1,s+z*se),'atRisk':int(n),'events':int(e)})\n            output.append({'group':g,'curve':curve,'n':len(times)})\n        return {'strata':output,'method':'Kaplan-Meier; Greenwood plain CI','eventValue':p['eventValue']}\n    if t=='forest':\n        x=np.array([[r[c] for c in p['covariates']] for r in rows],float);time=np.array([r[p['time']] for r in rows]);event=np.array([r[p['event']]==p['eventValue'] for r in rows]);xmean=x.mean(axis=0);x=x-xmean\n        def likelihood(beta):\n            eta=x@beta;loss=0.;grad=np.zeros(x.shape[1]);hess=np.zeros((x.shape[1],x.shape[1]))\n            for t0 in set(time[event]):\n                deaths=(time==t0)&event;risk=time>=t0;k=deaths.sum();xr=x[risk];shift=max(eta[risk]);w=np.exp(eta[risk]-shift);s=w.sum();mu=(xr*w[:,None]).sum(axis=0)/s\n                loss+=k*(math.log(s)+shift)-eta[deaths].sum();grad+=k*mu-x[deaths].sum(axis=0);hess+=k*((xr.T*w)@xr/s-np.outer(mu,mu))\n            return loss,grad,hess\n        opt=optimize.minimize(lambda b:likelihood(b)[:2],np.zeros(x.shape[1]),jac=True,method='BFGS');beta=opt.x;se=np.sqrt(np.diag(np.linalg.inv(likelihood(beta)[2])));z=stats.norm.ppf((1+p['confidence'])/2)\n        if not opt.success and np.linalg.norm(likelihood(beta)[1])>1e-5:raise ValueError('Cox optimizer did not converge')\n        return {'terms':p['covariates'],'beta':beta.tolist(),'HR':np.exp(beta).tolist(),'lower':np.exp(beta-z*se).tolist(),'upper':np.exp(beta+z*se).tolist(),'p':(2*stats.norm.sf(abs(beta/se))).tolist(),'method':'Cox proportional hazards; Breslow ties; numeric covariates','n':len(x),'events':int(event.sum())}\n    if t=='roc':\n        y=np.array([r[p['label']]==p['positive'] for r in rows]);score=np.array([r[p['score']] for r in rows]);score=score if p['scoreDirection']=='higher' else -score\n        if len(set(y))!=2:raise ValueError('ROC requires positive and negative samples')\n        fpr,tpr,threshold=metrics.roc_curve(y,score);return {'fpr':fpr.tolist(),'tpr':tpr.tolist(),'thresholds':[None if not np.isfinite(t) else float(t) for t in threshold],'AUC':float(metrics.auc(fpr,tpr)),'positive':p['positive'],'validation':p['validation'],'n':len(y)}\n    raise ValueError('Unsupported adapter '+t)\n\ndef render(t,d,r,p,path):\n    plt.rcParams.update({'font.size':p['fontSize'],'font.family':{'sans':'sans-serif','serif':'serif','monospace':'monospace'}[p['fontFamily']]})\n    fig,ax=plt.subplots(figsize=(p['width'],p['height']));col=p['color'];cmap=p['palette'];alpha=p['alpha'];lw=p['lineWidth'];size=p['pointSize']**2\n    if t in ['bar','line','scatter','box','violin']:\n        rows=r['rows'];groups=list(dict.fromkeys(str(row[p['group']]) for row in rows));facets=list(dict.fromkeys(str(row[p['facet']]) for row in rows)) if p['facet']!='none' else ['']\n        if len(facets)>1:\n            plt.close(fig);fig,axes=plt.subplots(1,len(facets),figsize=(p['width'],p['height']),squeeze=False);axes=axes[0]\n        else:axes=[ax]\n        rng=np.random.default_rng(p['seed'])\n        for ax,facet in zip(axes,facets):\n            subset=[row for row in rows if p['facet']=='none' or str(row[p['facet']])==facet]\n            if t=='bar':\n                bars=[s for s in r['summary'] if s['facet']==facet];bars=sorted(bars,key=lambda s:s['value'],reverse=p['sort']=='descending') if p['sort']!='input' else bars\n                ax.bar(range(len(bars)),[b['value'] for b in bars],yerr=[b['error'] for b in bars],color=col,alpha=alpha);ax.set_xticks(range(len(bars)),[b['x']+' / '+b['group'] for b in bars],rotation=45)\n            elif t in ['box','violin']:\n                values=[[row['_y'] for row in subset if str(row[p['group']])==g] for g in groups]\n                if t=='box':ax.boxplot(values,tick_labels=groups,patch_artist=True,boxprops={'facecolor':col,'alpha':alpha})\n                else:\n                    parts=ax.violinplot(values,showmedians=True)\n                    for part in parts['bodies']:part.set_facecolor(col);part.set_alpha(alpha)\n                    ax.set_xticks(range(1,len(groups)+1),groups)\n                if p['jitter']:\n                    for i,vs in enumerate(values):ax.scatter(i+1+rng.uniform(-p['jitter'],p['jitter'],len(vs)),vs,s=size,c=col,alpha=alpha)\n            else:\n                for i,g in enumerate(groups):\n                    rec=[row for row in subset if str(row[p['group']])==g];rec=sorted(rec,key=lambda row:row[p['x']],reverse=p['sort']=='descending') if p['sort']!='input' else rec;x=[row[p['x']] for row in rec];y=[row['_y'] for row in rec]\n                    if p['jitter'] and all(isinstance(v,(float,int)) for v in x):x=np.array(x)+rng.uniform(-p['jitter'],p['jitter'],len(x))\n                    color=plt.get_cmap(cmap)(i/max(1,len(groups)-1)) if len(groups)>1 else col\n                    if t=='line':ax.plot(x,y,label=g,color=color,linewidth=lw,alpha=alpha)\n                    else:ax.scatter(x,y,label=g,color=color,s=size,alpha=alpha,edgecolors=col,linewidths=.5)\n                if p['legend']:ax.legend()\n            if facet:ax.set_title(facet)\n    elif t in ['correlation','heatmap']:\n        x=np.array(r['matrix']);x=x[np.ix_(r['rowOrder'],r['columnOrder'])] if t=='heatmap' else x;image=ax.imshow(x,aspect='auto',cmap=cmap);fig.colorbar(image,ax=ax)\n        labels=np.array(r['features'])[r['rowOrder']] if t=='heatmap' else r['columns'];ax.set_yticks(range(len(labels)),labels)\n        xlabels=np.array(r['samples'])[r['columnOrder']] if t=='heatmap' else labels;ax.set_xticks(range(len(xlabels)),xlabels,rotation=90)\n        if t=='heatmap' and p['annotation']:ax.set_xlabel('Samples / groups: '+', '.join(map(str,r['groups'])))\n    elif t=='volcano':\n        y=-np.log10(np.maximum(r[p['pField']],1e-300));fc=np.array(r['logFC']);highlight=(np.array(r[p['pField']])<=p['highlightP'])&(abs(fc)>=p['highlightFC']);ax.scatter(fc,y,c=np.where(highlight,col,'#aaaaaa'),s=size,alpha=alpha);ax.axhline(-math.log10(max(p['highlightP'],1e-300)),ls='--',lw=lw);ax.axvline(p['highlightFC'],ls='--',lw=lw);ax.axvline(-p['highlightFC'],ls='--',lw=lw)\n        for i in np.argsort(y)[-p['topN']:] if p['topN'] else []:ax.annotate(r['genes'][i],(fc[i],y[i]))\n        if p['legend']:\n            from matplotlib.lines import Line2D\n            ax.legend(handles=[Line2D([0],[0],marker='o',color=col,linestyle='',label='Within highlight thresholds'),Line2D([0],[0],marker='o',color='#aaaaaa',linestyle='',label='Other observations')])\n    elif t in ['pca','umap','tsne','cluster']:\n        x=np.array(r['scores'] if t=='pca' else r['embedding']);x=x[:,[p['pcX']-1,p['pcY']-1]] if t=='pca' else x;groups=r.get('clusters',d.get('groups',['all']*len(x)))\n        for i,g in enumerate(dict.fromkeys(groups)):\n            points=x[np.array(groups)==g];color=col if len(set(groups))==1 else plt.get_cmap(cmap)(i/max(1,len(set(groups))-1));ax.scatter(*points.T,label=str(g),s=size,color=color,alpha=alpha)\n            if t=='pca' and p['ellipse'] and len(points)>2:\n                v,w=np.linalg.eigh(np.cov(points.T));width,height=2*np.sqrt(np.maximum(v,0)*stats.chi2.ppf(p['ellipseLevel'],2));angle=np.degrees(np.arctan2(w[1,0],w[0,0]));ax.add_patch(Ellipse(points.mean(axis=0),width,height,angle=angle,fill=False,edgecolor=color,linewidth=lw))\n        if p['legend']:ax.legend()\n        if t=='pca':ax.set_xlabel(f\"PC{p['pcX']} ({r['variance'][p['pcX']-1]:.1%})\");ax.set_ylabel(f\"PC{p['pcY']} ({r['variance'][p['pcY']-1]:.1%})\")\n    elif t in ['enrichment_dot','enrichment_bar']:\n        sets=sorted(r['sets'],key=lambda s:s['padj'])[:p['topN']];ys=np.arange(len(sets));labels=[s['name'] for s in sets]\n        if t=='enrichment_bar':ax.barh(ys,[-math.log10(max(s['padj'],1e-300)) for s in sets],color=col,alpha=alpha)\n        else:\n            im=ax.scatter([s['ratio'] for s in sets],ys,s=[max(1,s['overlap'])*size for s in sets],c=[-math.log10(max(s['padj'],1e-300)) for s in sets],cmap=cmap,alpha=alpha);fig.colorbar(im,ax=ax) if p['legend'] else None\n        ax.set_yticks(ys,labels)\n    elif t=='gsea':\n        s=next((s for s in r['sets'] if s['name']==p['geneSet']),None)\n        if s is None:raise ValueError('Selected gene set absent in fixed result; select an eligible gene set')\n        ax.plot(s['curve'],color=col,lw=lw);ax.scatter(s['hits'],np.zeros(len(s['hits'])),marker='|',c=col);ax.set_title(f\"{p['geneSet']} ES={s['ES']:.3g} NES={s['NES']:.3g} q={s['padj']:.3g}\")\n    elif t=='cell_proportion':\n        values=np.array(r['values']);bottom=np.zeros(len(values))\n        for i,cat in enumerate(r['categories']):ax.bar(r['groups'],values[:,i],bottom=bottom,label=cat,color=plt.get_cmap(cmap)(i/max(1,len(r['categories'])-1)),alpha=alpha);bottom+=values[:,i]\n        if p['legend']:ax.legend()\n    elif t=='gene_expression':\n        groups=r['groups'];vals=np.array(r['values']);unique=list(dict.fromkeys(groups))\n        if p['display']=='feature':\n            if not r.get('embedding'):raise ValueError('Feature display needs a fixed input embedding')\n            im=ax.scatter(*np.array(r['embedding']).T,c=vals,cmap=cmap,s=size,alpha=alpha);fig.colorbar(im,ax=ax)\n        elif p['display']=='dot':ax.scatter(range(len(unique)),[vals[np.array(groups)==g].mean() for g in unique],s=[max(1,sum(vals[np.array(groups)==g]>0))*size for g in unique],c=col,alpha=alpha);ax.set_xticks(range(len(unique)),unique)\n        else:\n            parts=ax.violinplot([vals[np.array(groups)==g] for g in unique],showmedians=True)\n            for body in parts['bodies']:body.set_facecolor(col);body.set_alpha(alpha)\n            ax.set_xticks(range(1,len(unique)+1),unique)\n    elif t=='km':\n        for i,s in enumerate(r['strata']):\n            x=[c['time'] for c in s['curve']];y=[c['survival'] for c in s['curve']];ax.step(x,y,where='post',label=s['group'],lw=lw);ax.fill_between(x,[c['lower'] for c in s['curve']],[c['upper'] for c in s['curve']],step='post',alpha=alpha*.2)\n        ax.set_xlabel(p['timeUnit']);ax.set_ylabel('Survival probability');ax.set_ylim(0,1.05)\n        if p['legend']:ax.legend()\n    elif t=='forest':\n        hr=np.array(r['HR']);ax.errorbar(hr,range(len(hr)),xerr=[hr-np.array(r['lower']),np.array(r['upper'])-hr],fmt='o',color=col,linewidth=lw,markersize=p['pointSize']);ax.axvline(1,ls='--');ax.set_yticks(range(len(hr)),r['terms']);ax.set_xscale('log');ax.set_xlabel('Hazard ratio (reference: covariate +1 unit)')\n    elif t=='roc':ax.plot(r['fpr'],r['tpr'],color=col,lw=lw,label=f\"AUC={r['AUC']:.4f}\");ax.plot([0,1],[0,1],ls='--',color='#888888');ax.set_xlabel('False positive rate');ax.set_ylabel('True positive rate');ax.set_title(f\"AUC={r['AUC']:.4f}\")\n    for ax in fig.axes[:len(facets)] if t in ['bar','line','scatter','box','violin'] else [ax]:\n        if p['xLabel']:ax.set_xlabel(p['xLabel'])\n        if p['yLabel']:ax.set_ylabel(p['yLabel'])\n        if p.get('xLimits'):ax.set_xlim(p['xLimits'])\n        if p.get('yLimits'):ax.set_ylim(p['yLimits'])\n        if p['logX']:ax.set_xscale('log')\n        if p['logY']:ax.set_yscale('log')\n    fig.suptitle(p['title']);fig.tight_layout();fig.savefig(path,format=p['format'],dpi=p['dpi'],transparent=p['exportBackground']=='transparent',facecolor=p['exportBackground'] if p['exportBackground']!='transparent' else 'none');plt.close(fig)\n\ndef main():\n    req=json.load(open(sys.argv[1]));d=json.load(open(req['input']));p={'color':'#285d49','palette':'viridis','pointSize':3,'lineWidth':1.5,'alpha':.8,'legend':False,'logX':False,'logY':False,'sort':'input','seed':42,**req['parameters']};t=req['type'];out=pathlib.Path(req['directory']);\n    if t in ['box','violin']:p['x']=p['group']\n    out.mkdir(parents=True,exist_ok=True)\n    result=json.load(open(req['fixedResults'])) if req.get('fixedResults') else analyze(t,d,p)\n    json.dump(result,open(out/'results.json','w'),sort_keys=True,allow_nan=False)\n    if req.get('analysisOnly'):\n        print(json.dumps({'ok':True,'resultPath':str(out/'results.json'),'adapterVersion':VERSION,'language':'python','scientificMethod':result.get('method','fixed cohort summary')}))\n        return\n    render(t,d,result,p,out/('figure.'+p['format']))\n    previewPath=out/('figure.png' if p['format']=='png' else 'preview.png')\n    if p['format']!='png':render(t,d,result,{**p,'format':'png'},previewPath)\n    print(json.dumps({'previewPath':str(previewPath),'ok':True,'resultPath':str(out/'results.json'),'figurePath':str(out/('figure.'+p['format'])),'adapterVersion':VERSION,'language':'python','scientificMethod':result.get('method','fixed cohort summary')}))\nif __name__=='__main__':main()\n",
+          "code_hash": "9cf800a1b59c6cd117d6b3b6e4efb610847109d8b1a53252e561e68258aae339",
+          "language": "python",
+          "packages": [
+            "numpy",
+            "scipy",
+            "matplotlib",
+            "sklearn"
+          ],
+          "input_hashes": [
+            {
+              "id": "artifact-4117bec0-6eb8-423b-b797-52f7df4deb74",
+              "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d",
+              "bytes": 9620
+            }
+          ],
+          "data_labels": [
+            "SYNTHETIC"
+          ],
+          "code_review_id": "compute-code-review-17017d0b-51ea-4915-b989-42255d110721",
+          "environment": {
+            "fingerprint": "111a1478fb6e2c980dd55498d0d98bf097c133e0603a73e584771090d0a96456",
+            "locked": {
+              "identity": {
+                "path": "/home/crafy/miniforge3/bin/python3.12",
+                "sha256": "e2be599a3b7ca8c410ca4f4729d7af830c60e2b9b3610c41ac96f30eb00ed43a"
+              },
+              "version": "3.12.10",
+              "architecture": "x86_64",
+              "prefix": "/home/crafy/miniforge3",
+              "packages": [
+                {
+                  "importPath": "/home/crafy/miniforge3/lib/python3.12/site-packages/numpy/__init__.py",
+                  "importFileSHA256": "22cd1535fa14d74ef6f457cca149ffdc80875f460be313b8f895273f78bc402e",
+                  "id": "pypi:numpy",
+                  "name": "numpy",
+                  "importName": "numpy",
+                  "version": "1.26.4",
+                  "location": "/home/crafy/miniforge3/lib/python3.12/site-packages",
+                  "ecosystem": "pypi"
+                },
+                {
+                  "importPath": "/home/crafy/miniforge3/lib/python3.12/site-packages/scipy/__init__.py",
+                  "importFileSHA256": "185913aa107512fafd5cf89dfd452a8719b45a6eba833e2dcee2cbfd18b4bbe5",
+                  "id": "pypi:scipy",
+                  "name": "scipy",
+                  "importName": "scipy",
+                  "version": "1.15.3",
+                  "location": "/home/crafy/miniforge3/lib/python3.12/site-packages",
+                  "ecosystem": "pypi"
+                },
+                {
+                  "importPath": "/home/crafy/miniforge3/lib/python3.12/site-packages/matplotlib/__init__.py",
+                  "importFileSHA256": "6e7ff7e8eb59e13097db5ba3e3d8e575c6795616e03a0a561b0428972383a26d",
+                  "id": "pypi:matplotlib",
+                  "name": "matplotlib",
+                  "importName": "matplotlib",
+                  "version": "3.10.3",
+                  "location": "/home/crafy/miniforge3/lib/python3.12/site-packages",
+                  "ecosystem": "pypi"
+                },
+                {
+                  "importPath": "/home/crafy/miniforge3/lib/python3.12/site-packages/sklearn/__init__.py",
+                  "importFileSHA256": "7952f97d2bbf6c6198720837079bf0e33edfe621e096129ac26c3747da254311",
+                  "id": "pypi:scikit-learn",
+                  "name": "scikit-learn",
+                  "importName": "sklearn",
+                  "version": "1.7.0",
+                  "location": "/home/crafy/miniforge3/lib/python3.12/site-packages",
+                  "ecosystem": "pypi"
+                }
+              ],
+              "libraryPaths": [
+                "/home/crafy/media/sdb/dsh/ds-science/packages/dsh-science-workbench/workers",
+                "/home/crafy/miniforge3/lib/python312.zip",
+                "/home/crafy/miniforge3/lib/python3.12",
+                "/home/crafy/miniforge3/lib/python3.12/lib-dynload",
+                "/home/crafy/miniforge3/lib/python3.12/site-packages"
+              ],
+              "executorPath": "/home/crafy/miniforge3/bin/python3",
+              "enforcement": "none",
+              "language": "python",
+              "executionRole": "COMPUTE",
+              "fingerprint": "111a1478fb6e2c980dd55498d0d98bf097c133e0603a73e584771090d0a96456"
+            },
+            "executable": "/home/crafy/miniforge3/bin/python3",
+            "executable_hash": "e2be599a3b7ca8c410ca4f4729d7af830c60e2b9b3610c41ac96f30eb00ed43a",
+            "env": {}
+          },
+          "health_interval_seconds": 1,
+          "grant_id": "compute-grant-5c8057bb-8c22-499f-8956-4cdc7662d8fc",
+          "external_limits": null
+        }
+      ],
+      "artifactHashes": [
+        {
+          "id": "artifact-4117bec0-6eb8-423b-b797-52f7df4deb74",
+          "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+        },
+        {
+          "id": "artifact-8492ce8a-3d71-4b01-941d-3fcc357d1aab",
+          "sha256": "1617ecd610e843ace8a855c5996c7406e6b77d4a6d74971af07f2a4b5082e1b9"
+        },
+        {
+          "id": "artifact-70960ef9-28db-4a33-9c48-e0b0a7f1a81e",
+          "sha256": "caf307e554a95a3cd9de86a6be58121d5221e09e8146e86bbb051c7c5cccaeaa"
+        },
+        {
+          "id": "artifact-c5396d7e-9b7d-418e-8be2-58fe0de812ff",
+          "sha256": "9cf800a1b59c6cd117d6b3b6e4efb610847109d8b1a53252e561e68258aae339"
+        },
+        {
+          "id": "artifact-a728b9dd-a915-4006-aa72-723724fb3f47",
+          "sha256": "1617ecd610e843ace8a855c5996c7406e6b77d4a6d74971af07f2a4b5082e1b9"
+        },
+        {
+          "id": "artifact-907c9259-354d-4315-973b-c8089f297ad3",
+          "sha256": "1617ecd610e843ace8a855c5996c7406e6b77d4a6d74971af07f2a4b5082e1b9"
+        },
+        {
+          "id": "artifact-692386c6-7f45-4c16-9772-3f864f1c0023",
+          "sha256": "caf307e554a95a3cd9de86a6be58121d5221e09e8146e86bbb051c7c5cccaeaa"
+        }
+      ],
+      "versionDecision": "OWNED_SIMULATED_AUTHENTICATED_USER_KEEP; official releases offline NOT_RUN",
+      "scientific_review": "NOT_RUN"
+    },
+    {
+      "language": "r",
+      "status": "PASS",
+      "evidenceLevel": "LIVE_LOCAL_BUBBLEWRAP_SYSTEMD",
+      "firstRun": "run-3631dbab-b2d1-4c7d-a377-9f71fad34915",
+      "styledRun": "run-8f16982d-9b54-44d0-a905-4fcfe1d84db0",
+      "recomputedRun": "run-042d2de6-ed5f-4154-a892-be2594c9cb02",
+      "jobs": [
+        {
+          "backend_id": "compute-backend-local",
+          "grant_id": "compute-grant-5c8057bb-8c22-499f-8956-4cdc7662d8fc",
+          "upload_grant_id": null,
+          "plan_id": "compute-plan-08706397-5e5d-46b0-ad56-fce141893941",
+          "plan_hash": "e3237ebf033c440617a4b0f1330952148ac3c31b193d25d6a6408b7707e38da8",
+          "spec_hash": "9fea92c7a12bea4f899f4b127c54aaa2858d467df4a028d12cfe260d3d343bba",
+          "idempotency_key": "plot-plot-spec-a2e883de-9bbe-4f4a-86dc-6ca70dea3bb2-0-run-3631dbab-b2d1-4c7d-a377-9f71fad34915-analysis",
+          "resources": {
+            "cpus": 1,
+            "memory_mb": 2048,
+            "gpus": 0,
+            "disk_mb": 64
+          },
+          "status": "COMPLETED",
+          "remote_id": "ds-science-compute-job-35a1c2c2-d2df-482c-80e8-7c969010b0ce.service",
+          "health_interval_seconds": 1,
+          "next_poll_at": 1791454713161,
+          "scientific_review": "NOT_RUN",
+          "reservation": "RELEASED",
+          "outputs": [
+            "artifact-95f17788-0d4f-41a3-b7ad-4e69452909a5"
+          ],
+          "submitted": "2026-10-08T10:18:29.697Z",
+          "binding": null,
+          "updated": "2026-10-08T10:18:32.579Z",
+          "observation": {
+            "status": "COMPLETED",
+            "exit_code": 0,
+            "termination_confirmed": true,
+            "supervised": true,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "2316901000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "heartbeat": {
+              "child_pid": 1563017,
+              "heartbeat_at": 1791454711.6985083,
+              "runner_pid": 1562966,
+              "scientific_progress": "NOT_OBSERVED",
+              "signals": {
+                "cpu.stat": "usage_usec 2018188\nuser_usec 1735722\nsystem_usec 282466\ncore_sched.force_idle_usec 0\n",
+                "io.stat": null,
+                "memory.current": "139550720\n"
+              }
+            },
+            "progress": 1791454712.0138333
+          },
+          "health": {
+            "status": "TERMINAL",
+            "at": 1791454712161,
+            "lastActivity": 1791454712161,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "2316901000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "progress": 1791454712.0138333
+          },
+          "monitoring_failures": 0,
+          "last_observed": "2026-10-08T10:18:32.161Z",
+          "termination_confirmed": true,
+          "summary_at": 1791454709889,
+          "summary": {
+            "status": "RUNNING",
+            "health": "QUIET",
+            "at": "2026-10-08T10:18:29.889Z",
+            "maximum_check_interval_seconds": 1
+          },
+          "remote_artifact_ids": [],
+          "collection_status": "VERIFIED",
+          "collected": "2026-10-08T10:18:32.496Z",
+          "log_snapshot": {
+            "stdout": "{\"ok\":true,\"resultPath\":\"/outputs/results.json\",\"adapterVersion\":\"1\",\"language\":\"r\",\"scientificMethod\":\"SVD\"}",
+            "stderr": "During startup - Warning message:\nIn file(file, \"rt\") :\n  cannot open file '/usr/lib/R/etc/repositories': No such file or directory\n",
+            "sha256": "c2f8f83a91ea678b66d28ced9575638da822d0d1220dd08771671bd21898fb25",
+            "captured_at": "2026-10-08T10:18:32.579Z",
+            "coverage": "BOUNDED_TAIL; NOT_COMPLETE_LOG",
+            "status": "CAPTURED"
+          },
+          "id": "compute-job-35a1c2c2-d2df-482c-80e8-7c969010b0ce",
+          "kind": "compute-job",
+          "project": "owned-figure-acceptance",
+          "session": "owned-figure-session",
+          "created": "2026-10-08T10:18:29.555Z"
+        },
+        {
+          "backend_id": "compute-backend-local",
+          "grant_id": "compute-grant-5c8057bb-8c22-499f-8956-4cdc7662d8fc",
+          "upload_grant_id": null,
+          "plan_id": "compute-plan-6b8d3a34-e305-420f-907e-e92ac7dede49",
+          "plan_hash": "289d742cf2bf4e8b8c0c6d9d1a9e1f9aa0ba04ccd0a3d86b885fbfa5db507ccd",
+          "spec_hash": "421fcc8d856d40d59da2c3ecbbafc22c23fca9cb2fb9129b982b16b27bc07536",
+          "idempotency_key": "plot-plot-spec-a2e883de-9bbe-4f4a-86dc-6ca70dea3bb2-0-run-3631dbab-b2d1-4c7d-a377-9f71fad34915-render",
+          "resources": {
+            "cpus": 1,
+            "memory_mb": 2048,
+            "gpus": 0,
+            "disk_mb": 64
+          },
+          "status": "COMPLETED",
+          "remote_id": "ds-science-compute-job-d0d9b87b-6988-4417-8996-3195d728ba0b.service",
+          "health_interval_seconds": 1,
+          "next_poll_at": 1791454720273,
+          "scientific_review": "NOT_RUN",
+          "reservation": "RELEASED",
+          "outputs": [
+            "artifact-7bb2e126-3659-4cf4-ba0f-d436131c14f0",
+            "artifact-0c5ccfd3-a1e8-4d87-8fca-6ef57fbadd8f"
+          ],
+          "submitted": "2026-10-08T10:18:35.732Z",
+          "binding": null,
+          "updated": "2026-10-08T10:18:39.696Z",
+          "observation": {
+            "status": "COMPLETED",
+            "exit_code": 0,
+            "termination_confirmed": true,
+            "supervised": true,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "3382904000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "heartbeat": {
+              "child_pid": 1563456,
+              "heartbeat_at": 1791454718.7046444,
+              "runner_pid": 1563427,
+              "scientific_progress": "NOT_OBSERVED",
+              "signals": {
+                "cpu.stat": "usage_usec 2990952\nuser_usec 2689057\nsystem_usec 301894\ncore_sched.force_idle_usec 0\n",
+                "io.stat": null,
+                "memory.current": "150994944\n"
+              }
+            },
+            "progress": 1791454719.0696356
+          },
+          "health": {
+            "status": "TERMINAL",
+            "at": 1791454719273,
+            "lastActivity": 1791454719273,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "3382904000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "progress": 1791454719.0696356
+          },
+          "monitoring_failures": 0,
+          "last_observed": "2026-10-08T10:18:39.273Z",
+          "termination_confirmed": true,
+          "summary_at": 1791454715829,
+          "summary": {
+            "status": "RUNNING",
+            "health": "QUIET",
+            "at": "2026-10-08T10:18:35.829Z",
+            "maximum_check_interval_seconds": 1
+          },
+          "remote_artifact_ids": [],
+          "collection_status": "VERIFIED",
+          "collected": "2026-10-08T10:18:39.614Z",
+          "log_snapshot": {
+            "stdout": "{\"previewPath\":\"/outputs/figure.png\",\"ok\":true,\"resultPath\":\"/outputs/results.json\",\"figurePath\":\"/outputs/figure.png\",\"adapterVersion\":\"1\",\"language\":\"r\",\"scientificMethod\":\"SVD\"}",
+            "stderr": "During startup - Warning message:\nIn file(file, \"rt\") :\n  cannot open file '/usr/lib/R/etc/repositories': No such file or directory\n",
+            "sha256": "0ffd0b6ee49d5f04bae8f03c0f448f82a72bfa103dae7f1e688bcddeb264b106",
+            "captured_at": "2026-10-08T10:18:39.696Z",
+            "coverage": "BOUNDED_TAIL; NOT_COMPLETE_LOG",
+            "status": "CAPTURED"
+          },
+          "id": "compute-job-d0d9b87b-6988-4417-8996-3195d728ba0b",
+          "kind": "compute-job",
+          "project": "owned-figure-acceptance",
+          "session": "owned-figure-session",
+          "created": "2026-10-08T10:18:35.610Z"
+        },
+        {
+          "backend_id": "compute-backend-local",
+          "grant_id": "compute-grant-5c8057bb-8c22-499f-8956-4cdc7662d8fc",
+          "upload_grant_id": null,
+          "plan_id": "compute-plan-b010e3dd-e9a1-4212-832c-2500bdb4a37e",
+          "plan_hash": "4dc1c324a4e10cf3001e75d9b4467119cfdc972eb82a6f1f1f8c5053395e0c38",
+          "spec_hash": "a93ea04f293f8fedba9378738cc13fb7b2960aa28016c2f1f0b3ff40280f265b",
+          "idempotency_key": "plot-plot-spec-a2e883de-9bbe-4f4a-86dc-6ca70dea3bb2-1-run-8f16982d-9b54-44d0-a905-4fcfe1d84db0-render",
+          "resources": {
+            "cpus": 1,
+            "memory_mb": 2048,
+            "gpus": 0,
+            "disk_mb": 64
+          },
+          "status": "COMPLETED",
+          "remote_id": "ds-science-compute-job-3116c1ec-6ebc-47db-8be9-d3c4e968e9bb.service",
+          "health_interval_seconds": 1,
+          "next_poll_at": 1791454729561,
+          "scientific_review": "NOT_RUN",
+          "reservation": "RELEASED",
+          "outputs": [
+            "artifact-5b7b6b92-ec6c-4669-a03b-c45478c3aee0",
+            "artifact-2d24dfde-33c7-4b65-b736-f1a1563e64bd"
+          ],
+          "submitted": "2026-10-08T10:18:45.049Z",
+          "binding": null,
+          "updated": "2026-10-08T10:18:49.005Z",
+          "observation": {
+            "status": "COMPLETED",
+            "exit_code": 0,
+            "termination_confirmed": true,
+            "supervised": true,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "3398099000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "heartbeat": {
+              "child_pid": 1564064,
+              "heartbeat_at": 1791454728.0624928,
+              "runner_pid": 1563870,
+              "scientific_progress": "NOT_OBSERVED",
+              "signals": {
+                "cpu.stat": "usage_usec 3033081\nuser_usec 2709072\nsystem_usec 324008\ncore_sched.force_idle_usec 0\n",
+                "io.stat": null,
+                "memory.current": "150769664\n"
+              }
+            },
+            "progress": 1791454728.4279046
+          },
+          "health": {
+            "status": "TERMINAL",
+            "at": 1791454728561,
+            "lastActivity": 1791454728561,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "3398099000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "progress": 1791454728.4279046
+          },
+          "monitoring_failures": 0,
+          "last_observed": "2026-10-08T10:18:48.561Z",
+          "termination_confirmed": true,
+          "summary_at": 1791454725171,
+          "summary": {
+            "status": "RUNNING",
+            "health": "QUIET",
+            "at": "2026-10-08T10:18:45.171Z",
+            "maximum_check_interval_seconds": 1
+          },
+          "remote_artifact_ids": [],
+          "collection_status": "VERIFIED",
+          "collected": "2026-10-08T10:18:48.927Z",
+          "log_snapshot": {
+            "stdout": "{\"previewPath\":\"/outputs/figure.png\",\"ok\":true,\"resultPath\":\"/outputs/results.json\",\"figurePath\":\"/outputs/figure.png\",\"adapterVersion\":\"1\",\"language\":\"r\",\"scientificMethod\":\"SVD\"}",
+            "stderr": "During startup - Warning message:\nIn file(file, \"rt\") :\n  cannot open file '/usr/lib/R/etc/repositories': No such file or directory\n",
+            "sha256": "0ffd0b6ee49d5f04bae8f03c0f448f82a72bfa103dae7f1e688bcddeb264b106",
+            "captured_at": "2026-10-08T10:18:49.005Z",
+            "coverage": "BOUNDED_TAIL; NOT_COMPLETE_LOG",
+            "status": "CAPTURED"
+          },
+          "id": "compute-job-3116c1ec-6ebc-47db-8be9-d3c4e968e9bb",
+          "kind": "compute-job",
+          "project": "owned-figure-acceptance",
+          "session": "owned-figure-session",
+          "created": "2026-10-08T10:18:44.936Z"
+        },
+        {
+          "backend_id": "compute-backend-local",
+          "grant_id": "compute-grant-5c8057bb-8c22-499f-8956-4cdc7662d8fc",
+          "upload_grant_id": null,
+          "plan_id": "compute-plan-16a0c16a-8e0c-4e97-80f0-d13c5843d67a",
+          "plan_hash": "a5aee561a57718f360987c1b58a739294a7d8c9e67a9dd2db80f84c9487b8452",
+          "spec_hash": "ee2f1e807b858370d32d5ee99739ccaae4a009875001e5f14fa5d6ffa2491b8c",
+          "idempotency_key": "plot-plot-spec-a2e883de-9bbe-4f4a-86dc-6ca70dea3bb2-2-run-042d2de6-ed5f-4154-a892-be2594c9cb02-analysis",
+          "resources": {
+            "cpus": 1,
+            "memory_mb": 2048,
+            "gpus": 0,
+            "disk_mb": 64
+          },
+          "status": "COMPLETED",
+          "remote_id": "ds-science-compute-job-5108b823-5e34-41d4-8e7f-40e05fb02c6c.service",
+          "health_interval_seconds": 1,
+          "next_poll_at": 1791454738881,
+          "scientific_review": "NOT_RUN",
+          "reservation": "RELEASED",
+          "outputs": [
+            "artifact-1937ccc5-52bf-42c7-afad-9cd93d8b2daf"
+          ],
+          "submitted": "2026-10-08T10:18:54.378Z",
+          "binding": null,
+          "updated": "2026-10-08T10:18:58.281Z",
+          "observation": {
+            "status": "COMPLETED",
+            "exit_code": 0,
+            "termination_confirmed": true,
+            "supervised": true,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "2441991000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "heartbeat": {
+              "child_pid": 1564531,
+              "heartbeat_at": 1791454736.4774873,
+              "runner_pid": 1564493,
+              "scientific_progress": "NOT_OBSERVED",
+              "signals": {
+                "cpu.stat": "usage_usec 2117199\nuser_usec 1846557\nsystem_usec 270642\ncore_sched.force_idle_usec 0\n",
+                "io.stat": null,
+                "memory.current": "139591680\n"
+              }
+            },
+            "progress": 1791454736.7925305
+          },
+          "health": {
+            "status": "TERMINAL",
+            "at": 1791454737881,
+            "lastActivity": 1791454737881,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "2441991000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "progress": 1791454736.7925305
+          },
+          "monitoring_failures": 0,
+          "last_observed": "2026-10-08T10:18:57.881Z",
+          "termination_confirmed": true,
+          "summary_at": 1791454734555,
+          "summary": {
+            "status": "RUNNING",
+            "health": "QUIET",
+            "at": "2026-10-08T10:18:54.555Z",
+            "maximum_check_interval_seconds": 1
+          },
+          "remote_artifact_ids": [],
+          "collection_status": "VERIFIED",
+          "collected": "2026-10-08T10:18:58.198Z",
+          "log_snapshot": {
+            "stdout": "{\"ok\":true,\"resultPath\":\"/outputs/results.json\",\"adapterVersion\":\"1\",\"language\":\"r\",\"scientificMethod\":\"SVD\"}",
+            "stderr": "During startup - Warning message:\nIn file(file, \"rt\") :\n  cannot open file '/usr/lib/R/etc/repositories': No such file or directory\n",
+            "sha256": "c2f8f83a91ea678b66d28ced9575638da822d0d1220dd08771671bd21898fb25",
+            "captured_at": "2026-10-08T10:18:58.281Z",
+            "coverage": "BOUNDED_TAIL; NOT_COMPLETE_LOG",
+            "status": "CAPTURED"
+          },
+          "id": "compute-job-5108b823-5e34-41d4-8e7f-40e05fb02c6c",
+          "kind": "compute-job",
+          "project": "owned-figure-acceptance",
+          "session": "owned-figure-session",
+          "created": "2026-10-08T10:18:54.245Z"
+        },
+        {
+          "backend_id": "compute-backend-local",
+          "grant_id": "compute-grant-5c8057bb-8c22-499f-8956-4cdc7662d8fc",
+          "upload_grant_id": null,
+          "plan_id": "compute-plan-5ff30b32-ab3f-4aa1-8fbd-53e483ade714",
+          "plan_hash": "21d6ec712b98ac853047a41f9542fe6fc3737308d364e52899991fd7b16fe113",
+          "spec_hash": "9aaba926bc19d9c79fca1b90c1db595060f08779e7cbf2e040bfa732383c9fb4",
+          "idempotency_key": "plot-plot-spec-a2e883de-9bbe-4f4a-86dc-6ca70dea3bb2-2-run-042d2de6-ed5f-4154-a892-be2594c9cb02-render",
+          "resources": {
+            "cpus": 1,
+            "memory_mb": 2048,
+            "gpus": 0,
+            "disk_mb": 64
+          },
+          "status": "COMPLETED",
+          "remote_id": "ds-science-compute-job-d9ba529e-c8ac-410c-8893-b67915b80501.service",
+          "health_interval_seconds": 1,
+          "next_poll_at": 1791454745665,
+          "scientific_review": "NOT_RUN",
+          "reservation": "RELEASED",
+          "outputs": [
+            "artifact-5d19c16e-577a-40fe-a630-4acaa70ee21d",
+            "artifact-21ce0555-6d9f-4293-95f7-8f0ac40c632d"
+          ],
+          "submitted": "2026-10-08T10:19:01.176Z",
+          "binding": null,
+          "updated": "2026-10-08T10:19:05.086Z",
+          "observation": {
+            "status": "COMPLETED",
+            "exit_code": 0,
+            "termination_confirmed": true,
+            "supervised": true,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "3422536000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "heartbeat": {
+              "child_pid": 1564988,
+              "heartbeat_at": 1791454744.162763,
+              "runner_pid": 1564948,
+              "scientific_progress": "NOT_OBSERVED",
+              "signals": {
+                "cpu.stat": "usage_usec 3004813\nuser_usec 2668498\nsystem_usec 336314\ncore_sched.force_idle_usec 0\n",
+                "io.stat": null,
+                "memory.current": "150507520\n"
+              }
+            },
+            "progress": 1791454744.5785334
+          },
+          "health": {
+            "status": "TERMINAL",
+            "at": 1791454744665,
+            "lastActivity": 1791454744665,
+            "signals": {
+              "Result": "success",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryCurrent": "[not set]",
+              "CPUUsageNSec": "3422536000",
+              "TasksCurrent": "[not set]",
+              "CPUQuotaPerSecUSec": "1s",
+              "MemoryMax": "2147483648",
+              "TasksMax": "128",
+              "KillMode": "control-group",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "progress": 1791454744.5785334
+          },
+          "monitoring_failures": 0,
+          "last_observed": "2026-10-08T10:19:04.665Z",
+          "termination_confirmed": true,
+          "summary_at": 1791454741318,
+          "summary": {
+            "status": "RUNNING",
+            "health": "QUIET",
+            "at": "2026-10-08T10:19:01.318Z",
+            "maximum_check_interval_seconds": 1
+          },
+          "remote_artifact_ids": [],
+          "collection_status": "VERIFIED",
+          "collected": "2026-10-08T10:19:04.997Z",
+          "log_snapshot": {
+            "stdout": "{\"previewPath\":\"/outputs/figure.png\",\"ok\":true,\"resultPath\":\"/outputs/results.json\",\"figurePath\":\"/outputs/figure.png\",\"adapterVersion\":\"1\",\"language\":\"r\",\"scientificMethod\":\"SVD\"}",
+            "stderr": "During startup - Warning message:\nIn file(file, \"rt\") :\n  cannot open file '/usr/lib/R/etc/repositories': No such file or directory\n",
+            "sha256": "0ffd0b6ee49d5f04bae8f03c0f448f82a72bfa103dae7f1e688bcddeb264b106",
+            "captured_at": "2026-10-08T10:19:05.086Z",
+            "coverage": "BOUNDED_TAIL; NOT_COMPLETE_LOG",
+            "status": "CAPTURED"
+          },
+          "id": "compute-job-d9ba529e-c8ac-410c-8893-b67915b80501",
+          "kind": "compute-job",
+          "project": "owned-figure-acceptance",
+          "session": "owned-figure-session",
+          "created": "2026-10-08T10:19:00.985Z"
+        }
+      ],
+      "specs": [
+        {
+          "backend_id": "compute-backend-local",
+          "code_id": "compute-code-709b6fd3-0991-48fe-bb4d-53a3f23f0abb",
+          "recipe_id": "analysis-recipe-b6ce09d6-3b7f-4f3b-92fa-37067518aa80",
+          "input_ids": [
+            "artifact-4117bec0-6eb8-423b-b797-52f7df4deb74"
+          ],
+          "output_paths": [
+            "results.json"
+          ],
+          "resources": {
+            "cpus": 1,
+            "memory_mb": 2048,
+            "gpus": 0,
+            "disk_mb": 64
+          },
+          "runtime_mode": "unbounded",
+          "wall_time_seconds": null,
+          "check_id": "software-check-e68869c3-e252-4f29-80a6-0a4f2a887289",
+          "idempotency_key": "plot-plot-spec-a2e883de-9bbe-4f4a-86dc-6ca70dea3bb2-0-run-3631dbab-b2d1-4c7d-a377-9f71fad34915-analysis",
+          "job_kind": "analysis",
+          "execution_version": "0.10.0-dev.8",
+          "runner_version": "compute-runner/3",
+          "project": "owned-figure-acceptance",
+          "session": "owned-figure-session",
+          "code": "# Native R scientific recipes and ggplot2 renderers. Parameters never become code.\nsuppressPackageStartupMessages(library(jsonlite))\nsuppressPackageStartupMessages(library(ggplot2))\nvec <- function(x) unlist(x,use.names=FALSE)\nmat <- function(x) if(is.matrix(x)) x else do.call(rbind,lapply(x,vec))\nframe <- function(rows) as.data.frame(do.call(rbind,lapply(rows,function(x) as.data.frame(x,stringsAsFactors=FALSE,check.names=FALSE))))\nadjust <- function(p,method) p.adjust(p,method=if(method==\"none\") \"none\" else method)\nprepare_matrix <- function(d,p) {\n x <- mat(d$matrix)[,match(vec(p$features),vec(d$features)),drop=FALSE];keep<-apply(x,2,var)>p$minVariance;x<-x[,keep,drop=FALSE]\n if(nrow(x)<3 || ncol(x)<2) stop(\"PCA/embedding requires at least 3 samples and 2 varying features\")\n if(isTRUE(p$center)) x<-sweep(x,2,colMeans(x),\"-\")\n if(isTRUE(p$scale)) x<-sweep(x,2,apply(x,2,sd),\"/\")\n list(x=x,features=vec(p$features)[keep])\n}\npca <- function(d,p) {\n a<-prepare_matrix(d,p);sv<-svd(a$x);k<-min(p$components,length(sv$d));list(scores=sv$u[,seq_len(k),drop=FALSE]%*%diag(sv$d[seq_len(k)],nrow=k),loadings=sv$v[,seq_len(k),drop=FALSE],variance=sv$d^2/sum(sv$d^2),features=a$features,method=\"SVD\",n=nrow(a$x))\n}\nescore <- function(names,scores,members,weight) {\n hits<-names %in% members;nh<-sum(hits);if(!nh||nh==length(names))stop(\"Invalid gene set overlap\")\n w<-abs(scores)^weight;total<-sum(w[hits]);if(total==0)w[hits]<-1\n curve<-cumsum(ifelse(hits,w/(if(total==0)nh else total),-1/(length(names)-nh)))\n list(ES=curve[which.max(abs(curve))],curve=curve,hits=which(hits)-1)\n}\nanalyze <- function(t,d,p) {\n set.seed(p$seed %||% 42)\n if(t %in% c(\"bar\",\"line\",\"scatter\",\"box\",\"violin\")) {\n  x<-frame(d$rows);x$`_y`<-as.numeric(x[[p$y]]);if(p$transform==\"log1p\")x$`_y`<-log1p(x$`_y`)\n  x$`_facet`<-if(p$facet==\"none\")\"\" else as.character(x[[p$facet]])\n  keys<-unique(data.frame(x=as.character(x[[p$x]]),group=as.character(x[[p$group]]),facet=x$`_facet`));s<-lapply(seq_len(nrow(keys)),function(i){k<-keys[i,];v<-x$`_y`[as.character(x[[p$x]])==k$x&as.character(x[[p$group]])==k$group&x$`_facet`==k$facet];sd<-if(length(v)>1)sd(v) else 0;se<-sd/sqrt(length(v));error<-switch(p$error %||% \"none\",none=0,sd=sd,se=se,ci95=se*qt(.975,max(1,length(v)-1)));list(x=k$x,group=k$group,facet=k$facet,n=length(v),value=if(identical(p$summary,\"median\"))median(v) else mean(v),error=error)})\n  result<-list(rows=lapply(seq_len(nrow(x)),function(i)as.list(x[i,])),summary=s,n=nrow(x),method=\"fixed data mapping\")\n  groups<-unique(x[[p$group]])\n  if(t %in% c(\"box\",\"violin\")&&length(groups)==2){a<-x$`_y`[x[[p$group]]==groups[1]];b<-x$`_y`[x[[p$group]]==groups[2]];test<-if(p$test==\"welch\")t.test(a,b,paired=p$paired) else wilcox.test(a,b,paired=p$paired,exact=FALSE);result$test<-list(statistic=unname(test$statistic),p=test$p.value,paired=p$paired,method=p$test)}\n  return(result)\n }\n if(t==\"correlation\") {\n  x<-frame(d$rows)[,vec(p$columns),drop=FALSE];r<-cor(x,method=p$method);pv<-matrix(0,ncol(x),ncol(x));for(i in seq_len(ncol(x)))for(j in seq_len(ncol(x)))if(i!=j)pv[i,j]<-cor.test(x[,i],x[,j],method=p$method,exact=FALSE)$p.value\n  return(list(matrix=unname(r),p=pv,columns=p$columns,method=p$method,n=nrow(x)))\n }\n if(t==\"volcano\") {\n  if(!is.null(d$differential)){a<-frame(d$differential);return(list(genes=a$gene,logFC=a$logFC,p=a$p,padj=a$padj,method=\"provided differential statistics; upstream statistical test NOT_RUN\"))}\n  x<-mat(d$matrix);groups<-vec(d$groups);a<-x[groups==p$groupA,,drop=FALSE];b<-x[groups==p$groupB,,drop=FALSE];if(nrow(a)<2||nrow(b)<2)stop(\"Replicates required\")\n  keep<-colMeans(x)>=p$minMean;pv<-vapply(which(keep),function(i)t.test(b[,i],a[,i],paired=p$paired)$p.value,0.);fc<-log2((colMeans(b)+1)/(colMeans(a)+1));return(list(genes=vec(d$features)[keep],logFC=fc[keep],p=pv,padj=adjust(pv,p$adjust),method=if(p$paired)\"paired t\" else \"Welch t on supplied preprocessed matrix\",contrast=c(p$groupB,p$groupA)))\n }\n if(t==\"heatmap\") {\n  x<-t(mat(d$matrix)[,match(vec(p$features),vec(d$features)),drop=FALSE]);if(p$standardize==\"row\")x<-t(scale(t(x)));if(p$standardize==\"column\")x<-scale(x);x[!is.finite(x)]<-0\n  distance<-function(x)if(p$distance==\"correlation\")as.dist(1-cor(t(x))) else dist(x)\n  ri<-if(p$clusterRows)hclust(distance(x),method=p$linkage)$order else seq_len(nrow(x));ci<-if(p$clusterColumns)hclust(distance(t(x)),method=p$linkage)$order else seq_len(ncol(x))\n  return(list(matrix=x,rowOrder=ri-1,columnOrder=ci-1,features=p$features,samples=d$samples,groups=d$groups))\n }\n if(t==\"pca\")return(pca(d,p))\n if(t %in% c(\"umap\",\"tsne\",\"cluster\")) {\n  if(t %in% c(\"umap\",\"tsne\")&&isTRUE(d$fixedEmbedding))return(list(embedding=mat(d$embedding),groups=d$groups,method=\"fixed embedding; upstream embedding computation NOT_RUN\"))\n  a<-pca(d,p);x<-a$scores\n  embedding<-if(t==\"tsne\")Rtsne::Rtsne(x,dims=2,perplexity=p$perplexity,max_iter=p$iterations,pca=FALSE,check_duplicates=FALSE,num_threads=1)$Y else uwot::umap(x,n_neighbors=p$neighbors,min_dist=p$minDist,n_components=2,n_threads=1,n_sgd_threads=1,verbose=FALSE)\n  result<-list(embedding=embedding,pca=a,groups=d$groups,method=t)\n  if(t==\"cluster\"){dm<-as.matrix(dist(x));diag(dm)<-Inf;edges<-do.call(rbind,lapply(seq_len(nrow(x)),function(i)cbind(i,order(dm[i,])[seq_len(p$neighbors)])));g<-igraph::graph_from_edgelist(edges,directed=FALSE);g<-igraph::simplify(g);result$clusters<-as.integer(igraph::membership(igraph::cluster_louvain(g,resolution=p$resolution)));result$method<-\"PCA -> kNN -> Louvain; UMAP visual embedding\"}\n  return(result)\n }\n if(t %in% c(\"enrichment_dot\",\"enrichment_bar\")) {\n  background<-unique(vec(p$background));genes<-unique(vec(p$genes));out<-list()\n  for(name in names(d$geneSets)){members<-intersect(vec(d$geneSets[[name]]),background);if(length(members)<p$minSize||length(members)>p$maxSize)next;k<-length(intersect(genes,members));out[[length(out)+1]]<-list(name=name,overlap=k,size=length(members),p=phyper(k-1,length(members),length(background)-length(members),length(genes),lower.tail=FALSE),ratio=k/max(1,length(genes)))}\n  if(!length(out))stop(\"No eligible gene sets\");q<-adjust(vapply(out,function(s)s$p,0.),p$adjust);for(i in seq_along(out))out[[i]]$padj<-q[i]\n  return(list(sets=out,background=length(background),inputGenes=length(genes),geneSetVersion=p$geneSetVersion,method=\"hypergeometric ORA\"))\n }\n if(t==\"gsea\") {\n  ranked<-frame(d$ranked);if(anyDuplicated(ranked$gene)){if(p$duplicates==\"error\")stop(\"Duplicate ranked gene\");ranked<-ranked[order(-abs(ranked$score)),];ranked<-ranked[!duplicated(ranked$gene),]}\n  ranked<-ranked[order(ranked$score,ranked$gene,decreasing=p$direction==\"descending\"),];out<-list()\n  for(name in names(d$geneSets)){members<-intersect(vec(d$geneSets[[name]]),ranked$gene);if(length(members)<p$minSize||length(members)>p$maxSize||length(members)==nrow(ranked))next;s<-escore(ranked$gene,ranked$score,members,p$weight);null<-replicate(p$permutations,escore(ranked$gene,ranked$score,sample(ranked$gene,length(members)),p$weight)$ES);same<-null[null*s$ES>=0];s$NES<-s$ES/(if(length(same))mean(abs(same)) else 1);s$p<-(1+sum(abs(same)>=abs(s$ES)))/(1+length(same));s$name<-name;s$size<-length(members);out[[length(out)+1]]<-s}\n  if(!length(out))stop(\"No eligible gene sets\");q<-adjust(vapply(out,function(s)s$p,0.),p$adjust);for(i in seq_along(out))out[[i]]$padj<-q[i]\n  return(list(sets=out,rankedGenes=ranked$gene,geneSetVersion=p$geneSetVersion,method=\"weighted preranked GSEA; gene-label permutation; sign-specific null; plus-one p\"))\n }\n if(t==\"cell_proportion\") {\n  x<-frame(d$rows);groups<-unique(as.character(x[[p$group]]));cats<-unique(as.character(x[[p$category]]));counts<-table(factor(x[[p$group]],levels=groups),factor(x[[p$category]],levels=cats));values<-if(p$normalize)counts/rowSums(counts) else counts\n  return(list(groups=groups,categories=cats,counts=unname(unclass(counts)),values=unname(unclass(values))))\n }\n if(t==\"gene_expression\") {\n  values<-mat(d$matrix)[,match(p$gene,vec(d$features))];if(p$transform==\"log1p\")values<-log1p(values);return(list(values=values,groups=d$groups,gene=p$gene,embedding=d$embedding,n=length(values)))\n }\n if(t==\"km\") {\n  x<-frame(d$rows);fit<-survival::survfit(survival::Surv(as.numeric(x[[p$time]]),x[[p$event]]==p$eventValue)~as.character(x[[p$group]]),conf.int=p$confidence,conf.type=\"plain\");s<-summary(fit);if(is.null(s$strata))s$strata<-rep(unique(as.character(x[[p$group]]))[1],length(s$time));out<-lapply(unique(as.character(s$strata)),function(g){ix<-which(as.character(s$strata)==g);list(group=g,curve=c(list(list(time=0,survival=1,lower=1,upper=1,atRisk=sum(as.character(x[[p$group]])==sub(\".*=\",\"\",g)),events=0)),lapply(ix,function(i)list(time=s$time[i],survival=s$surv[i],lower=if(is.na(s$lower[i]))0 else s$lower[i],upper=if(is.na(s$upper[i]))0 else s$upper[i],atRisk=s$n.risk[i],events=s$n.event[i]))))})\n  return(list(strata=out,method=\"Kaplan-Meier; Greenwood plain CI\",eventValue=p$eventValue))\n }\n if(t==\"forest\") {\n  x<-frame(d$rows);covariates<-vec(p$covariates);z<-as.matrix(x[,covariates,drop=FALSE]);fit<-survival::coxph(survival::Surv(as.numeric(x[[p$time]]),x[[p$event]]==p$eventValue)~z,ties=\"breslow\");b<-unname(coef(fit));se<-sqrt(diag(vcov(fit)));q<-qnorm((1+p$confidence)/2)\n  return(list(terms=covariates,beta=b,HR=exp(b),lower=exp(b-q*se),upper=exp(b+q*se),p=2*pnorm(-abs(b/se)),method=\"Cox proportional hazards; Breslow ties; numeric covariates\",n=nrow(x),events=sum(x[[p$event]]==p$eventValue)))\n }\n if(t==\"roc\") {\n  x<-frame(d$rows);labels<-x[[p$label]]==p$positive;if(length(unique(labels))!=2)stop(\"ROC requires both classes\");score<-x[[p$score]]*if(p$scoreDirection==\"higher\")1 else -1;thresholds<-c(Inf,sort(unique(score),decreasing=TRUE));tpr<-vapply(thresholds,function(s)sum(score>=s&labels)/sum(labels),0.);fpr<-vapply(thresholds,function(s)sum(score>=s&!labels)/sum(!labels),0.);auc<-sum(diff(fpr)*(head(tpr,-1)+tail(tpr,-1))/2)\n  return(list(fpr=fpr,tpr=tpr,thresholds=thresholds,AUC=auc,positive=p$positive,validation=p$validation,n=nrow(x)))\n }\n stop(\"Unsupported adapter\")\n}\n`%||%` <- function(a,b)if(is.null(a))b else a\nrender <- function(t,d,r,p,path) {\n pal<-function(n)if(p$palette==\"coolwarm\")colorRampPalette(c(\"#3b4cc0\",\"white\",\"#b40426\"))(n) else hcl.colors(n,if(p$palette==\"magma\")\"Inferno\" else \"Viridis\")\n col<-p$color;alpha<-p$alpha;lw<-p$lineWidth;size<-p$pointSize;g<-NULL\n if(t %in% c(\"bar\",\"line\",\"scatter\",\"box\",\"violin\")) {\n  x<-frame(r$rows);x$mappedX<-x[[p$x]];x$mappedY<-as.numeric(x$`_y`);x$mappedGroup<-as.character(x[[p$group]]);if(t==\"line\"&&p$sort!=\"input\")x<-x[order(x$mappedX,decreasing=p$sort==\"descending\"),];g<-ggplot(x,aes(mappedX,mappedY))\n  if(t==\"bar\"){s<-frame(r$summary);if(p$sort!=\"input\")s<-s[order(s$value,decreasing=p$sort==\"descending\"),];s$x<-factor(s$x,levels=unique(s$x));g<-ggplot(s,aes(x,value,fill=group,group=group))+geom_col(position=\"dodge\",alpha=alpha,fill=col)+geom_errorbar(aes(ymin=value-error,ymax=value+error),position=position_dodge(.9),width=.2);if(p$facet!=\"none\")g<-g+facet_wrap(~facet)}\n  if(t==\"line\")g<-g+geom_path(aes(color=mappedGroup,group=mappedGroup),linewidth=lw,alpha=alpha,position=position_jitter(width=p$jitter,height=0,seed=p$seed))\n  if(t==\"scatter\")g<-g+geom_point(aes(fill=mappedGroup),shape=21,color=col,size=size,alpha=alpha,position=position_jitter(width=p$jitter,height=0,seed=p$seed))\n  if(t %in% c(\"box\",\"violin\")){g<-ggplot(x,aes(mappedGroup,mappedY));g<-g+(if(t==\"box\")geom_boxplot(fill=col,alpha=alpha) else geom_violin(fill=col,alpha=alpha));if(p$jitter>0)g<-g+geom_point(position=position_jitter(width=p$jitter,height=0,seed=p$seed),color=col,size=size,alpha=alpha)}\n  if(p$facet!=\"none\"&&t!=\"bar\"){x$facetColumn<-as.character(x[[p$facet]]);g$data<-x;g<-g+facet_wrap(~facetColumn)}\n }\n if(t %in% c(\"correlation\",\"heatmap\")) {\n  x<-mat(r$matrix);if(t==\"heatmap\"){ri<-vec(r$rowOrder)+1;ci<-vec(r$columnOrder)+1;labels<-vec(r$features)[ri];samples<-vec(r$samples)[ci];x<-x[ri,ci,drop=FALSE]} else {labels<-samples<-vec(r$columns)}\n  a<-expand.grid(row=seq_len(nrow(x)),column=seq_len(ncol(x)));a$value<-as.vector(x);g<-ggplot(a,aes(column,row,fill=value))+geom_tile()+scale_y_continuous(breaks=seq_along(labels),labels=labels)+scale_x_continuous(breaks=seq_along(samples),labels=samples)+theme(axis.text.x=element_text(angle=90));if(t==\"heatmap\"&&p$annotation)g<-g+labs(caption=paste(\"Groups:\",paste(vec(r$groups),collapse=\", \")))\n }\n if(t==\"volcano\") {\n  x<-data.frame(gene=vec(r$genes),fc=vec(r$logFC),p=vec(r[[p$pField]]));x$y<--log10(pmax(x$p,1e-300));x$highlight<-x$p<=p$highlightP&abs(x$fc)>=p$highlightFC;g<-ggplot(x,aes(fc,y))+geom_point(aes(color=highlight),size=size,alpha=alpha)+scale_color_manual(values=c(\"FALSE\"=\"#aaaaaa\",\"TRUE\"=col))+geom_hline(yintercept=-log10(max(p$highlightP,1e-300)),linetype=2,linewidth=lw)+geom_vline(xintercept=c(-1,1)*p$highlightFC,linetype=2,linewidth=lw);if(p$topN>0)g<-g+geom_text(data=head(x[order(-x$y),],p$topN),aes(label=gene),vjust=-.5)\n }\n if(t %in% c(\"pca\",\"umap\",\"tsne\",\"cluster\")) {\n  x<-mat(if(t==\"pca\")r$scores else r$embedding);if(t==\"pca\")x<-x[,c(p$pcX,p$pcY),drop=FALSE];a<-data.frame(x=x[,1],y=x[,2],group=as.character(vec(r$clusters %||% d$groups)));g<-ggplot(a,aes(x,y,color=group))+geom_point(size=size,alpha=alpha)\n  if(t==\"pca\"){g<-g+labs(x=sprintf(\"PC%d (%.1f%%)\",p$pcX,vec(r$variance)[p$pcX]*100),y=sprintf(\"PC%d (%.1f%%)\",p$pcY,vec(r$variance)[p$pcY]*100));if(p$ellipse)g<-g+stat_ellipse(type=\"norm\",level=p$ellipseLevel,linewidth=lw)}\n }\n if(t %in% c(\"enrichment_dot\",\"enrichment_bar\")){a<-frame(r$sets);a<-head(a[order(a$padj),],p$topN);g<-if(t==\"enrichment_bar\")ggplot(a,aes(-log10(pmax(padj,1e-300)),reorder(name,padj)))+geom_col(fill=col,alpha=alpha) else ggplot(a,aes(ratio,reorder(name,padj),size=overlap,color=-log10(pmax(padj,1e-300))))+geom_point(alpha=alpha)}\n if(t==\"gsea\") {\n  s<-Filter(function(s)s$name==p$geneSet,r$sets);if(!length(s))stop(\"Selected gene set absent from fixed results\");s<-s[[1]];x<-data.frame(rank=seq_along(vec(s$curve))-1,score=vec(s$curve));g<-ggplot(x,aes(rank,score))+geom_line(color=col,linewidth=lw)+geom_point(data=data.frame(rank=vec(s$hits),score=0),shape=\"|\",color=col)+labs(subtitle=sprintf(\"ES=%.3g NES=%.3g q=%.3g\",s$ES,s$NES,s$padj))\n }\n if(t==\"cell_proportion\"){v<-mat(r$values);a<-expand.grid(group=vec(r$groups),category=vec(r$categories));a$value<-as.vector(v);g<-ggplot(a,aes(group,value,fill=category))+geom_col(alpha=alpha)}\n if(t==\"gene_expression\") {\n  a<-data.frame(value=vec(r$values),group=vec(r$groups));g<-ggplot(a,aes(group,value))+geom_violin(fill=col,alpha=alpha)\n  if(p$display==\"dot\"){s<-aggregate(value~group,a,mean);n<-aggregate(value~group,transform(a,value=as.numeric(value>0)),sum);s$count<-n$value;g<-ggplot(s,aes(group,value,size=count))+geom_point(color=col,alpha=alpha)}\n  if(p$display==\"feature\"){if(is.null(r$embedding))stop(\"Fixed embedding required\");e<-mat(r$embedding);a$x<-e[,1];a$y<-e[,2];g<-ggplot(a,aes(x,y,color=value))+geom_point(size=size,alpha=alpha)}\n }\n if(t==\"km\"){a<-do.call(rbind,lapply(r$strata,function(s){a<-frame(s$curve);a$group<-s$group;a}));g<-ggplot(a,aes(time,survival,color=group))+geom_step(linewidth=lw)+geom_ribbon(aes(ymin=lower,ymax=upper,fill=group),alpha=alpha*.2,color=NA)+labs(x=p$timeUnit,y=\"Survival probability\")+coord_cartesian(ylim=c(0,1.05))}\n if(t==\"forest\"){a<-data.frame(term=vec(r$terms),HR=vec(r$HR),lower=vec(r$lower),upper=vec(r$upper));g<-ggplot(a,aes(HR,term))+geom_point(color=col,size=size)+geom_errorbar(aes(xmin=lower,xmax=upper),orientation=\"y\",color=col,linewidth=lw)+geom_vline(xintercept=1,linetype=2)+scale_x_log10()+labs(x=\"Hazard ratio (covariate +1 unit)\")}\n if(t==\"roc\"){a<-data.frame(fpr=vec(r$fpr),tpr=vec(r$tpr));g<-ggplot(a,aes(fpr,tpr))+geom_line(color=col,linewidth=lw)+geom_abline(slope=1,intercept=0,linetype=2)+labs(subtitle=sprintf(\"AUC=%.4f\",r$AUC),x=\"False positive rate\",y=\"True positive rate\")}\n if(t==\"enrichment_dot\"||t==\"gene_expression\"&&p$display==\"dot\")g<-g+scale_size_continuous(range=c(size*.7,size*4))\n if(is.null(g))stop(\"No renderer\")\n if(!is.null(p$xLabel)&&nzchar(p$xLabel))g<-g+labs(x=p$xLabel);if(!is.null(p$yLabel)&&nzchar(p$yLabel))g<-g+labs(y=p$yLabel)\n if(!is.null(p$xLimits)||!is.null(p$yLimits))g<-g+coord_cartesian(xlim=vec(p$xLimits),ylim=vec(p$yLimits))\n if(p$logX)g<-g+scale_x_log10();if(p$logY)g<-g+scale_y_log10()\n g<-g+labs(title=p$title)+theme_minimal(base_size=p$fontSize,base_family=p$fontFamily)+theme(legend.position=if(p$legend)\"right\" else \"none\",plot.background=element_rect(fill=p$exportBackground,color=NA))\n # Palette is applied only to applicable continuous aesthetics; discrete groups retain native scales.\n if(t %in% c(\"correlation\",\"heatmap\"))g<-g+scale_fill_gradientn(colours=if(p$palette==\"coolwarm\")c(\"#3b4cc0\",\"white\",\"#b40426\") else pal(20))\n if(t %in% c(\"enrichment_dot\")||t==\"gene_expression\"&&p$display==\"feature\")g<-g+scale_color_gradientn(colours=pal(20))\n if(t %in% c(\"pca\",\"umap\",\"tsne\",\"cluster\",\"line\",\"scatter\",\"cell_proportion\",\"bar\",\"km\")){g<-g+scale_color_manual(values=rep(pal(20),10))+scale_fill_manual(values=rep(pal(20),10))}\n if(t==\"scatter\"&&length(unique(g$data$mappedGroup))==1)g<-g+scale_color_manual(values=col)\n device<-switch(p$format,png=\"png\",pdf=\"pdf\",svg=function(...)grDevices::svg(...),tiff=\"tiff\",stop(\"Unsupported export format\"))\n ggsave(path,g,device=device,width=p$width,height=p$height,units=\"in\",dpi=p$dpi,bg=p$exportBackground,limitsize=TRUE)\n}\nargs<-commandArgs(TRUE);req<-fromJSON(args[1],simplifyVector=FALSE);d<-fromJSON(req$input,simplifyVector=FALSE);p<-modifyList(list(color=\"#285d49\",palette=\"viridis\",pointSize=3,lineWidth=1.5,alpha=.8,legend=FALSE,logX=FALSE,logY=FALSE,sort=\"input\",seed=42),req$parameters);t<-req$type;if(t %in% c(\"box\",\"violin\"))p$x<-p$group;dir.create(req$directory,recursive=TRUE,showWarnings=FALSE)\nr<-if(!is.null(req$fixedResults))fromJSON(req$fixedResults,simplifyVector=FALSE) else analyze(t,d,p)\nresultPath<-file.path(req$directory,\"results.json\");figurePath<-file.path(req$directory,paste0(\"figure.\",p$format));write_json(r,resultPath,auto_unbox=TRUE,null=\"null\",digits=16,na=\"null\")\nif(isTRUE(req$analysisOnly)){cat(toJSON(list(ok=TRUE,resultPath=resultPath,adapterVersion=\"1\",language=\"r\",scientificMethod=r$method %||% \"fixed cohort summary\"),auto_unbox=TRUE));quit(status=0)}\nrender(t,d,r,p,figurePath)\npreviewPath<-if(p$format==\"png\")figurePath else file.path(req$directory,\"preview.png\");if(p$format!=\"png\"){previewParams<-p;previewParams$format<-\"png\";render(t,d,r,previewParams,previewPath)}\ncat(toJSON(list(previewPath=previewPath,ok=TRUE,resultPath=resultPath,figurePath=figurePath,adapterVersion=\"1\",language=\"r\",scientificMethod=r$method %||% \"fixed cohort summary\"),auto_unbox=TRUE))\n",
+          "code_hash": "a4c9534661eecb6b443eac2684c7685b3f5e127fad8cfed90e56f63024065aac",
+          "language": "r",
+          "packages": [
+            "jsonlite",
+            "ggplot2"
+          ],
+          "input_hashes": [
+            {
+              "id": "artifact-4117bec0-6eb8-423b-b797-52f7df4deb74",
+              "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d",
+              "bytes": 9620
+            }
+          ],
+          "data_labels": [
+            "SYNTHETIC"
+          ],
+          "code_review_id": "compute-code-review-279c7127-fdb8-4517-b95d-e5163a1c0c30",
+          "environment": {
+            "fingerprint": "f5210e70fbfdf29d106c256b68b05f194089aedc4f29cb3447fa0a29b803cf38",
+            "locked": {
+              "identity": {
+                "path": "/usr/lib/R/bin/Rscript",
+                "sha256": "826b274aa29f819f4644c19d8bbcb9889098a928e21ddd01190ed3c83aee23b6"
+              },
+              "version": "4.5.1",
+              "architecture": "x86_64",
+              "libraryPaths": [
+                "/home/crafy/R/x86_64-pc-linux-gnu-library/4.5",
+                "/usr/local/lib/R/site-library",
+                "/usr/lib/R/site-library",
+                "/usr/lib/R/library"
+              ],
+              "bioconductorRelease": "3.22",
+              "packages": [
+                {
+                  "id": "cran:jsonlite",
+                  "name": "jsonlite",
+                  "ecosystem": "cran",
+                  "version": "2.0.0",
+                  "location": "/home/crafy/R/x86_64-pc-linux-gnu-library/4.5/jsonlite",
+                  "metadataMD5": "b47664797b5db8b47bc4cdc6c7a8c771"
+                },
+                {
+                  "id": "cran:ggplot2",
+                  "name": "ggplot2",
+                  "ecosystem": "cran",
+                  "version": "4.0.2",
+                  "location": "/home/crafy/R/x86_64-pc-linux-gnu-library/4.5/ggplot2",
+                  "metadataMD5": "fb29eadb5c0bfb133b0bd570c00949e1"
+                }
+              ],
+              "executorPath": "/usr/bin/Rscript",
+              "enforcement": "none",
+              "language": "r",
+              "executionRole": "COMPUTE",
+              "fingerprint": "f5210e70fbfdf29d106c256b68b05f194089aedc4f29cb3447fa0a29b803cf38"
+            },
+            "executable": "/usr/bin/Rscript",
+            "executable_hash": "826b274aa29f819f4644c19d8bbcb9889098a928e21ddd01190ed3c83aee23b6",
+            "env": {
+              "R_LIBS_USER": "/home/crafy/R/x86_64-pc-linux-gnu-library/4.5:/usr/local/lib/R/site-library:/usr/lib/R/site-library:/usr/lib/R/library"
+            }
+          },
+          "health_interval_seconds": 1,
+          "grant_id": "compute-grant-5c8057bb-8c22-499f-8956-4cdc7662d8fc",
+          "external_limits": null
+        },
+        {
+          "backend_id": "compute-backend-local",
+          "code_id": "compute-code-0aa4a4af-9c6f-4b3d-bc43-9a3da33d9b3a",
+          "recipe_id": "analysis-recipe-b6ce09d6-3b7f-4f3b-92fa-37067518aa80",
+          "input_ids": [
+            "artifact-4117bec0-6eb8-423b-b797-52f7df4deb74"
+          ],
+          "output_paths": [
+            "results.json",
+            "figure.png"
+          ],
+          "resources": {
+            "cpus": 1,
+            "memory_mb": 2048,
+            "gpus": 0,
+            "disk_mb": 64
+          },
+          "runtime_mode": "bounded",
+          "wall_time_seconds": 300,
+          "check_id": "software-check-e68869c3-e252-4f29-80a6-0a4f2a887289",
+          "idempotency_key": "plot-plot-spec-a2e883de-9bbe-4f4a-86dc-6ca70dea3bb2-0-run-3631dbab-b2d1-4c7d-a377-9f71fad34915-render",
+          "job_kind": "plot",
+          "execution_version": "0.10.0-dev.8",
+          "runner_version": "compute-runner/3",
+          "project": "owned-figure-acceptance",
+          "session": "owned-figure-session",
+          "code": "# Native R scientific recipes and ggplot2 renderers. Parameters never become code.\nsuppressPackageStartupMessages(library(jsonlite))\nsuppressPackageStartupMessages(library(ggplot2))\nvec <- function(x) unlist(x,use.names=FALSE)\nmat <- function(x) if(is.matrix(x)) x else do.call(rbind,lapply(x,vec))\nframe <- function(rows) as.data.frame(do.call(rbind,lapply(rows,function(x) as.data.frame(x,stringsAsFactors=FALSE,check.names=FALSE))))\nadjust <- function(p,method) p.adjust(p,method=if(method==\"none\") \"none\" else method)\nprepare_matrix <- function(d,p) {\n x <- mat(d$matrix)[,match(vec(p$features),vec(d$features)),drop=FALSE];keep<-apply(x,2,var)>p$minVariance;x<-x[,keep,drop=FALSE]\n if(nrow(x)<3 || ncol(x)<2) stop(\"PCA/embedding requires at least 3 samples and 2 varying features\")\n if(isTRUE(p$center)) x<-sweep(x,2,colMeans(x),\"-\")\n if(isTRUE(p$scale)) x<-sweep(x,2,apply(x,2,sd),\"/\")\n list(x=x,features=vec(p$features)[keep])\n}\npca <- function(d,p) {\n a<-prepare_matrix(d,p);sv<-svd(a$x);k<-min(p$components,length(sv$d));list(scores=sv$u[,seq_len(k),drop=FALSE]%*%diag(sv$d[seq_len(k)],nrow=k),loadings=sv$v[,seq_len(k),drop=FALSE],variance=sv$d^2/sum(sv$d^2),features=a$features,method=\"SVD\",n=nrow(a$x))\n}\nescore <- function(names,scores,members,weight) {\n hits<-names %in% members;nh<-sum(hits);if(!nh||nh==length(names))stop(\"Invalid gene set overlap\")\n w<-abs(scores)^weight;total<-sum(w[hits]);if(total==0)w[hits]<-1\n curve<-cumsum(ifelse(hits,w/(if(total==0)nh else total),-1/(length(names)-nh)))\n list(ES=curve[which.max(abs(curve))],curve=curve,hits=which(hits)-1)\n}\nanalyze <- function(t,d,p) {\n set.seed(p$seed %||% 42)\n if(t %in% c(\"bar\",\"line\",\"scatter\",\"box\",\"violin\")) {\n  x<-frame(d$rows);x$`_y`<-as.numeric(x[[p$y]]);if(p$transform==\"log1p\")x$`_y`<-log1p(x$`_y`)\n  x$`_facet`<-if(p$facet==\"none\")\"\" else as.character(x[[p$facet]])\n  keys<-unique(data.frame(x=as.character(x[[p$x]]),group=as.character(x[[p$group]]),facet=x$`_facet`));s<-lapply(seq_len(nrow(keys)),function(i){k<-keys[i,];v<-x$`_y`[as.character(x[[p$x]])==k$x&as.character(x[[p$group]])==k$group&x$`_facet`==k$facet];sd<-if(length(v)>1)sd(v) else 0;se<-sd/sqrt(length(v));error<-switch(p$error %||% \"none\",none=0,sd=sd,se=se,ci95=se*qt(.975,max(1,length(v)-1)));list(x=k$x,group=k$group,facet=k$facet,n=length(v),value=if(identical(p$summary,\"median\"))median(v) else mean(v),error=error)})\n  result<-list(rows=lapply(seq_len(nrow(x)),function(i)as.list(x[i,])),summary=s,n=nrow(x),method=\"fixed data mapping\")\n  groups<-unique(x[[p$group]])\n  if(t %in% c(\"box\",\"violin\")&&length(groups)==2){a<-x$`_y`[x[[p$group]]==groups[1]];b<-x$`_y`[x[[p$group]]==groups[2]];test<-if(p$test==\"welch\")t.test(a,b,paired=p$paired) else wilcox.test(a,b,paired=p$paired,exact=FALSE);result$test<-list(statistic=unname(test$statistic),p=test$p.value,paired=p$paired,method=p$test)}\n  return(result)\n }\n if(t==\"correlation\") {\n  x<-frame(d$rows)[,vec(p$columns),drop=FALSE];r<-cor(x,method=p$method);pv<-matrix(0,ncol(x),ncol(x));for(i in seq_len(ncol(x)))for(j in seq_len(ncol(x)))if(i!=j)pv[i,j]<-cor.test(x[,i],x[,j],method=p$method,exact=FALSE)$p.value\n  return(list(matrix=unname(r),p=pv,columns=p$columns,method=p$method,n=nrow(x)))\n }\n if(t==\"volcano\") {\n  if(!is.null(d$differential)){a<-frame(d$differential);return(list(genes=a$gene,logFC=a$logFC,p=a$p,padj=a$padj,method=\"provided differential statistics; upstream statistical test NOT_RUN\"))}\n  x<-mat(d$matrix);groups<-vec(d$groups);a<-x[groups==p$groupA,,drop=FALSE];b<-x[groups==p$groupB,,drop=FALSE];if(nrow(a)<2||nrow(b)<2)stop(\"Replicates required\")\n  keep<-colMeans(x)>=p$minMean;pv<-vapply(which(keep),function(i)t.test(b[,i],a[,i],paired=p$paired)$p.value,0.);fc<-log2((colMeans(b)+1)/(colMeans(a)+1));return(list(genes=vec(d$features)[keep],logFC=fc[keep],p=pv,padj=adjust(pv,p$adjust),method=if(p$paired)\"paired t\" else \"Welch t on supplied preprocessed matrix\",contrast=c(p$groupB,p$groupA)))\n }\n if(t==\"heatmap\") {\n  x<-t(mat(d$matrix)[,match(vec(p$features),vec(d$features)),drop=FALSE]);if(p$standardize==\"row\")x<-t(scale(t(x)));if(p$standardize==\"column\")x<-scale(x);x[!is.finite(x)]<-0\n  distance<-function(x)if(p$distance==\"correlation\")as.dist(1-cor(t(x))) else dist(x)\n  ri<-if(p$clusterRows)hclust(distance(x),method=p$linkage)$order else seq_len(nrow(x));ci<-if(p$clusterColumns)hclust(distance(t(x)),method=p$linkage)$order else seq_len(ncol(x))\n  return(list(matrix=x,rowOrder=ri-1,columnOrder=ci-1,features=p$features,samples=d$samples,groups=d$groups))\n }\n if(t==\"pca\")return(pca(d,p))\n if(t %in% c(\"umap\",\"tsne\",\"cluster\")) {\n  if(t %in% c(\"umap\",\"tsne\")&&isTRUE(d$fixedEmbedding))return(list(embedding=mat(d$embedding),groups=d$groups,method=\"fixed embedding; upstream embedding computation NOT_RUN\"))\n  a<-pca(d,p);x<-a$scores\n  embedding<-if(t==\"tsne\")Rtsne::Rtsne(x,dims=2,perplexity=p$perplexity,max_iter=p$iterations,pca=FALSE,check_duplicates=FALSE,num_threads=1)$Y else uwot::umap(x,n_neighbors=p$neighbors,min_dist=p$minDist,n_components=2,n_threads=1,n_sgd_threads=1,verbose=FALSE)\n  result<-list(embedding=embedding,pca=a,groups=d$groups,method=t)\n  if(t==\"cluster\"){dm<-as.matrix(dist(x));diag(dm)<-Inf;edges<-do.call(rbind,lapply(seq_len(nrow(x)),function(i)cbind(i,order(dm[i,])[seq_len(p$neighbors)])));g<-igraph::graph_from_edgelist(edges,directed=FALSE);g<-igraph::simplify(g);result$clusters<-as.integer(igraph::membership(igraph::cluster_louvain(g,resolution=p$resolution)));result$method<-\"PCA -> kNN -> Louvain; UMAP visual embedding\"}\n  return(result)\n }\n if(t %in% c(\"enrichment_dot\",\"enrichment_bar\")) {\n  background<-unique(vec(p$background));genes<-unique(vec(p$genes));out<-list()\n  for(name in names(d$geneSets)){members<-intersect(vec(d$geneSets[[name]]),background);if(length(members)<p$minSize||length(members)>p$maxSize)next;k<-length(intersect(genes,members));out[[length(out)+1]]<-list(name=name,overlap=k,size=length(members),p=phyper(k-1,length(members),length(background)-length(members),length(genes),lower.tail=FALSE),ratio=k/max(1,length(genes)))}\n  if(!length(out))stop(\"No eligible gene sets\");q<-adjust(vapply(out,function(s)s$p,0.),p$adjust);for(i in seq_along(out))out[[i]]$padj<-q[i]\n  return(list(sets=out,background=length(background),inputGenes=length(genes),geneSetVersion=p$geneSetVersion,method=\"hypergeometric ORA\"))\n }\n if(t==\"gsea\") {\n  ranked<-frame(d$ranked);if(anyDuplicated(ranked$gene)){if(p$duplicates==\"error\")stop(\"Duplicate ranked gene\");ranked<-ranked[order(-abs(ranked$score)),];ranked<-ranked[!duplicated(ranked$gene),]}\n  ranked<-ranked[order(ranked$score,ranked$gene,decreasing=p$direction==\"descending\"),];out<-list()\n  for(name in names(d$geneSets)){members<-intersect(vec(d$geneSets[[name]]),ranked$gene);if(length(members)<p$minSize||length(members)>p$maxSize||length(members)==nrow(ranked))next;s<-escore(ranked$gene,ranked$score,members,p$weight);null<-replicate(p$permutations,escore(ranked$gene,ranked$score,sample(ranked$gene,length(members)),p$weight)$ES);same<-null[null*s$ES>=0];s$NES<-s$ES/(if(length(same))mean(abs(same)) else 1);s$p<-(1+sum(abs(same)>=abs(s$ES)))/(1+length(same));s$name<-name;s$size<-length(members);out[[length(out)+1]]<-s}\n  if(!length(out))stop(\"No eligible gene sets\");q<-adjust(vapply(out,function(s)s$p,0.),p$adjust);for(i in seq_along(out))out[[i]]$padj<-q[i]\n  return(list(sets=out,rankedGenes=ranked$gene,geneSetVersion=p$geneSetVersion,method=\"weighted preranked GSEA; gene-label permutation; sign-specific null; plus-one p\"))\n }\n if(t==\"cell_proportion\") {\n  x<-frame(d$rows);groups<-unique(as.character(x[[p$group]]));cats<-unique(as.character(x[[p$category]]));counts<-table(factor(x[[p$group]],levels=groups),factor(x[[p$category]],levels=cats));values<-if(p$normalize)counts/rowSums(counts) else counts\n  return(list(groups=groups,categories=cats,counts=unname(unclass(counts)),values=unname(unclass(values))))\n }\n if(t==\"gene_expression\") {\n  values<-mat(d$matrix)[,match(p$gene,vec(d$features))];if(p$transform==\"log1p\")values<-log1p(values);return(list(values=values,groups=d$groups,gene=p$gene,embedding=d$embedding,n=length(values)))\n }\n if(t==\"km\") {\n  x<-frame(d$rows);fit<-survival::survfit(survival::Surv(as.numeric(x[[p$time]]),x[[p$event]]==p$eventValue)~as.character(x[[p$group]]),conf.int=p$confidence,conf.type=\"plain\");s<-summary(fit);if(is.null(s$strata))s$strata<-rep(unique(as.character(x[[p$group]]))[1],length(s$time));out<-lapply(unique(as.character(s$strata)),function(g){ix<-which(as.character(s$strata)==g);list(group=g,curve=c(list(list(time=0,survival=1,lower=1,upper=1,atRisk=sum(as.character(x[[p$group]])==sub(\".*=\",\"\",g)),events=0)),lapply(ix,function(i)list(time=s$time[i],survival=s$surv[i],lower=if(is.na(s$lower[i]))0 else s$lower[i],upper=if(is.na(s$upper[i]))0 else s$upper[i],atRisk=s$n.risk[i],events=s$n.event[i]))))})\n  return(list(strata=out,method=\"Kaplan-Meier; Greenwood plain CI\",eventValue=p$eventValue))\n }\n if(t==\"forest\") {\n  x<-frame(d$rows);covariates<-vec(p$covariates);z<-as.matrix(x[,covariates,drop=FALSE]);fit<-survival::coxph(survival::Surv(as.numeric(x[[p$time]]),x[[p$event]]==p$eventValue)~z,ties=\"breslow\");b<-unname(coef(fit));se<-sqrt(diag(vcov(fit)));q<-qnorm((1+p$confidence)/2)\n  return(list(terms=covariates,beta=b,HR=exp(b),lower=exp(b-q*se),upper=exp(b+q*se),p=2*pnorm(-abs(b/se)),method=\"Cox proportional hazards; Breslow ties; numeric covariates\",n=nrow(x),events=sum(x[[p$event]]==p$eventValue)))\n }\n if(t==\"roc\") {\n  x<-frame(d$rows);labels<-x[[p$label]]==p$positive;if(length(unique(labels))!=2)stop(\"ROC requires both classes\");score<-x[[p$score]]*if(p$scoreDirection==\"higher\")1 else -1;thresholds<-c(Inf,sort(unique(score),decreasing=TRUE));tpr<-vapply(thresholds,function(s)sum(score>=s&labels)/sum(labels),0.);fpr<-vapply(thresholds,function(s)sum(score>=s&!labels)/sum(!labels),0.);auc<-sum(diff(fpr)*(head(tpr,-1)+tail(tpr,-1))/2)\n  return(list(fpr=fpr,tpr=tpr,thresholds=thresholds,AUC=auc,positive=p$positive,validation=p$validation,n=nrow(x)))\n }\n stop(\"Unsupported adapter\")\n}\n`%||%` <- function(a,b)if(is.null(a))b else a\nrender <- function(t,d,r,p,path) {\n pal<-function(n)if(p$palette==\"coolwarm\")colorRampPalette(c(\"#3b4cc0\",\"white\",\"#b40426\"))(n) else hcl.colors(n,if(p$palette==\"magma\")\"Inferno\" else \"Viridis\")\n col<-p$color;alpha<-p$alpha;lw<-p$lineWidth;size<-p$pointSize;g<-NULL\n if(t %in% c(\"bar\",\"line\",\"scatter\",\"box\",\"violin\")) {\n  x<-frame(r$rows);x$mappedX<-x[[p$x]];x$mappedY<-as.numeric(x$`_y`);x$mappedGroup<-as.character(x[[p$group]]);if(t==\"line\"&&p$sort!=\"input\")x<-x[order(x$mappedX,decreasing=p$sort==\"descending\"),];g<-ggplot(x,aes(mappedX,mappedY))\n  if(t==\"bar\"){s<-frame(r$summary);if(p$sort!=\"input\")s<-s[order(s$value,decreasing=p$sort==\"descending\"),];s$x<-factor(s$x,levels=unique(s$x));g<-ggplot(s,aes(x,value,fill=group,group=group))+geom_col(position=\"dodge\",alpha=alpha,fill=col)+geom_errorbar(aes(ymin=value-error,ymax=value+error),position=position_dodge(.9),width=.2);if(p$facet!=\"none\")g<-g+facet_wrap(~facet)}\n  if(t==\"line\")g<-g+geom_path(aes(color=mappedGroup,group=mappedGroup),linewidth=lw,alpha=alpha,position=position_jitter(width=p$jitter,height=0,seed=p$seed))\n  if(t==\"scatter\")g<-g+geom_point(aes(fill=mappedGroup),shape=21,color=col,size=size,alpha=alpha,position=position_jitter(width=p$jitter,height=0,seed=p$seed))\n  if(t %in% c(\"box\",\"violin\")){g<-ggplot(x,aes(mappedGroup,mappedY));g<-g+(if(t==\"box\")geom_boxplot(fill=col,alpha=alpha) else geom_violin(fill=col,alpha=alpha));if(p$jitter>0)g<-g+geom_point(position=position_jitter(width=p$jitter,height=0,seed=p$seed),color=col,size=size,alpha=alpha)}\n  if(p$facet!=\"none\"&&t!=\"bar\"){x$facetColumn<-as.character(x[[p$facet]]);g$data<-x;g<-g+facet_wrap(~facetColumn)}\n }\n if(t %in% c(\"correlation\",\"heatmap\")) {\n  x<-mat(r$matrix);if(t==\"heatmap\"){ri<-vec(r$rowOrder)+1;ci<-vec(r$columnOrder)+1;labels<-vec(r$features)[ri];samples<-vec(r$samples)[ci];x<-x[ri,ci,drop=FALSE]} else {labels<-samples<-vec(r$columns)}\n  a<-expand.grid(row=seq_len(nrow(x)),column=seq_len(ncol(x)));a$value<-as.vector(x);g<-ggplot(a,aes(column,row,fill=value))+geom_tile()+scale_y_continuous(breaks=seq_along(labels),labels=labels)+scale_x_continuous(breaks=seq_along(samples),labels=samples)+theme(axis.text.x=element_text(angle=90));if(t==\"heatmap\"&&p$annotation)g<-g+labs(caption=paste(\"Groups:\",paste(vec(r$groups),collapse=\", \")))\n }\n if(t==\"volcano\") {\n  x<-data.frame(gene=vec(r$genes),fc=vec(r$logFC),p=vec(r[[p$pField]]));x$y<--log10(pmax(x$p,1e-300));x$highlight<-x$p<=p$highlightP&abs(x$fc)>=p$highlightFC;g<-ggplot(x,aes(fc,y))+geom_point(aes(color=highlight),size=size,alpha=alpha)+scale_color_manual(values=c(\"FALSE\"=\"#aaaaaa\",\"TRUE\"=col))+geom_hline(yintercept=-log10(max(p$highlightP,1e-300)),linetype=2,linewidth=lw)+geom_vline(xintercept=c(-1,1)*p$highlightFC,linetype=2,linewidth=lw);if(p$topN>0)g<-g+geom_text(data=head(x[order(-x$y),],p$topN),aes(label=gene),vjust=-.5)\n }\n if(t %in% c(\"pca\",\"umap\",\"tsne\",\"cluster\")) {\n  x<-mat(if(t==\"pca\")r$scores else r$embedding);if(t==\"pca\")x<-x[,c(p$pcX,p$pcY),drop=FALSE];a<-data.frame(x=x[,1],y=x[,2],group=as.character(vec(r$clusters %||% d$groups)));g<-ggplot(a,aes(x,y,color=group))+geom_point(size=size,alpha=alpha)\n  if(t==\"pca\"){g<-g+labs(x=sprintf(\"PC%d (%.1f%%)\",p$pcX,vec(r$variance)[p$pcX]*100),y=sprintf(\"PC%d (%.1f%%)\",p$pcY,vec(r$variance)[p$pcY]*100));if(p$ellipse)g<-g+stat_ellipse(type=\"norm\",level=p$ellipseLevel,linewidth=lw)}\n }\n if(t %in% c(\"enrichment_dot\",\"enrichment_bar\")){a<-frame(r$sets);a<-head(a[order(a$padj),],p$topN);g<-if(t==\"enrichment_bar\")ggplot(a,aes(-log10(pmax(padj,1e-300)),reorder(name,padj)))+geom_col(fill=col,alpha=alpha) else ggplot(a,aes(ratio,reorder(name,padj),size=overlap,color=-log10(pmax(padj,1e-300))))+geom_point(alpha=alpha)}\n if(t==\"gsea\") {\n  s<-Filter(function(s)s$name==p$geneSet,r$sets);if(!length(s))stop(\"Selected gene set absent from fixed results\");s<-s[[1]];x<-data.frame(rank=seq_along(vec(s$curve))-1,score=vec(s$curve));g<-ggplot(x,aes(rank,score))+geom_line(color=col,linewidth=lw)+geom_point(data=data.frame(rank=vec(s$hits),score=0),shape=\"|\",color=col)+labs(subtitle=sprintf(\"ES=%.3g NES=%.3g q=%.3g\",s$ES,s$NES,s$padj))\n }\n if(t==\"cell_proportion\"){v<-mat(r$values);a<-expand.grid(group=vec(r$groups),category=vec(r$categories));a$value<-as.vector(v);g<-ggplot(a,aes(group,value,fill=category))+geom_col(alpha=alpha)}\n if(t==\"gene_expression\") {\n  a<-data.frame(value=vec(r$values),group=vec(r$groups));g<-ggplot(a,aes(group,value))+geom_violin(fill=col,alpha=alpha)\n  if(p$display==\"dot\"){s<-aggregate(value~group,a,mean);n<-aggregate(value~group,transform(a,value=as.numeric(value>0)),sum);s$count<-n$value;g<-ggplot(s,aes(group,value,size=count))+geom_point(color=col,alpha=alpha)}\n  if(p$display==\"feature\"){if(is.null(r$embedding))stop(\"Fixed embedding required\");e<-mat(r$embedding);a$x<-e[,1];a$y<-e[,2];g<-ggplot(a,aes(x,y,color=value))+geom_point(size=size,alpha=alpha)}\n }\n if(t==\"km\"){a<-do.call(rbind,lapply(r$strata,function(s){a<-frame(s$curve);a$group<-s$group;a}));g<-ggplot(a,aes(time,survival,color=group))+geom_step(linewidth=lw)+geom_ribbon(aes(ymin=lower,ymax=upper,fill=group),alpha=alpha*.2,color=NA)+labs(x=p$timeUnit,y=\"Survival probability\")+coord_cartesian(ylim=c(0,1.05))}\n if(t==\"forest\"){a<-data.frame(term=vec(r$terms),HR=vec(r$HR),lower=vec(r$lower),upper=vec(r$upper));g<-ggplot(a,aes(HR,term))+geom_point(color=col,size=size)+geom_errorbar(aes(xmin=lower,xmax=upper),orientation=\"y\",color=col,linewidth=lw)+geom_vline(xintercept=1,linetype=2)+scale_x_log10()+labs(x=\"Hazard ratio (covariate +1 unit)\")}\n if(t==\"roc\"){a<-data.frame(fpr=vec(r$fpr),tpr=vec(r$tpr));g<-ggplot(a,aes(fpr,tpr))+geom_line(color=col,linewidth=lw)+geom_abline(slope=1,intercept=0,linetype=2)+labs(subtitle=sprintf(\"AUC=%.4f\",r$AUC),x=\"False positive rate\",y=\"True positive rate\")}\n if(t==\"enrichment_dot\"||t==\"gene_expression\"&&p$display==\"dot\")g<-g+scale_size_continuous(range=c(size*.7,size*4))\n if(is.null(g))stop(\"No renderer\")\n if(!is.null(p$xLabel)&&nzchar(p$xLabel))g<-g+labs(x=p$xLabel);if(!is.null(p$yLabel)&&nzchar(p$yLabel))g<-g+labs(y=p$yLabel)\n if(!is.null(p$xLimits)||!is.null(p$yLimits))g<-g+coord_cartesian(xlim=vec(p$xLimits),ylim=vec(p$yLimits))\n if(p$logX)g<-g+scale_x_log10();if(p$logY)g<-g+scale_y_log10()\n g<-g+labs(title=p$title)+theme_minimal(base_size=p$fontSize,base_family=p$fontFamily)+theme(legend.position=if(p$legend)\"right\" else \"none\",plot.background=element_rect(fill=p$exportBackground,color=NA))\n # Palette is applied only to applicable continuous aesthetics; discrete groups retain native scales.\n if(t %in% c(\"correlation\",\"heatmap\"))g<-g+scale_fill_gradientn(colours=if(p$palette==\"coolwarm\")c(\"#3b4cc0\",\"white\",\"#b40426\") else pal(20))\n if(t %in% c(\"enrichment_dot\")||t==\"gene_expression\"&&p$display==\"feature\")g<-g+scale_color_gradientn(colours=pal(20))\n if(t %in% c(\"pca\",\"umap\",\"tsne\",\"cluster\",\"line\",\"scatter\",\"cell_proportion\",\"bar\",\"km\")){g<-g+scale_color_manual(values=rep(pal(20),10))+scale_fill_manual(values=rep(pal(20),10))}\n if(t==\"scatter\"&&length(unique(g$data$mappedGroup))==1)g<-g+scale_color_manual(values=col)\n device<-switch(p$format,png=\"png\",pdf=\"pdf\",svg=function(...)grDevices::svg(...),tiff=\"tiff\",stop(\"Unsupported export format\"))\n ggsave(path,g,device=device,width=p$width,height=p$height,units=\"in\",dpi=p$dpi,bg=p$exportBackground,limitsize=TRUE)\n}\nargs<-commandArgs(TRUE);req<-fromJSON(args[1],simplifyVector=FALSE);d<-fromJSON(req$input,simplifyVector=FALSE);p<-modifyList(list(color=\"#285d49\",palette=\"viridis\",pointSize=3,lineWidth=1.5,alpha=.8,legend=FALSE,logX=FALSE,logY=FALSE,sort=\"input\",seed=42),req$parameters);t<-req$type;if(t %in% c(\"box\",\"violin\"))p$x<-p$group;dir.create(req$directory,recursive=TRUE,showWarnings=FALSE)\nr<-if(!is.null(req$fixedResults))fromJSON(req$fixedResults,simplifyVector=FALSE) else analyze(t,d,p)\nresultPath<-file.path(req$directory,\"results.json\");figurePath<-file.path(req$directory,paste0(\"figure.\",p$format));write_json(r,resultPath,auto_unbox=TRUE,null=\"null\",digits=16,na=\"null\")\nif(isTRUE(req$analysisOnly)){cat(toJSON(list(ok=TRUE,resultPath=resultPath,adapterVersion=\"1\",language=\"r\",scientificMethod=r$method %||% \"fixed cohort summary\"),auto_unbox=TRUE));quit(status=0)}\nrender(t,d,r,p,figurePath)\npreviewPath<-if(p$format==\"png\")figurePath else file.path(req$directory,\"preview.png\");if(p$format!=\"png\"){previewParams<-p;previewParams$format<-\"png\";render(t,d,r,previewParams,previewPath)}\ncat(toJSON(list(previewPath=previewPath,ok=TRUE,resultPath=resultPath,figurePath=figurePath,adapterVersion=\"1\",language=\"r\",scientificMethod=r$method %||% \"fixed cohort summary\"),auto_unbox=TRUE))\n",
+          "code_hash": "a4c9534661eecb6b443eac2684c7685b3f5e127fad8cfed90e56f63024065aac",
+          "language": "r",
+          "packages": [
+            "jsonlite",
+            "ggplot2"
+          ],
+          "input_hashes": [
+            {
+              "id": "artifact-4117bec0-6eb8-423b-b797-52f7df4deb74",
+              "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d",
+              "bytes": 9620
+            }
+          ],
+          "data_labels": [
+            "SYNTHETIC"
+          ],
+          "code_review_id": "compute-code-review-877a0469-7b50-4741-84ac-0cd288054527",
+          "environment": {
+            "fingerprint": "f5210e70fbfdf29d106c256b68b05f194089aedc4f29cb3447fa0a29b803cf38",
+            "locked": {
+              "identity": {
+                "path": "/usr/lib/R/bin/Rscript",
+                "sha256": "826b274aa29f819f4644c19d8bbcb9889098a928e21ddd01190ed3c83aee23b6"
+              },
+              "version": "4.5.1",
+              "architecture": "x86_64",
+              "libraryPaths": [
+                "/home/crafy/R/x86_64-pc-linux-gnu-library/4.5",
+                "/usr/local/lib/R/site-library",
+                "/usr/lib/R/site-library",
+                "/usr/lib/R/library"
+              ],
+              "bioconductorRelease": "3.22",
+              "packages": [
+                {
+                  "id": "cran:jsonlite",
+                  "name": "jsonlite",
+                  "ecosystem": "cran",
+                  "version": "2.0.0",
+                  "location": "/home/crafy/R/x86_64-pc-linux-gnu-library/4.5/jsonlite",
+                  "metadataMD5": "b47664797b5db8b47bc4cdc6c7a8c771"
+                },
+                {
+                  "id": "cran:ggplot2",
+                  "name": "ggplot2",
+                  "ecosystem": "cran",
+                  "version": "4.0.2",
+                  "location": "/home/crafy/R/x86_64-pc-linux-gnu-library/4.5/ggplot2",
+                  "metadataMD5": "fb29eadb5c0bfb133b0bd570c00949e1"
+                }
+              ],
+              "executorPath": "/usr/bin/Rscript",
+              "enforcement": "none",
+              "language": "r",
+              "executionRole": "COMPUTE",
+              "fingerprint": "f5210e70fbfdf29d106c256b68b05f194089aedc4f29cb3447fa0a29b803cf38"
+            },
+            "executable": "/usr/bin/Rscript",
+            "executable_hash": "826b274aa29f819f4644c19d8bbcb9889098a928e21ddd01190ed3c83aee23b6",
+            "env": {
+              "R_LIBS_USER": "/home/crafy/R/x86_64-pc-linux-gnu-library/4.5:/usr/local/lib/R/site-library:/usr/lib/R/site-library:/usr/lib/R/library"
+            }
+          },
+          "health_interval_seconds": 1,
+          "grant_id": "compute-grant-5c8057bb-8c22-499f-8956-4cdc7662d8fc",
+          "external_limits": null
+        }
+      ],
+      "artifactHashes": [
+        {
+          "id": "artifact-4117bec0-6eb8-423b-b797-52f7df4deb74",
+          "sha256": "0cbf0b50e6468f1371abba7a69edec2a67dae54bd1424028e0655d9fb129248d"
+        },
+        {
+          "id": "artifact-e886b253-b7fc-40e2-b553-df806f525017",
+          "sha256": "a4820ea858823ec9d465d823d97f343a3787db52eb1cdf58b46a3769a93be6cc"
+        },
+        {
+          "id": "artifact-63eb33e1-95e6-4faf-936c-1db19ed4dc03",
+          "sha256": "33f2b89c7488d87540c7464e0fdc28240ea097d1a807379e8fa13a3c13fd2522"
+        },
+        {
+          "id": "artifact-79a4ab28-1289-4f89-b6f9-67022914fd67",
+          "sha256": "a4c9534661eecb6b443eac2684c7685b3f5e127fad8cfed90e56f63024065aac"
+        },
+        {
+          "id": "artifact-1937ccc5-52bf-42c7-afad-9cd93d8b2daf",
+          "sha256": "a4820ea858823ec9d465d823d97f343a3787db52eb1cdf58b46a3769a93be6cc"
+        },
+        {
+          "id": "artifact-5d19c16e-577a-40fe-a630-4acaa70ee21d",
+          "sha256": "a4820ea858823ec9d465d823d97f343a3787db52eb1cdf58b46a3769a93be6cc"
+        },
+        {
+          "id": "artifact-21ce0555-6d9f-4293-95f7-8f0ac40c632d",
+          "sha256": "33f2b89c7488d87540c7464e0fdc28240ea097d1a807379e8fa13a3c13fd2522"
+        }
+      ],
+      "versionDecision": "OWNED_SIMULATED_AUTHENTICATED_USER_KEEP; official releases offline NOT_RUN",
+      "scientific_review": "NOT_RUN"
+    }
+  ],
+  "paidCalls": 0,
+  "liveRemote": "NOT_RUN",
+  "root": "/tmp/figure-native-9ha8Wi"
+}

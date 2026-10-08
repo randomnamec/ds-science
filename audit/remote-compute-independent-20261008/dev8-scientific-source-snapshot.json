@@ -1,0 +1,35 @@
+{
+  "created_utc": "2026-10-08T10:25:38.985108+00:00",
+  "candidate": "0.10.0-dev.8",
+  "not_frozen_package": true,
+  "files": [
+    {
+      "path": "packages/dsh-science-workbench/renderers/r/recipe.R",
+      "sha256": "a4c9534661eecb6b443eac2684c7685b3f5e127fad8cfed90e56f63024065aac"
+    },
+    {
+      "path": "packages/dsh-science-workbench/renderers/python/recipe.py",
+      "sha256": "9cf800a1b59c6cd117d6b3b6e4efb610847109d8b1a53252e561e68258aae339"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/plots.mjs",
+      "sha256": "53c51244c80bb338b0cc2ca932c59b3bc296c51789c0c27f03a3afedee73840d"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/compute/service.mjs",
+      "sha256": "851ab14455578bc4b8d07640da040ecc7d31e4b9640df47798597c0002a2dba4"
+    },
+    {
+      "path": "packages/dsh-science-workbench/workers/compute/runner.py",
+      "sha256": "dddfad582fd39015078c71aebd4a5f3ea65ac19d72b58db775f46eb0eeed2a0f"
+    },
+    {
+      "path": "packages/dsh-science-workbench/examples/remote-compute/local-demo.mjs",
+      "sha256": "79e390a29771273dcfe6f6762b3b8546949718ed4d2de7915ec01011508dab23"
+    },
+    {
+      "path": "packages/dsh-science-workbench/bin/science.mjs",
+      "sha256": "ede2302cbe445ed5d4c28aa08c585909aec1cdf67168d2035eca0e19a5e1315a"
+    }
+  ]
+}

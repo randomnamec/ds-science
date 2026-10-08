@@ -1,0 +1,29 @@
+{
+  "captured_utc": "2026-10-08T09:50:32.713229+00:00",
+  "files": [
+    {
+      "path": "packages/dsh-science-workbench/renderers/r/recipe.R",
+      "sha256": "a4c9534661eecb6b443eac2684c7685b3f5e127fad8cfed90e56f63024065aac"
+    },
+    {
+      "path": "packages/dsh-science-workbench/renderers/python/recipe.py",
+      "sha256": "9cf800a1b59c6cd117d6b3b6e4efb610847109d8b1a53252e561e68258aae339"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/plots.mjs",
+      "sha256": "53c51244c80bb338b0cc2ca932c59b3bc296c51789c0c27f03a3afedee73840d"
+    },
+    {
+      "path": "packages/dsh-science-workbench/src/compute/service.mjs",
+      "sha256": "dbbda4c117ef44ba9ce9ec63bbfe246975fe80f289fee8eabe0129d307e30197"
+    },
+    {
+      "path": "packages/dsh-science-workbench/examples/remote-compute/local-demo.mjs",
+      "sha256": "79e390a29771273dcfe6f6762b3b8546949718ed4d2de7915ec01011508dab23"
+    },
+    {
+      "path": "packages/dsh-science-workbench/workers/compute/runner.py",
+      "sha256": "7ccd42da51fffcc3711ac5ce5a9c586fb2ca7b7463fbf351abe73aed33727fac"
+    }
+  ]
+}

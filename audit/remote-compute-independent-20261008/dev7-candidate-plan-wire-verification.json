@@ -1,0 +1,19 @@
+{
+  "scope": "INDEPENDENT_CANDIDATE_PLAN_AND_WIRE_HASH_REVIEW",
+  "records": [
+    {
+      "language": "python",
+      "plan_hash_valid": true,
+      "wire_hash_valid": true,
+      "artifact_source_matches": true,
+      "scientific_review": "NOT_RUN"
+    },
+    {
+      "language": "r",
+      "plan_hash_valid": true,
+      "wire_hash_valid": true,
+      "artifact_source_matches": true,
+      "scientific_review": "NOT_RUN"
+    }
+  ]
+}
