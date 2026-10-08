@@ -1096,3 +1096,4 @@ __pycache__/
 !/audit/remote-compute-independent-20261008/dev8-root-archive-verification.json
 !/audit/remote-compute-independent-20261008/frozen-dev8/src/compute/service.mjs
 !/audit/remote-compute-independent-20261008/frozen-dev8/workers/compute/runner.py
+!/audit/remote-compute-0.10.0-dev.8/github-delivery.json

@@ -36,3 +36,5 @@
 66项原生 renderer 工件由dev.7实际运行，此后两adapter的冻结字节完全相同；明确按相同源码复用证据，未复制冒充dev.8新运行。独立科学审查对14项PCA证据、两语言四个center/scale组合、cache来源和最终CLI复跑另行验证，不把工件存在等同于所有统计方法通过。dev.6/dev.7包及最初32个dist文件摘要保持原样。
 
 最终独立安全结论 **APPROVE_WITH_LIMITS**，RC-SEC-001–005 均关闭；科学结论 **APPROVE_CONDITIONAL_COMPUTATIONAL_EVIDENCE**，SCI-01–03 均关闭。已确认问题闭合不证明未知风险不存在，真实远端/人类/第三方认证继续 NOT_RUN。
+
+GitHub 已提交 [PR #2](https://github.com/randomnamec/ds-science/pull/2)；分支 `codex/remote-compute-audited-dev.8`，实现 commit `4b1c4da08978bb09013f5e3a7912baec9b6152cd`。详细 [GitHub交付记录](REMOTE_COMPUTE_GITHUB_DELIVERY.zh-CN.md)。

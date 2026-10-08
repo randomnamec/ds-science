@@ -1,5 +1,6 @@
 # 独立复核候选 0.10.0-dev.8（2026-10-08）
 
+- [GitHub PR与提交记录](REMOTE_COMPUTE_GITHUB_DELIVERY.zh-CN.md)
 - [独立复核、修复与交付](REMOTE_COMPUTE_AUDITED.zh-CN.md) · [实际实现映射（dev.6 历史）](REMOTE_COMPUTE_IMPLEMENTATION.zh-CN.md)
 - [产品候选](../dist/dsh-science-workbench-0.10.0-dev.8.tgz) · [根组合候选](../dist/dsh-science-workbench-0.10.0-dev.8-root.tgz) · [摘要](../dist/dsh-science-workbench-0.10.0-dev.8.SHA256SUMS)
 - [最终工程结果](../audit/remote-compute-0.10.0-dev.8/final-results.json) · [独立安全复核](../audit/remote-compute-independent-20261008/security-dev8-review.md) · [独立科学复核](../audit/remote-compute-independent-20261008/scientific-dev8-review.md)

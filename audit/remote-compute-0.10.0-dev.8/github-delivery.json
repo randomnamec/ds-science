@@ -1,0 +1,40 @@
+{
+  "capturedUTC": "2026-10-08T10:54:24.383905+00:00",
+  "repository": "randomnamec/ds-science",
+  "branch": "codex/remote-compute-audited-dev.8",
+  "implementationCommit": "4b1c4da08978bb09013f5e3a7912baec9b6152cd",
+  "pullRequest": "https://github.com/randomnamec/ds-science/pull/2",
+  "state": "open",
+  "headVerifiedBeforeMetadataAppend": "4b1c4da08978bb09013f5e3a7912baec9b6152cd",
+  "base": "main",
+  "baseCommitUnchanged": "65d40823d697e32f50caf2e98327a0cf962d95a4",
+  "githubReleaseCreated": false,
+  "mergePerformed": false,
+  "productionDeployment": false,
+  "historicalArtifactsOverwritten": false,
+  "metadataAppendOnly": true,
+  "publicationSelectionSnapshotCommit": "4b1c4da08978bb09013f5e3a7912baec9b6152cd",
+  "candidateArtifacts": [
+    {
+      "archive": "dist/dsh-science-workbench-0.10.0-dev.8.tgz",
+      "sha256": "f44ee0a264395979b660b11c46893980400c950a5c069d22226c5d5d57838232",
+      "bytes": 8050693,
+      "fileCount": 2113
+    },
+    {
+      "archive": "dist/dsh-science-workbench-0.10.0-dev.8-root.tgz",
+      "sha256": "8a060eae5d7a2872ced8fc1a2e00a4f3164f02e095e337b0cabfef2d200ac6c7",
+      "bytes": 8124709,
+      "fileCount": 2115
+    }
+  ],
+  "tests": {
+    "node": 130,
+    "python": 121,
+    "nativeCandidate": 3
+  },
+  "securityDecision": "APPROVE_WITH_LIMITS",
+  "scientificDecision": "APPROVE_CONDITIONAL_COMPUTATIONAL_EVIDENCE",
+  "independence": "AI_SEPARATE_CONTEXT; NOT_HUMAN_OR_THIRD_PARTY_CERTIFICATION",
+  "liveRemoteAcceptance": "NOT_RUN"
+}
