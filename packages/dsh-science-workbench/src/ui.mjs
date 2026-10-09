@@ -92,8 +92,9 @@ export function render(scope,records,csrf,nonce,{kernels=[],recovery=null,focus=
 }
 export function apply(ctx){
   const tokens=new Map();const service=ctx.scienceWorkbench;
-  ctx.webServer.register({kind:'prefix',path:'/science/plots',handler:(req,res)=>service.plots.shiny.proxy(req,res)});
-  ctx.webServer.register({kind:'exact',path:'/science',async handler(req,res){
+  // Route disposers must follow the UI fiber across disable, reload and failed activation.
+  ctx.effect(()=>ctx.webServer.register({kind:'prefix',path:'/science/plots',handler:(req,res)=>service.plots.shiny.proxy(req,res)}));
+  ctx.effect(()=>ctx.webServer.register({kind:'exact',path:'/science',async handler(req,res){
     try{
       if(!ctx.connection.authorizeIndex(req,res))return;
       res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','same-origin');
@@ -157,5 +158,5 @@ export function apply(ctx){
       const focus=request.searchParams.has('focus')?store.artifactContext(scope,request.searchParams.get('focus')):null;
       res.setHeader('Content-Type','text/html; charset=utf-8');res.end(render(scope,store.list(scope.project,undefined,1000).map(r=>r.kind==='synthesis'?{...r,derivedState:synthesisState(store,scope,r)}:r),csrf,nonce,{kernels,backends:service.compute.list(),recovery:store.recovery(scope),focus}));
     }catch(error){res.writeHead(400,{'Content-Type':'text/plain; charset=utf-8'}).end(String(error.code??error.message).slice(0,300));}
-  }});
+  }}));
 }

@@ -13,6 +13,26 @@ dsh --profile web
 
 如果要创建独立 profile，可先用 `dsh science --from-default-profile web --no-open` 初始化，再安装到 `--profile science`。Science 是新增的 agent preset 名称，与 profile 名称不是同一个概念。不要向旧的预算受控验收 profile 自动写入新配置。
 
+### UI 启用时报重复路由
+
+如果 `dsh-science-workbench/ui` 显示异常，并提示 `webserver: duplicate exact route "/science"`，旧版 UI 可能在关闭或重载后遗留了路由。修复版将 `/science` 和 `/science/plots` 的注销函数交给 Cordis 生命周期管理，关闭、重载和启动失败时均清理。
+
+完全退出 DeepSeek Harness 桌面应用后，从已包含修复的当前源码重新安装到原来的 `desktop` profile（私有仓库需要已配置 Git 认证）：
+
+```sh
+dsh plugin --profile desktop add "git+https://github.com/randomnamec/ds-science.git#main"
+```
+
+也可以安装从修复后源码生成的新 tgz。仓库中历史发行 tgz 的内容保持不变，重新安装旧 tgz 不会包含此修复。
+
+随后重新启动桌面应用，并启用 `science-workbench-ui`。仅切换开关无法清理旧代码已经遗留的路由；需要退出宿主进程。若重启后仍报告冲突，检查当前 profile 是否重复配置了 `dsh-science-workbench/ui`；同一宿主只保留一个 UI 组件。
+
+开发者可运行 `npm run test:workbench-ui` 检查路由生命周期，并用实际安装的 DSH 运行原生 HTTP 回归：
+
+```sh
+npm run test:workbench-ui-native -- /absolute/path/to/node_modules/@deepseek-ai/dsh/package.json
+```
+
 ## 服务设置
 
 在自己的 profile `cordis.patch.yml` 覆盖以下条目。将路径换成实际已有环境；不要照抄占位路径。
