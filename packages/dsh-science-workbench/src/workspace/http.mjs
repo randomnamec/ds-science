@@ -1,0 +1,111 @@
+import { readFileSync } from 'node:fs';
+import { timingSafeEqual } from 'node:crypto';
+import { fail } from '../store.mjs';
+
+const assets={
+  'client.js':['./client.js','text/javascript; charset=utf-8'],
+  'workspace.css':['./workspace.css','text/css; charset=utf-8'],
+  'xterm.js':['./vendor/xterm.js','text/javascript; charset=utf-8'],
+  'addon-fit.js':['./vendor/addon-fit.js','text/javascript; charset=utf-8'],
+  'xterm.css':['./vendor/xterm.css','text/css; charset=utf-8'],
+  'pdf-loader.js':['./pdf-loader.js','text/javascript; charset=utf-8'],
+  'pdf.mjs':['./vendor/pdf.mjs','text/javascript; charset=utf-8'],
+  'pdf.worker.mjs':['./vendor/pdf.worker.mjs','text/javascript; charset=utf-8'],
+};
+const pdfFiles=JSON.parse(readFileSync(new URL('./vendor/manifest.json',import.meta.url),'utf8'))
+  .find(v=>v.package==='pdfjs-dist').files;
+for(const path of Object.keys(pdfFiles))if(/^(cmaps|standard_fonts|wasm)\//.test(path))assets[path]=['./vendor/'+path,
+  /\.m?js$/.test(path)?'text/javascript; charset=utf-8':path.endsWith('.wasm')?'application/wasm':'application/octet-stream'];
+
+export function validateCSRF(req,value,token) {
+  const origin=req.headers.origin;
+  if(!origin||new URL(origin).host!==req.headers.host)fail('SCIENCE_ORIGIN_DENIED');
+  if(!token||Date.now()-token.created>3600000||typeof value!=='string')fail('SCIENCE_CSRF_DENIED');
+  const received=Buffer.from(value),expected=Buffer.from(token.value);
+  if(received.length!==expected.length||!timingSafeEqual(received,expected))fail('SCIENCE_CSRF_DENIED');
+}
+
+export function colabNotebook() {
+  const source=readFileSync(new URL('../../workers/workspace_bridge.py',import.meta.url),'utf8');
+  const cells=[
+    {cell_type:'markdown',metadata:{},source:[
+      '# Science Workbench · Colab 文件与终端连接\n',
+      '执行下一单元格，在自己的 Colab runtime 启动连接桥。令牌允许访问 `/content` 文件，并允许以当前 runtime 用户操作终端。终端具有该 runtime 的账户权限，文件根目录不是终端沙箱。请使用自己的专用 runtime。\n',
+      '桥接只监听 127.0.0.1。用已有 HTTPS 隧道转发 8765 端口，或运行下方可选 ngrok 单元格。在 Science 右侧选择「添加连接 → Colab / HTTPS 桥接」，填写 HTTPS 地址与令牌。令牌仅存于插件当前进程。停止末尾单元格会关闭桥接。\n']},
+    {cell_type:'code',metadata:{},execution_count:null,outputs:[],source:[
+      'import secrets, threading\n',
+      'bridge_namespace = {"__name__": "science_workspace_bridge"}\n',
+      'exec(compile('+JSON.stringify(source)+', "science_workspace_bridge.py", "exec"), bridge_namespace)\n',
+      'SCIENCE_WORKSPACE_TOKEN = secrets.token_urlsafe(32)\n',
+      'workspace_server = bridge_namespace["make_server"]("/content", SCIENCE_WORKSPACE_TOKEN, 8765, allow_terminal=True)\n',
+      'threading.Thread(target=workspace_server.serve_forever, daemon=True).start()\n',
+      'print("端口: 8765；连接令牌（请仅填入自己的 Science 工作区）:")\n',
+      'print(SCIENCE_WORKSPACE_TOKEN)\n']},
+    {cell_type:'markdown',metadata:{},source:['## 可选：使用自己的 ngrok 账户\n','已有 HTTPS 隧道时跳过此步骤。此步骤安装 pyngrok，并向 ngrok 提供你输入的账户令牌。ngrok 的账户限制与费用由账户设置决定。\n']},
+    {cell_type:'code',metadata:{},execution_count:null,outputs:[],source:[
+      'import sys, subprocess, getpass\n',
+      'subprocess.run([sys.executable, "-m", "pip", "install", "pyngrok"], check=True)\n',
+      'from pyngrok import ngrok\n',
+      'ngrok.set_auth_token(getpass.getpass("自己的 ngrok authtoken: "))\n',
+      'workspace_tunnel = ngrok.connect(8765, "http", bind_tls=True)\n',
+      'print("Science 桥接地址:", workspace_tunnel.public_url)\n']},
+    {cell_type:'code',metadata:{},execution_count:null,outputs:[],source:[
+      '# 完成操作后运行，关闭所有终端和桥接。\n',
+      'workspace_server.bridge.close()\n',
+      'workspace_server.shutdown()\n',
+      'workspace_server.server_close()\n',
+      'if "workspace_tunnel" in globals():\n',
+      '    ngrok.disconnect(workspace_tunnel.public_url)\n']},
+  ];
+  return JSON.stringify({nbformat:4,nbformat_minor:5,metadata:{kernelspec:{display_name:'Python 3',language:'python',name:'python3'},language_info:{name:'python'}},cells});
+}
+
+export function workspaceHandler(ctx,service,workspace,tokens) {
+  return async(req,res)=>{
+    try {
+      if(!ctx.connection.authorizeIndex(req,res))return;
+      res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
+      res.setHeader('Referrer-Policy','same-origin');
+      const url=new URL(req.url,'http://localhost'),path=url.pathname.slice('/science/workspace/'.length);
+      if(req.method==='GET'&&Object.hasOwn(assets,path)) {
+        const [file,type]=assets[path];res.setHeader('Content-Type',type);res.end(readFileSync(new URL(file,import.meta.url)));return;
+      }
+      if(req.method==='GET'&&path==='colab.ipynb') {
+        res.setHeader('Content-Type','application/x-ipynb+json');res.setHeader('Content-Disposition','attachment; filename="science-workspace-colab.ipynb"');res.end(colabNotebook());return;
+      }
+      if(path!=='api'&&path!=='download'){res.writeHead(404).end();return;}
+      const session=url.searchParams.get('session');if(!session)fail('WORKSPACE_SESSION_REQUIRED');
+      if(!ctx.sessions.get(session))await ctx.sessionController.resolveAgent(session);
+      const scope=service.scope(session);
+      if(path==='download') {
+        if(req.method!=='GET'){res.writeHead(405).end();return;}
+        const file=await workspace.read(scope,url.searchParams.get('source'),url.searchParams.get('path'),{download:true});
+        res.setHeader('Content-Type','application/octet-stream');
+        res.setHeader('Content-Security-Policy',"default-src 'none'; sandbox");
+        res.setHeader('Content-Disposition',`attachment; filename="download"; filename*=UTF-8''${encodeURIComponent(file.name).replace(/'/g,'%27')}`);
+        res.end(Buffer.from(file.base64,'base64'));return;
+      }
+      if(req.method!=='POST'){res.writeHead(405).end();return;}
+      const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>128*1024)fail('SCIENCE_FORM_TOO_LARGE');chunks.push(chunk);}
+      const args=JSON.parse(Buffer.concat(chunks).toString('utf8'));validateCSRF(req,args.csrf,tokens.get(session));
+      let result;
+      switch(args.action) {
+        case 'info':result=workspace.info(scope);break;
+        case 'connect':result=await workspace.connect(scope,args);break;
+        case 'disconnect':result=await workspace.disconnect(scope,args.source);break;
+        case 'list':result=await workspace.list(scope,args.source,args.path,args.offset);break;
+        case 'read':result=await workspace.read(scope,args.source,args.path);break;
+        case 'terminal-open':result=await workspace.open(scope,args);break;
+        case 'terminal-poll':result=await workspace.poll(scope,args.id,args.cursor);break;
+        case 'terminal-input':result=await workspace.input(scope,args.id,args.base64);break;
+        case 'terminal-resize':result=await workspace.resize(scope,args.id,args.cols,args.rows);break;
+        case 'terminal-close':result=await workspace.closeTerminal(scope,args.id);break;
+        default:fail('WORKSPACE_ACTION_UNKNOWN');
+      }
+      res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(result));
+    } catch(error) {
+      const message=String(error.code??error.message).slice(0,200),status=/CSRF|ORIGIN/.test(message)?403:400;
+      res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'}).end(JSON.stringify({error:message}));
+    }
+  };
+}

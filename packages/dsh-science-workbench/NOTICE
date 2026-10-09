@@ -12,3 +12,9 @@ Upstream scientific software,
 model weights, database content and external services retain their own terms and licenses.
 The 24 connector families describe an adaptation scope, not identical upstream tool coverage.
 No affiliation with or endorsement by Anthropic, DeepSeek or database/model providers is implied.
+
+The workspace terminal includes @xterm/xterm 6.0.0 and @xterm/addon-fit 0.11.0.
+Their MIT licenses, original distribution bytes and verified registry/file hashes
+are preserved in src/workspace/vendor. No runtime CDN request is required.
+The PDF preview includes Mozilla PDF.js (pdfjs-dist) 6.4.299, with Apache-2.0
+license and original font/CMap/WASM notices preserved in src/workspace/vendor.

@@ -15,7 +15,8 @@
     "./skills": "./src/skills.mjs",
     "./ui": "./src/ui.mjs",
     "./mcp-client": "./src/mcp-client.mjs",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./client": "./src/workspace/dsh-client.js"
   },
   "bin": {
     "science-workbench": "./bin/science.mjs",
@@ -42,6 +43,14 @@
     "bundle": {
       "patch": [
         "./cordis.patch.yml"
+      ]
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-renderer"
       ]
     }
   },

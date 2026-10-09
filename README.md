@@ -16,6 +16,8 @@ Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作
 
 ## 快速导航
 
+- [新增：服务器文件浏览、预览与 SSH/Colab 交互终端（源码）](packages/dsh-science-workbench/docs/WORKSPACE_TERMINAL.zh-CN.md)
+
 - [产品说明与完整用法](packages/dsh-science-workbench/README.md)
 - [配置、权限、MCP、复核与复跑](packages/dsh-science-workbench/docs/CONFIGURATION.md)
 - [nf-core 分析指南](packages/dsh-science-workbench/docs/NFCORE.zh-CN.md)

@@ -36,29 +36,35 @@ try {
     const plot = await request('/science/plots/test/');
     assert.equal(plot.status, 200);
     assert.equal(await plot.text(), 'PLOT_PROXY');
+    const asset = await request('/science/workspace/client.js');
+    assert.equal(asset.status, 200);
+    assert.match(await asset.text(), /terminal-open/);
   };
   const disabled = async () => {
     assert.equal((await request('/science')).status, 404);
     assert.equal((await request('/science/plots/test/')).status, 404);
+    assert.equal((await request('/science/workspace/client.js')).status, 404);
   };
   for (let cycle = 0; cycle < 3; cycle++) {
     const fiber = ctx.plugin(ui).ctx.fiber;
     await fiber.await();
     await enabled();
     assert.equal((await fetch(base + '/science')).status, 401);
+    assert.equal((await fetch(base + '/science/workspace/client.js')).status, 401);
     await fiber.restart();
     await enabled();
     await fiber.dispose();
     await disabled();
   }
   assert.equal(proxyCalls, 6);
-  record('three real Cordis enable/restart/disable cycles release both HTTP routes and retain authentication');
+  record('three real Cordis enable/restart/disable cycles release all HTTP routes and retain authentication');
 
   const existing = ctx.webServer.register({ kind: 'exact', path: '/science', handler(req, res) { res.end('EXISTING_OWNER'); } });
   const failed = ctx.plugin(ui).ctx.fiber;
   await assert.rejects(failed.await(), /duplicate exact route "\/science"/);
   assert.equal(await (await request('/science')).text(), 'EXISTING_OWNER');
   assert.equal((await request('/science/plots/test/')).status, 404);
+  assert.equal((await request('/science/workspace/client.js')).status, 404);
   record('failed activation rolls back the plot route and preserves the existing exact route');
   existing();
   await failed.restart();
@@ -75,7 +81,7 @@ try {
   await assert.rejects(partial.await(), /OWNED_ACTIVATION_FAILURE/);
   await disabled();
   await partial.dispose();
-  record('failure after both registrations leaves neither route registered');
+  record('failure after registration leaves no route registered');
 } catch (error) {
   console.error('UI native regression failed:', error);
   throw error;

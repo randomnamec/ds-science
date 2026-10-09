@@ -27,12 +27,12 @@ function host() {
   return { routes, webServer, enable };
 }
 
-test('UI disable and re-enable release both routes and use the current plot service', async () => {
+test('UI disable and re-enable release all routes and use the current plot service', async () => {
   const { routes, enable } = host();
   const proxies = [];
   for (let generation = 0; generation < 3; generation++) {
     const dispose = enable({ plots: { shiny: { proxy: () => proxies.push(generation) } } });
-    assert.equal(routes.size, 2);
+    assert.equal(routes.size, 3);
     const headers = {};
     let html;
     await routes.get('exact:/science').handler({ url: '/science' }, {
@@ -57,7 +57,7 @@ test('failed exact route activation releases the plot route and preserves its ex
   assert.equal(routes.get('exact:/science'), existing);
   releaseExisting();
   const dispose = enable({});
-  assert.equal(routes.size, 2, 'activation must succeed after the conflict is removed');
+  assert.equal(routes.size, 3, 'activation must succeed after the conflict is removed');
   dispose();
   assert.equal(routes.size, 0);
 });

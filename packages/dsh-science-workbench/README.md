@@ -26,6 +26,8 @@ dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.8.t
 
 ## 用法
 
+源码新增 **服务器文件与终端**：在 DSH 会话标题旁点击 **服务器**，在原生右侧栏浏览本地/SSH/Colab 目录与文件，下方使用交互终端。独立 Science 工作区也提供右侧文件预览和底部终端。支持图片、PDF、文本、CSV/TSV、JSON、Notebook；Colab 配套连接 Notebook 可从面板下载。使用与验证边界见[文件与终端指南](docs/WORKSPACE_TERMINAL.zh-CN.md)。此改动未写入历史安装包。
+
 1. 提出具体交付，例如“检索某靶点的干预证据，输出带来源的证据表”或“分析工作区的 CSV，输出图表、脚本和方法说明”。
 2. 助手发现并加载有关技能。小任务直接完成，多阶段工作登记计划；远程或付费操作使用绑定对象和次数的范围授权。
 3. 输入与输出作为不可变成果版本保存。Python/R 在每个会话中保留变量；长任务出现在 DSH 原生任务服务中。
