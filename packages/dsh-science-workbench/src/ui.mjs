@@ -5,9 +5,10 @@ import { WorkspaceService } from './workspace/service.mjs';
 import { workspaceHandler } from './workspace/http.mjs';
 import { workspaceAssets, workspaceMarkup } from './workspace/view.mjs';
 import { ClassroomService } from './classroom/service.mjs';
+import { PluginUpdater } from './updates/service.mjs';
 
 export const name='science-workbench-view';
-export const inject=['webServer','connection','scienceWorkbench','sessions','sessionController','fs','jobs','subprocess','sandbox','sandboxPolicy','llm'];
+export const inject=['webServer','connection','scienceWorkbench','sessions','sessionController','fs','jobs','subprocess','sandbox','sandboxPolicy','llm','pluginManager','profileContext'];
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const json=value=>esc(JSON.stringify(value,null,2));
 function badge(status){return `<span class="badge ${['COMPLETED','PASS','APPROVED','CONFIRMED','RESOLVED'].includes(status)?'good':['FAILED','FAIL','REJECTED'].includes(status)?'bad':''}">${esc(status)}</span>`;}
@@ -100,9 +101,12 @@ export function apply(ctx){
   ctx.effect(()=>()=>workspace.close());
   const classroom=new ClassroomService(ctx,service);
   ctx.effect(()=>()=>classroom.close());
+  const updater=new PluginUpdater(ctx);
+  ctx.provide?.('sciencePluginUpdater',updater);
+  ctx.effect(()=>()=>updater.close());
   // Route disposers must follow the UI fiber across disable, reload and failed activation.
   ctx.effect(()=>ctx.webServer.register({kind:'prefix',path:'/science/plots',handler:(req,res)=>service.plots.shiny.proxy(req,res)}));
-  ctx.effect(()=>ctx.webServer.register({kind:'prefix',path:'/science/workspace',handler:workspaceHandler(ctx,service,workspace,tokens,classroom)}));
+  ctx.effect(()=>ctx.webServer.register({kind:'prefix',path:'/science/workspace',handler:workspaceHandler(ctx,service,workspace,tokens,classroom,updater)}));
   ctx.effect(()=>ctx.webServer.register({kind:'exact',path:'/science',async handler(req,res){
     try{
       if(!ctx.connection.authorizeIndex(req,res))return;

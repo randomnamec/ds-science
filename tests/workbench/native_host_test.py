@@ -22,6 +22,26 @@ def load_native_host_module():
 
 
 class NativeHostConfigurationTests(unittest.TestCase):
+    def test_development_snapshots_keep_old_bytes_and_verify_cached_content(self):
+        module = load_native_host_module()
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            source = base / "source"
+            source.mkdir()
+            (source / "package.json").write_text(json.dumps({"files": ["entry.js"]}))
+            entry = source / "entry.js"
+            entry.write_text("first")
+            first = module.pack_snapshot(source, base / "snapshots", "owned")
+            original = first.read_bytes()
+            self.assertEqual(module.pack_snapshot(source, base / "snapshots", "owned"), first)
+            entry.write_text("second")
+            second = module.pack_snapshot(source, base / "snapshots", "owned")
+            self.assertNotEqual(first, second)
+            self.assertEqual(first.read_bytes(), original)
+            second.write_bytes(b"changed cached archive")
+            with self.assertRaises(module.ConfigurationError):
+                module.pack_snapshot(source, base / "snapshots", "owned")
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.base = Path(self.temporary.name)

@@ -93,7 +93,7 @@ try {
       await page.getByRole('button',{name:'如何使用',exact:true}).waitFor();
       await page.getByRole('button',{name:'使用指南',exact:true}).waitFor();
       await page.getByText('Science · 如何使用',{exact:true}).first().waitFor();
-      assert.equal(await help.getByRole('status').innerText(),'','changing language clears copy feedback');
+      assert.equal(await help.locator('.science-help-status').innerText(),'','changing language clears copy feedback');
       await help.getByRole('button',{name:'全部分析场景',exact:true}).click();
       await page.screenshot({path:screenshot.replace(/\.png$/,'-zh.png'),fullPage:true});
     }
@@ -108,7 +108,7 @@ try {
       if(language==='en')assert.match(text,/^(Analyze|Plot|Recreate|Create) /);
       else assert.match(text,/^请/);
       await detail.getByRole('button',{name:language==='en'?'Copy prompt':'复制提示词',exact:true}).click();
-      await page.waitForFunction(()=>/^Copied|^已复制/.test(document.querySelector('.science-help [role="status"]')?.textContent??''));
+      await page.waitForFunction(()=>/^Copied|^已复制/.test(document.querySelector('.science-help-status')?.textContent??''));
       assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),text);
       if(index===0&&language==='en')await page.screenshot({path:screenshot.replace(/\.png$/,'-detail.png'),fullPage:true});
       if(index<ids.length-1)await detail.getByRole('button',{name:language==='en'?'All workflows':'全部分析场景',exact:true}).click();
@@ -125,7 +125,7 @@ try {
   await help.locator('[data-workflow="rnaseq"]').click();
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('CLIPBOARD_DENIED');}}}));
   await help.getByRole('button',{name:'Copy prompt',exact:true}).click();
-  await page.waitForFunction(()=>document.querySelector('.science-help [role="status"]')?.textContent.includes('Ctrl+C'));
+  await page.waitForFunction(()=>document.querySelector('.science-help-status')?.textContent.includes('Ctrl+C'));
   assert.equal(await help.getByRole('textbox').evaluate(input=>input.selectionStart===0&&input.selectionEnd===input.value.length&&document.activeElement===input),true);
   await help.getByRole('button',{name:'All workflows',exact:true}).click();
   await page.getByRole('button',{name:'服务器',exact:true}).click();
