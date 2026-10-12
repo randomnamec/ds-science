@@ -50,6 +50,7 @@
     "test:workbench-ui": "node --test tests/workbench/ui-lifecycle.test.mjs",
     "test:workbench-ui-native": "node tests/workbench/ui-native.mjs",
     "test:workspace-native": "node tests/workbench/workspace-native.mjs",
+    "test:usage-help-browser": "node tests/workbench/usage-help-host-browser.mjs",
     "test:workbench": "node --test tests/workbench/unit.test.mjs tests/workbench/ui-lifecycle.test.mjs tests/workbench/kdense.test.mjs tests/workbench/root-bundle.test.mjs tests/workbench/dsh-0.2-compatibility.test.mjs tests/workbench/evidence.test.mjs tests/workbench/synthesis.test.mjs tests/workbench/review-v2.test.mjs tests/workbench/literature-integrity.test.mjs tests/workbench/version-policy.test.mjs tests/workbench/plots.test.mjs tests/workbench/auto-workflow.test.mjs tests/workbench/auto-review.test.mjs tests/workbench/review-budget.test.mjs tests/workbench/executor.test.mjs tests/workbench/compute.test.mjs tests/workbench/compute-local.test.mjs",
     "test:workbench-host": "node tests/workbench/native.mjs",
     "test:kdense-host": "node tests/workbench/kdense-native.mjs",
