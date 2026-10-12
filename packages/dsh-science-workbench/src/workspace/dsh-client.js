@@ -203,11 +203,12 @@ Deliver a traceable report and figure index, identifying completed and outstandi
     }
     const localize=(example,language)=>language==='zh'?example:englishExamples[example.id];
     const coverURL=id=>'/science/workspace/help-covers/'+id+'.png';
+    const lessonLabels={en:{start:'Learn with AI · real-data lesson',back:'Back to example',frame:'AI bioinformatics classroom'},zh:{start:'AI 教学 · 真实数据课程',back:'返回使用示例',frame:'AI 生物信息学课堂'}};
     function Arrow({back=false}) {
       return createElement('svg',{width:16,height:16,viewBox:'0 0 24 24',fill:'none','aria-hidden':true},
         createElement('path',{d:back?'M19 12H5m6-6-6 6 6 6':'M5 12h14m-6-6 6 6-6 6',stroke:'currentColor',strokeWidth:1.5,strokeLinecap:'round',strokeLinejoin:'round'}));
     }
-    function HelpExample({example,language,onBack,headingRef}) {
+    function HelpExample({example,language,onBack,onLearn,headingRef}) {
       const text=localize(example,language),labels=copy[language],prompt=useRef(null),[status,setStatus]=useState('');
       async function copyPrompt() {
         try {await navigator.clipboard.writeText(text.prompt);setStatus(labels.copied);}
@@ -219,6 +220,7 @@ Deliver a traceable report and figure index, identifying completed and outstandi
           createElement('div',null,createElement('span',{className:'science-help-eyebrow'},'SCIENCE WORKBENCH'),
             createElement('h2',{ref:headingRef,tabIndex:-1},text.title),createElement('p',{className:'science-help-muted'},text.description)),
           createElement('img',{src:coverURL(example.id),alt:text.title+' '+labels.cover,className:'science-help-detail-cover'})),
+        createElement('button',{type:'button',className:'science-help-learn',onClick:onLearn},lessonLabels[language].start,createElement(Arrow,{})),
         createElement('div',{className:'science-help-prompt-heading'},createElement('h3',null,labels.prompt),
           createElement('button',{type:'button',className:'science-help-copy',onClick:copyPrompt},labels.copy,createElement(Arrow,{}))),
         createElement('textarea',{ref:prompt,className:'science-help-prompt',readOnly:true,value:text.prompt,rows:language==='en'?12:10,'aria-label':text.title+' '+labels.prompt,spellCheck:false}),
@@ -233,15 +235,16 @@ Deliver a traceable report and figure index, identifying completed and outstandi
             createElement('p',{className:'science-help-note'},labels.toolNote))),
         createElement('section',{className:'science-help-outputs'},createElement('h3',null,labels.outputs),createElement('p',null,text.outputs)));
     }
-    function UsageHelp() {
+    function UsageHelp({scienceSessionId}) {
       const [language,setLanguage]=useLanguage(),[selected,setSelected]=useState(null);
+      const [classroom,setClassroom]=useState(false);
       const scroller=useRef(null),heading=useRef(null),galleryScroll=useRef(0),lastCard=useRef(null);
       const labels=copy[language],example=examples.find(item=>item.id===selected);
       useEffect(()=>{
         scroller.current?.scrollTo({top:selected?0:galleryScroll.current,behavior:'instant'});
         if(selected)heading.current?.focus({preventScroll:true});
         else if(lastCard.current)scroller.current?.querySelector('[data-workflow="'+lastCard.current+'"]')?.focus({preventScroll:true});
-      },[selected]);
+      },[selected,classroom]);
       function open(id) {galleryScroll.current=scroller.current?.scrollTop??0;lastCard.current=id;setSelected(id);}
       return createElement('div',{ref:scroller,className:'science-help',lang:language,'aria-label':language==='en'?'Science usage help':'Science 使用帮助'},
         createElement('link',{rel:'stylesheet',href:'/science/workspace/help.css'}),
@@ -251,7 +254,10 @@ Deliver a traceable report and figure index, identifying completed and outstandi
             createElement('span',{'aria-hidden':true},'/'),
             createElement('button',{type:'button','aria-label':'中文','aria-pressed':language==='zh',onClick:()=>setLanguage('zh')},'中文')),
           createElement('span',{className:'science-help-eyebrow'},'SCIENCE WORKBENCH')),
-        example?createElement(HelpExample,{key:example.id+language,example,language,onBack:()=>setSelected(null),headingRef:heading}):
+        example?(classroom?createElement('div',{className:'science-help-classroom'},
+          createElement('button',{type:'button',className:'science-help-back',onClick:()=>setClassroom(false)},createElement(Arrow,{back:true}),lessonLabels[language].back),
+          createElement('iframe',{title:lessonLabels[language].frame,src:'/science/workspace/classroom?session='+encodeURIComponent(scienceSessionId)+'&lesson='+encodeURIComponent(example.id)+'&language='+language})):
+          createElement(HelpExample,{key:example.id+language,example,language,onBack:()=>setSelected(null),onLearn:()=>setClassroom(true),headingRef:heading})):
           createElement('div',null,
             createElement('header',{className:'science-help-heading'},createElement('h2',null,labels.title),createElement('p',null,labels.intro)),
             createElement('nav',{className:'science-help-gallery','aria-label':labels.workflows},...examples.map((item,index)=>{
@@ -302,7 +308,7 @@ Deliver a traceable report and figure index, identifying completed and outstandi
           title:()=> 'Science · '+copy[readLanguage()].title,guide:[{id:'science-usage-help',order:24,title:()=> 'Science · '+copy[readLanguage()].title,
             description:()=> readLanguage()==='en'?'Seven analysis, figure and report workflows':'分析、绘图与报告的七类示例'}]}),'science-help.tab');
         ctx.effect(()=>ctx.slots.inject('sidebar.right.pane.tab',()=>ctx.slots.register({
-          name:'sidebar.right.pane.tab',key:helpProvider,
+          name:'sidebar.right.pane.tab',key:helpProvider,inject:sessionId=>({scienceSessionId:sessionId}),
         },UsageHelp)),'science-help.body');
         ctx.effect(()=>ctx.slots.inject('sidebar.right.pane.tab.title',()=>ctx.slots.register({
           name:'sidebar.right.pane.tab.title',key:helpProvider,

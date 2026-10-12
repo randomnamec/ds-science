@@ -4,6 +4,7 @@ import { bounded, fail } from './store.mjs';
 import { WorkspaceService } from './workspace/service.mjs';
 import { workspaceHandler } from './workspace/http.mjs';
 import { workspaceAssets, workspaceMarkup } from './workspace/view.mjs';
+import { ClassroomService } from './classroom/service.mjs';
 
 export const name='science-workbench-view';
 export const inject=['webServer','connection','scienceWorkbench','sessions','sessionController','fs','jobs','subprocess','sandbox','sandboxPolicy','llm'];
@@ -97,9 +98,11 @@ export function apply(ctx){
   const tokens=new Map();const service=ctx.scienceWorkbench;
   const workspace=new WorkspaceService(ctx,service);
   ctx.effect(()=>()=>workspace.close());
+  const classroom=new ClassroomService(ctx,service);
+  ctx.effect(()=>()=>classroom.close());
   // Route disposers must follow the UI fiber across disable, reload and failed activation.
   ctx.effect(()=>ctx.webServer.register({kind:'prefix',path:'/science/plots',handler:(req,res)=>service.plots.shiny.proxy(req,res)}));
-  ctx.effect(()=>ctx.webServer.register({kind:'prefix',path:'/science/workspace',handler:workspaceHandler(ctx,service,workspace,tokens)}));
+  ctx.effect(()=>ctx.webServer.register({kind:'prefix',path:'/science/workspace',handler:workspaceHandler(ctx,service,workspace,tokens,classroom)}));
   ctx.effect(()=>ctx.webServer.register({kind:'exact',path:'/science',async handler(req,res){
     try{
       if(!ctx.connection.authorizeIndex(req,res))return;

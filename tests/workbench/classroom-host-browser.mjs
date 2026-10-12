@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import {readFileSync,mkdirSync} from 'node:fs';
+import {join} from 'node:path';
+const layout=JSON.parse(readFileSync(process.env.SCIENCE_WORKBENCH_TEST_LAYOUT,'utf8')),base='http://127.0.0.1:'+layout.port;
+const project=join(layout.area,'project','classroom-browser');mkdirSync(project,{recursive:true});
+const request=async value=>{const response=await fetch(base+'/science-test',{method:'POST',headers:{'x-science-test':'owned-isolated-fixture'},body:JSON.stringify(value)});const data=await response.json();assert.equal(response.status,200,JSON.stringify(data));return data;};
+const seedText='Owned classroom '+Date.now()+'.';
+const {sessionId}=await request({op:'create',path:project});await request({op:'seed',session:sessionId,text:seedText});
+const {url}=await request({op:'browser',session:sessionId,port:layout.port});const bootstrap=new URL(url);bootstrap.pathname='/';bootstrap.searchParams.delete('session');
+const {chromium}=await import(process.env.SCIENCE_PLAYWRIGHT??'/home/crafy/.cache/ms-playwright-go/1.57.0/package/index.mjs');
+const browser=await chromium.launch({headless:true,executablePath:process.env.SCIENCE_CHROMIUM??'/home/crafy/.cache/ms-playwright/chromium-1208/chrome-linux64/chrome',args:['--disable-background-networking']});
+const ids=['rnaseq','single-cell','spatial','epigenetics','plotting','reconstruction','report'];
+const output=process.env.SCIENCE_CLASSROOM_SCREENSHOT??'/tmp/science-classroom-en.png';
+try{
+  const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage(),errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  await page.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
+  await page.goto(bootstrap.href);await page.waitForTimeout(2000);
+  const continueButton=page.getByRole('button',{name:'继续',exact:true});if(await continueButton.count())await continueButton.click();
+  await page.getByText(seedText,{exact:true}).first().click();await page.getByText(/已完成，用时/).waitFor();
+  const callsBefore=(await request({op:'calls'})).length;
+  await page.getByRole('button',{name:'How to use',exact:true}).click();const help=page.locator('.science-help');
+  const classroom=page.frameLocator('iframe[title="AI bioinformatics classroom"]');
+  for(const id of ids){
+    await help.locator('[data-workflow="'+id+'"]').click();await help.getByRole('button',{name:'Learn with AI · real-data lesson',exact:true}).click();
+    await classroom.getByRole('button',{name:'Start lesson',exact:true}).waitFor();
+    assert.equal(await classroom.getByRole('link').count(),2);
+    const record=await classroom.locator('#classroom-data').textContent();assert.equal(JSON.parse(record).session,sessionId);
+    assert.equal((await request({op:'calls'})).length,callsBefore,'opening a case must not call AI or download data');
+    await classroom.getByRole('button',{name:'Start lesson',exact:true}).click();
+    await classroom.getByRole('navigation',{name:'Steps you have reviewed'}).waitFor();
+    for(const name of ['What is happening?','Why do this?','What should I look at?'])assert.equal(await classroom.getByRole('heading',{name,exact:true}).count(),1);
+    assert.equal(await classroom.getByRole('navigation').getByRole('button').count(),7);
+    await help.getByRole('button',{name:'Back to example',exact:true}).click();await help.getByRole('button',{name:'All workflows',exact:true}).click();
+  }
+  assert.equal((await request({op:'calls'})).length,callsBefore);
+  await help.locator('[data-workflow="rnaseq"]').click();await help.getByRole('button',{name:'Learn with AI · real-data lesson',exact:true}).click();await classroom.getByRole('navigation').waitFor();
+  await classroom.getByRole('button',{name:'The biological question and samples',exact:true}).click();await classroom.getByText(/^Correct\./).waitFor();
+  await classroom.getByRole('textbox',{name:'Ask your AI teacher',exact:true}).fill('What is a read?');await classroom.getByRole('button',{name:'Ask teacher',exact:true}).click();await classroom.locator('.message:not(.user)').getByText(/A read is a short/).waitFor();
+  let calls=await request({op:'calls'});assert.equal(calls.length,callsBefore+1);assert.ok(calls.at(-1).system.startsWith('SCIENCE_CLASSROOM_TEACHER'));assert.deepEqual(calls.at(-1).tools,[]);assert.equal(calls.at(-1).provider,'science-fixture');
+  const preview=await context.newPage();await preview.setViewportSize({width:1160,height:1000});await preview.goto(base+'/science/workspace/classroom?session='+encodeURIComponent(sessionId)+'&lesson=rnaseq&language=en');await preview.getByRole('heading',{name:'Ask your AI teacher',exact:true}).waitFor();await preview.screenshot({path:output,fullPage:true});await preview.close();
+  await classroom.getByRole('button',{name:'Find and download the original data',exact:true}).click();await classroom.getByRole('button',{name:'Inspect data & environment',exact:true}).click();await classroom.getByText('Sent to the conversation.',{exact:false}).first().waitFor();
+  await help.locator('.science-help-language').getByRole('button',{name:'中文',exact:true}).click();
+  const zh=page.frameLocator('iframe[title="AI 生物信息学课堂"]');await zh.getByRole('heading',{name:'找到并下载最原始的数据',exact:true}).waitFor();
+  await zh.getByRole('textbox',{name:'问问 AI 老师',exact:true}).fill('什么是读段？');await zh.getByRole('button',{name:'向老师提问',exact:true}).click();await zh.locator('.message:not(.user)').getByText(/读段是测序仪/).waitFor();
+  const boot=JSON.parse(await zh.locator('#classroom-data').textContent());
+  const rejected=await context.request.post(base+'/science/workspace/classroom-api?session='+sessionId,{headers:{Origin:'https://invalid.example'},data:{action:'start',lessonId:'rnaseq',csrf:boot.csrf}});assert.equal(rejected.status(),403);
+  const csrf=await context.request.post(base+'/science/workspace/classroom-api?session='+sessionId,{headers:{Origin:base},data:{action:'start',lessonId:'rnaseq',csrf:'wrong'}});assert.equal(csrf.status(),403);
+  assert.ok([401,403].includes((await fetch(base+'/science/workspace/classroom?session='+sessionId+'&lesson=rnaseq',{redirect:'manual'})).status));
+  await page.setViewportSize({width:390,height:844});assert.equal(await zh.locator('body').evaluate(element=>element.scrollWidth<=document.documentElement.clientWidth),true);await page.screenshot({path:output.replace(/\.png$/,'-mobile.png'),fullPage:true});
+  await page.setViewportSize({width:1440,height:1000});const lightBackground=await zh.locator('body').evaluate(element=>getComputedStyle(element).backgroundColor),lightText=await zh.locator('body').evaluate(element=>getComputedStyle(element).color);
+  await page.evaluate(()=>document.body.setAttribute('data-ds-dark-theme',''));await zh.locator('body[data-ds-dark-theme]').waitFor();
+  assert.notEqual(await zh.locator('body').evaluate(element=>getComputedStyle(element).backgroundColor),lightBackground);assert.notEqual(await zh.locator('body').evaluate(element=>getComputedStyle(element).color),lightText);
+  await page.screenshot({path:output.replace(/\.png$/,'-zh-dark.png'),fullPage:true});
+  const records=(await request({op:'snapshot',session:sessionId})).filter(item=>item.session===sessionId);assert.equal(records.filter(item=>item.kind==='classroom-course').length,7);assert.ok(records.filter(item=>item.kind==='classroom-course').every(item=>['NOT_REQUESTED','REQUEST_ACCEPTED_RESULTS_UNOBSERVED'].includes(item.executionStatus)));
+  assert.equal(records.filter(item=>item.kind==='classroom-execution'&&item.status==='ACCEPTED').length,1);assert.equal(records.filter(item=>item.kind==='run').length,0);assert.deepEqual(errors,[]);
+  console.log(JSON.stringify({status:'PASS',checks:['seven source-linked courses in native help','zero model calls while browsing and starting lessons','saved step and quiz progress','native selected-model teacher without tools','explicit queued execution is accepted, not marked completed','Chinese switching, mobile and dark theme','authenticated classroom, CSRF and origin checks'],externalModelCalls:0,screenshot:output},null,2));
+}finally{await browser.close();}

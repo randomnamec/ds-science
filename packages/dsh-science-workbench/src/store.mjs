@@ -39,9 +39,9 @@ export class Store {
       const data = JSON.parse(row.data);
       if (data.status === 'RUNNING' || data.status === 'QUEUED') this.update(row.id, row.project, data.computeJobIds?.length?{status:'HOST_DETACHED',error:'Host restarted; reconcile durable compute jobs; no replay'}:{ status: 'INTERRUPTED', error: 'Host restarted; process result unknown', ended: now() }, 'recovery');
     }
-    for (const row of this.db.prepare("SELECT * FROM records WHERE kind IN ('review','continuation','plot-service','review-schedule','review-budget','plot-spec')").all()) {
+    for (const row of this.db.prepare("SELECT * FROM records WHERE kind IN ('review','continuation','plot-service','review-schedule','review-budget','plot-spec','classroom-turn','classroom-execution')").all()) {
       const data=JSON.parse(row.data);
-      if ((['review','plot-service','review-schedule','review-budget','plot-spec'].includes(row.kind)&&['RUNNING','STARTING','QUEUED'].includes(data.status))||(row.kind==='continuation'&&data.status==='PREPARING')) this.update(row.id,row.project,{status:'INTERRUPTED',error:'Host restarted before the result was recorded'},'recovery');
+      if ((['review','plot-service','review-schedule','review-budget','plot-spec'].includes(row.kind)&&['RUNNING','STARTING','QUEUED'].includes(data.status))||(row.kind==='continuation'&&data.status==='PREPARING')||(['classroom-turn','classroom-execution'].includes(row.kind)&&['RUNNING','SUBMITTING'].includes(data.status))) this.update(row.id,row.project,{status:'INTERRUPTED',error:'Host restarted before the result was recorded'},'recovery');
     }
   }
   close() { this.db.close();if(JSON.parse(readFileSync(this.lockPath,'utf8')).token===this.lockToken)unlinkSync(this.lockPath); }
