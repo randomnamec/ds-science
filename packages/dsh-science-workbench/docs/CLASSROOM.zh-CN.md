@@ -1,6 +1,6 @@
 # AI 生物信息学课堂
 
-在 **How to use / 如何使用** 中选择技术卡片，再点击 **Learn with AI · real-data lesson / AI 教学 · 真实数据课程**。课程默认沿用帮助栏的英文或中文选择。
+打开一个 DSH 对话，在左侧导航点击 **User guide / 使用指南**，选择技术卡片，再点击 **Learn with AI · real-data lesson / AI 教学 · 真实数据课程**。对话框上方的 **How to use / 如何使用** 也可进入同一份指南。课程默认沿用帮助栏的英文或中文选择。
 
 ## 一次学懂一个概念
 

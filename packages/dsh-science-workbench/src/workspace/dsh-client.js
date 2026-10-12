@@ -2,7 +2,7 @@
 window.__ModuleLoader__.load({
   id: 'dsh-science-workbench',
   factory(require) {
-    const { createElement, useEffect, useRef, useState } = require('react');
+    const { createElement, Fragment, useEffect, useRef, useState, useSyncExternalStore } = require('react');
     const provider='dsh-science-workbench',kind='science-workspace';
     const helpProvider='dsh-science-workbench-help',helpKind='science-usage-help';
     const examples=[
@@ -204,11 +204,12 @@ Deliver a traceable report and figure index, identifying completed and outstandi
     const localize=(example,language)=>language==='zh'?example:englishExamples[example.id];
     const coverURL=id=>'/science/workspace/help-covers/'+id+'.png';
     const lessonLabels={en:{start:'Learn with AI · real-data lesson',back:'Back to example',frame:'AI bioinformatics classroom'},zh:{start:'AI 教学 · 真实数据课程',back:'返回使用示例',frame:'AI 生物信息学课堂'}};
+    const guideLabels={en:{title:'User guide',close:'Close user guide',conversation:'Open a conversation to start this AI lesson.'},zh:{title:'使用指南',close:'关闭使用指南',conversation:'打开一个对话后，即可开始这门 AI 教学课程。'}};
     function Arrow({back=false}) {
       return createElement('svg',{width:16,height:16,viewBox:'0 0 24 24',fill:'none','aria-hidden':true},
         createElement('path',{d:back?'M19 12H5m6-6-6 6 6 6':'M5 12h14m-6-6 6 6-6 6',stroke:'currentColor',strokeWidth:1.5,strokeLinecap:'round',strokeLinejoin:'round'}));
     }
-    function HelpExample({example,language,onBack,onLearn,headingRef}) {
+    function HelpExample({example,language,onBack,onLearn,headingRef,canLearn}) {
       const text=localize(example,language),labels=copy[language],prompt=useRef(null),[status,setStatus]=useState('');
       async function copyPrompt() {
         try {await navigator.clipboard.writeText(text.prompt);setStatus(labels.copied);}
@@ -220,7 +221,8 @@ Deliver a traceable report and figure index, identifying completed and outstandi
           createElement('div',null,createElement('span',{className:'science-help-eyebrow'},'SCIENCE WORKBENCH'),
             createElement('h2',{ref:headingRef,tabIndex:-1},text.title),createElement('p',{className:'science-help-muted'},text.description)),
           createElement('img',{src:coverURL(example.id),alt:text.title+' '+labels.cover,className:'science-help-detail-cover'})),
-        createElement('button',{type:'button',className:'science-help-learn',onClick:onLearn},lessonLabels[language].start,createElement(Arrow,{})),
+        createElement('button',{type:'button',className:'science-help-learn',onClick:onLearn,disabled:!canLearn},lessonLabels[language].start,createElement(Arrow,{})),
+        !canLearn&&createElement('p',{className:'science-help-note'},guideLabels[language].conversation),
         createElement('div',{className:'science-help-prompt-heading'},createElement('h3',null,labels.prompt),
           createElement('button',{type:'button',className:'science-help-copy',onClick:copyPrompt},labels.copy,createElement(Arrow,{}))),
         createElement('textarea',{ref:prompt,className:'science-help-prompt',readOnly:true,value:text.prompt,rows:language==='en'?12:10,'aria-label':text.title+' '+labels.prompt,spellCheck:false}),
@@ -257,7 +259,7 @@ Deliver a traceable report and figure index, identifying completed and outstandi
         example?(classroom?createElement('div',{className:'science-help-classroom'},
           createElement('button',{type:'button',className:'science-help-back',onClick:()=>setClassroom(false)},createElement(Arrow,{back:true}),lessonLabels[language].back),
           createElement('iframe',{title:lessonLabels[language].frame,src:'/science/workspace/classroom?session='+encodeURIComponent(scienceSessionId)+'&lesson='+encodeURIComponent(example.id)+'&language='+language})):
-          createElement(HelpExample,{key:example.id+language,example,language,onBack:()=>setSelected(null),onLearn:()=>setClassroom(true),headingRef:heading})):
+          createElement(HelpExample,{key:example.id+language,example,language,onBack:()=>setSelected(null),onLearn:()=>setClassroom(true),headingRef:heading,canLearn:!!scienceSessionId})):
           createElement('div',null,
             createElement('header',{className:'science-help-heading'},createElement('h2',null,labels.title),createElement('p',null,labels.intro)),
             createElement('nav',{className:'science-help-gallery','aria-label':labels.workflows},...examples.map((item,index)=>{
@@ -276,6 +278,34 @@ Deliver a traceable report and figure index, identifying completed and outstandi
       const [language]=useLanguage();
       return createElement('button',{type:'button',onClick:openHelp,title:copy[language].headerTitle,
         style:{font:'inherit',fontSize:12,color:'var(--dsw-alias-label-secondary,inherit)',background:'transparent',border:0,padding:'4px 6px',cursor:'pointer',textDecoration:'underline',textUnderlineOffset:3,whiteSpace:'nowrap'}},copy[language].title);
+    }
+    function OpenGuide({wide,openGuide,guideSession}) {
+      const [language]=useLanguage(),[preview,setPreview]=useState(false),dialog=useRef(null);
+      const mountedSession=useSyncExternalStore(listener=>guideSession.subscribe(listener),()=>guideSession.getSnapshot());
+      const labels=guideLabels[language];
+      useEffect(()=>{
+        if(preview&&mountedSession){openGuide();setPreview(false);}
+      },[preview,mountedSession,openGuide]);
+      useEffect(()=>{
+        const element=dialog.current;
+        if(preview&&!element.open)element.showModal();
+        else if(!preview&&element.open)element.close();
+      },[preview]);
+      return createElement(Fragment,null,
+        createElement('link',{rel:'stylesheet',href:'/science/workspace/help.css'}),
+        createElement('button',{type:'button',className:'science-guide-navigation','data-wide':wide,'aria-label':labels.title,title:labels.title,
+          onClick:()=>{if(!openGuide())setPreview(true);}},
+          createElement('svg',{width:20,height:20,viewBox:'0 0 24 24',fill:'none','aria-hidden':true},
+            createElement('path',{d:'M12 5.5C9 3.5 5.5 3.5 3 4.5v15c2.5-1 6-1 9 1 3-2 6.5-2 9-1v-15c-2.5-1-6-1-9 1ZM12 5.5v15',stroke:'currentColor',strokeWidth:1.5,strokeLinecap:'round',strokeLinejoin:'round'})),
+          wide&&createElement('span',null,labels.title)),
+        createElement('dialog',{ref:dialog,className:'science-guide-preview','aria-label':labels.title,onClose:()=>setPreview(false),
+          onClick:event=>{if(event.target===event.currentTarget)setPreview(false);}},
+          preview&&createElement(Fragment,null,
+            createElement('header',{className:'science-guide-preview-header'},createElement('span',null,labels.title),
+              createElement('button',{type:'button',autoFocus:true,'aria-label':labels.close,onClick:()=>setPreview(false)},
+                createElement('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none','aria-hidden':true},
+                  createElement('path',{d:'m6 6 12 12M6 18 18 6',stroke:'currentColor',strokeWidth:1.5,strokeLinecap:'round'})))),
+            createElement(UsageHelp,{}))));
     }
     function HelpTabTitle() {
       const [language]=useLanguage();return createElement('span',null,'Science · '+copy[language].title);
@@ -317,6 +347,13 @@ Deliver a traceable report and figure index, identifying completed and outstandi
           name:'conversation.session.header.actions',id:'science-usage-help-open',order:-5,
           inject:sessionId=>({openHelp:()=>ctx.sidebarRight.openTabIn(sessionId,helpKind)}),
         },OpenHelp)),'science-help.header');
+        ctx.effect(()=>ctx.slots.inject('sidebar.footer.action',()=>ctx.slots.register({
+          name:'sidebar.footer.action',id:'science-user-guide-open',order:-5,
+          inject:()=>({guideSession:ctx.sidebarRight.mounted,openGuide:()=>{
+            if(!ctx.sidebarRight.mounted.getSnapshot())return false;
+            ctx.sidebarRight.openTab(helpKind);return true;
+          }}),
+        },OpenGuide)),'science-help.navigation');
       },
     };
   },

@@ -19,7 +19,7 @@ try{
   const continueButton=page.getByRole('button',{name:'继续',exact:true});if(await continueButton.count())await continueButton.click();
   await page.getByText(seedText,{exact:true}).first().click();await page.getByText(/已完成，用时/).waitFor();
   const callsBefore=(await request({op:'calls'})).length;
-  await page.getByRole('button',{name:'How to use',exact:true}).click();const help=page.locator('.science-help');
+  await page.getByRole('button',{name:'User guide',exact:true}).click();const help=page.locator('.science-help');
   const classroom=page.frameLocator('iframe[title="AI bioinformatics classroom"]');
   for(const id of ids){
     await help.locator('[data-workflow="'+id+'"]').click();await help.getByRole('button',{name:'Learn with AI · real-data lesson',exact:true}).click();
