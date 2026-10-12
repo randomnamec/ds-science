@@ -16,7 +16,7 @@ Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作
 
 ## 快速导航
 
-- 新增：在对话框上方点击 **如何使用**，右侧查看转录组、单细胞、空间转录组、表观遗传、绘图调整、参考图复现与解读报告的七类示例；可复制示例提问，替换路径与研究信息后发送。入口随当前源码安装提供。
+- 新增：对话框上方的 **How to use** 打开右侧七格使用画廊，每类分析配有简笔画封面、提示词、数据材料和工具方法；默认英文，左上角可切换中文。详见 [使用帮助](packages/dsh-science-workbench/docs/USAGE_HELP.zh-CN.md)，入口随当前源码安装提供。
 
 - [新增：服务器文件浏览、预览与 SSH/Colab 交互终端（源码）](packages/dsh-science-workbench/docs/WORKSPACE_TERMINAL.zh-CN.md)
 

@@ -2,7 +2,7 @@
 window.__ModuleLoader__.load({
   id: 'dsh-science-workbench',
   factory(require) {
-    const { createElement, useRef, useState } = require('react');
+    const { createElement, useEffect, useRef, useState } = require('react');
     const provider='dsh-science-workbench',kind='science-workspace';
     const helpProvider='dsh-science-workbench-help',helpKind='science-usage-help';
     const examples=[
@@ -97,69 +97,182 @@ window.__ModuleLoader__.load({
         outputs:'解读报告、图表与证据索引、方法和统计说明、局限性以及后续验证建议。',
       },
     ];
-    const helpStyles=`
-      .science-help{box-sizing:border-box;height:100%;min-height:0;overflow:auto;padding:20px;color:var(--dsw-alias-label-primary,inherit);font:13px/1.65 var(--dsw-font-family,sans-serif)}
-      .science-help *{box-sizing:border-box}
-      .science-help h2{margin:0 0 8px;font-size:18px;line-height:1.4;font-weight:600}
-      .science-help h3{margin:20px 0 8px;font-size:13px;font-weight:600}
-      .science-help p{margin:0 0 12px}
-      .science-help-muted{color:var(--dsw-alias-label-secondary,#687080)}
-      .science-help-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:16px 0 20px}
-      .science-help button{font:inherit;cursor:pointer;color:inherit}
-      .science-help-nav button{display:flex;align-items:baseline;gap:7px;text-align:left;padding:8px 10px;border:1px solid var(--dsw-alias-border-l3,#d9dee7);border-radius:8px;background:transparent;overflow-wrap:anywhere}
-      .science-help-nav button:hover,.science-help-copy:hover{background:var(--dsw-alias-interactive-bg-hover,#edf0f6)}
-      .science-help-nav button[aria-pressed="true"]{background:var(--dsw-alias-bg-layer-2,#f1f3f9);border-color:var(--dsw-alias-label-secondary,#687080);font-weight:600}
-      .science-help-number{font-size:11px;color:var(--dsw-alias-label-tertiary,#687080);font-variant-numeric:tabular-nums}
-      .science-help-detail{border-top:1px solid var(--dsw-alias-border-l3,#d9dee7);padding-top:20px}
-      .science-help ul{padding-left:19px;margin:0}
-      .science-help li+li{margin-top:4px}
-      .science-help-prompt-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:20px}
-      .science-help-prompt-heading h3{margin:0}
-      .science-help-copy{flex:none;padding:4px 10px;border:1px solid var(--dsw-alias-border-l3,#d9dee7);border-radius:6px;background:transparent}
-      .science-help-prompt{display:block;resize:vertical;width:100%;max-width:100%;margin-top:8px;padding:12px;border:1px solid var(--dsw-alias-border-l3,#d9dee7);border-radius:8px;background:var(--dsw-alias-bg-layer-1,#f7f8fa);color:inherit;font:12px/1.7 var(--dsw-font-family,sans-serif)}
-      .science-help-status{min-height:22px;margin-top:6px;font-size:12px}
-      .science-help button:focus-visible,.science-help-prompt:focus-visible{outline:2px solid var(--dsw-alias-label-secondary,#687080);outline-offset:2px}
-      @media(max-width:480px){.science-help{padding:16px}.science-help-nav{grid-template-columns:1fr}}
-    `;
-    function HelpExample({example}) {
-      const prompt=useRef(null),[status,setStatus]=useState('');
+    const englishExamples={
+      rnaseq:{title:'Transcriptomics',description:'From bulk RNA-seq reads or counts to differential expression and pathways.',
+        inputs:['FASTQ files or a raw gene-count matrix, plus a sample sheet.','Species, reference build, groups, biological replicates, batches and the contrast of interest.'],
+        prompt:`Analyze the bulk RNA-seq data in this workspace.
+Count matrix: <counts.csv>; sample sheet: <samples.csv>.
+Species and reference: <species / build>; contrast: <treated vs control>.
+First check sample matching, biological replicates, batches and the input data type, then propose an analysis plan.
+Filter and normalize raw counts appropriately, test differential expression, report effect sizes and multiple-testing-adjusted results, and perform pathway enrichment appropriate to the species.
+Deliver QC, PCA, volcano plots, heatmaps, result tables, reproducible code and a methods summary.
+If the inputs are FASTQ files, first check compute resources and references and prepare an nf-core/rnaseq plan.`,
+        outputs:'QC and sample relationship plots, differential gene and enrichment tables, figures, scripts and methods.'},
+      'single-cell':{title:'Single-cell sequencing',description:'Quality control, integration, clustering, cell annotation and sample-level comparisons.',
+        inputs:['10x expression matrices, an h5ad file or an existing single-cell object.','Sample, donor, group and batch metadata, species and known cell types.'],
+        prompt:`Analyze the single-cell RNA-seq data at <data directory / data.h5ad>.
+Sample and donor metadata: <samples.csv>; species: <species>; research question: <question>.
+First check whether raw counts are retained, sample-level QC distributions, doublets and batches; explain the filtering and integration plan.
+Perform dimensionality reduction, clustering, marker analysis and cell-type annotation, with evidence and uncertainty for the labels.
+For <treated> versus <control>, use donors or samples as biological replicates. Use pseudobulk when appropriate; do not treat individual cells as independent biological replicates.
+Deliver UMAP, marker plots, sample-level cell composition, result tables, analysis objects and reproducible code.`,
+        outputs:'QC, UMAP, annotations and marker tables, sample-level comparisons, analysis objects and scripts.'},
+      spatial:{title:'Spatial transcriptomics',description:'Connect expression, spatial coordinates and tissue images to explore tissue organization.',
+        inputs:['Expression matrices, spatial coordinates, tissue images and scale / registration information.','Platform, species, sample and section metadata; a single-cell reference if mapping is needed.'],
+        prompt:`Analyze spatial transcriptomics data at <data directory>, from <Visium / other platform>.
+Sample and section metadata: <samples.csv>; research question: <question>.
+First verify that expression, coordinates, images and scale information match; check tissue coverage and QC.
+Identify tissue regions, spatially variable genes and region markers, and plot expression over the tissue image.
+If <single-cell reference> is provided, assess its suitability for cell-type mapping and state the assumptions.
+Use independent samples as replicates for group comparisons and account for spatial dependence. Distinguish exploratory findings from validated conclusions.
+Deliver spatial maps, region tables, analysis objects, reproducible code and interpretation.`,
+        outputs:'Tissue / expression overlays, region maps, spatial gene and marker tables, analysis objects and interpretation.'},
+      epigenetics:{title:'Epigenetic analysis',description:'Choose an assay-specific workflow for chromatin accessibility, binding or DNA methylation.',
+        inputs:['FASTQ, BAM, peak / bigWig files or methylation result tables.','Assay, species, reference, groups and replicates; input / IgG controls and spike-ins where applicable.'],
+        prompt:`Analyze <ATAC-seq / ChIP-seq / CUT&Tag / CUT&RUN / DNA methylation> data.
+Inputs: <data directory>; sample sheet: <samples.csv>; reference: <build>.
+Research goal: <group differences / regulatory regions / other>; controls and spike-ins: <details>.
+First check the experimental design and formats, and choose assay-appropriate QC, normalization and statistics.
+For suitable chromatin assays, analyze peaks, differential regions, annotations and motifs. For methylation, examine coverage, conversion QC and differentially methylated regions.
+Keep assay-specific steps distinct, and report multiple-testing correction and replicate concordance.
+Deliver QC, signal tracks / heatmaps, region tables, reproducible code and methods.`,
+        outputs:'Assay-specific QC, signal or methylation figures, differential regions, annotations, statistics and scripts.'},
+      plotting:{title:'Plotting & refinement',description:'Make clear scientific figures and refine colors, labels, axes, legends and panel layouts.',
+        inputs:['The source result table, or registered data and plotting code.','Plot type, column definitions, groups, dimensions, colors and export requirements.'],
+        prompt:`Plot <volcano / heatmap / UMAP / enrichment bubble plot / survival curve / other> from <results.csv>.
+Column definitions: <definitions>; groups: <group column>; focus: <message to show>.
+First check that the data and statistical results support this plot, then use R or Python.
+Dimensions: <width × height>; font: <font>; palette: <colors>; export: <PDF / SVG / PNG and resolution>.
+Refine axes, legends and labels without overlapping text; keep fonts and layout consistent across panels.
+Keep source data, the actual plotting code and parameters, and explain how to make further adjustments.
+Use verified test results for statistical annotations; list any missing statistical information first.`,
+        outputs:'Figures, source data, plotting code and parameters; supported plots can be refined in the figure editor.'},
+      reconstruction:{title:'Figure reconstruction',description:'Recreate a reference figure with real data, editable code and a clear record of differences.',
+        inputs:['A reference image or a paper PDF and page, plus the corresponding source data.','Target panels, column-to-panel mapping, dimensions and export format.'],
+        prompt:`Recreate <reference image / paper PDF and page>, focusing on <panel labels>.
+Source data: <data.csv>; column-to-panel mapping: <mapping>.
+First identify plot types, layout, axes, colors, labels and statistical annotations; list missing data and ambiguities.
+Build an editable R / Python figure from real data and check it against the reference.
+Dimensions and exports: <requirements>. Preserve code, parameters and provenance.
+If only a screenshot is available, explain what can be reproduced visually. Ask before using demonstration data and clearly label synthetic data.
+Do not treat visual similarity as reproduction of the scientific result.`,
+        outputs:'Reference breakdown, data requirements, editable figure, parameters, comparison checks and code.'},
+      report:{title:'Interpretation reports',description:'Turn analysis outputs into a readable report with traceable evidence and clear limitations.',
+        inputs:['The result directory, figures, statistics, methods and execution records.','Research question, experimental design, audience, language and length.'],
+        prompt:`Create a <language> interpretation report from <result directory>.
+Research question: <question>; experimental design: <design>; audience and length: <requirements>.
+First inventory the actual inputs, methods, run records, statistics and figures.
+Include a summary, data and methods, QC, main findings, figure interpretation, limitations and next steps.
+Link each central conclusion to a specific table, figure or source. Separate observations, inferences and hypotheses.
+Check effect sizes, sample sizes and multiple-testing correction; state where evidence is insufficient.
+Deliver a traceable report and figure index, identifying completed and outstanding reviews.`,
+        outputs:'An interpretation report, figure and evidence index, methods and statistical notes, limitations and validation proposals.'},
+    };
+    const workflowTools={
+      rnaseq:[['nf-core/rnaseq','Raw-read processing','原始测序数据处理'],['PyDESeq2','Differential expression','差异表达分析'],['R / Python','Statistics and figures','统计与图表']],
+      'single-cell':[['Scanpy','QC, clustering and annotation','质控、聚类与注释'],['scvi-tools','Integration models','数据整合模型'],['AnnData','Single-cell data objects','单细胞数据对象']],
+      spatial:[['Scanpy','Expression analysis','表达分析'],['AnnData','Expression and spatial metadata','表达与空间信息'],['R / Python','Spatial statistics and maps','空间统计与绘图']],
+      epigenetics:[['nf-core/atacseq','Chromatin accessibility','染色质可及性'],['nf-core/chipseq','Binding and enrichment','结合位点与富集'],['deepTools','Signal tracks and heatmaps','信号轨迹与热图']],
+      plotting:[['ggplot2','R figures','R 科研绘图'],['matplotlib','Python figures','Python 科研绘图'],['Shiny','Supported plot refinement','支持图形的交互调参']],
+      reconstruction:[['FigureRecipe','Reference layout and plot recipe','参考布局与绘图配方'],['DataContract','Data requirements and mapping','数据需求与对应关系'],['Shiny','Reference comparison and refinement','参考对照与调参']],
+      report:[['science_synthesis_register','Fixed report and evidence links','固定报告与证据关联'],['science_synthesis_finalize','Local delivery checks','本地交付检查'],['science_review','Configured independent review','已配置的独立复核']],
+    };
+    const copy={
+      en:{title:'How to use',intro:'Choose a workflow. Bring your data. Start with a clear question.',workflows:'Analysis workflows',open:'Open example',back:'All workflows',prompt:'Prompt',inputs:'Data & inputs',tools:'Tools & methods',outputs:'Deliverables',copy:'Copy prompt',copied:'Copied. Paste into the conversation and replace the <…> placeholders.',manual:'Select the prompt and press Ctrl+C / ⌘C to copy it.',toolNote:'Bundled methods and workflow helpers; software dependencies are checked for the chosen analysis.',headerTitle:'Browse analysis, plotting and reporting examples',cover:'illustration',language:'Help language'},
+      zh:{title:'如何使用',intro:'选择分析场景，准备数据，从一个清晰的问题开始。',workflows:'分析场景',open:'打开示例',back:'全部分析场景',prompt:'提示词',inputs:'数据与材料',tools:'可用工具与方法',outputs:'预期产物',copy:'复制提示词',copied:'已复制，请粘贴到对话框并替换 <…> 中的内容。',manual:'请选中提示词，按 Ctrl+C / ⌘C 复制。',toolNote:'工作台技能与流程工具；具体分析使用前需核对软件依赖。',headerTitle:'查看分析、绘图和报告的使用示例',cover:'简笔画封面',language:'帮助页语言'},
+    };
+    const languageKey='science-workbench:help-language',languageEvent='science-help-language';
+    let memoryLanguage=null;
+    function readLanguage() {
+      if(memoryLanguage)return memoryLanguage;
+      try {return window.localStorage.getItem(languageKey)==='zh'?'zh':'en';} catch {return 'en';}
+    }
+    function useLanguage() {
+      const [language,setLanguage]=useState(readLanguage);
+      useEffect(()=>{
+        const update=()=>setLanguage(readLanguage());
+        const external=event=>{if(event.key===languageKey||event.key===null){memoryLanguage=null;update();}};
+        window.addEventListener(languageEvent,update);window.addEventListener('storage',external);
+        return ()=>{window.removeEventListener(languageEvent,update);window.removeEventListener('storage',external);};
+      },[]);
+      return [language,value=>{
+        memoryLanguage=value;
+        try {window.localStorage.setItem(languageKey,value);} catch {}
+        window.dispatchEvent(new Event(languageEvent));setLanguage(value);
+      }];
+    }
+    const localize=(example,language)=>language==='zh'?example:englishExamples[example.id];
+    const coverURL=id=>'/science/workspace/help-covers/'+id+'.png';
+    function Arrow({back=false}) {
+      return createElement('svg',{width:16,height:16,viewBox:'0 0 24 24',fill:'none','aria-hidden':true},
+        createElement('path',{d:back?'M19 12H5m6-6-6 6 6 6':'M5 12h14m-6-6 6 6-6 6',stroke:'currentColor',strokeWidth:1.5,strokeLinecap:'round',strokeLinejoin:'round'}));
+    }
+    function HelpExample({example,language,onBack,headingRef}) {
+      const text=localize(example,language),labels=copy[language],prompt=useRef(null),[status,setStatus]=useState('');
       async function copyPrompt() {
-        try {
-          await navigator.clipboard.writeText(example.prompt);
-          setStatus('已复制，请粘贴到对话框并替换 <…> 中的内容。');
-        } catch {
-          prompt.current?.focus();prompt.current?.select();
-          setStatus('请选中示例文字，按 Ctrl+C / ⌘C 复制后粘贴到对话框。');
-        }
+        try {await navigator.clipboard.writeText(text.prompt);setStatus(labels.copied);}
+        catch {prompt.current?.focus();prompt.current?.select();setStatus(labels.manual);}
       }
-      return createElement('section',{className:'science-help-detail','aria-label':example.title},
-        createElement('h2',null,example.title),
-        createElement('p',{className:'science-help-muted'},example.description),
-        createElement('h3',null,'准备材料'),
-        createElement('ul',null,...example.inputs.map(text=>createElement('li',{key:text},text))),
-        createElement('div',{className:'science-help-prompt-heading'},
-          createElement('h3',null,'示例提问'),
-          createElement('button',{type:'button',className:'science-help-copy',onClick:copyPrompt},'复制示例')),
-        createElement('textarea',{ref:prompt,className:'science-help-prompt',readOnly:true,value:example.prompt,rows:10,'aria-label':example.title+'示例提问',spellCheck:false}),
-        createElement('div',{className:'science-help-status science-help-muted',role:'status'},status),
-        createElement('h3',null,'预期产物'),
-        createElement('p',null,example.outputs));
+      return createElement('section',{className:'science-help-detail','aria-label':text.title},
+        createElement('button',{type:'button',className:'science-help-back',onClick:onBack},createElement(Arrow,{back:true}),labels.back),
+        createElement('div',{className:'science-help-detail-heading'},
+          createElement('div',null,createElement('span',{className:'science-help-eyebrow'},'SCIENCE WORKBENCH'),
+            createElement('h2',{ref:headingRef,tabIndex:-1},text.title),createElement('p',{className:'science-help-muted'},text.description)),
+          createElement('img',{src:coverURL(example.id),alt:text.title+' '+labels.cover,className:'science-help-detail-cover'})),
+        createElement('div',{className:'science-help-prompt-heading'},createElement('h3',null,labels.prompt),
+          createElement('button',{type:'button',className:'science-help-copy',onClick:copyPrompt},labels.copy,createElement(Arrow,{}))),
+        createElement('textarea',{ref:prompt,className:'science-help-prompt',readOnly:true,value:text.prompt,rows:language==='en'?12:10,'aria-label':text.title+' '+labels.prompt,spellCheck:false}),
+        createElement('div',{className:'science-help-status',role:'status'},status),
+        createElement('div',{className:'science-help-lists'},
+          createElement('section',null,createElement('h3',null,labels.inputs),
+            createElement('ul',null,...text.inputs.map(value=>createElement('li',{key:value},value)))),
+          createElement('section',null,createElement('h3',null,labels.tools),
+            createElement('ul',{className:'science-help-tools'},...workflowTools[example.id].map(tool=>
+              createElement('li',{key:tool[0]},createElement('span',{className:'science-help-tool-name'},tool[0]),
+                createElement('span',{className:'science-help-muted'},tool[language==='en'?1:2])))),
+            createElement('p',{className:'science-help-note'},labels.toolNote))),
+        createElement('section',{className:'science-help-outputs'},createElement('h3',null,labels.outputs),createElement('p',null,text.outputs)));
     }
     function UsageHelp() {
-      const [selected,setSelected]=useState(examples[0].id);
-      const example=examples.find(item=>item.id===selected);
-      return createElement('div',{className:'science-help','aria-label':'Science 使用示例'},
-        createElement('style',null,helpStyles),
-        createElement('h2',null,'如何使用'),
-        createElement('p',{className:'science-help-muted'},'选择使用场景，复制示例提问，替换 <…> 中的路径与研究信息后发送。'),
-        createElement('nav',{className:'science-help-nav','aria-label':'使用示例分类'},...examples.map((item,index)=>
-          createElement('button',{type:'button',key:item.id,'aria-pressed':selected===item.id,onClick:()=>setSelected(item.id)},
-            createElement('span',{className:'science-help-number','aria-hidden':true},String(index+1).padStart(2,'0')),item.title))),
-        createElement(HelpExample,{key:example.id,example}));
+      const [language,setLanguage]=useLanguage(),[selected,setSelected]=useState(null);
+      const scroller=useRef(null),heading=useRef(null),galleryScroll=useRef(0),lastCard=useRef(null);
+      const labels=copy[language],example=examples.find(item=>item.id===selected);
+      useEffect(()=>{
+        scroller.current?.scrollTo({top:selected?0:galleryScroll.current,behavior:'instant'});
+        if(selected)heading.current?.focus({preventScroll:true});
+        else if(lastCard.current)scroller.current?.querySelector('[data-workflow="'+lastCard.current+'"]')?.focus({preventScroll:true});
+      },[selected]);
+      function open(id) {galleryScroll.current=scroller.current?.scrollTop??0;lastCard.current=id;setSelected(id);}
+      return createElement('div',{ref:scroller,className:'science-help',lang:language,'aria-label':language==='en'?'Science usage help':'Science 使用帮助'},
+        createElement('link',{rel:'stylesheet',href:'/science/workspace/help.css'}),
+        createElement('div',{className:'science-help-topbar'},
+          createElement('div',{className:'science-help-language',role:'group','aria-label':labels.language},
+            createElement('button',{type:'button','aria-label':'English','aria-pressed':language==='en',onClick:()=>setLanguage('en')},'EN'),
+            createElement('span',{'aria-hidden':true},'/'),
+            createElement('button',{type:'button','aria-label':'中文','aria-pressed':language==='zh',onClick:()=>setLanguage('zh')},'中文')),
+          createElement('span',{className:'science-help-eyebrow'},'SCIENCE WORKBENCH')),
+        example?createElement(HelpExample,{key:example.id+language,example,language,onBack:()=>setSelected(null),headingRef:heading}):
+          createElement('div',null,
+            createElement('header',{className:'science-help-heading'},createElement('h2',null,labels.title),createElement('p',null,labels.intro)),
+            createElement('nav',{className:'science-help-gallery','aria-label':labels.workflows},...examples.map((item,index)=>{
+              const text=localize(item,language);
+              return createElement('button',{type:'button',className:'science-help-card',key:item.id,'data-workflow':item.id,
+                'aria-label':labels.open+': '+text.title,onClick:()=>open(item.id)},
+                createElement('div',{className:'science-help-cover'},createElement('img',{src:coverURL(item.id),alt:text.title+' '+labels.cover,loading:'eager'})),
+                createElement('div',{className:'science-help-caption'},
+                  createElement('div',{className:'science-help-card-heading'},createElement('h3',null,text.title),createElement(Arrow,{})),
+                  createElement('p',null,text.description),
+                  createElement('div',{className:'science-help-tags'},...workflowTools[item.id].slice(0,2).map(tool=>createElement('span',{key:tool[0]},tool[0]))),
+                  createElement('span',{className:'science-help-index','aria-hidden':true},String(index+1).padStart(2,'0'))));
+            }))));
     }
     function OpenHelp({openHelp}) {
-      return createElement('button',{type:'button',onClick:openHelp,title:'查看科研分析、绘图与报告的使用示例',
-        style:{font:'inherit',fontSize:12,color:'var(--dsw-alias-label-secondary,inherit)',background:'transparent',border:0,padding:'4px 6px',cursor:'pointer',textDecoration:'underline',textUnderlineOffset:3,whiteSpace:'nowrap'}},'如何使用');
+      const [language]=useLanguage();
+      return createElement('button',{type:'button',onClick:openHelp,title:copy[language].headerTitle,
+        style:{font:'inherit',fontSize:12,color:'var(--dsw-alias-label-secondary,inherit)',background:'transparent',border:0,padding:'4px 6px',cursor:'pointer',textDecoration:'underline',textUnderlineOffset:3,whiteSpace:'nowrap'}},copy[language].title);
+    }
+    function HelpTabTitle() {
+      const [language]=useLanguage();return createElement('span',null,'Science · '+copy[language].title);
     }
     function Workspace({scienceSessionId}) {
       return createElement('iframe',{
@@ -186,11 +299,14 @@ window.__ModuleLoader__.load({
           inject:sessionId=>({openScience:()=>ctx.sidebarRight.openTabIn(sessionId,kind)}),
         },OpenWorkspace)),'science-workspace.header');
         ctx.effect(()=>ctx.sidebarRightTabs.register({id:helpProvider,kind:helpKind,multiple:false,priority:'extension',
-          title:()=> 'Science · 如何使用',guide:[{id:'science-usage-help',order:24,title:()=> 'Science · 如何使用',
-            description:()=> '分析、绘图、参考图复现与解读报告的七类示例'}]}),'science-help.tab');
+          title:()=> 'Science · '+copy[readLanguage()].title,guide:[{id:'science-usage-help',order:24,title:()=> 'Science · '+copy[readLanguage()].title,
+            description:()=> readLanguage()==='en'?'Seven analysis, figure and report workflows':'分析、绘图与报告的七类示例'}]}),'science-help.tab');
         ctx.effect(()=>ctx.slots.inject('sidebar.right.pane.tab',()=>ctx.slots.register({
           name:'sidebar.right.pane.tab',key:helpProvider,
         },UsageHelp)),'science-help.body');
+        ctx.effect(()=>ctx.slots.inject('sidebar.right.pane.tab.title',()=>ctx.slots.register({
+          name:'sidebar.right.pane.tab.title',key:helpProvider,
+        },HelpTabTitle)),'science-help.title');
         ctx.effect(()=>ctx.slots.inject('conversation.session.header.actions',()=>ctx.slots.register({
           name:'conversation.session.header.actions',id:'science-usage-help-open',order:-5,
           inject:sessionId=>({openHelp:()=>ctx.sidebarRight.openTabIn(sessionId,helpKind)}),
