@@ -47,6 +47,10 @@ test('both npm publication sets include schemas and executable scientific prompt
   for(const cwd of [root,productRoot]) {
     const packed=spawnSync('npm',['pack','--dry-run','--json','--ignore-scripts'],{cwd,encoding:'utf8',timeout:30000});assert.equal(packed.status,0,packed.stderr);
     const files=JSON.parse(packed.stdout)[0].files.map(f=>f.path);const prefix=cwd===root?'packages/dsh-science-workbench/':'';
+    for(const id of ['rnaseq','single-cell','spatial','epigenetics','plotting','reconstruction','report'])
+      assert.ok(files.includes(prefix+'src/workspace/help-covers/'+id+'.png'),'bundled help cover '+id);
+    assert.ok(files.includes(prefix+'src/workspace/help.css'),'bundled help gallery CSS');
+    assert.ok(files.includes(prefix+'src/workspace/help-covers/prompts.json'),'cover generation prompts');
     const vendors=JSON.parse(readFileSync(join(productRoot,'src/workspace/vendor/manifest.json'),'utf8'));
     for(const vendor of vendors)for(const resource of Object.keys(vendor.files))assert.ok(files.includes(prefix+'src/workspace/vendor/'+resource),'bundled vendor resource '+resource);
     for(const resource of ['src/workspace/dsh-client.js','src/workspace/client.js','src/workspace/service.mjs','src/workspace/http.mjs','src/workspace/vendor/xterm.js','src/workspace/vendor/addon-fit.js','src/workspace/vendor/xterm.LICENSE','src/workspace/vendor/pdf.mjs','src/workspace/vendor/pdf.worker.mjs','src/workspace/vendor/pdfjs.LICENSE','workers/workspace_bridge.py'])assert.ok(files.includes(prefix+resource),resource);

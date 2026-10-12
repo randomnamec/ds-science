@@ -1,0 +1,42 @@
+{
+  "generator": "Built-in image_gen",
+  "purpose": "Original workflow cover illustrations for the usage help gallery",
+  "commonPrompt": "Use case: illustration-story. Asset type: an original raster COVER ILLUSTRATION for one workflow tile in a scientific research software gallery. Generate a single square illustration, 1024x1024-like. Style is sparse, elegant hand-drawn line art / 简笔画, restrained flat editorial scientific illustration. Use a warm off-white solid background (#f5f3ed), dark charcoal thin slightly organic ink lines (#28332e), and only ONE subtle flat sage green accent (#a8b7a0). No other saturated colors. No gradients, shadows, 3D, photographs, textures, letters, numbers, text, logos, watermarks, axes labels or border. Mostly white space; keep all important marks in the middle 65% of the image so it survives a landscape card crop. Same drawing weight and palette across the series. Each drawing should be thoughtfully composed, charming but restrained, clearly connected to the specific analysis, and easy to understand as a small thumbnail. This is a decorative scientific concept, not measured data or a quantitative scientific figure. Subject:",
+  "covers": [
+    {
+      "id": "rnaseq",
+      "subject": "Bulk RNA-seq / transcriptome analysis. One clearly SINGLE-stranded wavy RNA ribbon with small short side ticks flows toward a compact rectangular gene-expression count matrix represented as a few sparse rows of squares. Nearby, a tiny simplified expression comparison chart using short horizontal lines and sparse dots. RNA is a single ribbon, not a double DNA helix. Balanced minimalist composition, no labels.",
+      "file": "rnaseq.png"
+    },
+    {
+      "id": "single-cell",
+      "subject": "Single-cell RNA sequencing. Several isolated simple circular biological cell outlines with small nuclei, loosely organized into three distinct small clusters, with a few dots linking one cell to a simple cluster scatter arrangement. One cell is subtly highlighted sage. A drawing about individual cells and clustering, not a microscope or human researcher.",
+      "file": "single-cell.png"
+    },
+    {
+      "id": "spatial",
+      "subject": "Spatial transcriptomics. An organic cross-section silhouette of tissue filled with a modest grid of round spatial measurement spots. A few spots have subtle sage green fill to suggest an expression pattern within a tissue region. An adjacent very small zoom inset shows a few cells at matching relative spatial positions. Focus on tissue geography and gene-expression mapping, not chromosomes.",
+      "file": "spatial.png"
+    },
+    {
+      "id": "epigenetics",
+      "subject": "Epigenetic analysis. A short thin DNA double helix winds around two or three simple round histone/nucleosome shapes, with a few tiny lollipop-shaped marks attached to suggest methylation or chromatin marks. Below, one sparse chromatin-accessibility signal track represented by two gentle peak outlines. Elegant and uncluttered, not a detailed chemical formula.",
+      "file": "epigenetics.png"
+    },
+    {
+      "id": "plotting",
+      "subject": "Bioinformatics plotting and figure adjustment. Three small neatly arranged plot frames: a sparse scatter plot, a simple small heatmap grid with a few sage squares, and a gentle curve. A slim pencil beside the frames suggests editing the layout and labels. Distinct simple panel borders, mostly empty space, no text, no labels, no UI screenshot.",
+      "file": "plotting.png"
+    },
+    {
+      "id": "reconstruction",
+      "subject": "Recreating a scientific reference figure. Two matching small multi-panel paper figure frames sit side by side, the first as a reference with sparse lines, dots and a tiny heatmap, the second shows the same panel arrangement re-created cleanly. One simple curved arrow points from the reference to the reconstructed figure, and a short pencil lies beside the latter. The two layouts visibly match; this is about reference-to-reproduction, not two unrelated charts.",
+      "file": "reconstruction.png"
+    },
+    {
+      "id": "report",
+      "subject": "Interpretation report and evidence synthesis. Two or three slightly overlapping report pages with a small schematic chart, short simple horizontal ink strokes and a tiny checklist, paired with a modest magnifying glass over one chart/source detail. One sage highlight block. A quiet illustration of traceable research reporting, no legible text or fictional metrics.",
+      "file": "report.png"
+    }
+  ]
+}

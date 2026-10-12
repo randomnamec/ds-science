@@ -5,6 +5,7 @@ import { fail } from '../store.mjs';
 const assets={
   'client.js':['./client.js','text/javascript; charset=utf-8'],
   'workspace.css':['./workspace.css','text/css; charset=utf-8'],
+  'help.css':['./help.css','text/css; charset=utf-8'],
   'xterm.js':['./vendor/xterm.js','text/javascript; charset=utf-8'],
   'addon-fit.js':['./vendor/addon-fit.js','text/javascript; charset=utf-8'],
   'xterm.css':['./vendor/xterm.css','text/css; charset=utf-8'],
@@ -12,6 +13,8 @@ const assets={
   'pdf.mjs':['./vendor/pdf.mjs','text/javascript; charset=utf-8'],
   'pdf.worker.mjs':['./vendor/pdf.worker.mjs','text/javascript; charset=utf-8'],
 };
+for(const id of ['rnaseq','single-cell','spatial','epigenetics','plotting','reconstruction','report'])
+  assets['help-covers/'+id+'.png']=['./help-covers/'+id+'.png','image/png'];
 const pdfFiles=JSON.parse(readFileSync(new URL('./vendor/manifest.json',import.meta.url),'utf8'))
   .find(v=>v.package==='pdfjs-dist').files;
 for(const path of Object.keys(pdfFiles))if(/^(cmaps|standard_fonts|wasm)\//.test(path))assets[path]=['./vendor/'+path,
