@@ -1,11 +1,15 @@
 import { readFileSync } from 'node:fs';
-import { timingSafeEqual } from 'node:crypto';
+import { timingSafeEqual,randomBytes } from 'node:crypto';
 import { fail } from '../store.mjs';
+import { lessonById } from '../classroom/catalog.mjs';
+import { classroomPage } from '../classroom/view.mjs';
 
 const assets={
   'client.js':['./client.js','text/javascript; charset=utf-8'],
   'workspace.css':['./workspace.css','text/css; charset=utf-8'],
   'help.css':['./help.css','text/css; charset=utf-8'],
+  'classroom.css':['../classroom/classroom.css','text/css; charset=utf-8'],
+  'classroom.js':['../classroom/classroom.js','text/javascript; charset=utf-8'],
   'xterm.js':['./vendor/xterm.js','text/javascript; charset=utf-8'],
   'addon-fit.js':['./vendor/addon-fit.js','text/javascript; charset=utf-8'],
   'xterm.css':['./vendor/xterm.css','text/css; charset=utf-8'],
@@ -63,7 +67,7 @@ export function colabNotebook() {
   return JSON.stringify({nbformat:4,nbformat_minor:5,metadata:{kernelspec:{display_name:'Python 3',language:'python',name:'python3'},language_info:{name:'python'}},cells});
 }
 
-export function workspaceHandler(ctx,service,workspace,tokens) {
+export function workspaceHandler(ctx,service,workspace,tokens,classroom) {
   return async(req,res)=>{
     try {
       if(!ctx.connection.authorizeIndex(req,res))return;
@@ -76,10 +80,20 @@ export function workspaceHandler(ctx,service,workspace,tokens) {
       if(req.method==='GET'&&path==='colab.ipynb') {
         res.setHeader('Content-Type','application/x-ipynb+json');res.setHeader('Content-Disposition','attachment; filename="science-workspace-colab.ipynb"');res.end(colabNotebook());return;
       }
-      if(path!=='api'&&path!=='download'){res.writeHead(404).end();return;}
+      if(!['api','download','classroom','classroom-api'].includes(path)){res.writeHead(404).end();return;}
       const session=url.searchParams.get('session');if(!session)fail('WORKSPACE_SESSION_REQUIRED');
       if(!ctx.sessions.get(session))await ctx.sessionController.resolveAgent(session);
       const scope=service.scope(session);
+      if(path==='classroom'){
+        if(req.method!=='GET'){res.writeHead(405).end();return;}
+        const lesson=lessonById(url.searchParams.get('lesson')),language=url.searchParams.get('language')==='zh'?'zh':'en';
+        const nonce=randomBytes(18).toString('base64'),prior=tokens.get(session);
+        const token=prior&&Date.now()-prior.created<3600000?prior:{value:randomBytes(24).toString('hex'),created:Date.now()};
+        tokens.set(session,token);if(tokens.size>1000)tokens.delete(tokens.keys().next().value);
+        res.setHeader('Content-Security-Policy',`default-src 'none'; style-src 'self'; script-src 'nonce-${nonce}' 'strict-dynamic'; connect-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'self'; form-action 'self'`);
+        res.setHeader('Content-Type','text/html; charset=utf-8');
+        res.end(classroomPage({lesson,state:classroom.state(scope,lesson.id),session,language,csrf:token.value,nonce}));return;
+      }
       if(path==='download') {
         if(req.method!=='GET'){res.writeHead(405).end();return;}
         const file=await workspace.read(scope,url.searchParams.get('source'),url.searchParams.get('path'),{download:true});
@@ -92,6 +106,20 @@ export function workspaceHandler(ctx,service,workspace,tokens) {
       const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>128*1024)fail('SCIENCE_FORM_TOO_LARGE');chunks.push(chunk);}
       const args=JSON.parse(Buffer.concat(chunks).toString('utf8'));validateCSRF(req,args.csrf,tokens.get(session));
       let result;
+      if(path==='classroom-api'){
+        lessonById(args.lessonId);
+        const controller=new AbortController();req.on('aborted',()=>controller.abort());res.on('close',()=>{if(!res.writableEnded)controller.abort();});
+        switch(args.action){
+          case 'start':result=classroom.start(scope,args.lessonId);break;
+          case 'state':result=classroom.state(scope,args.lessonId);break;
+          case 'navigate':result=classroom.navigate(scope,args.lessonId,args.step);break;
+          case 'quiz':result=classroom.quiz(scope,args.lessonId,args.answer);break;
+          case 'teach':result=await classroom.track(classroom.teach(scope,args.lessonId,args,controller.signal));break;
+          case 'execute':result=await classroom.track(classroom.execute(scope,args.lessonId,args,controller.signal));break;
+          default:fail('CLASSROOM_ACTION_UNKNOWN');
+        }
+        res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(result));return;
+      }
       switch(args.action) {
         case 'info':result=workspace.info(scope);break;
         case 'connect':result=await workspace.connect(scope,args);break;

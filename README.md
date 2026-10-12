@@ -18,6 +18,8 @@ Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作
 
 - 新增：对话框上方的 **How to use** 打开右侧七格使用画廊，每类分析配有简笔画封面、提示词、数据材料和工具方法；默认英文，左上角可切换中文。详见 [使用帮助](packages/dsh-science-workbench/docs/USAGE_HELP.zh-CN.md)，入口随当前源码安装提供。
 
+- [AI 生物信息学课堂（源码）](packages/dsh-science-workbench/docs/CLASSROOM.zh-CN.md)：七类公开原始数据课程，逐步解释原理、理解题与 AI 问答；由用户启动下载和分析，学习进度与实际执行状态分别记录。
+
 - [新增：服务器文件浏览、预览与 SSH/Colab 交互终端（源码）](packages/dsh-science-workbench/docs/WORKSPACE_TERMINAL.zh-CN.md)
 
 - [产品说明与完整用法](packages/dsh-science-workbench/README.md)
