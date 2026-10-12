@@ -67,13 +67,31 @@ export function colabNotebook() {
   return JSON.stringify({nbformat:4,nbformat_minor:5,metadata:{kernelspec:{display_name:'Python 3',language:'python',name:'python3'},language_info:{name:'python'}},cells});
 }
 
-export function workspaceHandler(ctx,service,workspace,tokens,classroom) {
+export function workspaceHandler(ctx,service,workspace,tokens,classroom,updater) {
   return async(req,res)=>{
     try {
       if(!ctx.connection.authorizeIndex(req,res))return;
       res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
       res.setHeader('Referrer-Policy','same-origin');
       const url=new URL(req.url,'http://localhost'),path=url.pathname.slice('/science/workspace/'.length);
+      if(path==='updates') {
+        if(!updater){res.writeHead(503).end();return;}
+        res.setHeader('Content-Type','application/json');
+        if(req.method==='GET') {
+          if(!updater.csrf||Date.now()-updater.csrf.created>=3600000)updater.csrf={value:randomBytes(24).toString('hex'),created:Date.now()};
+          const state=url.searchParams.get('check')==='1'?await updater.check({manual:url.searchParams.get('manual')==='1'}):updater.snapshot();
+          res.end(JSON.stringify({...state,csrf:updater.csrf.value}));return;
+        }
+        if(req.method==='POST') {
+          const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>2048)fail('SCIENCE_FORM_TOO_LARGE');chunks.push(chunk);}
+          const args=JSON.parse(Buffer.concat(chunks).toString('utf8'));validateCSRF(req,args.csrf,updater.csrf);
+          if(args.action!=='update')fail('UPDATE_ACTION_UNKNOWN');
+          try {const state=updater.start(args.revision);res.writeHead(202).end(JSON.stringify(state));}
+          catch(error){res.writeHead(409).end(JSON.stringify({error:error.message}));}
+          return;
+        }
+        res.writeHead(405).end();return;
+      }
       if(req.method==='GET'&&Object.hasOwn(assets,path)) {
         const [file,type]=assets[path];res.setHeader('Content-Type',type);res.end(readFileSync(new URL(file,import.meta.url)));return;
       }

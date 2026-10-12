@@ -50,7 +50,7 @@ test('both npm publication sets include schemas and executable scientific prompt
     for(const id of ['rnaseq','single-cell','spatial','epigenetics','plotting','reconstruction','report'])
       assert.ok(files.includes(prefix+'src/workspace/help-covers/'+id+'.png'),'bundled help cover '+id);
     assert.ok(files.includes(prefix+'src/workspace/help.css'),'bundled help gallery CSS');
-    for(const resource of ['src/classroom/catalog.mjs','src/classroom/service.mjs','src/classroom/view.mjs','src/classroom/classroom.js','src/classroom/classroom.css','workers/classroom.py'])
+    for(const resource of ['src/classroom/catalog.mjs','src/classroom/service.mjs','src/classroom/view.mjs','src/classroom/classroom.js','src/classroom/classroom.css','workers/classroom.py','src/updates/service.mjs','docs/PLUGIN_UPDATES.zh-CN.md'])
       assert.ok(files.includes(prefix+resource),'bundled classroom resource '+resource);
     assert.ok(files.includes(prefix+'src/workspace/help-covers/prompts.json'),'cover generation prompts');
     const vendors=JSON.parse(readFileSync(join(productRoot,'src/workspace/vendor/manifest.json'),'utf8'));

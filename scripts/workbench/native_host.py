@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_LAYOUT = ROOT / ".science-workbench-test.json"
 LOOPBACK_HOST = "127.0.0.1"
 LOCKED_RELEASE_SHA256 = {
+    "0.10.0-dev.9": "711f23e5957a33b3c6967223564f159801e87bd5a61131c60581aea3ef2d7415",
     "0.10.0-dev.8": "f44ee0a264395979b660b11c46893980400c950a5c069d22226c5d5d57838232",
     "0.10.0-dev.7": "0184c7c30a067392125b52ad72186e6adfa77ffcd368e306e21b67254665d33e",
     "0.10.0-dev.6": "aec4f45f3d5a48489726287a66739f87df294405ed928b53de37bb1655f6f2e7",
@@ -88,7 +89,7 @@ def pack(source, target):
             files.append(candidate)
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("wb") as output, gzip.GzipFile(
-        fileobj=output, mode="wb", mtime=0
+        filename="", fileobj=output, mode="wb", mtime=0
     ) as compressed, tarfile.open(fileobj=compressed, mode="w") as archive:
         for path in sorted(set(files)):
             data = path.read_bytes()
@@ -403,11 +404,27 @@ def load_layout(value, command=None):
     return layout
 
 
+def pack_snapshot(source, directory, stem):
+    """Use an immutable, content-addressed spec so pnpm cannot reuse old bytes."""
+    directory.mkdir(parents=True, exist_ok=True)
+    temporary = directory / f"{stem}-pending-{time.time_ns()}.tgz"
+    pack(source, temporary)
+    digest = hashlib.sha256(temporary.read_bytes()).hexdigest()
+    target = directory / f"{stem}-{digest}.tgz"
+    if target.exists():
+        if hashlib.sha256(target.read_bytes()).hexdigest() != digest:
+            temporary.unlink()
+            raise ConfigurationError("cached development snapshot has changed bytes")
+        temporary.unlink()
+    else:
+        temporary.replace(target)
+    return target
+
+
 def install(layout, release, allow_network=False):
     area = Path(layout["area"])
     write_profile_config(layout)
-    driver = area / "releases/driver.tgz"
-    pack(ROOT / "tests/workbench/driver", driver)
+    driver = pack_snapshot(ROOT / "tests/workbench/driver", area / "releases", "driver")
     manifest = json.loads(
         (ROOT / "packages/dsh-science-workbench/package.json").read_text()
     )
@@ -417,8 +434,7 @@ def install(layout, release, allow_network=False):
             raise ConfigurationError(f"release package does not exist: {target}")
         release_sha256 = verify_release(target, manifest["version"])
     else:
-        target = area / "releases/science-development.tgz"
-        pack(ROOT / "packages/dsh-science-workbench", target)
+        target = pack_snapshot(ROOT / "packages/dsh-science-workbench", area / "releases", "science-development")
         release_sha256 = None
     log_path = new_log_path(
         Path(layout["auditRoot"]), "install-release" if release else "install"

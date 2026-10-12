@@ -5,6 +5,40 @@ window.__ModuleLoader__.load({
     const { createElement, Fragment, useEffect, useRef, useState, useSyncExternalStore } = require('react');
     const provider='dsh-science-workbench',kind='science-workspace';
     const helpProvider='dsh-science-workbench-help',helpKind='science-usage-help';
+    const updates=(()=>{
+      let state={status:'IDLE',current:null,latest:null},csrf=null,timer=null,checking=null,posting=false,abort=new AbortController();
+      const listeners=new Set(),publish=value=>{state=value;for(const listener of listeners)listener();};
+      const request=async(path,body)=>{
+        const response=await fetch('/science/workspace/updates'+path,{credentials:'same-origin',signal:AbortSignal.any([abort.signal,AbortSignal.timeout(40000)]),
+          ...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});
+        const value=await response.json();if(!response.ok)throw Error(value.error??'REQUEST_FAILED');
+        if(value.csrf)csrf=value.csrf;return value;
+      };
+      const schedule=()=>{clearTimeout(timer);const pending=state.status==='UPDATING'||state.status==='UNKNOWN';timer=setTimeout(()=>pending?refresh():check(),pending?2000:3600000);};
+      const refresh=()=>{
+        if(checking)return checking;
+        checking=(async()=>{try{publish(await request(''));}catch{if(!abort.signal.aborted)publish({...state,status:['UPDATING','UNKNOWN'].includes(state.status)?'UNKNOWN':'CHECK_FAILED'});}finally{checking=null;if(!abort.signal.aborted)schedule();}})();
+        return checking;
+      };
+      const check=async(manual=false)=>{
+        if(state.status==='UNKNOWN')return refresh();
+        if(checking||posting||['UPDATING','RESTART_REQUIRED','UPDATED'].includes(state.status))return;
+        publish({...state,status:'CHECKING'});
+        checking=(async()=>{try{publish(await request('?check=1'+(manual?'&manual=1':'')));}catch{if(!abort.signal.aborted)publish({...state,status:'CHECK_FAILED'});}finally{checking=null;if(!abort.signal.aborted)schedule();}})();
+        return checking;
+      };
+      const update=async()=>{
+        if(posting||state.status!=='AVAILABLE'||!state.latest?.revision)return;
+        posting=true;const revision=state.latest.revision;publish({...state,status:'UPDATING'});
+        try{publish(await request('',{action:'update',revision,csrf}));}
+        catch{if(!abort.signal.aborted)publish({...state,status:'UNKNOWN'});}
+        finally{posting=false;if(!abort.signal.aborted)schedule();}
+      };
+      const visible=()=>{if(document.visibilityState==='visible')check();};
+      return {getSnapshot:()=>state,subscribe:listener=>{listeners.add(listener);return()=>listeners.delete(listener);},check,refresh,update,
+        start(){abort=new AbortController();check();document.addEventListener('visibilitychange',visible);},
+        close(){abort.abort();clearTimeout(timer);document.removeEventListener('visibilitychange',visible);}};
+    })();
     const examples=[
       {
         id:'rnaseq',title:'转录组分析',
@@ -205,6 +239,26 @@ Deliver a traceable report and figure index, identifying completed and outstandi
     const coverURL=id=>'/science/workspace/help-covers/'+id+'.png';
     const lessonLabels={en:{start:'Learn with AI · real-data lesson',back:'Back to example',frame:'AI bioinformatics classroom'},zh:{start:'AI 教学 · 真实数据课程',back:'返回使用示例',frame:'AI 生物信息学课堂'}};
     const guideLabels={en:{title:'User guide',close:'Close user guide',conversation:'Open a conversation to start this AI lesson.'},zh:{title:'使用指南',close:'关闭使用指南',conversation:'打开一个对话后，即可开始这门 AI 教学课程。'}};
+    const updateLabels={
+      en:{title:'Science Workbench updates',check:'Check for updates',checking:'Checking for updates…',available:'New version available',update:'Update now',updating:'Downloading and installing…',restart:'Update installed. Restart DSH to use the new version.',updated:'Update installed. Reload this page.',reload:'Reload page',current:'You are up to date.',ahead:'You are using a newer version.',failed:'Could not check for updates. Check network access to the repository and try again.',installFailed:'Update failed. Check again to retry.',unknown:'Update status unavailable. Check status before retrying.',status:'Check update status',unavailable:'Updates require a managed DSH profile.',installed:'Running',latest:'Latest',action:'Update Science Workbench'},
+      zh:{title:'Science Workbench 更新',check:'检查更新',checking:'正在检查更新…',available:'发现新版本',update:'立即更新',updating:'正在下载并安装…',restart:'更新已安装，重启 DSH 后启用新版本。',updated:'更新已安装，请刷新页面。',reload:'刷新页面',current:'已是最新版本。',ahead:'当前使用的版本较新。',failed:'暂时无法检查更新，请检查仓库网络访问后重试。',installFailed:'更新失败，请检查更新后重试。',unknown:'更新状态暂不可用，请先查询状态再重试。',status:'查询更新状态',unavailable:'自动更新需要 DSH 的受管配置。',installed:'当前运行',latest:'最新',action:'更新 Science Workbench'},
+    };
+    function UpdateNotice({compact=false,wide=true}) {
+      const [language]=useLanguage(),state=useSyncExternalStore(updates.subscribe,updates.getSnapshot),labels=updateLabels[language];
+      const message={IDLE:labels.checking,CHECKING:labels.checking,AVAILABLE:labels.available,UPDATING:labels.updating,RESTART_REQUIRED:labels.restart,UPDATED:labels.updated,CURRENT:labels.current,AHEAD:labels.ahead,CHECK_FAILED:labels.failed,UPDATE_FAILED:labels.installFailed,UNKNOWN:labels.unknown,UNAVAILABLE:labels.unavailable}[state.status];
+      const busy=['IDLE','CHECKING','UPDATING'].includes(state.status),installed=['RESTART_REQUIRED','UPDATED'].includes(state.status);
+      const action=state.status==='AVAILABLE'?updates.update:state.status==='UNKNOWN'?updates.refresh:state.status==='UPDATED'?()=>window.location.reload():()=>updates.check(true);
+      const actionLabel=state.status==='AVAILABLE'?labels.update:state.status==='UNKNOWN'?labels.status:state.status==='UPDATED'?labels.reload:labels.check;
+      if(compact&&!['AVAILABLE','UPDATING','RESTART_REQUIRED','UPDATED','UPDATE_FAILED','UNKNOWN'].includes(state.status))return null;
+      const icon=createElement('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none','aria-hidden':true},createElement('path',{d:installed?'m5 12 4 4L19 6':'M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4',stroke:'currentColor',strokeWidth:1.5,strokeLinecap:'round',strokeLinejoin:'round'}));
+      if(compact)return createElement('button',{type:'button',className:'science-update-navigation','data-wide':wide,'data-status':state.status,
+        disabled:busy||state.status==='RESTART_REQUIRED','aria-label':state.status==='AVAILABLE'?labels.action:message,title:message,onClick:action},icon,
+        wide&&createElement('span',null,message,state.status==='AVAILABLE'&&createElement('small',null,state.latest.version+' · '+labels.update)));
+      return createElement('section',{className:'science-update-panel','aria-label':labels.title,'data-status':state.status},
+        createElement('div',{role:'status'},message),
+        state.current&&createElement('small',null,labels.installed+': '+state.current.version+(state.latest?' · '+labels.latest+': '+state.latest.version:'')),
+        state.status!=='RESTART_REQUIRED'&&state.status!=='UNAVAILABLE'&&createElement('button',{type:'button',disabled:busy,onClick:action},actionLabel));
+    }
     function Arrow({back=false}) {
       return createElement('svg',{width:16,height:16,viewBox:'0 0 24 24',fill:'none','aria-hidden':true},
         createElement('path',{d:back?'M19 12H5m6-6-6 6 6 6':'M5 12h14m-6-6 6 6-6 6',stroke:'currentColor',strokeWidth:1.5,strokeLinecap:'round',strokeLinejoin:'round'}));
@@ -256,6 +310,7 @@ Deliver a traceable report and figure index, identifying completed and outstandi
             createElement('span',{'aria-hidden':true},'/'),
             createElement('button',{type:'button','aria-label':'中文','aria-pressed':language==='zh',onClick:()=>setLanguage('zh')},'中文')),
           createElement('span',{className:'science-help-eyebrow'},'SCIENCE WORKBENCH')),
+        createElement(UpdateNotice,{}),
         example?(classroom?createElement('div',{className:'science-help-classroom'},
           createElement('button',{type:'button',className:'science-help-back',onClick:()=>setClassroom(false)},createElement(Arrow,{back:true}),lessonLabels[language].back),
           createElement('iframe',{title:lessonLabels[language].frame,src:'/science/workspace/classroom?session='+encodeURIComponent(scienceSessionId)+'&lesson='+encodeURIComponent(example.id)+'&language='+language})):
@@ -291,8 +346,9 @@ Deliver a traceable report and figure index, identifying completed and outstandi
         if(preview&&!element.open)element.showModal();
         else if(!preview&&element.open)element.close();
       },[preview]);
-      return createElement(Fragment,null,
+      return createElement('div',{className:'science-sidebar-tools'},
         createElement('link',{rel:'stylesheet',href:'/science/workspace/help.css'}),
+        createElement(UpdateNotice,{compact:true,wide}),
         createElement('button',{type:'button',className:'science-guide-navigation','data-wide':wide,'aria-label':labels.title,title:labels.title,
           onClick:()=>{if(!openGuide())setPreview(true);}},
           createElement('svg',{width:20,height:20,viewBox:'0 0 24 24',fill:'none','aria-hidden':true},
@@ -324,6 +380,7 @@ Deliver a traceable report and figure index, identifying completed and outstandi
     return {
       inject:['slots','sidebarRight','sidebarRightTabs'],
       apply(ctx) {
+        ctx.effect(()=>{updates.start();return()=>updates.close();},'science-updates.poll');
         ctx.effect(()=>ctx.sidebarRightTabs.register({id:provider,kind,multiple:false,priority:'extension',
           title:()=> 'Science · 文件与终端',guide:[{id:'science-server',order:25,title:()=> 'Science · 服务器',
             description:()=> '目录浏览、文件预览、SSH 与 Colab 终端'}]}),'science-workspace.tab');

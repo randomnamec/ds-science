@@ -2,7 +2,7 @@
 import { LlmAdapter } from '@deepseek-ai/dsh-llm';
 import { randomUUID } from 'node:crypto';
 export const inject=['llm','webServer','connection','workspaceController','sessionController','sessions','agents','scienceWorkbench','skills','jobs'];
-let calls=[];
+let calls=[],updateCalls=[],nativeUpdateCalls=0;
 class Fixture extends LlmAdapter{
  providerInfo(){return{id:'science-fixture',name:'Test fixture, not DeepSeek'};}
  async listModels(){return[{provider:'science-fixture',id:'fixture',name:'Fixture'}];}
@@ -13,6 +13,16 @@ class Fixture extends LlmAdapter{
 export function apply(ctx){ctx.llm.registerAdapter(['science-fixture'],new Fixture());ctx.webServer.register({kind:'exact',path:'/science-test',async handler(req,res){try{
  if(req.headers['x-science-test']!=='owned-isolated-fixture'){res.writeHead(403).end();return;}const chunks=[];for await(const c of req)chunks.push(c);const input=JSON.parse(Buffer.concat(chunks));let value;const agent=ctx.agents.get(input.session);
  switch(input.op){
+ case 'update-fixture':{
+  if(!process.env.SCIENCE_TEST_NONCE)throw Error('OWNED_HOST_REQUIRED');
+  const updater=ctx.get('sciencePluginUpdater');if(!updater)throw Error('UPDATER_NOT_LOADED');
+  updater.discover=async()=>{if(input.failCheck)throw Error('OWNED_OFFLINE_NETWORK_FIXTURE');return{version:input.version??'0.10.0-dev.10',revision:'b'.repeat(40)};};
+  updater.checkedAt=0;
+  updater.install=async(spec,options)=>{updateCalls.push({spec,enabled:options.enabled});if(input.failInstall)return{application:'failed',error:{code:'operation-error'},packageResult:{exitCode:1,kind:'network'}};
+   if(!input.packageFile)throw Error('OWNED_UPDATE_PACKAGE_REQUIRED');nativeUpdateCalls++;return ctx.get('pluginManager').installBundle(input.packageFile,options);};
+  value={source:'OFFLINE_DISCOVERY_AND_PINNED_SPEC_FIXTURE_WITH_NATIVE_LOCAL_PACKAGE_INSTALL',state:updater.snapshot()};break;
+ }
+ case 'update-state':{const updater=ctx.get('sciencePluginUpdater');value={state:updater.snapshot(),reloaded:new updater.constructor(updater.ctx).snapshot(),updateCalls,nativeUpdateCalls,bundles:(await ctx.get('pluginManager').listBundles()).filter(item=>item.name==='dsh-science-workbench')};break;}
  case 'version-fixture':ctx.scienceWorkbench.versions.sourceMode='MOCK_OFFICIAL';ctx.scienceWorkbench.versions.fetch=async url=>new Response(url.includes('pypi.org')?JSON.stringify({releases:{'999.0.0':[{yanked:false}]}}):url.includes('github.com')?JSON.stringify([{tag_name:'v999.0.0',draft:false,prerelease:false}]):url.includes('python.org')?'<a href="999.0.0/">fixture</a><a href="Python-999.0.0.tgz">fixture artifact</a>':'Version: 999.0.0\n',{headers:{etag:'owned-fixture'}});value={status:'MOCK_OFFICIAL_FIXTURE_ONLY'};break;
  case 'ready':value={ready:true,providers:ctx.llm.listProviders(),readinessNonce:process.env.SCIENCE_TEST_NONCE??null};break;
  case 'create':{const ws=await ctx.workspaceController.create({path:input.path});value=await ctx.sessionController.create({workspaceId:ws.workspace.workspaceId,agentPreset:input.preset??'science'});break;}

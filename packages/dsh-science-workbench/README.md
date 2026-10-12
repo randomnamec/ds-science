@@ -6,6 +6,8 @@
 
 ## 安装
 
+当前源码版为 **0.10.0-dev.9**，新增左侧更新提示与一键下载/安装；首次安装源码版后重启 DSH，后续可在界面检查更新。详见[插件更新指南](docs/PLUGIN_UPDATES.zh-CN.md)。下面的 dev.8 包属于保留的历史发行记录。
+
 0.10.0-dev.8 候选需要 Node.js ≥24 和 DeepSeek Harness **0.2.0-rc.2**。在自己的 DSH profile 安装发布包：
 
 ```sh
