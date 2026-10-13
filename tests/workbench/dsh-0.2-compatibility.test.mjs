@@ -20,7 +20,7 @@ const dshPeers = [
 
 test('current candidate targets DSH 0.2.0-rc.2 without a compatibility exemption', () => {
   assert.equal(product.version, repository.version);
-  assert.equal(product.version, '0.10.0-dev.10');
+  assert.equal(product.version, '0.10.0-dev.11');
   assert.equal(product.engines?.dsh, hostVersion);
   assert.equal(repository.engines?.dsh, hostVersion);
   for (const name of dshPeers) {
