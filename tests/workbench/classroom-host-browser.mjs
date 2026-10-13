@@ -67,7 +67,7 @@ try{
     await classroom.getByRole('button',{name:'Start lesson',exact:true}).click();
     }
     await classroom.getByRole('navigation',{name:'Steps you have reviewed'}).waitFor();
-    for(const name of ['What is happening?','Why do this?','What should I look at?'])assert.equal(await classroom.getByRole('heading',{name,exact:true}).count(),1);
+    for(const name of ['Research objective & scientific context','Statistical & methodological rationale','Key checkpoints & deliverables'])assert.equal(await classroom.getByRole('heading',{name,exact:true}).count(),1);
     assert.ok((await classroom.getByRole('navigation').getByRole('button').count())>=8);
     await help.getByRole('button',{name:'Back to example',exact:true}).click();await help.getByRole('button',{name:'All workflows',exact:true}).click();
   }

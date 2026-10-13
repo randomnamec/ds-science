@@ -323,6 +323,31 @@ Deliver a traceable report and figure index, identifying completed and outstandi
         if(selected)heading.current?.focus({preventScroll:true});
         else if(lastCard.current)scroller.current?.querySelector('[data-workflow="'+lastCard.current+'"]')?.focus({preventScroll:true});
       },[selected,classroom]);
+      useEffect(()=>{
+        const onMessage=event=>{
+          if(event.data?.type==='science:fill-composer'&&typeof event.data.text==='string'){
+            const value=event.data.text;
+            const target=document.querySelector('[data-composer-input]')||
+                         [...document.querySelectorAll('textarea,[contenteditable="true"][role="textbox"],[contenteditable="true"]')].filter(el=>el.offsetParent!==null&&!el.closest('.science-help,.science-help-classroom,iframe')).pop();
+            if(target){
+              target.focus();
+              if(target.getAttribute('contenteditable')==='true'||target.contentEditable==='true'||target.tagName!=='TEXTAREA'){
+                const sel=window.getSelection(),range=document.createRange();
+                range.selectNodeContents(target);sel.removeAllRanges();sel.addRange(range);
+                try{document.execCommand('insertText',false,value);}catch{}
+                target.dispatchEvent(new Event('input',{bubbles:true,composed:true}));
+              }else if('value' in target){
+                const setter=Object.getOwnPropertyDescriptor(target.constructor.prototype,'value')?.set||Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value')?.set;
+                if(setter)setter.call(target,value);else target.value=value;
+                target.dispatchEvent(new Event('input',{bubbles:true,composed:true}));
+                target.dispatchEvent(new Event('change',{bubbles:true,composed:true}));
+              }
+            }
+          }
+        };
+        window.addEventListener('message',onMessage);
+        return ()=>window.removeEventListener('message',onMessage);
+      },[]);
       function open(id) {galleryScroll.current=scroller.current?.scrollTop??0;lastCard.current=id;setSelected(id);}
       return createElement('div',{ref:scroller,className:'science-help',lang:language,'aria-label':language==='en'?'Science usage help':'Science 使用帮助'},
         createElement('link',{rel:'stylesheet',href:'/science/workspace/help.css'}),
