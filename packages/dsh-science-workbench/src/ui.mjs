@@ -1,8 +1,8 @@
 import { synthesisState } from './synthesis.mjs';
-import { randomBytes, timingSafeEqual } from 'node:crypto';
+import { randomBytes } from 'node:crypto';
 import { bounded, fail } from './store.mjs';
 import { WorkspaceService } from './workspace/service.mjs';
-import { workspaceHandler } from './workspace/http.mjs';
+import { workspaceHandler, validateCSRF } from './workspace/http.mjs';
 import { workspaceAssets, workspaceMarkup } from './workspace/view.mjs';
 import { ClassroomService } from './classroom/service.mjs';
 import { PluginUpdater } from './updates/service.mjs';
@@ -116,10 +116,9 @@ export function apply(ctx){
       if(!ctx.sessions.get(session))await ctx.sessionController.resolveAgent(session);
       const scope=service.scope(session);const store=service.store;
       if(req.method==='POST'){
-        const origin=req.headers.origin;if(!origin||new URL(origin).host!==req.headers.host)fail('SCIENCE_ORIGIN_DENIED');
         const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>256000)fail('SCIENCE_FORM_TOO_LARGE');chunks.push(chunk);}
         const data=new URLSearchParams(Buffer.concat(chunks).toString('utf8'));const token=tokens.get(session);
-        if(!token||Date.now()-token.created>3600000||data.get('csrf')?.length!==token.value.length||!timingSafeEqual(Buffer.from(data.get('csrf')),Buffer.from(token.value)))fail('SCIENCE_CSRF_DENIED');
+        validateCSRF(req,data.get('csrf'),token,ctx.connection);
         const id=data.get('id');let destination=`/science?session=${encodeURIComponent(session)}`;
         if(data.get('action')?.startsWith('kernel-')&&!['python','r'].includes(id))fail('SCIENCE_LANGUAGE_INVALID');
         switch(data.get('action')){

@@ -8,6 +8,8 @@
 
 从 0.10.0-dev.11 开始，点击更新会先刷新更新状态和页面校验令牌，恢复长时间打开页面后过期的校验信息。若仓库目标已变化，界面展示新版本，需再次点击才会安装。明确的请求拒绝显示失败原因，可重新检查后重试；网络中断、服务端异常或安装响应无法确认时，才显示“更新状态暂不可用”，并只查询状态，避免重复提交安装。使用指南显示中文或英文的连接、访问地址、校验、兼容性及下载失败提示。
 
+从 0.10.0-dev.12 开始，macOS DSH 桌面客户端也可正常更新和开始上课。桌面壳先验证 `dsh-app://app` 来源，再附带宿主认证转发请求，并移除 `Origin` 请求头；旧插件把该正常请求误报为 `SCIENCE_ORIGIN_DENIED`。修复版使用 DSH 的 `connection.requestRejection` 校验宿主与来源，继续要求认证和未过期的 CSRF 令牌。非法来源、跨站请求和未信任的 Host 仍被拒绝。没有该宿主接口的旧运行时保留严格浏览器同源校验，不自动放行缺少 Origin 的请求。
+
 DSH 0.2.0-rc.2 在更新已经运行的包后返回 **需要重启**。界面会显示“更新已安装，重启 DSH 后启用新版本”，并保留该状态；刷新浏览器不能替代重启 DSH。插件不自行结束 DSH 进程或研究任务。重启后按新包重新检查，不把已安装但尚未加载的版本当作当前运行版本。
 
 仓库中的版本低于当前运行版本时，不提供降级安装。通过固定 Git 提交安装的包也能识别相同版本号下的 `main` 提交变化；从本地 tgz 安装且没有 Git 提交身份时，根据版本号判断。因此每次源码发布都应同步提升根 `package.json` 和独立插件 `package.json` 的版本。
@@ -22,11 +24,11 @@ dsh plugin --profile web add "git+https://github.com/randomnamec/ds-science.git#
 
 请将 `web` 换成自己使用的 profile。后续更新可通过界面完成下载和安装；若仓库访问凭据或 Git 不可用，先修复本机访问，再在指南中检查更新。
 
-也可先构建并安装 `dist/dsh-science-workbench-0.10.0-dev.11.tgz` 并重启 DSH。保留的历史安装包不会被改写。旧版本的更新按钮无法自行修复旧代码；遇到此问题时先手动安装一次修复版。
+也可先构建并安装 `dist/dsh-science-workbench-0.10.0-dev.12.tgz` 并重启 DSH。保留的历史安装包不会被改写。旧版本的更新按钮无法自行修复旧代码；遇到此问题时先手动安装一次修复版。
 
 ```bash
 python3 scripts/workbench/package.py
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.11.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.12.tgz
 ```
 
 验证包括固定提交、版本比较、防降级、并发/过期目标、认证/同源/CSRF、失败与重试，以及隔离原生 DSH 的本地包升级与重启加载。原生浏览器验收使用离线版本发现夹具和受控本地更新包；真实私有仓库的只读版本检查单独实测。此验证不代表科学案例计算或真实私有 Git 下载到安装的全流程已经实跑。
