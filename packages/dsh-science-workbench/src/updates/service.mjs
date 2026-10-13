@@ -125,7 +125,7 @@ export class PluginUpdater {
     this.state={...this.state,status:'UPDATING',error:null};
     this.installing=Promise.resolve().then(async()=>{
       try {
-        const result=await this.install('git+'+REPOSITORY+'#'+target.revision,{enabled:true,requestId});
+        const result=await this.install(PACKAGE+'@git+'+REPOSITORY+'#'+target.revision,{enabled:true,requestId});
         if(result.application==='restart-required'&&result.bundle===PACKAGE&&result.packageResult?.exitCode===0) {
           if(this.receiptFile) {
             const temporary=this.receiptFile+'.'+requestId;

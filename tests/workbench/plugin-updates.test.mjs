@@ -47,7 +47,7 @@ test('explicit update pins the checked commit, runs once and does not claim runt
   assert.throws(()=>f.updater.start(old),/UPDATE_TARGET_CHANGED/);assert.equal(f.calls.length,0);
   assert.equal(f.updater.start(next).status,'UPDATING');assert.throws(()=>f.updater.start(next),/UPDATE_IN_PROGRESS/);
   const run=f.updater.installing;await new Promise(resolve=>setImmediate(resolve));assert.equal(f.calls.length,1);
-  assert.equal(f.calls[0][0],'git+'+REPOSITORY+'#'+next);assert.equal(f.calls[0][1].enabled,true);assert.equal(typeof f.calls[0][1].requestId,'string');
+  assert.equal(f.calls[0][0],PACKAGE+'@git+'+REPOSITORY+'#'+next);assert.equal(f.calls[0][1].enabled,true);assert.equal(typeof f.calls[0][1].requestId,'string');
   finish({application:'restart-required',bundle:PACKAGE,packageResult:{exitCode:0}});await run;
   assert.equal(f.updater.snapshot().status,'RESTART_REQUIRED');assert.equal(f.updater.snapshot().current.revision,old);
   await f.updater.check({manual:true});assert.equal(f.checks(),1);assert.throws(()=>f.updater.start(next),/UPDATE_TARGET_CHANGED/);
