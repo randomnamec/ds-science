@@ -16,7 +16,7 @@ Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作
 
 ## 快速导航
 
-- 源码版 **0.10.0-dev.9**：新增自动检查与一键下载/安装插件更新，左侧导航提示新版本；安装后按 DSH 的要求重启启用。首次使用及私有仓库访问见[插件更新](packages/dsh-science-workbench/docs/PLUGIN_UPDATES.zh-CN.md)。下列 dev.8 审计与历史安装包记录保持原样。
+- 源码版 **0.10.0-dev.10**：修复课堂启动失败时没有可见反馈的问题，增加加载、超时、刷新重试和第一步定位；支持左侧新版本提示及一键下载/安装插件更新。安装后按 DSH 的要求重启启用。首次使用及私有仓库访问见[插件更新](packages/dsh-science-workbench/docs/PLUGIN_UPDATES.zh-CN.md)。下列 dev.8 审计与历史安装包记录保持原样。
 
 - 新增：左侧导航常驻 **User guide / 使用指南** 书本入口，打开右侧七格使用画廊；对话框上方的 **How to use** 也可进入。每类分析配有简笔画封面、提示词、数据材料和工具方法；默认英文，左上角可切换中文。详见 [使用帮助](packages/dsh-science-workbench/docs/USAGE_HELP.zh-CN.md)，入口随当前源码安装提供。
 

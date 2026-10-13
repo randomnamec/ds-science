@@ -24,15 +24,15 @@ try {
   const panel=page.locator('.science-update-panel');await panel.waitFor();
   if(afterRestart) {
     await page.locator('.science-update-panel[data-status=CURRENT]').waitFor();
-    const state=await request({op:'update-state'});assert.equal(state.state.current.version,'0.10.0-dev.10');assert.equal(state.nativeUpdateCalls,0);
-    assert.ok(state.bundles.some(item=>item.version==='0.10.0-dev.10'&&item.enabled));
+    const state=await request({op:'update-state'});assert.equal(state.state.current.version,'0.10.0-dev.11');assert.equal(state.nativeUpdateCalls,0);
+    assert.ok(state.bundles.some(item=>item.version==='0.10.0-dev.11'&&item.enabled));
     assert.match(readFileSync(join(layout.area,'dsh-home/profiles',layout.profile,'node_modules/dsh-science-workbench/src/updates/fixture-version.txt'),'utf8'),/OWNED_NATIVE_UPDATE_FIXTURE/);
     console.log(JSON.stringify({status:'PASS',scope:'NATIVE_RESTART_ACTIVATES_INSTALLED_FIXTURE',current:state.state.current.version,extraInstalls:state.nativeUpdateCalls}));
   } else {
     await panel.getByText('Could not check for updates.',{exact:false}).waitFor();assert.equal((await request({op:'update-state'})).nativeUpdateCalls,0);
     await request({op:'update-fixture',packageFile,failInstall:true});
     await panel.getByRole('button',{name:'Check for updates',exact:true}).click();
-    await page.getByRole('button',{name:'Update Science Workbench',exact:true}).waitFor();assert.match(await panel.innerText(),/0\.10\.0-dev\.9.*0\.10\.0-dev\.10/);
+    await page.getByRole('button',{name:'Update Science Workbench',exact:true}).waitFor();assert.match(await panel.innerText(),/0\.10\.0-dev\.10.*0\.10\.0-dev\.11/);
     const boot=await (await context.request.get(base+'/science/workspace/updates')).json();
     assert.ok([401,403].includes((await fetch(base+'/science/workspace/updates',{redirect:'manual'})).status));
     for(const [body,origin,status] of [[{action:'update',revision:boot.latest.revision,csrf:'wrong'},base,403],[{action:'update',revision:boot.latest.revision,csrf:boot.csrf},'https://invalid.example',403],[{action:'update',revision:'a'.repeat(40),csrf:boot.csrf},base,409]]){
@@ -56,11 +56,11 @@ try {
     await update.evaluate(button=>{button.click();button.click();});
     await panel.getByText('更新状态暂不可用，请先查询状态再重试。',{exact:true}).waitFor();
     await panel.getByText('更新已安装，重启 DSH 后启用新版本。',{exact:true}).waitFor({timeout:90000});
-    const state=await request({op:'update-state'});assert.equal(state.state.status,'RESTART_REQUIRED');assert.equal(state.state.current.version,'0.10.0-dev.9');
-    assert.equal(state.reloaded.status,'RESTART_REQUIRED');assert.equal(state.reloaded.current.version,'0.10.0-dev.9','the persisted receipt keeps pending activation honest across a service reload');
+    const state=await request({op:'update-state'});assert.equal(state.state.status,'RESTART_REQUIRED');assert.equal(state.state.current.version,'0.10.0-dev.10');
+    assert.equal(state.reloaded.status,'RESTART_REQUIRED');assert.equal(state.reloaded.current.version,'0.10.0-dev.10','the persisted receipt keeps pending activation honest across a service reload');
     assert.equal(state.updateCalls.length,2,'one deliberate failure and one retry; rapid repeat click does not reinstall');assert.equal(state.nativeUpdateCalls,1);
     assert.ok(state.updateCalls.every(call=>call.spec==='git+https://github.com/randomnamec/ds-science.git#'+'b'.repeat(40)&&call.enabled));
-    assert.ok(state.bundles.some(item=>item.version==='0.10.0-dev.10'&&item.enabled),'native manager observes the new installed package');
+    assert.ok(state.bundles.some(item=>item.version==='0.10.0-dev.11'&&item.enabled),'native manager observes the new installed package');
     assert.match(readFileSync(join(layout.area,'dsh-home/profiles',layout.profile,'node_modules/dsh-science-workbench/src/updates/fixture-version.txt'),'utf8'),/OWNED_NATIVE_UPDATE_FIXTURE/);
     await page.screenshot({path:screenshot.replace(/\.png$/,'-installed.png'),fullPage:true});
     await page.reload();await page.getByRole('button',{name:'使用指南',exact:true}).click();
