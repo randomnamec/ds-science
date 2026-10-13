@@ -85,5 +85,6 @@ body[data-ds-dark-theme] .science-help{--help-accent:#a8b7a0}
 .science-update-navigation:focus-visible{outline:2px solid var(--dsw-focus-ring-color,#55745d);outline-offset:2px}
 .science-update-panel{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:12px 28px;border-bottom:1px solid var(--help-line);color:var(--help-muted);font-size:11px}
 .science-update-panel>small{font-size:10px}
+.science-update-panel>.science-update-error{flex-basis:100%;margin:0;overflow-wrap:anywhere}
 .science-update-panel>button{flex:none;margin-left:auto;padding:5px 8px;border:1px solid var(--help-line);border-radius:4px;background:transparent;color:var(--help-ink)}
 .science-update-panel>button:disabled{opacity:.55;cursor:default}

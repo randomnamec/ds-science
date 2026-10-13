@@ -68,6 +68,14 @@ function errorCode(error) {
   return 'NETWORK_OR_ACCESS';
 }
 
+function installationError(result) {
+  if(result?.packageResult?.timedOut||result?.packageResult?.kind==='timeout')return 'INSTALL_TIMEOUT';
+  if(result?.packageResult?.kind==='network')return 'NETWORK_OR_ACCESS';
+  if(result?.error?.code==='incompatible-version')return 'INSTALL_INCOMPATIBLE';
+  if(result?.pendingBuilds?.length)return 'BUILD_APPROVAL_REQUIRED';
+  return 'INSTALL_UNCONFIRMED';
+}
+
 export class PluginUpdater {
   constructor(ctx,{discover=discoverUpdate,install=(...args)=>ctx.pluginManager.installBundle(...args),version=installedManifest.version,revision=installedRevision(ctx.profileContext),clock=Date.now}={}) {
     this.ctx=ctx;this.discover=discover;this.install=install;this.clock=clock;
@@ -130,7 +138,7 @@ export class PluginUpdater {
         }
         else if(result.application==='applied'&&result.bundle===PACKAGE&&result.packageResult?.exitCode===0)
           this.state={...this.state,status:'UPDATED',error:null};
-        else this.state={...this.state,status:'UPDATE_FAILED',error:result.error?.code??result.packageResult?.kind??'INSTALL_UNCONFIRMED'};
+        else this.state={...this.state,status:'UPDATE_FAILED',error:installationError(result)};
       } catch {this.state={...this.state,status:'UPDATE_FAILED',error:'INSTALL_UNCONFIRMED'};}
       finally {this.installing=null;}
       return this.snapshot();

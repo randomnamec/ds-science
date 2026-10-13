@@ -8,30 +8,46 @@ window.__ModuleLoader__.load({
     const updates=(()=>{
       let state={status:'IDLE',current:null,latest:null},csrf=null,timer=null,checking=null,posting=false,abort=new AbortController();
       const listeners=new Set(),publish=value=>{state=value;for(const listener of listeners)listener();};
+      const statuses=new Set(['IDLE','CHECKING','AVAILABLE','UPDATING','RESTART_REQUIRED','UPDATED','CURRENT','AHEAD','CHECK_FAILED','UPDATE_FAILED','UNAVAILABLE']);
+      const requestError=(code,httpStatus=0)=>Object.assign(Error(code),{code,httpStatus});
       const request=async(path,body)=>{
-        const response=await fetch('/science/workspace/updates'+path,{credentials:'same-origin',signal:AbortSignal.any([abort.signal,AbortSignal.timeout(40000)]),
-          ...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});
-        const value=await response.json();if(!response.ok)throw Error(value.error??'REQUEST_FAILED');
+        let response,value;
+        try{response=await fetch('/science/workspace/updates'+path,{credentials:'same-origin',signal:AbortSignal.any([abort.signal,AbortSignal.timeout(40000)]),
+          ...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});}
+        catch(error){throw requestError(error.name==='TimeoutError'?'REQUEST_TIMEOUT':'CONNECTION_FAILED');}
+        try{value=await response.json();}catch{throw requestError(response.ok?'INVALID_RESPONSE':'HTTP_'+response.status,response.status);}
+        if(!response.ok)throw requestError(typeof value?.error==='string'&&/^[A-Z][A-Z0-9_]{0,63}$/.test(value.error)?value.error:'HTTP_'+response.status,response.status);
+        if(!statuses.has(value?.status)||typeof value.current?.version!=='string'||
+          value.status==='AVAILABLE'&&(!/^[a-f0-9]{40}$/.test(value.latest?.revision)||typeof value.latest?.version!=='string')||
+          (!body&&!/^[a-f0-9]{48}$/.test(value.csrf))||value.csrf!==undefined&&typeof value.csrf!=='string')throw requestError('INVALID_RESPONSE',response.status);
         if(value.csrf)csrf=value.csrf;return value;
       };
       const schedule=()=>{clearTimeout(timer);const pending=state.status==='UPDATING'||state.status==='UNKNOWN';timer=setTimeout(()=>pending?refresh():check(),pending?2000:3600000);};
       const refresh=()=>{
         if(checking)return checking;
-        checking=(async()=>{try{publish(await request(''));}catch{if(!abort.signal.aborted)publish({...state,status:['UPDATING','UNKNOWN'].includes(state.status)?'UNKNOWN':'CHECK_FAILED'});}finally{checking=null;if(!abort.signal.aborted)schedule();}})();
+        checking=(async()=>{try{publish(await request(''));}catch(error){if(!abort.signal.aborted)publish({...state,status:['UPDATING','UNKNOWN'].includes(state.status)?'UNKNOWN':'CHECK_FAILED',error:error.code});}finally{checking=null;if(!abort.signal.aborted)schedule();}})();
         return checking;
       };
       const check=async(manual=false)=>{
         if(state.status==='UNKNOWN')return refresh();
         if(checking||posting||['UPDATING','RESTART_REQUIRED','UPDATED'].includes(state.status))return;
-        publish({...state,status:'CHECKING'});
-        checking=(async()=>{try{publish(await request('?check=1'+(manual?'&manual=1':'')));}catch{if(!abort.signal.aborted)publish({...state,status:'CHECK_FAILED'});}finally{checking=null;if(!abort.signal.aborted)schedule();}})();
+        publish({...state,status:'CHECKING',error:null});
+        checking=(async()=>{try{publish(await request('?check=1'+(manual?'&manual=1':'')));}catch(error){if(!abort.signal.aborted)publish({...state,status:'CHECK_FAILED',error:error.code});}finally{checking=null;if(!abort.signal.aborted)schedule();}})();
         return checking;
       };
       const update=async()=>{
         if(posting||state.status!=='AVAILABLE'||!state.latest?.revision)return;
-        posting=true;const revision=state.latest.revision;publish({...state,status:'UPDATING'});
-        try{publish(await request('',{action:'update',revision,csrf}));}
-        catch{if(!abort.signal.aborted)publish({...state,status:'UNKNOWN'});}
+        posting=true;let submitted=false;const revision=state.latest.revision;publish({...state,status:'CHECKING',error:null});
+        try{
+          if(checking)await checking;
+          // Renew the page's CSRF token and validate its target before submitting.
+          const fresh=await request('?check=1&manual=1');publish(fresh);
+          if(fresh.status!=='AVAILABLE')return;
+          if(fresh.latest.revision!==revision){publish({...fresh,error:'UPDATE_TARGET_CHANGED'});return;}
+          publish({...fresh,status:'UPDATING',error:null});submitted=true;
+          publish(await request('',{action:'update',revision,csrf}));
+        }
+        catch(error){if(!abort.signal.aborted)publish({...state,status:!submitted?'CHECK_FAILED':error.code==='UPDATE_IN_PROGRESS'?'UPDATING':error.httpStatus>=400&&error.httpStatus<500?'UPDATE_FAILED':'UNKNOWN',error:error.code});}
         finally{posting=false;if(!abort.signal.aborted)schedule();}
       };
       const visible=()=>{if(document.visibilityState==='visible')check();};
@@ -243,19 +259,25 @@ Deliver a traceable report and figure index, identifying completed and outstandi
       en:{title:'Science Workbench updates',check:'Check for updates',checking:'Checking for updates…',available:'New version available',update:'Update now',updating:'Downloading and installing…',restart:'Update installed. Restart DSH to use the new version.',updated:'Update installed. Reload this page.',reload:'Reload page',current:'You are up to date.',ahead:'You are using a newer version.',failed:'Could not check for updates. Check network access to the repository and try again.',installFailed:'Update failed. Check again to retry.',unknown:'Update status unavailable. Check status before retrying.',status:'Check update status',unavailable:'Updates require a managed DSH profile.',installed:'Running',latest:'Latest',action:'Update Science Workbench'},
       zh:{title:'Science Workbench 更新',check:'检查更新',checking:'正在检查更新…',available:'发现新版本',update:'立即更新',updating:'正在下载并安装…',restart:'更新已安装，重启 DSH 后启用新版本。',updated:'更新已安装，请刷新页面。',reload:'刷新页面',current:'已是最新版本。',ahead:'当前使用的版本较新。',failed:'暂时无法检查更新，请检查仓库网络访问后重试。',installFailed:'更新失败，请检查更新后重试。',unknown:'更新状态暂不可用，请先查询状态再重试。',status:'查询更新状态',unavailable:'自动更新需要 DSH 的受管配置。',installed:'当前运行',latest:'最新',action:'更新 Science Workbench'},
     };
+    const updateErrors={
+      en:{SCIENCE_CSRF_DENIED:'The page verification expired. Check for updates and try again.',SCIENCE_ORIGIN_DENIED:'The access address could not be verified. Check the DSH address or proxy settings.',UPDATE_CHECK_EXPIRED:'The version check expired. Check for updates again.',UPDATE_TARGET_CHANGED:'The available version changed. Check the new version before installing.',HTTP_401:'The DSH connection expired. Reload the page to reconnect.',HTTP_403:'DSH denied the request. Reconnect and check access permissions.',CONNECTION_FAILED:'Could not connect to the update service. Check the connection.',REQUEST_TIMEOUT:'The update service timed out. Check update status.',INVALID_RESPONSE:'The update service returned an invalid response. Reconnect to DSH.',GIT_REQUIRED:'Git is not available in the DSH runtime.',NETWORK_OR_ACCESS:'Could not access the repository or package source. Check network access and repository credentials.',INSTALL_TIMEOUT:'Package download or installation timed out.',INSTALL_INCOMPATIBLE:'The package is incompatible with this DSH version.',BUILD_APPROVAL_REQUIRED:'Review the pending build approval in DSH plugin settings.',INSTALL_UNCONFIRMED:'DSH did not confirm installation. Check plugin settings.',PROFILE_MANAGEMENT_REQUIRED:'Updates require a managed DSH profile.',UPDATER_CLOSED:'The update service restarted. Reconnect and check again.'},
+      zh:{SCIENCE_CSRF_DENIED:'页面校验已过期，请重新检查更新后再试。',SCIENCE_ORIGIN_DENIED:'访问地址校验失败，请检查 DSH 的访问地址或代理设置。',UPDATE_CHECK_EXPIRED:'版本检查已过期，请重新检查更新。',UPDATE_TARGET_CHANGED:'可更新的版本已经变化，请核对新版本后再安装。',HTTP_401:'DSH 连接已过期，请刷新页面重新连接。',HTTP_403:'DSH 拒绝了此请求，请重新连接并检查访问权限。',CONNECTION_FAILED:'无法连接更新服务，请检查网络连接。',REQUEST_TIMEOUT:'更新服务响应超时，请查询状态。',INVALID_RESPONSE:'更新服务返回了异常响应，请重新连接 DSH。',GIT_REQUIRED:'DSH 运行环境中未找到 Git。',NETWORK_OR_ACCESS:'无法访问仓库或安装包来源，请检查网络和仓库访问凭据。',INSTALL_TIMEOUT:'安装包下载或安装超时。',INSTALL_INCOMPATIBLE:'安装包与当前 DSH 版本不兼容。',BUILD_APPROVAL_REQUIRED:'请在 DSH 插件设置中查看需要批准的构建操作。',INSTALL_UNCONFIRMED:'DSH 未确认安装结果，请查看插件设置。',PROFILE_MANAGEMENT_REQUIRED:'当前 DSH 未使用受管配置。',UPDATER_CLOSED:'更新服务已重启，请重新连接后检查。'},
+    };
     function UpdateNotice({compact=false,wide=true}) {
       const [language]=useLanguage(),state=useSyncExternalStore(updates.subscribe,updates.getSnapshot),labels=updateLabels[language];
       const message={IDLE:labels.checking,CHECKING:labels.checking,AVAILABLE:labels.available,UPDATING:labels.updating,RESTART_REQUIRED:labels.restart,UPDATED:labels.updated,CURRENT:labels.current,AHEAD:labels.ahead,CHECK_FAILED:labels.failed,UPDATE_FAILED:labels.installFailed,UNKNOWN:labels.unknown,UNAVAILABLE:labels.unavailable}[state.status];
+      const detail=updateErrors[language][state.error],description=detail?message+' '+detail:message;
       const busy=['IDLE','CHECKING','UPDATING'].includes(state.status),installed=['RESTART_REQUIRED','UPDATED'].includes(state.status);
       const action=state.status==='AVAILABLE'?updates.update:state.status==='UNKNOWN'?updates.refresh:state.status==='UPDATED'?()=>window.location.reload():()=>updates.check(true);
       const actionLabel=state.status==='AVAILABLE'?labels.update:state.status==='UNKNOWN'?labels.status:state.status==='UPDATED'?labels.reload:labels.check;
       if(compact&&!['AVAILABLE','UPDATING','RESTART_REQUIRED','UPDATED','UPDATE_FAILED','UNKNOWN'].includes(state.status))return null;
       const icon=createElement('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none','aria-hidden':true},createElement('path',{d:installed?'m5 12 4 4L19 6':'M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4',stroke:'currentColor',strokeWidth:1.5,strokeLinecap:'round',strokeLinejoin:'round'}));
       if(compact)return createElement('button',{type:'button',className:'science-update-navigation','data-wide':wide,'data-status':state.status,
-        disabled:busy||state.status==='RESTART_REQUIRED','aria-label':state.status==='AVAILABLE'?labels.action:message,title:message,onClick:action},icon,
+        disabled:busy||state.status==='RESTART_REQUIRED','aria-label':state.status==='AVAILABLE'?labels.action:description,title:description,onClick:action},icon,
         wide&&createElement('span',null,message,state.status==='AVAILABLE'&&createElement('small',null,state.latest.version+' · '+labels.update)));
       return createElement('section',{className:'science-update-panel','aria-label':labels.title,'data-status':state.status},
         createElement('div',{role:'status'},message),
+        detail&&createElement('p',{className:'science-update-error'},detail),
         state.current&&createElement('small',null,labels.installed+': '+state.current.version+(state.latest?' · '+labels.latest+': '+state.latest.version:'')),
         state.status!=='RESTART_REQUIRED'&&state.status!=='UNAVAILABLE'&&createElement('button',{type:'button',disabled:busy,onClick:action},actionLabel));
     }

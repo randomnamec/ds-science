@@ -83,6 +83,20 @@ test('check errors retry explicitly and native install failures remain failures'
   }
 });
 
+test('native installation failures expose stable actionable codes without diagnostics',async()=>{
+  for(const [result,code] of [
+    [{application:'failed',packageResult:{exitCode:1,kind:'network'}},'NETWORK_OR_ACCESS'],
+    [{application:'failed',packageResult:{exitCode:1,timedOut:true}},'INSTALL_TIMEOUT'],
+    [{application:'failed',packageResult:{exitCode:1,kind:'timeout'}},'INSTALL_TIMEOUT'],
+    [{application:'failed',error:{code:'incompatible-version'}},'INSTALL_INCOMPATIBLE'],
+    [{application:'failed',pendingBuilds:['owned-build']},'BUILD_APPROVAL_REQUIRED'],
+    [{application:'failed',error:{code:'private diagnostic with credentials'}},'INSTALL_UNCONFIRMED'],
+  ]){
+    const f=fixture({install:async()=>result});await f.updater.check();f.updater.start(next);await f.updater.installing;
+    assert.equal(f.updater.snapshot().status,'UPDATE_FAILED');assert.equal(f.updater.snapshot().error,code);
+  }
+});
+
 test('HTTP updating requires authentication, same origin, CSRF and the checked target',async()=>{
   const f=fixture(),ctx={connection:{authorizeIndex(req,res){if(req.headers.authorization==='owned')return true;res.writeHead(401).end();return false;}}};
   const handler=workspaceHandler(ctx,{},null,new Map(),null,f.updater);
