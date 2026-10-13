@@ -24,9 +24,17 @@ const pdfFiles=JSON.parse(readFileSync(new URL('./vendor/manifest.json',import.m
 for(const path of Object.keys(pdfFiles))if(/^(cmaps|standard_fonts|wasm)\//.test(path))assets[path]=['./vendor/'+path,
   /\.m?js$/.test(path)?'text/javascript; charset=utf-8':path.endsWith('.wasm')?'application/wasm':'application/octet-stream'];
 
-export function validateCSRF(req,value,token) {
-  const origin=req.headers.origin;
-  if(!origin||new URL(origin).host!==req.headers.host)fail('SCIENCE_ORIGIN_DENIED');
+export function validateCSRF(req,value,token,connection) {
+  // Desktop validates dsh-app://app and forwards with its Host cookie while
+  // removing Origin. Let DSH admit that request through its Host/Origin fence.
+  if(typeof connection?.requestRejection==='function') {
+    if(connection.requestRejection(req)!==undefined)fail('SCIENCE_ORIGIN_DENIED');
+  } else {
+    // Older hosts without the native fence retain the strict browser policy.
+    let sameOrigin=false;
+    try {const origin=new URL(req.headers.origin);sameOrigin=['http:','https:'].includes(origin.protocol)&&origin.host===req.headers.host;}catch{}
+    if(!sameOrigin)fail('SCIENCE_ORIGIN_DENIED');
+  }
   if(!token||Date.now()-token.created>3600000||typeof value!=='string')fail('SCIENCE_CSRF_DENIED');
   const received=Buffer.from(value),expected=Buffer.from(token.value);
   if(received.length!==expected.length||!timingSafeEqual(received,expected))fail('SCIENCE_CSRF_DENIED');
@@ -84,7 +92,7 @@ export function workspaceHandler(ctx,service,workspace,tokens,classroom,updater)
         }
         if(req.method==='POST') {
           const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>2048)fail('SCIENCE_FORM_TOO_LARGE');chunks.push(chunk);}
-          const args=JSON.parse(Buffer.concat(chunks).toString('utf8'));validateCSRF(req,args.csrf,updater.csrf);
+          const args=JSON.parse(Buffer.concat(chunks).toString('utf8'));validateCSRF(req,args.csrf,updater.csrf,ctx.connection);
           if(args.action!=='update')fail('UPDATE_ACTION_UNKNOWN');
           try {const state=updater.start(args.revision);res.writeHead(202).end(JSON.stringify(state));}
           catch(error){res.writeHead(409).end(JSON.stringify({error:error.message}));}
@@ -122,7 +130,7 @@ export function workspaceHandler(ctx,service,workspace,tokens,classroom,updater)
       }
       if(req.method!=='POST'){res.writeHead(405).end();return;}
       const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>128*1024)fail('SCIENCE_FORM_TOO_LARGE');chunks.push(chunk);}
-      const args=JSON.parse(Buffer.concat(chunks).toString('utf8'));validateCSRF(req,args.csrf,tokens.get(session));
+      const args=JSON.parse(Buffer.concat(chunks).toString('utf8'));validateCSRF(req,args.csrf,tokens.get(session),ctx.connection);
       let result;
       if(path==='classroom-api'){
         lessonById(args.lessonId);

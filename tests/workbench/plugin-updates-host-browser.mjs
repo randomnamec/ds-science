@@ -24,8 +24,8 @@ try {
   const panel=page.locator('.science-update-panel');await panel.waitFor();
   if(afterRestart) {
     await page.locator('.science-update-panel[data-status=CURRENT]').waitFor();
-    const state=await request({op:'update-state'});assert.equal(state.state.current.version,'0.10.0-dev.12');assert.equal(state.nativeUpdateCalls,0);
-    assert.ok(state.bundles.some(item=>item.version==='0.10.0-dev.12'&&item.enabled));
+    const state=await request({op:'update-state'});assert.equal(state.state.current.version,'0.10.0-dev.13');assert.equal(state.nativeUpdateCalls,0);
+    assert.ok(state.bundles.some(item=>item.version==='0.10.0-dev.13'&&item.enabled));
     assert.match(readFileSync(join(layout.area,'dsh-home/profiles',layout.profile,'node_modules/dsh-science-workbench/src/updates/fixture-version.txt'),'utf8'),/OWNED_NATIVE_UPDATE_FIXTURE/);
     console.log(JSON.stringify({status:'PASS',scope:'NATIVE_RESTART_ACTIVATES_INSTALLED_FIXTURE',current:state.state.current.version,extraInstalls:state.nativeUpdateCalls}));
   } else {
@@ -56,11 +56,11 @@ try {
     await update.evaluate(button=>{button.click();button.click();});
     await panel.getByText('更新状态暂不可用，请先查询状态再重试。',{exact:true}).waitFor();
     await panel.getByText('更新已安装，重启 DSH 后启用新版本。',{exact:true}).waitFor({timeout:90000});
-    const state=await request({op:'update-state'});assert.equal(state.state.status,'RESTART_REQUIRED');assert.equal(state.state.current.version,'0.10.0-dev.11');
-    assert.equal(state.reloaded.status,'RESTART_REQUIRED');assert.equal(state.reloaded.current.version,'0.10.0-dev.11','the persisted receipt keeps pending activation honest across a service reload');
+    const state=await request({op:'update-state'});assert.equal(state.state.status,'RESTART_REQUIRED');assert.equal(state.state.current.version,'0.10.0-dev.12');
+    assert.equal(state.reloaded.status,'RESTART_REQUIRED');assert.equal(state.reloaded.current.version,'0.10.0-dev.12','the persisted receipt keeps pending activation honest across a service reload');
     assert.equal(state.updateCalls.length,2,'one deliberate failure and one retry; rapid repeat click does not reinstall');assert.equal(state.nativeUpdateCalls,1);
     assert.ok(state.updateCalls.every(call=>call.spec==='git+https://github.com/randomnamec/ds-science.git#'+'b'.repeat(40)&&call.enabled));
-    assert.ok(state.bundles.some(item=>item.version==='0.10.0-dev.12'&&item.enabled),'native manager observes the new installed package');
+    assert.ok(state.bundles.some(item=>item.version==='0.10.0-dev.13'&&item.enabled),'native manager observes the new installed package');
     assert.match(readFileSync(join(layout.area,'dsh-home/profiles',layout.profile,'node_modules/dsh-science-workbench/src/updates/fixture-version.txt'),'utf8'),/OWNED_NATIVE_UPDATE_FIXTURE/);
     await page.screenshot({path:screenshot.replace(/\.png$/,'-installed.png'),fullPage:true});
     await page.reload();await page.getByRole('button',{name:'使用指南',exact:true}).click();

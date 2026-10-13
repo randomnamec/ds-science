@@ -1,5 +1,7 @@
 # AI 生物信息学课堂
 
+macOS DSH 桌面客户端遇到“开始上课”返回 `SCIENCE_ORIGIN_DENIED` 时，安装 0.10.0-dev.12 或更新版本并重启 DSH。修复版使用宿主的请求信任校验兼容桌面转发，学习进度继续保留；详见[插件更新指南](PLUGIN_UPDATES.zh-CN.md)。
+
 打开一个 DSH 对话，在左侧导航点击 **User guide / 使用指南**，选择技术卡片，再点击 **Learn with AI · real-data lesson / AI 教学 · 真实数据课程**。对话框上方的 **How to use / 如何使用** 也可进入同一份指南。课程默认沿用帮助栏的英文或中文选择。
 
 ## 一次学懂一个概念

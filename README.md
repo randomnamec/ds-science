@@ -16,7 +16,7 @@ Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作
 
 ## 快速导航
 
-- 源码版 **0.10.0-dev.11**：修复长时间打开页面后更新按钮使用过期校验信息的问题；安装前刷新状态与校验令牌，明确显示访问拒绝、版本目标变化和安装失败原因。安装响应丢失时查询状态，避免重复安装。保留课堂启动失败时的加载、超时与重试反馈。安装后按 DSH 的要求重启启用。首次使用及私有仓库访问见[插件更新](packages/dsh-science-workbench/docs/PLUGIN_UPDATES.zh-CN.md)。下列 dev.8 审计与历史安装包记录保持原样。
+- 源码版 **0.10.0-dev.12**：修复 macOS DSH 桌面客户端更新插件和开始上课时的 `SCIENCE_ORIGIN_DENIED`。桌面转发移除 Origin 后，由 DSH 原生请求信任校验接纳，继续要求宿主认证和有效 CSRF 令牌；浏览器跨站请求仍被拒绝。保留 dev.11 的令牌续期、固定提交安装与响应丢失查询恢复。安装后按 DSH 的要求重启启用。首次使用及私有仓库访问见[插件更新](packages/dsh-science-workbench/docs/PLUGIN_UPDATES.zh-CN.md)。下列 dev.8 审计与历史安装包记录保持原样。
 
 - 新增：左侧导航常驻 **User guide / 使用指南** 书本入口，打开右侧七格使用画廊；对话框上方的 **How to use** 也可进入。每类分析配有简笔画封面、提示词、数据材料和工具方法；默认英文，左上角可切换中文。详见 [使用帮助](packages/dsh-science-workbench/docs/USAGE_HELP.zh-CN.md)，入口随当前源码安装提供。
 
