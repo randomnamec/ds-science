@@ -16,7 +16,7 @@ export function apply(ctx){ctx.llm.registerAdapter(['science-fixture'],new Fixtu
  case 'update-fixture':{
   if(!process.env.SCIENCE_TEST_NONCE)throw Error('OWNED_HOST_REQUIRED');
   const updater=ctx.get('sciencePluginUpdater');if(!updater)throw Error('UPDATER_NOT_LOADED');
-  updater.discover=async()=>{if(input.failCheck)throw Error('OWNED_OFFLINE_NETWORK_FIXTURE');return{version:input.version??'0.10.0-dev.10',revision:'b'.repeat(40)};};
+  updater.discover=async()=>{if(input.failCheck)throw Error('OWNED_OFFLINE_NETWORK_FIXTURE');return{version:input.version??'0.10.0-dev.11',revision:'b'.repeat(40)};};
   updater.checkedAt=0;
   updater.install=async(spec,options)=>{updateCalls.push({spec,enabled:options.enabled});if(input.failInstall)return{application:'failed',error:{code:'operation-error'},packageResult:{exitCode:1,kind:'network'}};
    if(!input.packageFile)throw Error('OWNED_UPDATE_PACKAGE_REQUIRED');nativeUpdateCalls++;return ctx.get('pluginManager').installBundle(input.packageFile,options);};

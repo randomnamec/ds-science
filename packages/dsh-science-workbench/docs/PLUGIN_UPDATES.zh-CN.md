@@ -20,10 +20,10 @@ dsh plugin --profile web add "git+https://github.com/randomnamec/ds-science.git#
 
 请将 `web` 换成自己使用的 profile。后续更新可通过界面完成下载和安装；若仓库访问凭据或 Git 不可用，先修复本机访问，再在指南中检查更新。
 
-也可先安装仓库中的 `dist/dsh-science-workbench-0.10.0-dev.9.tgz` 并重启 DSH。保留的历史安装包不会被改写。
+也可先安装仓库中的 `dist/dsh-science-workbench-0.10.0-dev.10.tgz` 并重启 DSH。保留的历史安装包不会被改写。
 
 ```bash
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.9.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.10.tgz
 ```
 
 验证包括固定提交、版本比较、防降级、并发/过期目标、认证/同源/CSRF、失败与重试，以及隔离原生 DSH 的本地包升级与重启加载。原生浏览器验收使用离线版本发现夹具和受控本地更新包；真实私有仓库的只读版本检查单独实测。此验证不代表科学案例计算或真实私有 Git 下载到安装的全流程已经实跑。
