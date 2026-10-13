@@ -16,7 +16,7 @@ Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作
 
 ## 快速导航
 
-- 源码版 **0.10.0-dev.12**：修复 macOS DSH 桌面客户端更新插件和开始上课时的 `SCIENCE_ORIGIN_DENIED`。桌面转发移除 Origin 后，由 DSH 原生请求信任校验接纳，继续要求宿主认证和有效 CSRF 令牌；浏览器跨站请求仍被拒绝。保留 dev.11 的令牌续期、固定提交安装与响应丢失查询恢复。安装后按 DSH 的要求重启启用。首次使用及私有仓库访问见[插件更新](packages/dsh-science-workbench/docs/PLUGIN_UPDATES.zh-CN.md)。下列 dev.8 审计与历史安装包记录保持原样。
+- 源码版 **0.10.0-dev.13**：重构 AI 生物信息学课堂全部七门课程为真实生信分析流程（pipeline-v2，共 78 步）。落地 10 大核心板块（流程位置、必要性、概念与数据格式、原理、纸上练习、方法分支与资源徽章、可见可编辑 Prompt、Shell 命令拆解、三档结果解读与停止准则、测验与 AI 导师、终章 nf-core 一键总流程映射）；支持本地 Mac 与远程服务器算力切换；提供可溯源参考结果架构。保留 dev.12 的桌面信任校验与 dev.11 令牌续期。首次使用及私有仓库访问见[插件更新](packages/dsh-science-workbench/docs/PLUGIN_UPDATES.zh-CN.md)。下列 dev.8 审计与历史安装包记录保持原样。
 
 - 新增：左侧导航常驻 **User guide / 使用指南** 书本入口，打开右侧七格使用画廊；对话框上方的 **How to use** 也可进入。每类分析配有简笔画封面、提示词、数据材料和工具方法；默认英文，左上角可切换中文。详见 [使用帮助](packages/dsh-science-workbench/docs/USAGE_HELP.zh-CN.md)，入口随当前源码安装提供。
 
