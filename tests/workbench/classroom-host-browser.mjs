@@ -68,22 +68,22 @@ try{
     }
     await classroom.getByRole('navigation',{name:'Steps you have reviewed'}).waitFor();
     for(const name of ['What is happening?','Why do this?','What should I look at?'])assert.equal(await classroom.getByRole('heading',{name,exact:true}).count(),1);
-    assert.equal(await classroom.getByRole('navigation').getByRole('button').count(),7);
+    assert.ok((await classroom.getByRole('navigation').getByRole('button').count())>=8);
     await help.getByRole('button',{name:'Back to example',exact:true}).click();await help.getByRole('button',{name:'All workflows',exact:true}).click();
   }
   assert.equal((await request({op:'calls'})).length,callsBefore);
   await help.locator('[data-workflow="rnaseq"]').click();await help.getByRole('button',{name:'Learn with AI · real-data lesson',exact:true}).click();await classroom.getByRole('navigation').waitFor();
-  await classroom.getByRole('button',{name:'The biological question and samples',exact:true}).click();await classroom.getByText(/^Correct\./).waitFor();
+  await classroom.getByRole('button',{name:'4, one per donor',exact:true}).click();await classroom.getByText(/^Correct\./).waitFor();
   await classroom.getByRole('textbox',{name:'Ask your AI teacher',exact:true}).fill('What is a read?');await classroom.getByRole('button',{name:'Ask teacher',exact:true}).click();await classroom.locator('.message:not(.user)').getByText(/A read is a short/).waitFor();
   let calls=await request({op:'calls'});assert.equal(calls.length,callsBefore+1);assert.ok(calls.at(-1).system.startsWith('SCIENCE_CLASSROOM_TEACHER'));assert.deepEqual(calls.at(-1).tools,[]);assert.equal(calls.at(-1).provider,'science-fixture');
   const preview=await context.newPage();await preview.setViewportSize({width:1160,height:1000});await preview.goto(base+'/science/workspace/classroom?session='+encodeURIComponent(sessionId)+'&lesson=rnaseq&language=en');await preview.getByRole('heading',{name:'Ask your AI teacher',exact:true}).waitFor();await preview.screenshot({path:output,fullPage:true});await preview.close();
-  await classroom.getByRole('button',{name:'Find and download the original data',exact:true}).click();await classroom.getByRole('button',{name:'Inspect data & environment',exact:true}).click();await classroom.getByText('Sent to the conversation.',{exact:false}).first().waitFor();
+  await classroom.getByRole('button',{name:/Download data and check integrity/}).click();await classroom.getByRole('button',{name:'Inspect data & environment',exact:true}).click();await classroom.getByText('Sent to the conversation.',{exact:false}).first().waitFor();
   await help.locator('.science-help-language').getByRole('button',{name:'中文',exact:true}).click();
-  const zh=page.frameLocator('iframe[title="AI 生物信息学课堂"]');await zh.getByRole('heading',{name:'找到并下载最原始的数据',exact:true}).waitFor();
+  const zh=page.frameLocator('iframe[title="AI 生物信息学课堂"]');await zh.getByRole('heading',{name:/获取数据与完整性检查/,exact:false}).waitFor();
   const expiredChinese=route=>route.fulfill({status:403,contentType:'application/json',body:JSON.stringify({error:'SCIENCE_CSRF_DENIED'})});
   await page.route('**/science/workspace/classroom-api**',expiredChinese);await zh.getByRole('button',{name:'下一步',exact:true}).click();
   await zh.getByRole('alert').getByText(/课程页面已过期/).waitFor();await page.unroute('**/science/workspace/classroom-api**',expiredChinese);
-  await zh.getByRole('button',{name:'刷新课堂',exact:true}).click();await zh.getByRole('heading',{name:'找到并下载最原始的数据',exact:true}).waitFor();
+  await zh.getByRole('button',{name:'刷新课堂',exact:true}).click();await zh.getByRole('heading',{name:/获取数据与完整性检查/,exact:false}).waitFor();
   await zh.getByRole('textbox',{name:'问问 AI 老师',exact:true}).fill('什么是读段？');await zh.getByRole('button',{name:'向老师提问',exact:true}).click();await zh.locator('.message:not(.user)').getByText(/读段是测序仪/).waitFor();
   const boot=JSON.parse(await zh.locator('#classroom-data').textContent());
   const rejected=await context.request.post(base+'/science/workspace/classroom-api?session='+sessionId,{headers:{Origin:'https://invalid.example'},data:{action:'start',lessonId:'rnaseq',csrf:boot.csrf}});assert.equal(rejected.status(),403);

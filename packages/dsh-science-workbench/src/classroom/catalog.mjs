@@ -1,4 +1,12 @@
 // Teaching cases are public studies. A lesson plan is not a completed analysis.
+import {rnaseqSteps} from './rnaseq-curriculum.mjs';
+import {singleCellSteps} from './single-cell-curriculum.mjs';
+import {spatialSteps} from './spatial-curriculum.mjs';
+import {atacSteps} from './atac-curriculum.mjs';
+import {plottingSteps} from './plotting-curriculum.mjs';
+import {reconstructionSteps} from './reconstruction-curriculum.mjs';
+import {reportSteps} from './report-curriculum.mjs';
+import {referenceFor} from './reference-results.mjs';
 const t=(en,zh)=>({en,zh});
 const studies={
   airway:{id:'airway',pmid:'24926665',doi:'10.1371/journal.pone.0099625',geo:'GSE52778',sra:'SRP033351',
@@ -87,9 +95,26 @@ const caseExplanations={
   reconstruction:{analysis:t('Use paired ATAC alignment records to measure actual fragment lengths. The reference is Figure 2a of Buenrostro 2013. Match the sample and filtering choices before comparing the distribution. A histogram counts measurements in length intervals.','从双端 ATAC 比对记录测量实际片段长度。参考图是 Buenrostro 2013 的图 2a。比较分布前先对应样本与过滤条件。直方图是在不同长度区间统计观测数量。'),figures:t('Rebuild the length distribution from measured fragments, then document bin width, normalization and differences from the paper. A smaller exercise dataset may miss the full pattern. Do not invent points to make the shape match.','从实际片段重画长度分布，再记录区间宽度、标准化和与论文的差异。较小的练习数据可能无法恢复完整模式，不应编造点来追求形状一致。')},
   report:{analysis:t('Collect the actual airway analysis outputs: QC, paired model, gene statistics and figures. Keep observations separate from interpretation. A change in RNA abundance does not by itself prove a clinical treatment effect.','收集实际气道细胞分析输出，包括质控、配对模型、基因统计与图形。区分观察和解释。RNA 丰度的变化本身不能证明临床治疗效果。'),report:t('Write one plain-language claim at a time and point to its actual table or figure. Explain the donor pairing, sample size and cell-culture limitations. State which reviews have happened and which have not.','每次写清楚一项结论，并指出实际支持它的表或图。解释供体配对、样本量和细胞培养研究的局限，说明哪些复核已经进行、哪些还没有。')},
 };
-export const lessons=definitions.map(([id,studyId,title,methods,question,recipe])=>({id,title,question,methods,recipe,study:studies[studyId],steps:stages.map(step=>({...step,explanation:caseExplanations[id]?.[step.id]??step.explanation})),
+// Pipeline curricula: one real analysis step per page, with method choices,
+// visible prompts and nf-core mapping. The generic stages above remain a
+// fallback for a lesson without a curriculum.
+const curricula={rnaseq:rnaseqSteps,'single-cell':singleCellSteps,spatial:spatialSteps,epigenetics:atacSteps,plotting:plottingSteps,reconstruction:reconstructionSteps,report:reportSteps};
+const nfcorePipelines={rnaseq:'nf-core/rnaseq','single-cell':'nf-core/scrnaseq',spatial:'nf-core/spatialvi',epigenetics:'nf-core/atacseq',plotting:'nf-core/differentialabundance',reconstruction:'nf-core/atacseq',report:'nf-core/differentialabundance'};
+export const computeTargets=['local','remote'];
+export const dataScopes=['subset','full'];
+export const lessons=definitions.map(([id,studyId,title,methods,question,recipe])=>({id,title,question,methods,recipe,study:studies[studyId],
+  curriculum:curricula[id]?.length?'pipeline-v2':'generic-v1',nfcore:nfcorePipelines[id],
+  steps:curricula[id]?.length?curricula[id]:stages.map(step=>({...step,explanation:caseExplanations[id]?.[step.id]??step.explanation})),
+  reference:referenceFor(id),
   sourceURL:'https://pubmed.ncbi.nlm.nih.gov/'+studies[studyId].pmid+'/',
   dataURL:studies[studyId].geo?'https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc='+studies[studyId].geo:'https://www.ncbi.nlm.nih.gov/sra/?term='+studies[studyId].sra,
   verifiedPublicationAt:'2026-10-12',executionValidation:'NOT_RUN'}));
+// Resolve the method a step uses: its own choice, the choice of the step it
+// branches from, or the recommended method.
+export function chosenMethod(lesson,stepIndex,choices={}){
+  const step=lesson.steps[stepIndex];const source=step?.branchFrom?lesson.steps.find(item=>item.id===step.branchFrom):step;
+  if(!source?.methods)return null;const id=choices[source.id];
+  return source.methods.find(item=>item.id===id)??source.methods.find(item=>item.recommended)??source.methods[0];
+}
 export function lessonById(id){const lesson=lessons.find(item=>item.id===id);if(!lesson)throw Object.assign(new Error('CLASSROOM_LESSON_UNKNOWN'),{code:'CLASSROOM_LESSON_UNKNOWN'});return lesson;}
 export const localize=(value,language)=>typeof value==='object'&&value?.en&&value?.zh?value[language==='zh'?'zh':'en']:value;

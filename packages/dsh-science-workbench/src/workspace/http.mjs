@@ -140,6 +140,8 @@ export function workspaceHandler(ctx,service,workspace,tokens,classroom,updater)
           case 'state':result=classroom.state(scope,args.lessonId);break;
           case 'navigate':result=classroom.navigate(scope,args.lessonId,args.step);break;
           case 'quiz':result=classroom.quiz(scope,args.lessonId,args.answer);break;
+          case 'choose':result=classroom.choose(scope,args.lessonId,args.stepId,args.methodId);break;
+          case 'settings':result=classroom.settings(scope,args.lessonId,{compute:args.compute,dataScope:args.dataScope});break;
           case 'teach':result=await classroom.track(classroom.teach(scope,args.lessonId,args,controller.signal));break;
           case 'execute':result=await classroom.track(classroom.execute(scope,args.lessonId,args,controller.signal));break;
           default:fail('CLASSROOM_ACTION_UNKNOWN');

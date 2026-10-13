@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,rmSync} from 'node:fs';
+import {mkdtempSync,rmSync,realpathSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {Store} from '../../packages/dsh-science-workbench/src/store.mjs';
@@ -10,22 +10,33 @@ import {classroomPage} from '../../packages/dsh-science-workbench/src/classroom/
 
 const scope={project:'classroom-project',session:'student-a',root:'/lesson-workspace'};
 function fixture(t){
-  const directory=mkdtempSync(join(tmpdir(),'science-classroom-')),store=new Store(directory),calls=[],prompts=[];
+  const directory=realpathSync(mkdtempSync(join(tmpdir(),'science-classroom-'))),store=new Store(directory),calls=[],prompts=[];
   const ctx={sessionController:{projections:async()=>({values:{modelSelection:{next:{provider:'selected-provider',model:'selected-model'}}}}),modelCatalog:async()=>({default:{provider:'default-provider',model:'default-model'}}),prompt:async value=>{prompts.push(value);return {accepted:true};}},
     llm:{async *stream(value){calls.push(value);yield {type:'text-delta',text:'A read is a short measured sequence. Why might a sample label matter?'};yield {type:'finish',reason:{kind:'stop'}};}}};
   const classroom=new ClassroomService(ctx,{store});t.after(async()=>{await classroom.close();store.close();rmSync(directory,{recursive:true,force:true});});return {classroom,store,ctx,calls,prompts};
 }
 test('seven raw-data cases carry paper provenance, limits and beginner explanations',()=>{
   assert.deepEqual(lessons.map(item=>item.id),['rnaseq','single-cell','spatial','epigenetics','plotting','reconstruction','report']);
-  for(const lesson of lessons){assert.match(lesson.sourceURL,/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/\d+\/$/);assert.equal(lesson.executionValidation,'NOT_RUN');assert.equal(lesson.steps.length,7);assert.ok(lesson.study.raw.en.includes('FASTQ'));for(const step of lesson.steps){for(const field of ['title','explanation','why','inspect'])for(const lang of ['en','zh'])assert.ok(step[field][lang].length>5);}}
+  for(const lesson of lessons){
+    assert.match(lesson.sourceURL,/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/\d+\/$/);
+    assert.equal(lesson.executionValidation,'NOT_RUN');
+    assert.equal(lesson.curriculum,'pipeline-v2');
+    assert.ok(lesson.steps.length>=8);
+    assert.ok(lesson.study.raw.en.includes('FASTQ')||lesson.study.raw.en.includes('reads'));
+    for(const step of lesson.steps){
+      for(const field of ['title','why','explanation','inspect','principle'])
+        for(const lang of ['en','zh'])
+          assert.ok(step[field][lang].length>5);
+    }
+  }
   assert.match(lessonById('rnaseq').recipe,/paired design/);assert.match(lessonById('reconstruction').recipe,/Figure 2a/);
 });
 test('browsing and learning do not execute, and progress is session-scoped',t=>{
   const f=fixture(t);
     assert.equal(f.classroom.state(scope,'rnaseq').course,null);assert.equal(f.store.list(scope.project).length,0);
     const started=f.classroom.start(scope,'rnaseq');assert.equal(f.classroom.start(scope,'rnaseq').course.id,started.course.id);
-    f.classroom.quiz(scope,'rnaseq',0);const state=f.classroom.navigate(scope,'rnaseq',1);
-    assert.deepEqual(state.course.reviewedSteps,['question']);assert.equal(state.course.executionStatus,'NOT_REQUESTED');assert.equal(f.calls.length,0);assert.equal(f.prompts.length,0);
+    f.classroom.quiz(scope,'rnaseq',1);const state=f.classroom.navigate(scope,'rnaseq',1);
+    assert.deepEqual(state.course.reviewedSteps,['design']);assert.equal(state.course.executionStatus,'NOT_REQUESTED');assert.equal(f.calls.length,0);assert.equal(f.prompts.length,0);
     assert.equal(f.classroom.state({...scope,session:'student-b'},'rnaseq').course,null);
     assert.throws(()=>f.classroom.navigate({...scope,session:'student-b'},'rnaseq',2),/START_REQUIRED/);
 });
@@ -60,9 +71,9 @@ test('classroom boot data cannot break out of its JSON script',()=>{
   assert.ok(!page.includes('<script>alert(1)</script>'));assert.match(page,/\\u003c\/script>/);assert.throws(()=>executionPrompt(lessonById('rnaseq'),1,'en',{operation:'download',maxDownloadGiB:Infinity}),/LIMIT_INVALID/);
 });
 test('host restart retains lessons and interrupts unfinished classroom requests without replay',()=>{
-  const directory=mkdtempSync(join(tmpdir(),'science-classroom-recovery-'));let store=new Store(directory);
+  const directory=realpathSync(mkdtempSync(join(tmpdir(),'science-classroom-recovery-')));let store=new Store(directory);
   try{
-    const course=store.create('classroom-course',scope,{lessonId:'rnaseq',step:2,reviewedSteps:['question'],executionStatus:'NOT_RUN'});
+    const course=store.create('classroom-course',scope,{lessonId:'rnaseq',step:2,reviewedSteps:['design'],executionStatus:'NOT_RUN'});
     const turn=store.create('classroom-turn',scope,{courseId:course.id,status:'RUNNING'});
     const execution=store.create('classroom-execution',scope,{courseId:course.id,status:'SUBMITTING'});
     store.close();store=new Store(directory);
