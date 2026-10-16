@@ -1,0 +1,1030 @@
+{
+  "_comment": "Single source of truth for the 12 Plottie volcano templates. Read by python/volcano_engine.py AND R/volcano_engine.R. Text supports a tiny markup understood by both engines: _{sub}  ^{sup}  *italic*  and placeholders {n_up} {n_down} {n_ns} {n_total} {n_sig} {x_cutoff} {p_cutoff}. Sizes: width/height in inches; fonts in pt; point_size = point DIAMETER in pt. Colour values may be hex or one of the keys up/down/ns/highlight.",
+  "spec_version": "2.0.0",
+  "selection_rule": "Category 'volcano' on plottie.art, sorted by likes DESC; ties at 0 likes broken by verified public code repository first, then views DESC. Excluded as mis-categorised (not volcano plots): #105798 (MA plot), #52553 (enrichment dot plot), #28968 (MA plot, Nature Methods 2024 Fig 2g).",
+  "defaults": {
+    "layout": "single",
+    "requires": [],
+    "font_family": "Arial",
+    "col_up": "#E41A1C",
+    "col_down": "#377EB8",
+    "col_ns": "#BDBDBD",
+    "col_highlight": "#2CA02C",
+    "col_highlight_down": null,
+    "x_cutoff": 1.0,
+    "y_cutoff": 1.301,
+    "show_vlines": true,
+    "show_hline": true,
+    "vline_at_zero": false,
+    "cutoff_linetype": "dashed",
+    "cutoff_color": "#555555",
+    "cutoff_width": 0.6,
+    "y_cutoff_text": "",
+    "point_size": 3.2,
+    "ns_point_scale": 0.85,
+    "point_alpha": 0.85,
+    "ns_alpha": 0.75,
+    "point_edge_color": null,
+    "point_edge_width": 0.0,
+    "highlight_style": "none",
+    "highlight_size_scale": 1.35,
+    "top_n_labels": 10,
+    "label_genes": [],
+    "label_style": "repel_text",
+    "label_italic": false,
+    "label_bold": false,
+    "label_size": 7.0,
+    "label_color": "#111111",
+    "label_segment_width": 0.5,
+    "title": "",
+    "title_size": 9.0,
+    "title_bold": true,
+    "title_italic": false,
+    "title_color": "#111111",
+    "xlab": "log_{2}(fold change)",
+    "ylab": "−log_{10}(P)",
+    "axis_title_size": 8.0,
+    "axis_title_bold": false,
+    "tick_size": 7.0,
+    "tick_bold": false,
+    "frame": "classic",
+    "frame_color": "#111111",
+    "axis_line_width": 0.6,
+    "mirror_ticks": false,
+    "minor_ticks": false,
+    "grid": false,
+    "legend": "none",
+    "legend_title": "",
+    "legend_labels": {
+      "up": "Up",
+      "down": "Down",
+      "ns": "NS"
+    },
+    "legend_order": [
+      "up",
+      "down",
+      "ns"
+    ],
+    "legend_size": 7.0,
+    "counts": "none",
+    "counts_size": 8.0,
+    "side_title": null,
+    "corner_labels": null,
+    "footnote": "",
+    "width": 3.4,
+    "height": 2.9,
+    "xlim": null,
+    "ylim": null,
+    "symmetric_x": true,
+    "abs_x_ticks": false,
+    "x_ticks_ratio": false,
+    "x_tick_step": null,
+    "y_tick_step": null,
+    "panel_ncol": 2
+  },
+  "templates": [
+    {
+      "id": "volcano_37292",
+      "rank": 1,
+      "legacy_ids": [
+        "rank01_plot37292"
+      ],
+      "plot_id": 37292,
+      "likes": 5,
+      "views": 113,
+      "name": "Multi-contrast grid with 'detected only in this group' strips",
+      "journal": "Immunity",
+      "year": 2024,
+      "doi": "10.1016/j.immuni.2024.05.023",
+      "figure_panel": "Fig 3e",
+      "provenance": {
+        "data": "synthetic",
+        "style": "reconstructed_from_figure",
+        "code_repo": null,
+        "notes": "No code availability statement found."
+      },
+      "demo_dataset": "rank01_plot37292.tsv",
+      "style": {
+        "layout": "grid",
+        "requires": [
+          "contrast"
+        ],
+        "col_up": "#EF6528",
+        "col_down": "#EF6528",
+        "col_ns": "#A3A3A3",
+        "x_cutoff": 2.0,
+        "y_cutoff": 2.0,
+        "cutoff_linetype": "solid",
+        "cutoff_color": "#555555",
+        "cutoff_width": 0.5,
+        "vline_at_zero": true,
+        "y_cutoff_text": "adj.p\n{p_cutoff}",
+        "point_size": 2.6,
+        "ns_point_scale": 0.9,
+        "point_alpha": 1.0,
+        "ns_alpha": 1.0,
+        "top_n_labels": 200,
+        "label_style": "plain",
+        "label_size": 5.6,
+        "label_color": "up",
+        "xlab": "DESeq log_{2} Beta",
+        "ylab": "−log_{10} of Adjusted p.value",
+        "axis_title_size": 7.5,
+        "tick_size": 6.0,
+        "frame": "box",
+        "frame_color": "#9A9A9A",
+        "axis_line_width": 0.5,
+        "legend": "inline_topright",
+        "legend_title": "Genes",
+        "legend_labels": {
+          "up": "Log_{2} |FC| ≥ {x_cutoff}\nand adj.p.value\n≤ {p_cutoff}",
+          "ns": "Other genes"
+        },
+        "legend_order": [
+          "up",
+          "ns"
+        ],
+        "legend_size": 6.0,
+        "panel_header": "Expressed higher in",
+        "panel_header_size": 6.8,
+        "exclusive_text": "Detected\nonly in\nthis group",
+        "width": 7.4,
+        "height": 5.6
+      }
+    },
+    {
+      "id": "volcano_102499",
+      "rank": 2,
+      "legacy_ids": [
+        "rank02_plot102499"
+      ],
+      "plot_id": 102499,
+      "likes": 2,
+      "views": 440,
+      "name": "Clinical biomarker volcano: Cox HR × log-rank P with triangle = Cox P<0.05",
+      "journal": "Nature Medicine",
+      "year": 2023,
+      "doi": "10.1038/s41591-023-02568-1",
+      "figure_panel": "Fig 4m",
+      "provenance": {
+        "data": "synthetic",
+        "style": "reconstructed_from_figure",
+        "code_repo": null,
+        "notes": "Points digitised approximately from the published panel."
+      },
+      "demo_dataset": "rank02_plot102499.tsv",
+      "style": {
+        "layout": "clinical",
+        "requires": [
+          "group"
+        ],
+        "col_up": "#E5197F",
+        "col_down": "#F39200",
+        "col_ns": "#808080",
+        "group_colors": [
+          [
+            "Cox+logR",
+            "up"
+          ],
+          [
+            "logR",
+            "down"
+          ]
+        ],
+        "group_legend_title": "*P* < 0.05",
+        "group_other_label": "NA",
+        "shape_legend_title": "(Cox)*P* < 0.05",
+        "shape_labels": [
+          "False",
+          "True"
+        ],
+        "x_cutoff": 0.0,
+        "y_cutoff": 1.301,
+        "show_vlines": false,
+        "vline_at_zero": true,
+        "cutoff_color": "#222222",
+        "cutoff_width": 0.7,
+        "hline_color": "#E41A1C",
+        "point_size": 4.6,
+        "point_alpha": 1.0,
+        "top_n_labels": 20,
+        "label_style": "plain",
+        "label_size": 8.6,
+        "label_color": "up",
+        "xlab": "MFS log_{10}(Cox HR)",
+        "ylab": "Metastasis-free survival\n−log_{10}(−*P*−log-rank)",
+        "axis_title_size": 8.6,
+        "tick_size": 7.8,
+        "frame": "classic",
+        "frame_color": "#444444",
+        "x_ticks_ratio": true,
+        "symmetric_x": false,
+        "direction_text": {
+          "left": "Higher at restaging\nbetter MFS",
+          "right": "Higher at restaging\nworse MFS"
+        },
+        "direction_size": 8.6,
+        "legend": "inline_right",
+        "legend_size": 7.0,
+        "width": 3.5,
+        "height": 3.6,
+        "y_tick_step": 0.5
+      },
+      "demo_overrides": {
+        "xlim": [
+          -0.45,
+          1.08
+        ],
+        "ylim": [
+          -0.08,
+          2.4
+        ]
+      }
+    },
+    {
+      "id": "volcano_667",
+      "rank": 3,
+      "legacy_ids": [
+        "rank03_plot667"
+      ],
+      "plot_id": 667,
+      "likes": 2,
+      "views": 122,
+      "name": "Two-colour 'A vs B' title, boxed callouts with target rings",
+      "journal": "Cell Metabolism",
+      "year": 2025,
+      "doi": "10.1016/j.cmet.2024.11.013",
+      "figure_panel": "Fig 1l",
+      "provenance": {
+        "data": "synthetic",
+        "style": "reconstructed_from_figure",
+        "code_repo": null,
+        "notes": ""
+      },
+      "demo_dataset": "rank03_plot667.tsv",
+      "style": {
+        "col_up": "#E89672",
+        "col_down": "#7EB86A",
+        "col_ns": "#8E8E8E",
+        "x_cutoff": 1.55,
+        "y_cutoff": 2.0,
+        "cutoff_linetype": "dashed",
+        "cutoff_color": "#111111",
+        "cutoff_width": 0.8,
+        "point_size": 2.9,
+        "ns_point_scale": 0.9,
+        "point_alpha": 0.9,
+        "ns_alpha": 0.9,
+        "highlight_style": "ring",
+        "highlight_size_scale": 2.0,
+        "top_n_labels": 14,
+        "label_style": "repel_box",
+        "label_size": 6.6,
+        "xlab": "log2(FC)",
+        "ylab": "-log10(pVal)",
+        "axis_title_size": 8.0,
+        "axis_title_bold": true,
+        "tick_size": 7.6,
+        "frame": "box",
+        "axis_line_width": 0.9,
+        "legend": "right",
+        "legend_title": "Significant",
+        "legend_labels": {
+          "up": "Sig_Up ({n_up})",
+          "ns": "NoDiff ({n_ns})",
+          "down": "Sig_Down ({n_down})"
+        },
+        "legend_order": [
+          "up",
+          "ns",
+          "down"
+        ],
+        "legend_size": 7.4,
+        "side_title": {
+          "left": "PDL50-Exos",
+          "sep": "*vs*",
+          "right": "PDL50-PBS",
+          "size": 10.5
+        },
+        "width": 4.6,
+        "height": 3.6,
+        "x_tick_step": 5,
+        "y_tick_step": 100
+      },
+      "demo_overrides": {
+        "ylim": [
+          -5,
+          310
+        ]
+      }
+    },
+    {
+      "id": "volcano_104632",
+      "rank": 4,
+      "legacy_ids": [
+        "rank04_plot104632"
+      ],
+      "plot_id": 104632,
+      "likes": 2,
+      "views": 18,
+      "name": "Interactome volcano: complex-coloured points, shaded enrichment side, gene boxes",
+      "journal": "Molecular Cell",
+      "year": 2025,
+      "doi": "10.1016/j.molcel.2025.05.036",
+      "figure_panel": "Fig 5f",
+      "provenance": {
+        "data": "synthetic",
+        "style": "reconstructed_from_figure",
+        "code_repo": null,
+        "notes": ""
+      },
+      "demo_dataset": "rank04_plot104632.tsv",
+      "style": {
+        "layout": "complex",
+        "requires": [
+          "group"
+        ],
+        "col_up": "#DE5D92",
+        "col_down": "#7E4794",
+        "col_ns": "#B4B4B4",
+        "col_highlight": "#1E1E1E",
+        "group_colors": [
+          [
+            "MICOS complex",
+            "highlight",
+            "MICOS complex",
+            "MICOS"
+          ],
+          [
+            "SLC25 family and IMM transporter",
+            "up",
+            "SLC25 family\nand IMM transporter",
+            "SLC25 family"
+          ],
+          [
+            "ATP synthase",
+            "down",
+            "ATP synthase",
+            "ATP synthase"
+          ],
+          [
+            "other IMM hits",
+            "ns",
+            "other IMM hits",
+            null
+          ],
+          [
+            "Bait_AIFM1",
+            "#0E86CF",
+            null,
+            null
+          ],
+          [
+            "Control_MIA40",
+            "#F28E00",
+            null,
+            null
+          ]
+        ],
+        "x_cutoff": 1.0,
+        "y_cutoff": 0.7,
+        "show_vlines": false,
+        "cutoff_linetype": "dotted",
+        "cutoff_color": "#222222",
+        "cutoff_width": 0.8,
+        "y_cutoff_text": "p<{p_cutoff}",
+        "shade": {
+          "side": "left",
+          "color": "#E6E6E6",
+          "text": "enriched with membrane-\nassociated AIFM1"
+        },
+        "boxes_title": "enriched with membrane-associated AIFM1",
+        "box_max_rows": 6,
+        "point_size": 4.0,
+        "ns_point_scale": 0.85,
+        "point_alpha": 1.0,
+        "ns_alpha": 1.0,
+        "top_n_labels": 10,
+        "label_style": "plain",
+        "label_size": 8.0,
+        "label_color": "group",
+        "title": "native interactome soluble *vs* membrane AIFM1",
+        "title_size": 8.4,
+        "title_bold": false,
+        "title_color": "#7A7A7A",
+        "xlab": "log_{2} ratio SMAC^{MTS}AIFM1-HA vs WT-HA [n=4]",
+        "ylab": "-log_{10} p-value",
+        "axis_title_size": 8.0,
+        "tick_size": 7.8,
+        "axis_line_width": 0.8,
+        "minor_ticks": true,
+        "symmetric_x": false,
+        "legend": "inline_topright",
+        "legend_size": 7.8,
+        "width": 3.9,
+        "height": 4.4,
+        "x_tick_step": 1,
+        "y_tick_step": 0.5,
+        "box_order": [
+          "ATP synthase",
+          "MICOS complex",
+          "SLC25 family and IMM transporter"
+        ]
+      },
+      "demo_overrides": {
+        "xlim": [
+          -6.0,
+          2.1
+        ],
+        "ylim": [
+          -0.25,
+          3.25
+        ]
+      }
+    },
+    {
+      "id": "volcano_128",
+      "rank": 5,
+      "legacy_ids": [
+        "rank05_plot128"
+      ],
+      "plot_id": 128,
+      "likes": 1,
+      "views": 119,
+      "name": "Single-cell cluster volcano with coloured counts and italic boxed callouts",
+      "journal": "Nature",
+      "year": 2025,
+      "doi": "10.1038/s41586-024-08451-4",
+      "figure_panel": "Fig 2b",
+      "provenance": {
+        "data": "synthetic",
+        "style": "reconstructed_from_figure",
+        "code_repo": null,
+        "notes": ""
+      },
+      "demo_dataset": "rank05_plot128.tsv",
+      "style": {
+        "col_up": "#F7A347",
+        "col_down": "#1560AC",
+        "col_ns": "#B0B0B0",
+        "x_cutoff": 0.585,
+        "y_cutoff": 1.301,
+        "cutoff_linetype": "dashed",
+        "cutoff_color": "#9A9A9A",
+        "cutoff_width": 0.5,
+        "point_size": 2.5,
+        "point_alpha": 1.0,
+        "ns_alpha": 1.0,
+        "ns_point_scale": 1.0,
+        "top_n_labels": 12,
+        "label_style": "repel_box",
+        "label_italic": true,
+        "label_size": 8.4,
+        "label_segment_width": 0.9,
+        "xlab": "log_{2}FC",
+        "ylab": "−log_{10}(*P*)",
+        "axis_title_size": 9.0,
+        "tick_size": 8.6,
+        "frame": "classic",
+        "axis_line_width": 0.6,
+        "legend": "right",
+        "legend_labels": {
+          "up": "T_{mpc}",
+          "down": "T_{pex}",
+          "ns": "NS"
+        },
+        "legend_order": [
+          "up",
+          "down",
+          "ns"
+        ],
+        "legend_size": 9.0,
+        "counts": "top",
+        "counts_size": 9.0,
+        "width": 4.3,
+        "height": 3.1,
+        "x_tick_step": 1,
+        "y_tick_step": 30
+      },
+      "demo_overrides": {
+        "xlim": [
+          -3.2,
+          3.2
+        ],
+        "ylim": [
+          -2,
+          122
+        ]
+      }
+    },
+    {
+      "id": "volcano_65267",
+      "rank": 6,
+      "legacy_ids": [
+        "rank06_plot65267"
+      ],
+      "plot_id": 65267,
+      "likes": 1,
+      "views": 107,
+      "name": "Bold-axis volcano with diamond-highlighted biomarkers",
+      "journal": "Microbiome",
+      "year": 2023,
+      "doi": "10.1186/s40168-023-01478-1",
+      "figure_panel": "Fig 4d",
+      "provenance": {
+        "data": "synthetic",
+        "style": "reconstructed_from_figure",
+        "code_repo": null,
+        "notes": ""
+      },
+      "demo_dataset": "rank06_plot65267.tsv",
+      "style": {
+        "col_up": "#FA8072",
+        "col_down": "#69C5F5",
+        "col_ns": "#000000",
+        "col_highlight": "#FF2A00",
+        "col_highlight_down": "#1036F5",
+        "x_cutoff": 0.5,
+        "y_cutoff": 1.301,
+        "show_vlines": false,
+        "show_hline": false,
+        "point_size": 3.0,
+        "point_alpha": 1.0,
+        "ns_alpha": 1.0,
+        "ns_point_scale": 1.0,
+        "highlight_style": "diamond",
+        "highlight_size_scale": 1.55,
+        "top_n_labels": 20,
+        "label_style": "plain",
+        "label_size": 10.0,
+        "title": "Navie vs. γδ^{-/-} Microbiota",
+        "title_size": 11.0,
+        "xlab": "Log 2 Fold Change",
+        "ylab": "-log10 P value",
+        "axis_title_size": 10.0,
+        "axis_title_bold": true,
+        "tick_size": 9.6,
+        "tick_bold": true,
+        "frame": "classic",
+        "axis_line_width": 1.5,
+        "minor_ticks": true,
+        "symmetric_x": false,
+        "width": 4.0,
+        "height": 3.3,
+        "x_tick_step": 2,
+        "y_tick_step": 2
+      },
+      "demo_overrides": {
+        "xlim": [
+          -4.0,
+          7.0
+        ],
+        "ylim": [
+          0,
+          7.2
+        ]
+      }
+    },
+    {
+      "id": "volcano_821",
+      "rank": 7,
+      "legacy_ids": [
+        "rank07_plot821"
+      ],
+      "plot_id": 821,
+      "likes": 1,
+      "views": 63,
+      "name": "EnhancedVolcano-style pastel volcano with bottom legend and total count",
+      "journal": "Cancer Cell",
+      "year": 2025,
+      "doi": "10.1016/j.ccell.2025.01.004",
+      "figure_panel": "Fig 2b",
+      "provenance": {
+        "data": "synthetic",
+        "style": "reconstructed_from_figure",
+        "code_repo": null,
+        "notes": "Appearance matches EnhancedVolcano defaults with custom colours."
+      },
+      "demo_dataset": "rank07_plot821.tsv",
+      "style": {
+        "col_up": "#F9B3B8",
+        "col_down": "#A9CBE8",
+        "col_ns": "#B4B4B4",
+        "x_cutoff": 0.25,
+        "y_cutoff": 1.301,
+        "show_vlines": false,
+        "vline_at_zero": true,
+        "cutoff_linetype": "dashed",
+        "cutoff_color": "#333333",
+        "cutoff_width": 0.5,
+        "point_size": 5.0,
+        "ns_point_scale": 0.72,
+        "point_alpha": 0.85,
+        "ns_alpha": 0.7,
+        "top_n_labels": 19,
+        "label_style": "plain",
+        "label_italic": true,
+        "label_size": 6.6,
+        "xlab": "Log_{2} fold change",
+        "ylab": "− Log_{10} *P*",
+        "axis_title_size": 9.4,
+        "tick_size": 9.0,
+        "frame": "classic",
+        "axis_line_width": 0.8,
+        "grid": true,
+        "symmetric_x": false,
+        "legend": "bottom",
+        "legend_title": "Differential expression",
+        "legend_labels": {
+          "down": "down",
+          "ns": "ns",
+          "up": "up"
+        },
+        "legend_order": [
+          "down",
+          "ns",
+          "up"
+        ],
+        "legend_size": 7.6,
+        "footnote": "total = {n_total} variables",
+        "width": 4.6,
+        "height": 3.6,
+        "x_tick_step": 2,
+        "y_tick_step": 1
+      },
+      "demo_overrides": {
+        "xlim": [
+          -4.2,
+          3.4
+        ],
+        "ylim": [
+          -0.05,
+          4.2
+        ]
+      }
+    },
+    {
+      "id": "volcano_20695",
+      "rank": 8,
+      "legacy_ids": [
+        "rank08_plot20695"
+      ],
+      "plot_id": 20695,
+      "likes": 1,
+      "views": 40,
+      "name": "Thick-frame volcano with corner tissue label and green highlighted genes (real author data)",
+      "journal": "Cell Reports",
+      "year": 2024,
+      "doi": "10.1016/j.celrep.2024.113953",
+      "figure_panel": "Fig 5c",
+      "provenance": {
+        "data": "author",
+        "style": "reconstructed_from_figure",
+        "code_repo": "https://github.com/mazmanianlab/Griffiths_Yoo_et_al",
+        "notes": "Demo data is the authors' own table RNAseq/TH_SI_differentially_expressed_genes_volcano.txt. The plotting code for Fig 5c was NOT found in the repo (the notebook only contains proteomics PCA), so styling is reconstructed from the figure."
+      },
+      "demo_dataset": "rank08_plot20695.tsv",
+      "style": {
+        "col_up": "#F8C53A",
+        "col_down": "#F8C53A",
+        "col_ns": "#808080",
+        "col_highlight": "#1E9E3E",
+        "x_cutoff": 0.585,
+        "y_cutoff": 1.301,
+        "cutoff_linetype": "longdash",
+        "cutoff_color": "#111111",
+        "cutoff_width": 1.3,
+        "point_size": 3.2,
+        "ns_point_scale": 1.0,
+        "point_alpha": 0.7,
+        "ns_alpha": 0.85,
+        "highlight_style": "filled",
+        "highlight_size_scale": 1.1,
+        "top_n_labels": 6,
+        "label_style": "plain",
+        "label_bold": true,
+        "label_size": 10.5,
+        "title": "Log_{2}(Activated / Control)",
+        "title_size": 10.5,
+        "xlab": "Log_{2}(Activated / Control)",
+        "ylab": "-Log_{10}(p_{adj.})",
+        "axis_title_size": 10.5,
+        "axis_title_bold": true,
+        "tick_size": 10.5,
+        "tick_bold": true,
+        "frame": "box",
+        "axis_line_width": 1.9,
+        "mirror_ticks": true,
+        "corner_labels": {
+          "left": "TH^{+} SI",
+          "left_color": "#F7BE16",
+          "size": 11.5,
+          "bold": true
+        },
+        "width": 4.0,
+        "height": 2.75,
+        "x_tick_step": 5,
+        "y_tick_step": 2,
+        "minor_ticks": true
+      },
+      "demo_overrides": {
+        "xlim": [
+          -5,
+          5
+        ],
+        "ylim": [
+          0,
+          10
+        ]
+      }
+    },
+    {
+      "id": "volcano_4246",
+      "rank": 9,
+      "legacy_ids": [
+        "rank09_plot4246"
+      ],
+      "plot_id": 4246,
+      "likes": 1,
+      "views": 31,
+      "name": "Bubble volcano: point area = number of patients, diverging colour by estimate",
+      "journal": "Nature Genetics",
+      "year": 2025,
+      "doi": "10.1038/s41588-025-02086-5",
+      "figure_panel": "Fig 4a",
+      "provenance": {
+        "data": "synthetic",
+        "style": "reconstructed_from_figure",
+        "code_repo": "https://github.com/McGranahanLab/ImmuneLENS",
+        "notes": "The repo is the ImmuneLENS software package; the analysis/plotting code for Fig 4a is not in it."
+      },
+      "demo_dataset": "rank09_plot4246.tsv",
+      "style": {
+        "layout": "bubble",
+        "requires": [
+          "size"
+        ],
+        "col_up": "#E7777D",
+        "col_down": "#6F7FBF",
+        "col_ns": "#F4F4F8",
+        "x_cutoff": 0.0,
+        "y_cutoff": 4.2,
+        "show_vlines": false,
+        "vline_at_zero": true,
+        "cutoff_linetype": "dashed",
+        "cutoff_color": "#666666",
+        "cutoff_width": 1.0,
+        "point_size": 3.0,
+        "point_alpha": 1.0,
+        "point_edge_color": "#6E6E6E",
+        "point_edge_width": 0.8,
+        "bubble_max_size": 10.0,
+        "size_legend_title": "Number of patients with\nnonsynonymous\nsynonymous mutations:",
+        "top_n_labels": 8,
+        "label_style": "plain",
+        "label_italic": true,
+        "label_size": 6.8,
+        "title": "Tumor infiltrating *TCRA* T cell fraction",
+        "title_size": 7.2,
+        "title_bold": false,
+        "xlab": "Estimate",
+        "ylab": "−log_{10}(*P*)",
+        "axis_title_size": 7.0,
+        "tick_size": 6.6,
+        "frame": "classic",
+        "frame_color": "#555555",
+        "axis_line_width": 0.6,
+        "abs_x_ticks": true,
+        "symmetric_x": false,
+        "direction_text": {
+          "left": "Mutations enriched\nin T cell cold tumors",
+          "right": "Mutations enriched\nin T cell hot tumors"
+        },
+        "direction_size": 7.0,
+        "width": 3.6,
+        "height": 2.7,
+        "x_tick_step": 3,
+        "y_tick_step": 4,
+        "legend_size": 6.2
+      },
+      "demo_overrides": {
+        "xlim": [
+          -6.6,
+          5.4
+        ],
+        "ylim": [
+          -0.6,
+          13.2
+        ]
+      }
+    },
+    {
+      "id": "volcano_102937",
+      "rank": 10,
+      "legacy_ids": [
+        "rank11_plot102937"
+      ],
+      "plot_id": 102937,
+      "likes": 0,
+      "views": 20,
+      "name": "Thick-frame scRNA subset volcano with coloured corner group names",
+      "journal": "Nature Communications",
+      "year": 2025,
+      "doi": "10.1038/s41467-025-61125-1",
+      "figure_panel": "Fig 1a",
+      "provenance": {
+        "data": "synthetic",
+        "style": "reconstructed_from_figure",
+        "code_repo": "https://github.com/HElias01/AgingHSC-Multiome",
+        "notes": "Repo has MAST/RNA notebooks; no script producing this volcano was identified."
+      },
+      "demo_dataset": "rank11_plot102937.tsv",
+      "style": {
+        "col_up": "#2F80ED",
+        "col_down": "#E3242B",
+        "col_ns": "#B5B5B5",
+        "x_cutoff": 0.38,
+        "y_cutoff": 32.0,
+        "show_vlines": false,
+        "show_hline": false,
+        "point_size": 2.9,
+        "ns_point_scale": 1.0,
+        "point_alpha": 1.0,
+        "ns_alpha": 1.0,
+        "top_n_labels": 8,
+        "label_style": "plain",
+        "label_italic": true,
+        "label_bold": true,
+        "label_size": 8.6,
+        "xlab": "Log_{2}FC",
+        "ylab": "−log10 (adjusted pval)",
+        "axis_title_size": 9.0,
+        "axis_title_bold": false,
+        "ylab_bold": true,
+        "tick_size": 9.4,
+        "frame": "box",
+        "axis_line_width": 1.2,
+        "corner_labels": {
+          "left": "q-HSC",
+          "right": "MLin-HSC",
+          "size": 9.0,
+          "bold": true
+        },
+        "width": 3.1,
+        "height": 2.85,
+        "x_tick_step": 1,
+        "y_tick_step": 50
+      },
+      "demo_overrides": {
+        "xlim": [
+          -2.2,
+          2.2
+        ],
+        "ylim": [
+          -8,
+          262
+        ]
+      }
+    },
+    {
+      "id": "volcano_91558",
+      "rank": 11,
+      "legacy_ids": [
+        "rank10_plot91558"
+      ],
+      "plot_id": 91558,
+      "likes": 0,
+      "views": 14,
+      "name": "TOBIAS differential TF-footprint volcano (gained / lost motifs)",
+      "journal": "Nature Genetics",
+      "year": 2023,
+      "doi": "10.1038/s41588-023-01471-2",
+      "figure_panel": "Fig 4f",
+      "provenance": {
+        "data": "synthetic",
+        "style": "reconstructed_from_figure",
+        "code_repo": "https://github.com/csbg/tfcf",
+        "notes": "Repo contains the TOBIAS run script (04b_TOBIAS.sh) and FC extraction (03_getFCvals.py), not the plotting code for Fig 4f."
+      },
+      "demo_dataset": "rank10_plot91558.tsv",
+      "style": {
+        "col_up": "#8B80C1",
+        "col_down": "#B9673F",
+        "col_ns": "#A9A9A9",
+        "x_cutoff": 0.1,
+        "y_cutoff": 85.0,
+        "show_vlines": false,
+        "show_hline": false,
+        "point_size": 4.6,
+        "ns_point_scale": 0.3,
+        "point_alpha": 0.95,
+        "ns_alpha": 0.8,
+        "top_n_labels": 6,
+        "label_style": "repel_text",
+        "label_size": 8.8,
+        "title": "*Brd9* knockout versus control",
+        "title_size": 9.0,
+        "title_bold": false,
+        "xlab": "Differential binding score",
+        "ylab": "−log_{10}(*P*)",
+        "axis_title_size": 9.0,
+        "tick_size": 8.4,
+        "frame": "classic",
+        "frame_color": "#333333",
+        "axis_line_width": 0.6,
+        "symmetric_x": false,
+        "legend": "inline_bottomleft",
+        "legend_labels": {
+          "up": "Gained",
+          "down": "Lost"
+        },
+        "legend_order": [
+          "up",
+          "down"
+        ],
+        "legend_size": 8.8,
+        "width": 3.4,
+        "height": 3.0,
+        "x_tick_step": 0.5,
+        "y_tick_step": 50
+      },
+      "demo_overrides": {
+        "xlim": [
+          -1.0,
+          0.5
+        ],
+        "ylim": [
+          -3,
+          225
+        ]
+      }
+    },
+    {
+      "id": "volcano_65487",
+      "rank": 12,
+      "legacy_ids": [],
+      "plot_id": 65487,
+      "likes": 0,
+      "views": 360,
+      "name": "Classic ggplot2 volcano (UP / DOWN / NOT, edgeR |FC|≥1.5 & FDR<0.05)",
+      "journal": "BMC Medicine",
+      "year": 2023,
+      "doi": "10.1186/s12916-023-02763-4",
+      "figure_panel": "Fig 5a",
+      "provenance": {
+        "data": "synthetic",
+        "style": "reconstructed_from_figure",
+        "code_repo": null,
+        "notes": "No code shared. Methods: edgeR, |fold change| ≥ 1.5 and FDR < 0.05 (cutoffs used here). Raw data GEO GSE216126. Colours sampled from the figure pixels (#841A1E / #126031 at alpha≈0.6)."
+      },
+      "demo_dataset": "plot65487.tsv",
+      "style": {
+        "col_up": "#841A1E",
+        "col_down": "#126031",
+        "col_ns": "#D0D0D0",
+        "x_cutoff": 0.585,
+        "y_cutoff": 1.301,
+        "cutoff_linetype": "dashed",
+        "cutoff_color": "#111111",
+        "cutoff_width": 0.7,
+        "point_size": 3.4,
+        "ns_point_scale": 1.0,
+        "point_alpha": 0.62,
+        "ns_alpha": 0.7,
+        "top_n_labels": 0,
+        "xlab": "Log2FC (KQ−Ctrl vs KR−Ctrl)",
+        "ylab": "−Log10(FDR)",
+        "axis_title_size": 11.5,
+        "tick_size": 11.5,
+        "frame": "classic",
+        "axis_line_width": 0.7,
+        "legend": "right",
+        "legend_labels": {
+          "down": "DOWN",
+          "up": "UP",
+          "ns": "NOT"
+        },
+        "legend_order": [
+          "down",
+          "up",
+          "ns"
+        ],
+        "legend_size": 11.5,
+        "width": 3.7,
+        "height": 2.85,
+        "x_tick_step": 5,
+        "y_tick_step": 50
+      },
+      "demo_overrides": {
+        "xlim": [
+          -10.3,
+          10.8
+        ],
+        "ylim": [
+          -12,
+          220
+        ]
+      }
+    }
+  ]
+}

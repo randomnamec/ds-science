@@ -1,0 +1,12 @@
+pathway	NES	FDR	pvalue	group
+iCAFs *in vivo*	1.98	0.001	0.0001	up_caf
+NFKB activation REACTOME	1.68	0.008	0.001	up_caf
+Interferon gamma response HALLMARK	1.52	0.015	0.0025	other_sig
+myCAFs *in vivo*	-1.23	0.032	0.005	down_mycaf
+TGF-β-induced myCAFs	-1.34	0.018	0.003	down_mycaf
+Signaling by EGFR REACTOME	-1.46	0.012	0.0018	down_mycaf
+TGF-β signaling HALLMARK	-1.51	0.009	0.0012	down_mycaf
+Hedgehog signaling HALLMARK	-1.53	0.008	0.001	down_mycaf
+MYC targets V1 HALLMARK	-1.59	0.005	0.0006	other_sig
+Signaling by NOTCH1 REACTOME	-1.78	0.002	0.0002	other_sig
+Signaling by WNT REACTOME	-1.96	0.001	0.0001	other_sig

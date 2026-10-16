@@ -15,6 +15,7 @@
     "./skills": "./src/skills.mjs",
     "./ui": "./src/ui.mjs",
     "./mcp-client": "./src/mcp-client.mjs",
+    "./plottie": "./src/plottie-templates.mjs",
     "./package.json": "./package.json",
     "./client": "./src/workspace/dsh-client.js"
   },

@@ -16,6 +16,7 @@
     "./skills": "./packages/dsh-science-workbench/src/skills.mjs",
     "./ui": "./packages/dsh-science-workbench/src/ui.mjs",
     "./mcp-client": "./packages/dsh-science-workbench/src/mcp-client.mjs",
+    "./plottie": "./packages/dsh-science-workbench/src/plottie-templates.mjs",
     "./package.json": "./package.json",
     "./client": "./packages/dsh-science-workbench/src/workspace/dsh-client.js"
   },

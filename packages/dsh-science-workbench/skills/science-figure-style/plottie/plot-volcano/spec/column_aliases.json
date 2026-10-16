@@ -1,0 +1,38 @@
+{
+  "_comment": "Shared column-alias table for the volcano DataContract. Read by BOTH python/volcano_engine.py and R/volcano_engine.R. Matching is case-insensitive and ignores every non-alphanumeric character (so 'adj.P.Val' == 'adj_p_val' == 'ADJ P VAL'). Order = priority.",
+  "feature_id": [
+    "feature_id", "gene_name", "gene_symbol", "symbol", "genesymbol", "gene", "genes", "name",
+    "gene.names", "genenames", "protein.names", "proteinnames", "protein", "biomarker", "feature",
+    "motif", "tf", "gene_id", "geneid", "ensembl_gene_id", "id", "protein.ids", "proteinids", "motif_id", "row.names", "rownames", "x", "unnamed: 0"
+  ],
+  "x_val": [
+    "x_val", "log2foldchange", "log2fc", "log2_fc", "log2(fc)", "logfc", "avg_log2fc", "avg_logfc", "lfc",
+    "log2_ratio", "log2ratio", "log2 ratio", "logratio", "difference", "student's t-test difference", "diff",
+    "estimate", "beta", "coef", "coefficient", "log2or", "log2_or", "log10_hr", "log10hr", "loghr", "log_hr", "change", "effect_size", "es"
+  ],
+  "x_val_suffix": ["_change", "_log2fc", "_logfc", "_difference", "_diff", "_log2foldchange"],
+  "neg_log10_y": [
+    "neg_log10_y", "neg_log10_p", "neglog10p", "-log10(p)", "-log10p", "-log10(padj)", "-log10(fdr)", "-log10 p-value", "-log10 pvalue",
+    "-log student's t-test p-value", "log10(adj. p-value)", "minus_log10_p", "mlog10p"
+  ],
+  "y_adjusted": [
+    "y_val", "padj", "p.adj", "p_adj", "adj.p.val", "adj_pval", "adj.pval", "adjusted_p_value", "adjusted p-value", "p_val_adj",
+    "fdr", "q_value", "qvalue", "q.value", "qval", "bh", "fdr_bh", "student's t-test q-value", "logrank_fdr"
+  ],
+  "y_raw": [
+    "pvalue", "p.value", "p_value", "pval", "p_val", "p", "logrank_p", "log_rank_p", "cox_p", "student's t-test p-value"
+  ],
+  "y_adjusted_suffix": ["_padj", "_fdr", "_qvalue", "_adj_pvalue"],
+  "y_raw_suffix": ["_pvalue", "_pval", "_p"],
+  "optional": {
+    "label": ["label", "label_text", "gene_label", "callout", "validation"],
+    "group": ["group", "category", "complex", "pathway", "group_name"],
+    "highlight": ["highlight", "is_highlight", "highlighted"],
+    "shape": ["shape", "shape_flag", "shape_group", "cox_sig", "cox_p_lt_0.05"],
+    "size": ["size", "size_val", "n_patients", "baseMean", "basemean", "count", "abundance"],
+    "contrast": ["contrast", "comparison", "panel", "tissue_contrast", "screen"],
+    "exclusive_side": ["exclusive_side", "exclusive", "detected_only"]
+  },
+  "highlight_true_values": ["true", "t", "yes", "y", "1", "highlight", "diamond", "validated", "target_ring", "ieg"],
+  "exclusive_values": {"left": ["left_only", "left", "left_exclusive"], "right": ["right_only", "right", "right_exclusive"]}
+}

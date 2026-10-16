@@ -53,6 +53,11 @@
 .science-help-note{margin-top:14px!important;color:var(--help-muted);font-size:10px;line-height:1.7}
 .science-help-outputs{margin-top:26px;padding-top:22px;border-top:1px solid var(--help-line);font-size:12px}
 .science-help-outputs h3{margin-bottom:10px}
+.science-help-tutorial{margin-top:26px;padding-top:22px;border-top:1px solid var(--help-line);font-size:12px}
+.science-help-tutorial h3{margin-bottom:12px}
+.science-help-tutorial ul{padding-left:17px;margin:0 0 14px;font-size:12px}
+.science-help-tutorial li+li{margin-top:8px}
+.science-help-code{margin:0;padding:12px 14px;border:1px solid var(--help-line);border-radius:2px;background:transparent;font:11px/1.6 monospace;overflow-x:auto;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
 .science-help-learn{display:flex;align-items:center;gap:16px;padding:12px 16px;margin:0 0 28px;border:1px solid var(--help-accent);border-radius:2px;background:transparent;color:var(--help-accent)!important;font-size:12px!important}
 .science-help:has(.science-help-classroom){display:flex;flex-direction:column;overflow:hidden}
 .science-help-classroom{flex:1;min-height:0;display:flex;flex-direction:column}

@@ -1,0 +1,1354 @@
+gene	cluster	avg_exp	pct_exp	zfin_go_term
+poln	i2	2.60	38.0	Transcription factor
+poln	i8	0.15	3.0	Transcription factor
+poln	i12	0.15	3.0	Transcription factor
+poln	i18	2.20	18.0	Transcription factor
+poln	i16	0.15	3.0	Transcription factor
+poln	i24	0.15	3.0	Transcription factor
+poln	i25	0.15	3.0	Transcription factor
+poln	i20	0.15	3.0	Transcription factor
+poln	i7	1.60	18.0	Transcription factor
+poln	i9	0.15	3.0	Transcription factor
+poln	i3	0.15	3.0	Transcription factor
+poln	i26	0.15	3.0	Transcription factor
+poln	i29	0.15	3.0	Transcription factor
+poln	i27	0.15	3.0	Transcription factor
+poln	i4	0.15	3.0	Transcription factor
+poln	i14	0.15	3.0	Transcription factor
+poln	i21	0.15	3.0	Transcription factor
+poln	i23	0.15	3.0	Transcription factor
+poln	i32	0.15	3.0	Transcription factor
+poln	i1	0.15	3.0	Transcription factor
+poln	i6	0.15	3.0	Transcription factor
+poln	i10	0.15	3.0	Transcription factor
+poln	i11	0.15	3.0	Transcription factor
+poln	i17	0.15	3.0	Transcription factor
+poln	i30	0.15	3.0	Transcription factor
+poln	i13	0.15	3.0	Transcription factor
+poln	i5	0.15	3.0	Transcription factor
+poln	i15	0.15	3.0	Transcription factor
+poln	i19	0.15	3.0	Transcription factor
+poln	i22	0.15	3.0	Transcription factor
+poln	i28	0.15	3.0	Transcription factor
+poln	i31	0.15	3.0	Transcription factor
+poln	i33	0.15	3.0	Transcription factor
+esrrb	i2	0.15	3.0	Transcription factor
+esrrb	i8	2.80	65.0	Transcription factor
+esrrb	i12	0.15	3.0	Transcription factor
+esrrb	i18	0.15	3.0	Transcription factor
+esrrb	i16	0.15	3.0	Transcription factor
+esrrb	i24	0.15	3.0	Transcription factor
+esrrb	i25	0.15	3.0	Transcription factor
+esrrb	i20	0.15	3.0	Transcription factor
+esrrb	i7	0.15	3.0	Transcription factor
+esrrb	i9	0.15	3.0	Transcription factor
+esrrb	i3	0.15	3.0	Transcription factor
+esrrb	i26	0.15	3.0	Transcription factor
+esrrb	i29	0.15	3.0	Transcription factor
+esrrb	i27	0.15	3.0	Transcription factor
+esrrb	i4	0.15	3.0	Transcription factor
+esrrb	i14	0.15	3.0	Transcription factor
+esrrb	i21	0.15	3.0	Transcription factor
+esrrb	i23	0.15	3.0	Transcription factor
+esrrb	i32	0.15	3.0	Transcription factor
+esrrb	i1	0.15	3.0	Transcription factor
+esrrb	i6	0.15	3.0	Transcription factor
+esrrb	i10	0.15	3.0	Transcription factor
+esrrb	i11	0.15	3.0	Transcription factor
+esrrb	i17	0.15	3.0	Transcription factor
+esrrb	i30	0.15	3.0	Transcription factor
+esrrb	i13	0.15	3.0	Transcription factor
+esrrb	i5	0.15	3.0	Transcription factor
+esrrb	i15	0.15	3.0	Transcription factor
+esrrb	i19	0.15	3.0	Transcription factor
+esrrb	i22	0.15	3.0	Transcription factor
+esrrb	i28	0.15	3.0	Transcription factor
+esrrb	i31	0.15	3.0	Transcription factor
+esrrb	i33	0.15	3.0	Transcription factor
+dmbx1a	i2	0.15	3.0	Transcription factor
+dmbx1a	i8	0.15	3.0	Transcription factor
+dmbx1a	i12	2.80	55.0	Transcription factor
+dmbx1a	i18	2.80	45.0	Transcription factor
+dmbx1a	i16	0.15	3.0	Transcription factor
+dmbx1a	i24	0.15	3.0	Transcription factor
+dmbx1a	i25	1.60	18.0	Transcription factor
+dmbx1a	i20	0.15	3.0	Transcription factor
+dmbx1a	i7	0.15	3.0	Transcription factor
+dmbx1a	i9	0.15	3.0	Transcription factor
+dmbx1a	i3	0.15	3.0	Transcription factor
+dmbx1a	i26	0.15	3.0	Transcription factor
+dmbx1a	i29	0.15	3.0	Transcription factor
+dmbx1a	i27	0.15	3.0	Transcription factor
+dmbx1a	i4	0.15	3.0	Transcription factor
+dmbx1a	i14	0.15	3.0	Transcription factor
+dmbx1a	i21	0.15	3.0	Transcription factor
+dmbx1a	i23	0.15	3.0	Transcription factor
+dmbx1a	i32	0.15	3.0	Transcription factor
+dmbx1a	i1	0.15	3.0	Transcription factor
+dmbx1a	i6	0.15	3.0	Transcription factor
+dmbx1a	i10	0.15	3.0	Transcription factor
+dmbx1a	i11	0.15	3.0	Transcription factor
+dmbx1a	i17	0.15	3.0	Transcription factor
+dmbx1a	i30	0.15	3.0	Transcription factor
+dmbx1a	i13	2.80	52.0	Transcription factor
+dmbx1a	i5	0.15	3.0	Transcription factor
+dmbx1a	i15	0.15	3.0	Transcription factor
+dmbx1a	i19	0.15	3.0	Transcription factor
+dmbx1a	i22	0.15	3.0	Transcription factor
+dmbx1a	i28	0.15	3.0	Transcription factor
+dmbx1a	i31	0.15	3.0	Transcription factor
+dmbx1a	i33	2.60	40.0	Transcription factor
+irx1b	i2	0.15	3.0	Transcription factor
+irx1b	i8	0.15	3.0	Transcription factor
+irx1b	i12	2.80	24.0	Transcription factor
+irx1b	i18	0.15	3.0	Transcription factor
+irx1b	i16	0.15	3.0	Transcription factor
+irx1b	i24	0.15	3.0	Transcription factor
+irx1b	i25	0.15	3.0	Transcription factor
+irx1b	i20	0.15	3.0	Transcription factor
+irx1b	i7	0.15	3.0	Transcription factor
+irx1b	i9	0.15	3.0	Transcription factor
+irx1b	i3	0.15	3.0	Transcription factor
+irx1b	i26	0.15	3.0	Transcription factor
+irx1b	i29	0.15	3.0	Transcription factor
+irx1b	i27	0.15	3.0	Transcription factor
+irx1b	i4	0.15	3.0	Transcription factor
+irx1b	i14	0.15	3.0	Transcription factor
+irx1b	i21	0.15	3.0	Transcription factor
+irx1b	i23	0.15	3.0	Transcription factor
+irx1b	i32	0.15	3.0	Transcription factor
+irx1b	i1	0.15	3.0	Transcription factor
+irx1b	i6	0.15	3.0	Transcription factor
+irx1b	i10	0.15	3.0	Transcription factor
+irx1b	i11	0.15	3.0	Transcription factor
+irx1b	i17	0.15	3.0	Transcription factor
+irx1b	i30	0.15	3.0	Transcription factor
+irx1b	i13	0.15	3.0	Transcription factor
+irx1b	i5	0.15	3.0	Transcription factor
+irx1b	i15	0.15	3.0	Transcription factor
+irx1b	i19	0.15	3.0	Transcription factor
+irx1b	i22	0.15	3.0	Transcription factor
+irx1b	i28	0.15	3.0	Transcription factor
+irx1b	i31	0.15	3.0	Transcription factor
+irx1b	i33	0.15	3.0	Transcription factor
+irx1a	i2	0.15	3.0	Transcription factor
+irx1a	i8	0.15	3.0	Transcription factor
+irx1a	i12	0.15	3.0	Transcription factor
+irx1a	i18	2.80	48.0	Transcription factor
+irx1a	i16	0.15	3.0	Transcription factor
+irx1a	i24	0.15	3.0	Transcription factor
+irx1a	i25	0.15	3.0	Transcription factor
+irx1a	i20	2.70	38.0	Transcription factor
+irx1a	i7	2.00	18.0	Transcription factor
+irx1a	i9	0.15	3.0	Transcription factor
+irx1a	i3	0.15	3.0	Transcription factor
+irx1a	i26	0.15	3.0	Transcription factor
+irx1a	i29	0.15	3.0	Transcription factor
+irx1a	i27	0.15	3.0	Transcription factor
+irx1a	i4	0.15	3.0	Transcription factor
+irx1a	i14	0.15	3.0	Transcription factor
+irx1a	i21	0.15	3.0	Transcription factor
+irx1a	i23	0.15	3.0	Transcription factor
+irx1a	i32	0.15	3.0	Transcription factor
+irx1a	i1	0.15	3.0	Transcription factor
+irx1a	i6	0.15	3.0	Transcription factor
+irx1a	i10	0.15	3.0	Transcription factor
+irx1a	i11	0.15	3.0	Transcription factor
+irx1a	i17	0.15	3.0	Transcription factor
+irx1a	i30	0.15	3.0	Transcription factor
+irx1a	i13	0.15	3.0	Transcription factor
+irx1a	i5	0.15	3.0	Transcription factor
+irx1a	i15	0.15	3.0	Transcription factor
+irx1a	i19	0.15	3.0	Transcription factor
+irx1a	i22	0.15	3.0	Transcription factor
+irx1a	i28	0.15	3.0	Transcription factor
+irx1a	i31	0.15	3.0	Transcription factor
+irx1a	i33	0.15	3.0	Transcription factor
+tfap2b	i2	0.15	3.0	Transcription factor
+tfap2b	i8	0.15	3.0	Transcription factor
+tfap2b	i12	0.15	3.0	Transcription factor
+tfap2b	i18	0.15	3.0	Transcription factor
+tfap2b	i16	2.40	45.0	Transcription factor
+tfap2b	i24	0.15	3.0	Transcription factor
+tfap2b	i25	0.15	3.0	Transcription factor
+tfap2b	i20	0.15	3.0	Transcription factor
+tfap2b	i7	0.15	3.0	Transcription factor
+tfap2b	i9	0.15	3.0	Transcription factor
+tfap2b	i3	2.00	28.0	Transcription factor
+tfap2b	i26	0.15	3.0	Transcription factor
+tfap2b	i29	2.90	75.0	Transcription factor
+tfap2b	i27	0.15	3.0	Transcription factor
+tfap2b	i4	0.15	3.0	Transcription factor
+tfap2b	i14	0.15	3.0	Transcription factor
+tfap2b	i21	2.60	52.0	Transcription factor
+tfap2b	i23	2.20	42.0	Transcription factor
+tfap2b	i32	0.15	3.0	Transcription factor
+tfap2b	i1	0.15	3.0	Transcription factor
+tfap2b	i6	0.15	3.0	Transcription factor
+tfap2b	i10	2.20	48.0	Transcription factor
+tfap2b	i11	0.15	3.0	Transcription factor
+tfap2b	i17	0.15	3.0	Transcription factor
+tfap2b	i30	0.15	3.0	Transcription factor
+tfap2b	i13	0.15	3.0	Transcription factor
+tfap2b	i5	0.15	3.0	Transcription factor
+tfap2b	i15	0.15	3.0	Transcription factor
+tfap2b	i19	0.15	3.0	Transcription factor
+tfap2b	i22	0.15	3.0	Transcription factor
+tfap2b	i28	0.15	3.0	Transcription factor
+tfap2b	i31	0.15	3.0	Transcription factor
+tfap2b	i33	0.15	3.0	Transcription factor
+nr6a1b	i2	0.15	3.0	Transcription factor
+nr6a1b	i8	0.15	3.0	Transcription factor
+nr6a1b	i12	0.15	3.0	Transcription factor
+nr6a1b	i18	0.15	3.0	Transcription factor
+nr6a1b	i16	0.15	3.0	Transcription factor
+nr6a1b	i24	2.80	48.0	Transcription factor
+nr6a1b	i25	0.15	3.0	Transcription factor
+nr6a1b	i20	0.15	3.0	Transcription factor
+nr6a1b	i7	0.15	3.0	Transcription factor
+nr6a1b	i9	0.15	3.0	Transcription factor
+nr6a1b	i3	0.15	3.0	Transcription factor
+nr6a1b	i26	0.15	3.0	Transcription factor
+nr6a1b	i29	0.15	3.0	Transcription factor
+nr6a1b	i27	0.15	3.0	Transcription factor
+nr6a1b	i4	0.15	3.0	Transcription factor
+nr6a1b	i14	0.15	3.0	Transcription factor
+nr6a1b	i21	0.15	3.0	Transcription factor
+nr6a1b	i23	0.15	3.0	Transcription factor
+nr6a1b	i32	0.15	3.0	Transcription factor
+nr6a1b	i1	0.15	3.0	Transcription factor
+nr6a1b	i6	0.15	3.0	Transcription factor
+nr6a1b	i10	0.15	3.0	Transcription factor
+nr6a1b	i11	0.15	3.0	Transcription factor
+nr6a1b	i17	0.15	3.0	Transcription factor
+nr6a1b	i30	0.15	3.0	Transcription factor
+nr6a1b	i13	0.15	3.0	Transcription factor
+nr6a1b	i5	0.15	3.0	Transcription factor
+nr6a1b	i15	0.15	3.0	Transcription factor
+nr6a1b	i19	0.15	3.0	Transcription factor
+nr6a1b	i22	0.15	3.0	Transcription factor
+nr6a1b	i28	0.15	3.0	Transcription factor
+nr6a1b	i31	0.15	3.0	Transcription factor
+nr6a1b	i33	0.15	3.0	Transcription factor
+mafaa	i2	0.15	3.0	Transcription factor
+mafaa	i8	0.15	3.0	Transcription factor
+mafaa	i12	0.15	3.0	Transcription factor
+mafaa	i18	0.15	3.0	Transcription factor
+mafaa	i16	0.15	3.0	Transcription factor
+mafaa	i24	0.15	3.0	Transcription factor
+mafaa	i25	2.80	22.0	Transcription factor
+mafaa	i20	0.15	3.0	Transcription factor
+mafaa	i7	0.15	3.0	Transcription factor
+mafaa	i9	0.15	3.0	Transcription factor
+mafaa	i3	0.15	3.0	Transcription factor
+mafaa	i26	0.15	3.0	Transcription factor
+mafaa	i29	0.15	3.0	Transcription factor
+mafaa	i27	0.15	3.0	Transcription factor
+mafaa	i4	0.15	3.0	Transcription factor
+mafaa	i14	0.15	3.0	Transcription factor
+mafaa	i21	0.15	3.0	Transcription factor
+mafaa	i23	0.15	3.0	Transcription factor
+mafaa	i32	0.15	3.0	Transcription factor
+mafaa	i1	0.15	3.0	Transcription factor
+mafaa	i6	0.15	3.0	Transcription factor
+mafaa	i10	0.15	3.0	Transcription factor
+mafaa	i11	0.15	3.0	Transcription factor
+mafaa	i17	0.15	3.0	Transcription factor
+mafaa	i30	0.15	3.0	Transcription factor
+mafaa	i13	0.15	3.0	Transcription factor
+mafaa	i5	0.15	3.0	Transcription factor
+mafaa	i15	0.15	3.0	Transcription factor
+mafaa	i19	0.15	3.0	Transcription factor
+mafaa	i22	0.15	3.0	Transcription factor
+mafaa	i28	0.15	3.0	Transcription factor
+mafaa	i31	0.15	3.0	Transcription factor
+mafaa	i33	0.15	3.0	Transcription factor
+satb1b	i2	2.20	55.0	Transcription factor
+satb1b	i8	0.15	3.0	Transcription factor
+satb1b	i12	0.15	3.0	Transcription factor
+satb1b	i18	2.70	52.0	Transcription factor
+satb1b	i16	0.15	3.0	Transcription factor
+satb1b	i24	0.15	3.0	Transcription factor
+satb1b	i25	2.80	78.0	Transcription factor
+satb1b	i20	1.20	42.0	Transcription factor
+satb1b	i7	1.90	48.0	Transcription factor
+satb1b	i9	0.15	3.0	Transcription factor
+satb1b	i3	0.15	3.0	Transcription factor
+satb1b	i26	0.15	3.0	Transcription factor
+satb1b	i29	0.15	3.0	Transcription factor
+satb1b	i27	0.15	3.0	Transcription factor
+satb1b	i4	1.50	42.0	Transcription factor
+satb1b	i14	0.15	3.0	Transcription factor
+satb1b	i21	0.15	3.0	Transcription factor
+satb1b	i23	0.15	3.0	Transcription factor
+satb1b	i32	0.15	3.0	Transcription factor
+satb1b	i1	2.00	56.0	Transcription factor
+satb1b	i6	0.15	3.0	Transcription factor
+satb1b	i10	0.15	3.0	Transcription factor
+satb1b	i11	0.15	3.0	Transcription factor
+satb1b	i17	0.15	3.0	Transcription factor
+satb1b	i30	1.90	68.0	Transcription factor
+satb1b	i13	0.15	3.0	Transcription factor
+satb1b	i5	0.15	3.0	Transcription factor
+satb1b	i15	0.15	3.0	Transcription factor
+satb1b	i19	0.15	3.0	Transcription factor
+satb1b	i22	0.15	3.0	Transcription factor
+satb1b	i28	0.15	3.0	Transcription factor
+satb1b	i31	0.15	3.0	Transcription factor
+satb1b	i33	0.15	3.0	Transcription factor
+prox1a	i2	0.15	3.0	Transcription factor
+prox1a	i8	0.15	3.0	Transcription factor
+prox1a	i12	0.15	3.0	Transcription factor
+prox1a	i18	0.15	3.0	Transcription factor
+prox1a	i16	0.15	3.0	Transcription factor
+prox1a	i24	0.15	3.0	Transcription factor
+prox1a	i25	0.15	3.0	Transcription factor
+prox1a	i20	2.60	48.0	Transcription factor
+prox1a	i7	0.15	3.0	Transcription factor
+prox1a	i9	0.15	3.0	Transcription factor
+prox1a	i3	0.15	3.0	Transcription factor
+prox1a	i26	0.15	3.0	Transcription factor
+prox1a	i29	0.15	3.0	Transcription factor
+prox1a	i27	0.15	3.0	Transcription factor
+prox1a	i4	0.15	3.0	Transcription factor
+prox1a	i14	0.15	3.0	Transcription factor
+prox1a	i21	0.15	3.0	Transcription factor
+prox1a	i23	0.15	3.0	Transcription factor
+prox1a	i32	0.15	3.0	Transcription factor
+prox1a	i1	0.15	3.0	Transcription factor
+prox1a	i6	0.15	3.0	Transcription factor
+prox1a	i10	0.15	3.0	Transcription factor
+prox1a	i11	0.15	3.0	Transcription factor
+prox1a	i17	0.15	3.0	Transcription factor
+prox1a	i30	2.20	24.0	Transcription factor
+prox1a	i13	0.15	3.0	Transcription factor
+prox1a	i5	0.15	3.0	Transcription factor
+prox1a	i15	0.15	3.0	Transcription factor
+prox1a	i19	0.15	3.0	Transcription factor
+prox1a	i22	0.15	3.0	Transcription factor
+prox1a	i28	2.70	42.0	Transcription factor
+prox1a	i31	0.15	3.0	Transcription factor
+prox1a	i33	0.15	3.0	Transcription factor
+insm1b	i2	0.15	3.0	Transcription factor
+insm1b	i8	0.15	3.0	Transcription factor
+insm1b	i12	0.15	3.0	Transcription factor
+insm1b	i18	0.15	3.0	Transcription factor
+insm1b	i16	0.15	3.0	Transcription factor
+insm1b	i24	0.15	3.0	Transcription factor
+insm1b	i25	0.15	3.0	Transcription factor
+insm1b	i20	0.15	3.0	Transcription factor
+insm1b	i7	2.70	28.0	Transcription factor
+insm1b	i9	0.15	3.0	Transcription factor
+insm1b	i3	0.15	3.0	Transcription factor
+insm1b	i26	0.15	3.0	Transcription factor
+insm1b	i29	0.15	3.0	Transcription factor
+insm1b	i27	0.15	3.0	Transcription factor
+insm1b	i4	0.15	3.0	Transcription factor
+insm1b	i14	0.15	3.0	Transcription factor
+insm1b	i21	0.15	3.0	Transcription factor
+insm1b	i23	0.15	3.0	Transcription factor
+insm1b	i32	0.15	3.0	Transcription factor
+insm1b	i1	0.15	3.0	Transcription factor
+insm1b	i6	0.15	3.0	Transcription factor
+insm1b	i10	0.15	3.0	Transcription factor
+insm1b	i11	0.15	3.0	Transcription factor
+insm1b	i17	0.15	3.0	Transcription factor
+insm1b	i30	0.15	3.0	Transcription factor
+insm1b	i13	0.15	3.0	Transcription factor
+insm1b	i5	0.15	3.0	Transcription factor
+insm1b	i15	0.15	3.0	Transcription factor
+insm1b	i19	0.15	3.0	Transcription factor
+insm1b	i22	0.15	3.0	Transcription factor
+insm1b	i28	0.15	3.0	Transcription factor
+insm1b	i31	0.15	3.0	Transcription factor
+insm1b	i33	0.15	3.0	Transcription factor
+insm2	i2	0.15	3.0	DNA binding
+insm2	i8	0.15	3.0	DNA binding
+insm2	i12	0.15	3.0	DNA binding
+insm2	i18	0.15	3.0	DNA binding
+insm2	i16	0.15	3.0	DNA binding
+insm2	i24	0.15	3.0	DNA binding
+insm2	i25	0.15	3.0	DNA binding
+insm2	i20	0.15	3.0	DNA binding
+insm2	i7	0.15	3.0	DNA binding
+insm2	i9	2.80	40.0	DNA binding
+insm2	i3	0.15	3.0	DNA binding
+insm2	i26	0.15	3.0	DNA binding
+insm2	i29	0.15	3.0	DNA binding
+insm2	i27	0.15	3.0	DNA binding
+insm2	i4	0.15	3.0	DNA binding
+insm2	i14	0.15	3.0	DNA binding
+insm2	i21	0.15	3.0	DNA binding
+insm2	i23	0.15	3.0	DNA binding
+insm2	i32	0.15	3.0	DNA binding
+insm2	i1	0.15	3.0	DNA binding
+insm2	i6	0.15	3.0	DNA binding
+insm2	i10	0.15	3.0	DNA binding
+insm2	i11	0.15	3.0	DNA binding
+insm2	i17	0.15	3.0	DNA binding
+insm2	i30	0.15	3.0	DNA binding
+insm2	i13	0.15	3.0	DNA binding
+insm2	i5	0.15	3.0	DNA binding
+insm2	i15	0.15	3.0	DNA binding
+insm2	i19	0.15	3.0	DNA binding
+insm2	i22	0.15	3.0	DNA binding
+insm2	i28	0.15	3.0	DNA binding
+insm2	i31	0.15	3.0	DNA binding
+insm2	i33	0.15	3.0	DNA binding
+cort	i2	0.15	3.0	Neuropeptide
+cort	i8	0.15	3.0	Neuropeptide
+cort	i12	0.15	3.0	Neuropeptide
+cort	i18	0.15	3.0	Neuropeptide
+cort	i16	0.15	3.0	Neuropeptide
+cort	i24	0.15	3.0	Neuropeptide
+cort	i25	0.15	3.0	Neuropeptide
+cort	i20	0.15	3.0	Neuropeptide
+cort	i7	0.15	3.0	Neuropeptide
+cort	i9	0.15	3.0	Neuropeptide
+cort	i3	2.70	22.0	Neuropeptide
+cort	i26	0.15	3.0	Neuropeptide
+cort	i29	0.15	3.0	Neuropeptide
+cort	i27	0.15	3.0	Neuropeptide
+cort	i4	0.15	3.0	Neuropeptide
+cort	i14	0.15	3.0	Neuropeptide
+cort	i21	0.15	3.0	Neuropeptide
+cort	i23	0.15	3.0	Neuropeptide
+cort	i32	0.15	3.0	Neuropeptide
+cort	i1	0.15	3.0	Neuropeptide
+cort	i6	0.15	3.0	Neuropeptide
+cort	i10	0.15	3.0	Neuropeptide
+cort	i11	0.15	3.0	Neuropeptide
+cort	i17	0.15	3.0	Neuropeptide
+cort	i30	0.15	3.0	Neuropeptide
+cort	i13	0.15	3.0	Neuropeptide
+cort	i5	0.15	3.0	Neuropeptide
+cort	i15	0.15	3.0	Neuropeptide
+cort	i19	0.15	3.0	Neuropeptide
+cort	i22	0.15	3.0	Neuropeptide
+cort	i28	0.15	3.0	Neuropeptide
+cort	i31	0.15	3.0	Neuropeptide
+cort	i33	0.15	3.0	Neuropeptide
+npy	i2	0.15	3.0	Neuropeptide
+npy	i8	0.15	3.0	Neuropeptide
+npy	i12	0.15	3.0	Neuropeptide
+npy	i18	0.15	3.0	Neuropeptide
+npy	i16	0.15	3.0	Neuropeptide
+npy	i24	0.15	3.0	Neuropeptide
+npy	i25	0.15	3.0	Neuropeptide
+npy	i20	0.15	3.0	Neuropeptide
+npy	i7	0.15	3.0	Neuropeptide
+npy	i9	0.15	3.0	Neuropeptide
+npy	i3	0.15	3.0	Neuropeptide
+npy	i26	2.80	50.0	Neuropeptide
+npy	i29	0.15	3.0	Neuropeptide
+npy	i27	0.15	3.0	Neuropeptide
+npy	i4	0.15	3.0	Neuropeptide
+npy	i14	0.15	3.0	Neuropeptide
+npy	i21	0.15	3.0	Neuropeptide
+npy	i23	0.15	3.0	Neuropeptide
+npy	i32	0.15	3.0	Neuropeptide
+npy	i1	0.15	3.0	Neuropeptide
+npy	i6	0.15	3.0	Neuropeptide
+npy	i10	0.15	3.0	Neuropeptide
+npy	i11	0.15	3.0	Neuropeptide
+npy	i17	0.15	3.0	Neuropeptide
+npy	i30	0.15	3.0	Neuropeptide
+npy	i13	0.15	3.0	Neuropeptide
+npy	i5	0.15	3.0	Neuropeptide
+npy	i15	0.15	3.0	Neuropeptide
+npy	i19	0.15	3.0	Neuropeptide
+npy	i22	0.15	3.0	Neuropeptide
+npy	i28	0.15	3.0	Neuropeptide
+npy	i31	0.15	3.0	Neuropeptide
+npy	i33	0.15	3.0	Neuropeptide
+npb	i2	0.15	3.0	Neuropeptide
+npb	i8	0.15	3.0	Neuropeptide
+npb	i12	0.15	3.0	Neuropeptide
+npb	i18	0.15	3.0	Neuropeptide
+npb	i16	0.15	3.0	Neuropeptide
+npb	i24	0.15	3.0	Neuropeptide
+npb	i25	0.15	3.0	Neuropeptide
+npb	i20	0.15	3.0	Neuropeptide
+npb	i7	0.15	3.0	Neuropeptide
+npb	i9	0.15	3.0	Neuropeptide
+npb	i3	0.15	3.0	Neuropeptide
+npb	i26	0.15	3.0	Neuropeptide
+npb	i29	2.80	36.0	Neuropeptide
+npb	i27	0.15	3.0	Neuropeptide
+npb	i4	0.15	3.0	Neuropeptide
+npb	i14	0.15	3.0	Neuropeptide
+npb	i21	0.15	3.0	Neuropeptide
+npb	i23	0.15	3.0	Neuropeptide
+npb	i32	0.15	3.0	Neuropeptide
+npb	i1	0.15	3.0	Neuropeptide
+npb	i6	0.15	3.0	Neuropeptide
+npb	i10	0.15	3.0	Neuropeptide
+npb	i11	0.15	3.0	Neuropeptide
+npb	i17	0.15	3.0	Neuropeptide
+npb	i30	0.15	3.0	Neuropeptide
+npb	i13	0.15	3.0	Neuropeptide
+npb	i5	0.15	3.0	Neuropeptide
+npb	i15	0.15	3.0	Neuropeptide
+npb	i19	0.15	3.0	Neuropeptide
+npb	i22	0.15	3.0	Neuropeptide
+npb	i28	0.15	3.0	Neuropeptide
+npb	i31	0.15	3.0	Neuropeptide
+npb	i33	0.15	3.0	Neuropeptide
+penkb	i2	0.15	3.0	Neuropeptide
+penkb	i8	0.15	3.0	Neuropeptide
+penkb	i12	0.15	3.0	Neuropeptide
+penkb	i18	0.15	3.0	Neuropeptide
+penkb	i16	0.15	3.0	Neuropeptide
+penkb	i24	0.15	3.0	Neuropeptide
+penkb	i25	0.15	3.0	Neuropeptide
+penkb	i20	0.15	3.0	Neuropeptide
+penkb	i7	0.15	3.0	Neuropeptide
+penkb	i9	0.15	3.0	Neuropeptide
+penkb	i3	0.15	3.0	Neuropeptide
+penkb	i26	0.15	3.0	Neuropeptide
+penkb	i29	2.60	42.0	Neuropeptide
+penkb	i27	0.15	3.0	Neuropeptide
+penkb	i4	0.15	3.0	Neuropeptide
+penkb	i14	0.15	3.0	Neuropeptide
+penkb	i21	0.15	3.0	Neuropeptide
+penkb	i23	0.15	3.0	Neuropeptide
+penkb	i32	0.15	3.0	Neuropeptide
+penkb	i1	2.20	22.0	Neuropeptide
+penkb	i6	0.15	3.0	Neuropeptide
+penkb	i10	0.15	3.0	Neuropeptide
+penkb	i11	0.15	3.0	Neuropeptide
+penkb	i17	0.15	3.0	Neuropeptide
+penkb	i30	0.15	3.0	Neuropeptide
+penkb	i13	0.15	3.0	Neuropeptide
+penkb	i5	2.60	22.0	Neuropeptide
+penkb	i15	0.15	3.0	Neuropeptide
+penkb	i19	0.15	3.0	Neuropeptide
+penkb	i22	0.15	3.0	Neuropeptide
+penkb	i28	0.15	3.0	Neuropeptide
+penkb	i31	0.15	3.0	Neuropeptide
+penkb	i33	0.15	3.0	Neuropeptide
+pnoca	i2	0.15	3.0	Neuropeptide
+pnoca	i8	0.15	3.0	Neuropeptide
+pnoca	i12	0.15	3.0	Neuropeptide
+pnoca	i18	0.15	3.0	Neuropeptide
+pnoca	i16	0.15	3.0	Neuropeptide
+pnoca	i24	0.15	3.0	Neuropeptide
+pnoca	i25	0.15	3.0	Neuropeptide
+pnoca	i20	0.15	3.0	Neuropeptide
+pnoca	i7	0.15	3.0	Neuropeptide
+pnoca	i9	0.15	3.0	Neuropeptide
+pnoca	i3	0.15	3.0	Neuropeptide
+pnoca	i26	0.15	3.0	Neuropeptide
+pnoca	i29	0.15	3.0	Neuropeptide
+pnoca	i27	2.70	45.0	Neuropeptide
+pnoca	i4	0.15	3.0	Neuropeptide
+pnoca	i14	0.15	3.0	Neuropeptide
+pnoca	i21	2.70	34.0	Neuropeptide
+pnoca	i23	2.40	20.0	Neuropeptide
+pnoca	i32	0.15	3.0	Neuropeptide
+pnoca	i1	0.15	3.0	Neuropeptide
+pnoca	i6	0.15	3.0	Neuropeptide
+pnoca	i10	0.15	3.0	Neuropeptide
+pnoca	i11	0.15	3.0	Neuropeptide
+pnoca	i17	0.15	3.0	Neuropeptide
+pnoca	i30	0.15	3.0	Neuropeptide
+pnoca	i13	0.15	3.0	Neuropeptide
+pnoca	i5	0.15	3.0	Neuropeptide
+pnoca	i15	0.15	3.0	Neuropeptide
+pnoca	i19	0.15	3.0	Neuropeptide
+pnoca	i22	0.15	3.0	Neuropeptide
+pnoca	i28	0.15	3.0	Neuropeptide
+pnoca	i31	0.15	3.0	Neuropeptide
+pnoca	i33	0.15	3.0	Neuropeptide
+cdh23.1	i2	0.15	3.0	Cell adhesion molecule
+cdh23.1	i8	0.15	3.0	Cell adhesion molecule
+cdh23.1	i12	2.10	18.0	Cell adhesion molecule
+cdh23.1	i18	0.15	3.0	Cell adhesion molecule
+cdh23.1	i16	0.15	3.0	Cell adhesion molecule
+cdh23.1	i24	0.15	3.0	Cell adhesion molecule
+cdh23.1	i25	0.15	3.0	Cell adhesion molecule
+cdh23.1	i20	0.15	3.0	Cell adhesion molecule
+cdh23.1	i7	0.15	3.0	Cell adhesion molecule
+cdh23.1	i9	0.15	3.0	Cell adhesion molecule
+cdh23.1	i3	0.15	3.0	Cell adhesion molecule
+cdh23.1	i26	0.15	3.0	Cell adhesion molecule
+cdh23.1	i29	0.15	3.0	Cell adhesion molecule
+cdh23.1	i27	0.15	3.0	Cell adhesion molecule
+cdh23.1	i4	2.70	34.0	Cell adhesion molecule
+cdh23.1	i14	0.15	3.0	Cell adhesion molecule
+cdh23.1	i21	0.15	3.0	Cell adhesion molecule
+cdh23.1	i23	0.15	3.0	Cell adhesion molecule
+cdh23.1	i32	0.15	3.0	Cell adhesion molecule
+cdh23.1	i1	0.15	3.0	Cell adhesion molecule
+cdh23.1	i6	0.15	3.0	Cell adhesion molecule
+cdh23.1	i10	0.15	3.0	Cell adhesion molecule
+cdh23.1	i11	0.15	3.0	Cell adhesion molecule
+cdh23.1	i17	0.15	3.0	Cell adhesion molecule
+cdh23.1	i30	0.15	3.0	Cell adhesion molecule
+cdh23.1	i13	0.15	3.0	Cell adhesion molecule
+cdh23.1	i5	0.15	3.0	Cell adhesion molecule
+cdh23.1	i15	0.15	3.0	Cell adhesion molecule
+cdh23.1	i19	0.15	3.0	Cell adhesion molecule
+cdh23.1	i22	2.80	56.0	Cell adhesion molecule
+cdh23.1	i28	0.15	3.0	Cell adhesion molecule
+cdh23.1	i31	0.15	3.0	Cell adhesion molecule
+cdh23.1	i33	0.15	3.0	Cell adhesion molecule
+pcbp3	i2	0.15	3.0	RNA binding
+pcbp3	i8	1.80	36.0	RNA binding
+pcbp3	i12	0.15	3.0	RNA binding
+pcbp3	i18	0.15	3.0	RNA binding
+pcbp3	i16	0.15	3.0	RNA binding
+pcbp3	i24	1.50	46.0	RNA binding
+pcbp3	i25	0.15	3.0	RNA binding
+pcbp3	i20	0.15	3.0	RNA binding
+pcbp3	i7	0.15	3.0	RNA binding
+pcbp3	i9	0.15	3.0	RNA binding
+pcbp3	i3	0.15	3.0	RNA binding
+pcbp3	i26	0.15	3.0	RNA binding
+pcbp3	i29	0.15	3.0	RNA binding
+pcbp3	i27	2.50	78.0	RNA binding
+pcbp3	i4	0.15	3.0	RNA binding
+pcbp3	i14	1.60	24.0	RNA binding
+pcbp3	i21	0.15	3.0	RNA binding
+pcbp3	i23	0.15	3.0	RNA binding
+pcbp3	i32	2.70	80.0	RNA binding
+pcbp3	i1	0.15	3.0	RNA binding
+pcbp3	i6	0.15	3.0	RNA binding
+pcbp3	i10	0.15	3.0	RNA binding
+pcbp3	i11	0.15	3.0	RNA binding
+pcbp3	i17	0.15	3.0	RNA binding
+pcbp3	i30	0.15	3.0	RNA binding
+pcbp3	i13	0.15	3.0	RNA binding
+pcbp3	i5	2.40	72.0	RNA binding
+pcbp3	i15	1.60	36.0	RNA binding
+pcbp3	i19	2.10	62.0	RNA binding
+pcbp3	i22	0.15	3.0	RNA binding
+pcbp3	i28	0.15	3.0	RNA binding
+pcbp3	i31	0.15	3.0	RNA binding
+pcbp3	i33	2.40	76.0	RNA binding
+fign	i2	0.15	3.0	Small-molecule binding
+fign	i8	0.15	3.0	Small-molecule binding
+fign	i12	0.15	3.0	Small-molecule binding
+fign	i18	0.15	3.0	Small-molecule binding
+fign	i16	0.15	3.0	Small-molecule binding
+fign	i24	0.15	3.0	Small-molecule binding
+fign	i25	0.15	3.0	Small-molecule binding
+fign	i20	0.15	3.0	Small-molecule binding
+fign	i7	0.15	3.0	Small-molecule binding
+fign	i9	0.15	3.0	Small-molecule binding
+fign	i3	0.15	3.0	Small-molecule binding
+fign	i26	0.15	3.0	Small-molecule binding
+fign	i29	0.15	3.0	Small-molecule binding
+fign	i27	0.15	3.0	Small-molecule binding
+fign	i4	0.15	3.0	Small-molecule binding
+fign	i14	2.70	65.0	Small-molecule binding
+fign	i21	0.15	3.0	Small-molecule binding
+fign	i23	0.15	3.0	Small-molecule binding
+fign	i32	0.15	3.0	Small-molecule binding
+fign	i1	0.15	3.0	Small-molecule binding
+fign	i6	0.15	3.0	Small-molecule binding
+fign	i10	0.15	3.0	Small-molecule binding
+fign	i11	0.15	3.0	Small-molecule binding
+fign	i17	0.15	3.0	Small-molecule binding
+fign	i30	0.15	3.0	Small-molecule binding
+fign	i13	0.15	3.0	Small-molecule binding
+fign	i5	0.15	3.0	Small-molecule binding
+fign	i15	0.15	3.0	Small-molecule binding
+fign	i19	0.15	3.0	Small-molecule binding
+fign	i22	0.15	3.0	Small-molecule binding
+fign	i28	0.15	3.0	Small-molecule binding
+fign	i31	0.15	3.0	Small-molecule binding
+fign	i33	2.50	58.0	Small-molecule binding
+ca4a	i2	0.15	3.0	Small-molecule binding
+ca4a	i8	0.15	3.0	Small-molecule binding
+ca4a	i12	0.15	3.0	Small-molecule binding
+ca4a	i18	0.15	3.0	Small-molecule binding
+ca4a	i16	0.15	3.0	Small-molecule binding
+ca4a	i24	0.15	3.0	Small-molecule binding
+ca4a	i25	0.15	3.0	Small-molecule binding
+ca4a	i20	0.15	3.0	Small-molecule binding
+ca4a	i7	0.15	3.0	Small-molecule binding
+ca4a	i9	0.15	3.0	Small-molecule binding
+ca4a	i3	0.15	3.0	Small-molecule binding
+ca4a	i26	0.15	3.0	Small-molecule binding
+ca4a	i29	0.15	3.0	Small-molecule binding
+ca4a	i27	0.15	3.0	Small-molecule binding
+ca4a	i4	0.15	3.0	Small-molecule binding
+ca4a	i14	0.15	3.0	Small-molecule binding
+ca4a	i21	2.70	26.0	Small-molecule binding
+ca4a	i23	0.15	3.0	Small-molecule binding
+ca4a	i32	0.15	3.0	Small-molecule binding
+ca4a	i1	0.15	3.0	Small-molecule binding
+ca4a	i6	0.15	3.0	Small-molecule binding
+ca4a	i10	2.80	18.0	Small-molecule binding
+ca4a	i11	0.15	3.0	Small-molecule binding
+ca4a	i17	0.15	3.0	Small-molecule binding
+ca4a	i30	0.15	3.0	Small-molecule binding
+ca4a	i13	0.15	3.0	Small-molecule binding
+ca4a	i5	0.15	3.0	Small-molecule binding
+ca4a	i15	0.15	3.0	Small-molecule binding
+ca4a	i19	0.15	3.0	Small-molecule binding
+ca4a	i22	0.15	3.0	Small-molecule binding
+ca4a	i28	0.15	3.0	Small-molecule binding
+ca4a	i31	0.15	3.0	Small-molecule binding
+ca4a	i33	0.15	3.0	Small-molecule binding
+otofa	i2	0.15	3.0	Small-molecule binding
+otofa	i8	0.15	3.0	Small-molecule binding
+otofa	i12	0.15	3.0	Small-molecule binding
+otofa	i18	0.15	3.0	Small-molecule binding
+otofa	i16	0.15	3.0	Small-molecule binding
+otofa	i24	0.15	3.0	Small-molecule binding
+otofa	i25	0.15	3.0	Small-molecule binding
+otofa	i20	0.15	3.0	Small-molecule binding
+otofa	i7	0.15	3.0	Small-molecule binding
+otofa	i9	0.15	3.0	Small-molecule binding
+otofa	i3	0.15	3.0	Small-molecule binding
+otofa	i26	2.80	38.0	Small-molecule binding
+otofa	i29	0.15	3.0	Small-molecule binding
+otofa	i27	0.15	3.0	Small-molecule binding
+otofa	i4	0.15	3.0	Small-molecule binding
+otofa	i14	0.15	3.0	Small-molecule binding
+otofa	i21	0.15	3.0	Small-molecule binding
+otofa	i23	2.70	38.0	Small-molecule binding
+otofa	i32	0.15	3.0	Small-molecule binding
+otofa	i1	0.15	3.0	Small-molecule binding
+otofa	i6	0.15	3.0	Small-molecule binding
+otofa	i10	0.15	3.0	Small-molecule binding
+otofa	i11	0.15	3.0	Small-molecule binding
+otofa	i17	0.15	3.0	Small-molecule binding
+otofa	i30	0.15	3.0	Small-molecule binding
+otofa	i13	0.15	3.0	Small-molecule binding
+otofa	i5	0.15	3.0	Small-molecule binding
+otofa	i15	0.15	3.0	Small-molecule binding
+otofa	i19	0.15	3.0	Small-molecule binding
+otofa	i22	0.15	3.0	Small-molecule binding
+otofa	i28	0.15	3.0	Small-molecule binding
+otofa	i31	0.15	3.0	Small-molecule binding
+otofa	i33	0.15	3.0	Small-molecule binding
+pde6gb	i2	0.15	3.0	Small-molecule binding
+pde6gb	i8	0.15	3.0	Small-molecule binding
+pde6gb	i12	0.15	3.0	Small-molecule binding
+pde6gb	i18	0.15	3.0	Small-molecule binding
+pde6gb	i16	0.15	3.0	Small-molecule binding
+pde6gb	i24	0.15	3.0	Small-molecule binding
+pde6gb	i25	0.15	3.0	Small-molecule binding
+pde6gb	i20	0.15	3.0	Small-molecule binding
+pde6gb	i7	0.15	3.0	Small-molecule binding
+pde6gb	i9	0.15	3.0	Small-molecule binding
+pde6gb	i3	0.15	3.0	Small-molecule binding
+pde6gb	i26	0.15	3.0	Small-molecule binding
+pde6gb	i29	0.15	3.0	Small-molecule binding
+pde6gb	i27	0.15	3.0	Small-molecule binding
+pde6gb	i4	0.15	3.0	Small-molecule binding
+pde6gb	i14	0.15	3.0	Small-molecule binding
+pde6gb	i21	0.15	3.0	Small-molecule binding
+pde6gb	i23	0.15	3.0	Small-molecule binding
+pde6gb	i32	2.80	30.0	Small-molecule binding
+pde6gb	i1	0.15	3.0	Small-molecule binding
+pde6gb	i6	0.15	3.0	Small-molecule binding
+pde6gb	i10	0.15	3.0	Small-molecule binding
+pde6gb	i11	0.15	3.0	Small-molecule binding
+pde6gb	i17	0.15	3.0	Small-molecule binding
+pde6gb	i30	0.15	3.0	Small-molecule binding
+pde6gb	i13	0.15	3.0	Small-molecule binding
+pde6gb	i5	0.15	3.0	Small-molecule binding
+pde6gb	i15	0.15	3.0	Small-molecule binding
+pde6gb	i19	0.15	3.0	Small-molecule binding
+pde6gb	i22	0.15	3.0	Small-molecule binding
+pde6gb	i28	0.15	3.0	Small-molecule binding
+pde6gb	i31	0.15	3.0	Small-molecule binding
+pde6gb	i33	0.15	3.0	Small-molecule binding
+npr1a	i2	0.15	3.0	Signalling receptor activity
+npr1a	i8	0.15	3.0	Signalling receptor activity
+npr1a	i12	0.15	3.0	Signalling receptor activity
+npr1a	i18	0.15	3.0	Signalling receptor activity
+npr1a	i16	0.15	3.0	Signalling receptor activity
+npr1a	i24	0.15	3.0	Signalling receptor activity
+npr1a	i25	0.15	3.0	Signalling receptor activity
+npr1a	i20	0.15	3.0	Signalling receptor activity
+npr1a	i7	0.15	3.0	Signalling receptor activity
+npr1a	i9	0.15	3.0	Signalling receptor activity
+npr1a	i3	0.15	3.0	Signalling receptor activity
+npr1a	i26	0.15	3.0	Signalling receptor activity
+npr1a	i29	0.15	3.0	Signalling receptor activity
+npr1a	i27	0.15	3.0	Signalling receptor activity
+npr1a	i4	2.70	36.0	Signalling receptor activity
+npr1a	i14	0.15	3.0	Signalling receptor activity
+npr1a	i21	0.15	3.0	Signalling receptor activity
+npr1a	i23	0.15	3.0	Signalling receptor activity
+npr1a	i32	0.15	3.0	Signalling receptor activity
+npr1a	i1	2.60	48.0	Signalling receptor activity
+npr1a	i6	0.15	3.0	Signalling receptor activity
+npr1a	i10	0.15	3.0	Signalling receptor activity
+npr1a	i11	0.15	3.0	Signalling receptor activity
+npr1a	i17	0.15	3.0	Signalling receptor activity
+npr1a	i30	0.15	3.0	Signalling receptor activity
+npr1a	i13	0.15	3.0	Signalling receptor activity
+npr1a	i5	0.15	3.0	Signalling receptor activity
+npr1a	i15	0.15	3.0	Signalling receptor activity
+npr1a	i19	0.15	3.0	Signalling receptor activity
+npr1a	i22	0.15	3.0	Signalling receptor activity
+npr1a	i28	0.15	3.0	Signalling receptor activity
+npr1a	i31	0.15	3.0	Signalling receptor activity
+npr1a	i33	0.15	3.0	Signalling receptor activity
+chrna2b	i2	0.15	3.0	Signalling receptor activity
+chrna2b	i8	0.15	3.0	Signalling receptor activity
+chrna2b	i12	0.15	3.0	Signalling receptor activity
+chrna2b	i18	0.15	3.0	Signalling receptor activity
+chrna2b	i16	0.15	3.0	Signalling receptor activity
+chrna2b	i24	0.15	3.0	Signalling receptor activity
+chrna2b	i25	0.15	3.0	Signalling receptor activity
+chrna2b	i20	2.80	28.0	Signalling receptor activity
+chrna2b	i7	0.15	3.0	Signalling receptor activity
+chrna2b	i9	0.15	3.0	Signalling receptor activity
+chrna2b	i3	0.15	3.0	Signalling receptor activity
+chrna2b	i26	0.15	3.0	Signalling receptor activity
+chrna2b	i29	0.15	3.0	Signalling receptor activity
+chrna2b	i27	0.15	3.0	Signalling receptor activity
+chrna2b	i4	0.15	3.0	Signalling receptor activity
+chrna2b	i14	0.15	3.0	Signalling receptor activity
+chrna2b	i21	0.15	3.0	Signalling receptor activity
+chrna2b	i23	0.15	3.0	Signalling receptor activity
+chrna2b	i32	0.15	3.0	Signalling receptor activity
+chrna2b	i1	0.15	3.0	Signalling receptor activity
+chrna2b	i6	2.60	48.0	Signalling receptor activity
+chrna2b	i10	0.15	3.0	Signalling receptor activity
+chrna2b	i11	0.15	3.0	Signalling receptor activity
+chrna2b	i17	0.15	3.0	Signalling receptor activity
+chrna2b	i30	0.15	3.0	Signalling receptor activity
+chrna2b	i13	0.15	3.0	Signalling receptor activity
+chrna2b	i5	0.15	3.0	Signalling receptor activity
+chrna2b	i15	0.15	3.0	Signalling receptor activity
+chrna2b	i19	0.15	3.0	Signalling receptor activity
+chrna2b	i22	0.15	3.0	Signalling receptor activity
+chrna2b	i28	2.60	28.0	Signalling receptor activity
+chrna2b	i31	0.15	3.0	Signalling receptor activity
+chrna2b	i33	0.15	3.0	Signalling receptor activity
+pth2r	i2	0.15	3.0	Signalling receptor activity
+pth2r	i8	0.15	3.0	Signalling receptor activity
+pth2r	i12	0.15	3.0	Signalling receptor activity
+pth2r	i18	0.15	3.0	Signalling receptor activity
+pth2r	i16	0.15	3.0	Signalling receptor activity
+pth2r	i24	2.60	32.0	Signalling receptor activity
+pth2r	i25	0.15	3.0	Signalling receptor activity
+pth2r	i20	0.15	3.0	Signalling receptor activity
+pth2r	i7	0.15	3.0	Signalling receptor activity
+pth2r	i9	0.15	3.0	Signalling receptor activity
+pth2r	i3	0.15	3.0	Signalling receptor activity
+pth2r	i26	0.15	3.0	Signalling receptor activity
+pth2r	i29	0.15	3.0	Signalling receptor activity
+pth2r	i27	0.15	3.0	Signalling receptor activity
+pth2r	i4	0.15	3.0	Signalling receptor activity
+pth2r	i14	0.15	3.0	Signalling receptor activity
+pth2r	i21	1.90	26.0	Signalling receptor activity
+pth2r	i23	1.90	24.0	Signalling receptor activity
+pth2r	i32	0.15	3.0	Signalling receptor activity
+pth2r	i1	0.15	3.0	Signalling receptor activity
+pth2r	i6	0.15	3.0	Signalling receptor activity
+pth2r	i10	2.70	45.0	Signalling receptor activity
+pth2r	i11	0.15	3.0	Signalling receptor activity
+pth2r	i17	0.15	3.0	Signalling receptor activity
+pth2r	i30	0.15	3.0	Signalling receptor activity
+pth2r	i13	0.15	3.0	Signalling receptor activity
+pth2r	i5	0.15	3.0	Signalling receptor activity
+pth2r	i15	0.15	3.0	Signalling receptor activity
+pth2r	i19	0.15	3.0	Signalling receptor activity
+pth2r	i22	0.15	3.0	Signalling receptor activity
+pth2r	i28	0.15	3.0	Signalling receptor activity
+pth2r	i31	0.15	3.0	Signalling receptor activity
+pth2r	i33	2.60	26.0	Signalling receptor activity
+nxph3	i2	0.15	3.0	Signalling receptor activity
+nxph3	i8	0.15	3.0	Signalling receptor activity
+nxph3	i12	0.15	3.0	Signalling receptor activity
+nxph3	i18	0.15	3.0	Signalling receptor activity
+nxph3	i16	0.15	3.0	Signalling receptor activity
+nxph3	i24	0.15	3.0	Signalling receptor activity
+nxph3	i25	0.15	3.0	Signalling receptor activity
+nxph3	i20	0.15	3.0	Signalling receptor activity
+nxph3	i7	0.15	3.0	Signalling receptor activity
+nxph3	i9	0.15	3.0	Signalling receptor activity
+nxph3	i3	0.15	3.0	Signalling receptor activity
+nxph3	i26	0.15	3.0	Signalling receptor activity
+nxph3	i29	0.15	3.0	Signalling receptor activity
+nxph3	i27	0.15	3.0	Signalling receptor activity
+nxph3	i4	0.15	3.0	Signalling receptor activity
+nxph3	i14	0.15	3.0	Signalling receptor activity
+nxph3	i21	0.15	3.0	Signalling receptor activity
+nxph3	i23	0.15	3.0	Signalling receptor activity
+nxph3	i32	0.15	3.0	Signalling receptor activity
+nxph3	i1	0.15	3.0	Signalling receptor activity
+nxph3	i6	0.15	3.0	Signalling receptor activity
+nxph3	i10	0.15	3.0	Signalling receptor activity
+nxph3	i11	2.70	24.0	Signalling receptor activity
+nxph3	i17	0.15	3.0	Signalling receptor activity
+nxph3	i30	0.15	3.0	Signalling receptor activity
+nxph3	i13	0.15	3.0	Signalling receptor activity
+nxph3	i5	0.15	3.0	Signalling receptor activity
+nxph3	i15	0.15	3.0	Signalling receptor activity
+nxph3	i19	0.15	3.0	Signalling receptor activity
+nxph3	i22	0.15	3.0	Signalling receptor activity
+nxph3	i28	0.15	3.0	Signalling receptor activity
+nxph3	i31	0.15	3.0	Signalling receptor activity
+nxph3	i33	0.15	3.0	Signalling receptor activity
+opn4b	i2	0.15	3.0	Signalling receptor activity
+opn4b	i8	0.15	3.0	Signalling receptor activity
+opn4b	i12	0.15	3.0	Signalling receptor activity
+opn4b	i18	0.15	3.0	Signalling receptor activity
+opn4b	i16	0.15	3.0	Signalling receptor activity
+opn4b	i24	0.15	3.0	Signalling receptor activity
+opn4b	i25	0.15	3.0	Signalling receptor activity
+opn4b	i20	0.15	3.0	Signalling receptor activity
+opn4b	i7	0.15	3.0	Signalling receptor activity
+opn4b	i9	0.15	3.0	Signalling receptor activity
+opn4b	i3	0.15	3.0	Signalling receptor activity
+opn4b	i26	0.15	3.0	Signalling receptor activity
+opn4b	i29	0.15	3.0	Signalling receptor activity
+opn4b	i27	0.15	3.0	Signalling receptor activity
+opn4b	i4	0.15	3.0	Signalling receptor activity
+opn4b	i14	0.15	3.0	Signalling receptor activity
+opn4b	i21	0.15	3.0	Signalling receptor activity
+opn4b	i23	0.15	3.0	Signalling receptor activity
+opn4b	i32	0.15	3.0	Signalling receptor activity
+opn4b	i1	0.15	3.0	Signalling receptor activity
+opn4b	i6	0.15	3.0	Signalling receptor activity
+opn4b	i10	0.15	3.0	Signalling receptor activity
+opn4b	i11	0.15	3.0	Signalling receptor activity
+opn4b	i17	2.80	26.0	Signalling receptor activity
+opn4b	i30	0.15	3.0	Signalling receptor activity
+opn4b	i13	0.15	3.0	Signalling receptor activity
+opn4b	i5	0.15	3.0	Signalling receptor activity
+opn4b	i15	0.15	3.0	Signalling receptor activity
+opn4b	i19	0.15	3.0	Signalling receptor activity
+opn4b	i22	0.15	3.0	Signalling receptor activity
+opn4b	i28	0.15	3.0	Signalling receptor activity
+opn4b	i31	0.15	3.0	Signalling receptor activity
+opn4b	i33	0.15	3.0	Signalling receptor activity
+chrna6	i2	0.15	3.0	Signalling receptor activity
+chrna6	i8	0.15	3.0	Signalling receptor activity
+chrna6	i12	0.15	3.0	Signalling receptor activity
+chrna6	i18	0.15	3.0	Signalling receptor activity
+chrna6	i16	0.15	3.0	Signalling receptor activity
+chrna6	i24	0.15	3.0	Signalling receptor activity
+chrna6	i25	1.90	22.0	Signalling receptor activity
+chrna6	i20	0.15	3.0	Signalling receptor activity
+chrna6	i7	0.15	3.0	Signalling receptor activity
+chrna6	i9	0.15	3.0	Signalling receptor activity
+chrna6	i3	0.15	3.0	Signalling receptor activity
+chrna6	i26	2.30	38.0	Signalling receptor activity
+chrna6	i29	0.15	3.0	Signalling receptor activity
+chrna6	i27	1.70	24.0	Signalling receptor activity
+chrna6	i4	0.15	3.0	Signalling receptor activity
+chrna6	i14	0.15	3.0	Signalling receptor activity
+chrna6	i21	2.60	48.0	Signalling receptor activity
+chrna6	i23	0.15	3.0	Signalling receptor activity
+chrna6	i32	1.80	28.0	Signalling receptor activity
+chrna6	i1	0.15	3.0	Signalling receptor activity
+chrna6	i6	0.15	3.0	Signalling receptor activity
+chrna6	i10	0.15	3.0	Signalling receptor activity
+chrna6	i11	0.15	3.0	Signalling receptor activity
+chrna6	i17	0.15	3.0	Signalling receptor activity
+chrna6	i30	2.70	54.0	Signalling receptor activity
+chrna6	i13	2.40	32.0	Signalling receptor activity
+chrna6	i5	0.15	3.0	Signalling receptor activity
+chrna6	i15	0.15	3.0	Signalling receptor activity
+chrna6	i19	0.15	3.0	Signalling receptor activity
+chrna6	i22	0.15	3.0	Signalling receptor activity
+chrna6	i28	0.15	3.0	Signalling receptor activity
+chrna6	i31	0.15	3.0	Signalling receptor activity
+chrna6	i33	0.15	3.0	Signalling receptor activity
+ccbe1	i2	0.15	3.0	Ca binding
+ccbe1	i8	0.15	3.0	Ca binding
+ccbe1	i12	0.15	3.0	Ca binding
+ccbe1	i18	0.15	3.0	Ca binding
+ccbe1	i16	0.15	3.0	Ca binding
+ccbe1	i24	0.15	3.0	Ca binding
+ccbe1	i25	0.15	3.0	Ca binding
+ccbe1	i20	0.15	3.0	Ca binding
+ccbe1	i7	0.15	3.0	Ca binding
+ccbe1	i9	0.15	3.0	Ca binding
+ccbe1	i3	0.15	3.0	Ca binding
+ccbe1	i26	0.15	3.0	Ca binding
+ccbe1	i29	0.15	3.0	Ca binding
+ccbe1	i27	0.15	3.0	Ca binding
+ccbe1	i4	0.15	3.0	Ca binding
+ccbe1	i14	0.15	3.0	Ca binding
+ccbe1	i21	0.15	3.0	Ca binding
+ccbe1	i23	0.15	3.0	Ca binding
+ccbe1	i32	0.15	3.0	Ca binding
+ccbe1	i1	0.15	3.0	Ca binding
+ccbe1	i6	0.15	3.0	Ca binding
+ccbe1	i10	0.15	3.0	Ca binding
+ccbe1	i11	0.15	3.0	Ca binding
+ccbe1	i17	0.15	3.0	Ca binding
+ccbe1	i30	0.15	3.0	Ca binding
+ccbe1	i13	2.70	28.0	Ca binding
+ccbe1	i5	0.15	3.0	Ca binding
+ccbe1	i15	0.15	3.0	Ca binding
+ccbe1	i19	0.15	3.0	Ca binding
+ccbe1	i22	0.15	3.0	Ca binding
+ccbe1	i28	0.15	3.0	Ca binding
+ccbe1	i31	0.15	3.0	Ca binding
+ccbe1	i33	0.15	3.0	Ca binding
+calb2b	i2	0.15	3.0	Ca binding
+calb2b	i8	0.15	3.0	Ca binding
+calb2b	i12	1.50	28.0	Ca binding
+calb2b	i18	1.30	28.0	Ca binding
+calb2b	i16	0.15	3.0	Ca binding
+calb2b	i24	0.15	3.0	Ca binding
+calb2b	i25	1.40	26.0	Ca binding
+calb2b	i20	0.15	3.0	Ca binding
+calb2b	i7	0.15	3.0	Ca binding
+calb2b	i9	1.40	22.0	Ca binding
+calb2b	i3	0.15	3.0	Ca binding
+calb2b	i26	0.15	3.0	Ca binding
+calb2b	i29	0.15	3.0	Ca binding
+calb2b	i27	1.50	22.0	Ca binding
+calb2b	i4	0.15	3.0	Ca binding
+calb2b	i14	0.15	3.0	Ca binding
+calb2b	i21	0.15	3.0	Ca binding
+calb2b	i23	0.15	3.0	Ca binding
+calb2b	i32	1.30	28.0	Ca binding
+calb2b	i1	0.15	3.0	Ca binding
+calb2b	i6	0.15	3.0	Ca binding
+calb2b	i10	0.15	3.0	Ca binding
+calb2b	i11	0.15	3.0	Ca binding
+calb2b	i17	0.15	3.0	Ca binding
+calb2b	i30	0.15	3.0	Ca binding
+calb2b	i13	2.80	72.0	Ca binding
+calb2b	i5	0.15	3.0	Ca binding
+calb2b	i15	0.15	3.0	Ca binding
+calb2b	i19	2.20	24.0	Ca binding
+calb2b	i22	0.15	3.0	Ca binding
+calb2b	i28	0.15	3.0	Ca binding
+calb2b	i31	0.15	3.0	Ca binding
+calb2b	i33	2.50	42.0	Ca binding
+sv2ca	i2	0.15	3.0	Miscellaneous
+sv2ca	i8	0.15	3.0	Miscellaneous
+sv2ca	i12	0.15	3.0	Miscellaneous
+sv2ca	i18	0.15	3.0	Miscellaneous
+sv2ca	i16	0.15	3.0	Miscellaneous
+sv2ca	i24	0.15	3.0	Miscellaneous
+sv2ca	i25	0.15	3.0	Miscellaneous
+sv2ca	i20	0.15	3.0	Miscellaneous
+sv2ca	i7	0.15	3.0	Miscellaneous
+sv2ca	i9	0.15	3.0	Miscellaneous
+sv2ca	i3	0.15	3.0	Miscellaneous
+sv2ca	i26	0.15	3.0	Miscellaneous
+sv2ca	i29	0.15	3.0	Miscellaneous
+sv2ca	i27	0.15	3.0	Miscellaneous
+sv2ca	i4	0.15	3.0	Miscellaneous
+sv2ca	i14	0.15	3.0	Miscellaneous
+sv2ca	i21	0.15	3.0	Miscellaneous
+sv2ca	i23	0.15	3.0	Miscellaneous
+sv2ca	i32	0.15	3.0	Miscellaneous
+sv2ca	i1	0.15	3.0	Miscellaneous
+sv2ca	i6	0.15	3.0	Miscellaneous
+sv2ca	i10	0.15	3.0	Miscellaneous
+sv2ca	i11	0.15	3.0	Miscellaneous
+sv2ca	i17	0.15	3.0	Miscellaneous
+sv2ca	i30	0.15	3.0	Miscellaneous
+sv2ca	i13	0.15	3.0	Miscellaneous
+sv2ca	i5	2.80	38.0	Miscellaneous
+sv2ca	i15	0.15	3.0	Miscellaneous
+sv2ca	i19	2.20	20.0	Miscellaneous
+sv2ca	i22	0.15	3.0	Miscellaneous
+sv2ca	i28	0.15	3.0	Miscellaneous
+sv2ca	i31	0.15	3.0	Miscellaneous
+sv2ca	i33	0.15	3.0	Miscellaneous
+cyth4a	i2	0.15	3.0	Miscellaneous
+cyth4a	i8	0.15	3.0	Miscellaneous
+cyth4a	i12	0.15	3.0	Miscellaneous
+cyth4a	i18	0.15	3.0	Miscellaneous
+cyth4a	i16	0.15	3.0	Miscellaneous
+cyth4a	i24	0.15	3.0	Miscellaneous
+cyth4a	i25	0.15	3.0	Miscellaneous
+cyth4a	i20	0.15	3.0	Miscellaneous
+cyth4a	i7	0.15	3.0	Miscellaneous
+cyth4a	i9	0.15	3.0	Miscellaneous
+cyth4a	i3	0.15	3.0	Miscellaneous
+cyth4a	i26	0.15	3.0	Miscellaneous
+cyth4a	i29	0.15	3.0	Miscellaneous
+cyth4a	i27	0.15	3.0	Miscellaneous
+cyth4a	i4	0.15	3.0	Miscellaneous
+cyth4a	i14	0.15	3.0	Miscellaneous
+cyth4a	i21	0.15	3.0	Miscellaneous
+cyth4a	i23	0.15	3.0	Miscellaneous
+cyth4a	i32	0.15	3.0	Miscellaneous
+cyth4a	i1	0.15	3.0	Miscellaneous
+cyth4a	i6	0.15	3.0	Miscellaneous
+cyth4a	i10	2.80	28.0	Miscellaneous
+cyth4a	i11	0.15	3.0	Miscellaneous
+cyth4a	i17	0.15	3.0	Miscellaneous
+cyth4a	i30	0.15	3.0	Miscellaneous
+cyth4a	i13	0.15	3.0	Miscellaneous
+cyth4a	i5	0.15	3.0	Miscellaneous
+cyth4a	i15	0.15	3.0	Miscellaneous
+cyth4a	i19	0.15	3.0	Miscellaneous
+cyth4a	i22	0.15	3.0	Miscellaneous
+cyth4a	i28	0.15	3.0	Miscellaneous
+cyth4a	i31	0.15	3.0	Miscellaneous
+cyth4a	i33	0.15	3.0	Miscellaneous
+rpp25b	i2	0.15	3.0	Miscellaneous
+rpp25b	i8	0.15	3.0	Miscellaneous
+rpp25b	i12	0.15	3.0	Miscellaneous
+rpp25b	i18	0.15	3.0	Miscellaneous
+rpp25b	i16	0.15	3.0	Miscellaneous
+rpp25b	i24	0.15	3.0	Miscellaneous
+rpp25b	i25	0.15	3.0	Miscellaneous
+rpp25b	i20	0.15	3.0	Miscellaneous
+rpp25b	i7	0.15	3.0	Miscellaneous
+rpp25b	i9	0.15	3.0	Miscellaneous
+rpp25b	i3	0.15	3.0	Miscellaneous
+rpp25b	i26	0.15	3.0	Miscellaneous
+rpp25b	i29	0.15	3.0	Miscellaneous
+rpp25b	i27	0.15	3.0	Miscellaneous
+rpp25b	i4	0.15	3.0	Miscellaneous
+rpp25b	i14	0.15	3.0	Miscellaneous
+rpp25b	i21	0.15	3.0	Miscellaneous
+rpp25b	i23	0.15	3.0	Miscellaneous
+rpp25b	i32	0.15	3.0	Miscellaneous
+rpp25b	i1	0.15	3.0	Miscellaneous
+rpp25b	i6	0.15	3.0	Miscellaneous
+rpp25b	i10	0.15	3.0	Miscellaneous
+rpp25b	i11	0.15	3.0	Miscellaneous
+rpp25b	i17	0.15	3.0	Miscellaneous
+rpp25b	i30	0.15	3.0	Miscellaneous
+rpp25b	i13	0.15	3.0	Miscellaneous
+rpp25b	i5	0.15	3.0	Miscellaneous
+rpp25b	i15	2.70	32.0	Miscellaneous
+rpp25b	i19	0.15	3.0	Miscellaneous
+rpp25b	i22	0.15	3.0	Miscellaneous
+rpp25b	i28	0.15	3.0	Miscellaneous
+rpp25b	i31	0.15	3.0	Miscellaneous
+rpp25b	i33	0.15	3.0	Miscellaneous
+gjd2b	i2	0.15	3.0	Miscellaneous
+gjd2b	i8	0.15	3.0	Miscellaneous
+gjd2b	i12	0.15	3.0	Miscellaneous
+gjd2b	i18	0.15	3.0	Miscellaneous
+gjd2b	i16	0.15	3.0	Miscellaneous
+gjd2b	i24	0.15	3.0	Miscellaneous
+gjd2b	i25	0.15	3.0	Miscellaneous
+gjd2b	i20	0.15	3.0	Miscellaneous
+gjd2b	i7	0.15	3.0	Miscellaneous
+gjd2b	i9	0.15	3.0	Miscellaneous
+gjd2b	i3	0.15	3.0	Miscellaneous
+gjd2b	i26	0.15	3.0	Miscellaneous
+gjd2b	i29	0.15	3.0	Miscellaneous
+gjd2b	i27	0.15	3.0	Miscellaneous
+gjd2b	i4	0.15	3.0	Miscellaneous
+gjd2b	i14	2.40	24.0	Miscellaneous
+gjd2b	i21	0.15	3.0	Miscellaneous
+gjd2b	i23	0.15	3.0	Miscellaneous
+gjd2b	i32	0.15	3.0	Miscellaneous
+gjd2b	i1	0.15	3.0	Miscellaneous
+gjd2b	i6	0.15	3.0	Miscellaneous
+gjd2b	i10	0.15	3.0	Miscellaneous
+gjd2b	i11	0.15	3.0	Miscellaneous
+gjd2b	i17	0.15	3.0	Miscellaneous
+gjd2b	i30	0.15	3.0	Miscellaneous
+gjd2b	i13	0.15	3.0	Miscellaneous
+gjd2b	i5	2.70	36.0	Miscellaneous
+gjd2b	i15	0.15	3.0	Miscellaneous
+gjd2b	i19	2.70	34.0	Miscellaneous
+gjd2b	i22	0.15	3.0	Miscellaneous
+gjd2b	i28	0.15	3.0	Miscellaneous
+gjd2b	i31	0.15	3.0	Miscellaneous
+gjd2b	i33	0.15	3.0	Miscellaneous
+ftr82	i2	0.15	3.0	Miscellaneous
+ftr82	i8	0.15	3.0	Miscellaneous
+ftr82	i12	0.15	3.0	Miscellaneous
+ftr82	i18	0.15	3.0	Miscellaneous
+ftr82	i16	0.15	3.0	Miscellaneous
+ftr82	i24	0.15	3.0	Miscellaneous
+ftr82	i25	0.15	3.0	Miscellaneous
+ftr82	i20	0.15	3.0	Miscellaneous
+ftr82	i7	0.15	3.0	Miscellaneous
+ftr82	i9	0.15	3.0	Miscellaneous
+ftr82	i3	0.15	3.0	Miscellaneous
+ftr82	i26	0.15	3.0	Miscellaneous
+ftr82	i29	0.15	3.0	Miscellaneous
+ftr82	i27	0.15	3.0	Miscellaneous
+ftr82	i4	0.15	3.0	Miscellaneous
+ftr82	i14	0.15	3.0	Miscellaneous
+ftr82	i21	0.15	3.0	Miscellaneous
+ftr82	i23	0.15	3.0	Miscellaneous
+ftr82	i32	0.15	3.0	Miscellaneous
+ftr82	i1	0.15	3.0	Miscellaneous
+ftr82	i6	0.15	3.0	Miscellaneous
+ftr82	i10	0.15	3.0	Miscellaneous
+ftr82	i11	0.15	3.0	Miscellaneous
+ftr82	i17	0.15	3.0	Miscellaneous
+ftr82	i30	0.15	3.0	Miscellaneous
+ftr82	i13	0.15	3.0	Miscellaneous
+ftr82	i5	0.15	3.0	Miscellaneous
+ftr82	i15	0.15	3.0	Miscellaneous
+ftr82	i19	0.15	3.0	Miscellaneous
+ftr82	i22	2.80	24.0	Miscellaneous
+ftr82	i28	0.15	3.0	Miscellaneous
+ftr82	i31	0.15	3.0	Miscellaneous
+ftr82	i33	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i2	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i8	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i12	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i18	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i16	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i24	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i25	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i20	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i7	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i9	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i3	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i26	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i29	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i27	2.60	54.0	Miscellaneous
+si:dkeyp−51b7.3	i4	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i14	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i21	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i23	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i32	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i1	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i6	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i10	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i11	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i17	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i30	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i13	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i5	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i15	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i19	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i22	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i28	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i31	0.15	3.0	Miscellaneous
+si:dkeyp−51b7.3	i33	0.15	3.0	Miscellaneous
+man2a1	i2	0.15	3.0	Miscellaneous
+man2a1	i8	0.15	3.0	Miscellaneous
+man2a1	i12	0.15	3.0	Miscellaneous
+man2a1	i18	0.15	3.0	Miscellaneous
+man2a1	i16	0.15	3.0	Miscellaneous
+man2a1	i24	0.15	3.0	Miscellaneous
+man2a1	i25	0.15	3.0	Miscellaneous
+man2a1	i20	0.15	3.0	Miscellaneous
+man2a1	i7	0.15	3.0	Miscellaneous
+man2a1	i9	0.15	3.0	Miscellaneous
+man2a1	i3	0.15	3.0	Miscellaneous
+man2a1	i26	0.15	3.0	Miscellaneous
+man2a1	i29	0.15	3.0	Miscellaneous
+man2a1	i27	0.15	3.0	Miscellaneous
+man2a1	i4	0.15	3.0	Miscellaneous
+man2a1	i14	0.15	3.0	Miscellaneous
+man2a1	i21	0.15	3.0	Miscellaneous
+man2a1	i23	0.15	3.0	Miscellaneous
+man2a1	i32	0.15	3.0	Miscellaneous
+man2a1	i1	0.15	3.0	Miscellaneous
+man2a1	i6	0.15	3.0	Miscellaneous
+man2a1	i10	0.15	3.0	Miscellaneous
+man2a1	i11	0.15	3.0	Miscellaneous
+man2a1	i17	0.15	3.0	Miscellaneous
+man2a1	i30	0.15	3.0	Miscellaneous
+man2a1	i13	0.15	3.0	Miscellaneous
+man2a1	i5	0.15	3.0	Miscellaneous
+man2a1	i15	0.15	3.0	Miscellaneous
+man2a1	i19	0.15	3.0	Miscellaneous
+man2a1	i22	0.15	3.0	Miscellaneous
+man2a1	i28	2.70	42.0	Miscellaneous
+man2a1	i31	0.15	3.0	Miscellaneous
+man2a1	i33	0.15	3.0	Miscellaneous
+chodl	i2	0.15	3.0	Miscellaneous
+chodl	i8	0.15	3.0	Miscellaneous
+chodl	i12	0.15	3.0	Miscellaneous
+chodl	i18	0.15	3.0	Miscellaneous
+chodl	i16	0.15	3.0	Miscellaneous
+chodl	i24	0.15	3.0	Miscellaneous
+chodl	i25	0.15	3.0	Miscellaneous
+chodl	i20	0.15	3.0	Miscellaneous
+chodl	i7	0.15	3.0	Miscellaneous
+chodl	i9	0.15	3.0	Miscellaneous
+chodl	i3	0.15	3.0	Miscellaneous
+chodl	i26	2.80	58.0	Miscellaneous
+chodl	i29	0.15	3.0	Miscellaneous
+chodl	i27	0.15	3.0	Miscellaneous
+chodl	i4	0.15	3.0	Miscellaneous
+chodl	i14	0.15	3.0	Miscellaneous
+chodl	i21	0.15	3.0	Miscellaneous
+chodl	i23	0.15	3.0	Miscellaneous
+chodl	i32	0.15	3.0	Miscellaneous
+chodl	i1	0.15	3.0	Miscellaneous
+chodl	i6	0.15	3.0	Miscellaneous
+chodl	i10	0.15	3.0	Miscellaneous
+chodl	i11	0.15	3.0	Miscellaneous
+chodl	i17	0.15	3.0	Miscellaneous
+chodl	i30	0.15	3.0	Miscellaneous
+chodl	i13	0.15	3.0	Miscellaneous
+chodl	i5	0.15	3.0	Miscellaneous
+chodl	i15	0.15	3.0	Miscellaneous
+chodl	i19	0.15	3.0	Miscellaneous
+chodl	i22	0.15	3.0	Miscellaneous
+chodl	i28	0.15	3.0	Miscellaneous
+chodl	i31	2.80	76.0	Miscellaneous
+chodl	i33	0.15	3.0	Miscellaneous
+CR846082.1	i2	0.15	3.0	Miscellaneous
+CR846082.1	i8	0.15	3.0	Miscellaneous
+CR846082.1	i12	0.15	3.0	Miscellaneous
+CR846082.1	i18	2.40	18.0	Miscellaneous
+CR846082.1	i16	0.15	3.0	Miscellaneous
+CR846082.1	i24	0.15	3.0	Miscellaneous
+CR846082.1	i25	0.15	3.0	Miscellaneous
+CR846082.1	i20	2.40	18.0	Miscellaneous
+CR846082.1	i7	0.15	3.0	Miscellaneous
+CR846082.1	i9	0.15	3.0	Miscellaneous
+CR846082.1	i3	0.15	3.0	Miscellaneous
+CR846082.1	i26	0.15	3.0	Miscellaneous
+CR846082.1	i29	0.15	3.0	Miscellaneous
+CR846082.1	i27	0.15	3.0	Miscellaneous
+CR846082.1	i4	0.15	3.0	Miscellaneous
+CR846082.1	i14	0.15	3.0	Miscellaneous
+CR846082.1	i21	0.15	3.0	Miscellaneous
+CR846082.1	i23	0.15	3.0	Miscellaneous
+CR846082.1	i32	0.15	3.0	Miscellaneous
+CR846082.1	i1	0.15	3.0	Miscellaneous
+CR846082.1	i6	0.15	3.0	Miscellaneous
+CR846082.1	i10	0.15	3.0	Miscellaneous
+CR846082.1	i11	0.15	3.0	Miscellaneous
+CR846082.1	i17	0.15	3.0	Miscellaneous
+CR846082.1	i30	0.15	3.0	Miscellaneous
+CR846082.1	i13	0.15	3.0	Miscellaneous
+CR846082.1	i5	0.15	3.0	Miscellaneous
+CR846082.1	i15	0.15	3.0	Miscellaneous
+CR846082.1	i19	0.15	3.0	Miscellaneous
+CR846082.1	i22	0.15	3.0	Miscellaneous
+CR846082.1	i28	0.15	3.0	Miscellaneous
+CR846082.1	i31	2.70	34.0	Miscellaneous
+CR846082.1	i33	0.15	3.0	Miscellaneous
+lmod2b	i2	0.15	3.0	Miscellaneous
+lmod2b	i8	0.15	3.0	Miscellaneous
+lmod2b	i12	0.15	3.0	Miscellaneous
+lmod2b	i18	0.15	3.0	Miscellaneous
+lmod2b	i16	0.15	3.0	Miscellaneous
+lmod2b	i24	0.15	3.0	Miscellaneous
+lmod2b	i25	0.15	3.0	Miscellaneous
+lmod2b	i20	0.15	3.0	Miscellaneous
+lmod2b	i7	0.15	3.0	Miscellaneous
+lmod2b	i9	0.15	3.0	Miscellaneous
+lmod2b	i3	0.15	3.0	Miscellaneous
+lmod2b	i26	0.15	3.0	Miscellaneous
+lmod2b	i29	0.15	3.0	Miscellaneous
+lmod2b	i27	0.15	3.0	Miscellaneous
+lmod2b	i4	0.15	3.0	Miscellaneous
+lmod2b	i14	0.15	3.0	Miscellaneous
+lmod2b	i21	0.15	3.0	Miscellaneous
+lmod2b	i23	0.15	3.0	Miscellaneous
+lmod2b	i32	0.15	3.0	Miscellaneous
+lmod2b	i1	0.15	3.0	Miscellaneous
+lmod2b	i6	0.15	3.0	Miscellaneous
+lmod2b	i10	0.15	3.0	Miscellaneous
+lmod2b	i11	0.15	3.0	Miscellaneous
+lmod2b	i17	0.15	3.0	Miscellaneous
+lmod2b	i30	0.15	3.0	Miscellaneous
+lmod2b	i13	0.15	3.0	Miscellaneous
+lmod2b	i5	0.15	3.0	Miscellaneous
+lmod2b	i15	0.15	3.0	Miscellaneous
+lmod2b	i19	0.15	3.0	Miscellaneous
+lmod2b	i22	0.15	3.0	Miscellaneous
+lmod2b	i28	0.15	3.0	Miscellaneous
+lmod2b	i31	0.15	3.0	Miscellaneous
+lmod2b	i33	2.80	34.0	Miscellaneous

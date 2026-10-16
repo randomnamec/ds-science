@@ -1,0 +1,68 @@
+{
+  "_comment": "Shared column-alias table for the PCA/Ordination DataContract (Spec v2.0.0). Read by BOTH python/pca_engine.py and R/pca_engine.R. Matching is case-insensitive and ignores non-alphanumeric characters (so 'PC_1' == 'pc1' == 'PC.1'). Order = priority.",
+  "sample_id": [
+    "sample_id", "sampleid", "sample", "samples", "sample_name", "samplename",
+    "id", "cell_id", "cellid", "cell", "barcode", "obs_id", "obs", "observation",
+    "individual", "accession", "subject", "patient", "name", "row.names", "rownames", "x", "unnamed: 0"
+  ],
+  "pc1": [
+    "pc1", "pc_1", "pc.1", "principalcomponent1", "dim1", "dim_1", "dim.1", "dimension1",
+    "axis1", "axis_1", "axis.1", "pcoa1", "pcoa_1", "pcoa.1", "mds1", "mds_1", "mds.1",
+    "nmds1", "nmds_1", "t1", "t_1", "plsda1", "harmony1", "harmony_1", "comp1", "comp.1",
+    "component1", "score1", "coord1", "x_val"
+  ],
+  "pc2": [
+    "pc2", "pc_2", "pc.2", "principalcomponent2", "dim2", "dim_2", "dim.2", "dimension2",
+    "axis2", "axis_2", "axis.2", "pcoa2", "pcoa_2", "pcoa.2", "mds2", "mds_2", "mds.2",
+    "nmds2", "nmds_2", "t2", "t_2", "plsda2", "harmony2", "harmony_2", "comp2", "comp.2",
+    "component2", "score2", "coord2", "y_val"
+  ],
+  "pc2_fallback": [
+    "pc3", "pc_3", "pc.3", "principalcomponent3", "dim3", "dim_3", "dim.3", "dimension3",
+    "axis3", "axis_3", "axis.3", "mds3", "pcoa3"
+  ],
+  "feature_id_matrix": [
+    "feature_id", "feature", "gene", "genes", "gene_id", "geneid", "gene_name", "genename",
+    "gene_symbol", "genesymbol", "symbol", "protein", "protein_id", "metabolite", "probe", "otu", "asv"
+  ],
+  "optional": {
+    "group": [
+      "group", "condition", "cell_type", "celltype", "cluster", "subtype", "cohort",
+      "batch", "tissue", "treatment", "population", "category", "disease", "state",
+      "origin", "sample_origin", "sampleorigin", "class", "lineage", "stage", "period"
+    ],
+    "ellipse_group": [
+      "ellipse_group", "ellipsegroup", "cluster_ellipse", "supergroup", "ellipse_id", "region_group"
+    ],
+    "shape": [
+      "shape", "donor", "sex", "gender", "timepoint", "time", "replicate", "rep",
+      "tech", "technology", "platform", "marker_shape", "point_shape"
+    ],
+    "score": [
+      "score", "value", "expression", "norm_exp", "normexp", "ec50", "log_ec50",
+      "color_val", "colorval", "continuous_val", "pixel_count", "pixelcount", "density",
+      "size", "abundance", "intensity", "ucell_score"
+    ],
+    "facet": [
+      "facet", "panel", "marker", "gene_panel", "contrast", "comparison", "view"
+    ],
+    "facet_row": [
+      "facet_row", "row_panel", "row_facet", "color_by"
+    ],
+    "facet_col": [
+      "facet_col", "col_panel", "col_facet", "embedding", "method"
+    ],
+    "pc1_var": [
+      "pc1_var", "pc1_variance", "pc1_pct", "var_pc1", "var1", "r2_pc1"
+    ],
+    "pc2_var": [
+      "pc2_var", "pc2_variance", "pc2_pct", "var_pc2", "var2", "r2_pc2"
+    ],
+    "label": [
+      "label", "label_text", "callout", "sample_label", "annotation"
+    ],
+    "layer": [
+      "layer", "point_role", "role", "record_type"
+    ]
+  }
+}

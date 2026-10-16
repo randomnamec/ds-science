@@ -1,0 +1,485 @@
+row_id	col_id	value	sig_label
+B cells naive	B cells naive	1.000	**
+B cells naive	B cells memory	-0.480	**
+B cells naive	Plasma cells	0.220	**
+B cells naive	T cells CD8	0.154	
+B cells naive	T cells CD4 naive	-0.027	
+B cells naive	T cells CD4 memory resting	0.076	
+B cells naive	T cells CD4 memory activated	0.126	
+B cells naive	T cells follicular helper	-0.022	
+B cells naive	T cells regulatory (Tregs)	-0.044	
+B cells naive	T cells gamma delta	0.043	
+B cells naive	NK cells resting	0.034	
+B cells naive	NK cells activated	-0.017	
+B cells naive	Monocytes	0.041	
+B cells naive	Macrophages M0	0.141	
+B cells naive	Macrophages M1	0.000	
+B cells naive	Macrophages M2	-0.081	
+B cells naive	Dendritic cells resting	-0.027	
+B cells naive	Dendritic cells activated	-0.022	
+B cells naive	Mast cells resting	-0.101	
+B cells naive	Mast cells activated	-0.091	
+B cells naive	Eosinophils	0.065	
+B cells naive	Neutrophils	-0.038	
+B cells memory	B cells naive	-0.480	**
+B cells memory	B cells memory	1.000	**
+B cells memory	Plasma cells	0.146	
+B cells memory	T cells CD8	-0.067	
+B cells memory	T cells CD4 naive	-0.110	
+B cells memory	T cells CD4 memory resting	0.086	
+B cells memory	T cells CD4 memory activated	0.124	
+B cells memory	T cells follicular helper	-0.057	
+B cells memory	T cells regulatory (Tregs)	0.180	*
+B cells memory	T cells gamma delta	-0.079	
+B cells memory	NK cells resting	-0.084	
+B cells memory	NK cells activated	0.017	
+B cells memory	Monocytes	0.001	
+B cells memory	Macrophages M0	-0.062	
+B cells memory	Macrophages M1	0.200	*
+B cells memory	Macrophages M2	-0.126	
+B cells memory	Dendritic cells resting	0.180	*
+B cells memory	Dendritic cells activated	0.004	
+B cells memory	Mast cells resting	0.148	
+B cells memory	Mast cells activated	0.056	
+B cells memory	Eosinophils	0.009	
+B cells memory	Neutrophils	-0.107	
+Plasma cells	B cells naive	0.220	**
+Plasma cells	B cells memory	0.146	
+Plasma cells	Plasma cells	1.000	**
+Plasma cells	T cells CD8	0.320	**
+Plasma cells	T cells CD4 naive	-0.250	**
+Plasma cells	T cells CD4 memory resting	-0.064	
+Plasma cells	T cells CD4 memory activated	-0.052	
+Plasma cells	T cells follicular helper	0.089	
+Plasma cells	T cells regulatory (Tregs)	0.123	
+Plasma cells	T cells gamma delta	0.130	
+Plasma cells	NK cells resting	0.155	
+Plasma cells	NK cells activated	0.155	
+Plasma cells	Monocytes	0.146	
+Plasma cells	Macrophages M0	-0.320	**
+Plasma cells	Macrophages M1	-0.118	
+Plasma cells	Macrophages M2	0.280	**
+Plasma cells	Dendritic cells resting	0.240	*
+Plasma cells	Dendritic cells activated	-0.099	
+Plasma cells	Mast cells resting	0.220	*
+Plasma cells	Mast cells activated	-0.049	
+Plasma cells	Eosinophils	0.026	
+Plasma cells	Neutrophils	-0.111	
+T cells CD8	B cells naive	0.154	
+T cells CD8	B cells memory	-0.067	
+T cells CD8	Plasma cells	0.320	**
+T cells CD8	T cells CD8	1.000	**
+T cells CD8	T cells CD4 naive	-0.260	*
+T cells CD8	T cells CD4 memory resting	0.114	
+T cells CD8	T cells CD4 memory activated	0.045	
+T cells CD8	T cells follicular helper	0.023	
+T cells CD8	T cells regulatory (Tregs)	0.260	**
+T cells CD8	T cells gamma delta	-0.090	
+T cells CD8	NK cells resting	-0.064	
+T cells CD8	NK cells activated	-0.092	
+T cells CD8	Monocytes	0.220	*
+T cells CD8	Macrophages M0	-0.280	**
+T cells CD8	Macrophages M1	0.116	
+T cells CD8	Macrophages M2	0.240	*
+T cells CD8	Dendritic cells resting	0.280	**
+T cells CD8	Dendritic cells activated	0.035	
+T cells CD8	Mast cells resting	0.220	*
+T cells CD8	Mast cells activated	0.081	
+T cells CD8	Eosinophils	-0.051	
+T cells CD8	Neutrophils	-0.029	
+T cells CD4 naive	B cells naive	-0.027	
+T cells CD4 naive	B cells memory	-0.110	
+T cells CD4 naive	Plasma cells	-0.250	**
+T cells CD4 naive	T cells CD8	-0.260	*
+T cells CD4 naive	T cells CD4 naive	1.000	**
+T cells CD4 naive	T cells CD4 memory resting	-0.280	**
+T cells CD4 naive	T cells CD4 memory activated	-0.019	
+T cells CD4 naive	T cells follicular helper	0.088	
+T cells CD4 naive	T cells regulatory (Tregs)	-0.280	**
+T cells CD4 naive	T cells gamma delta	-0.220	*
+T cells CD4 naive	NK cells resting	0.092	
+T cells CD4 naive	NK cells activated	-0.078	
+T cells CD4 naive	Monocytes	0.142	
+T cells CD4 naive	Macrophages M0	-0.104	
+T cells CD4 naive	Macrophages M1	-0.240	**
+T cells CD4 naive	Macrophages M2	-0.260	**
+T cells CD4 naive	Dendritic cells resting	-0.220	*
+T cells CD4 naive	Dendritic cells activated	0.129	
+T cells CD4 naive	Mast cells resting	-0.110	
+T cells CD4 naive	Mast cells activated	-0.061	
+T cells CD4 naive	Eosinophils	0.114	
+T cells CD4 naive	Neutrophils	-0.086	
+T cells CD4 memory resting	B cells naive	0.076	
+T cells CD4 memory resting	B cells memory	0.086	
+T cells CD4 memory resting	Plasma cells	-0.064	
+T cells CD4 memory resting	T cells CD8	0.114	
+T cells CD4 memory resting	T cells CD4 naive	-0.280	**
+T cells CD4 memory resting	T cells CD4 memory resting	1.000	**
+T cells CD4 memory resting	T cells CD4 memory activated	-0.016	
+T cells CD4 memory resting	T cells follicular helper	-0.005	
+T cells CD4 memory resting	T cells regulatory (Tregs)	-0.066	
+T cells CD4 memory resting	T cells gamma delta	0.073	
+T cells CD4 memory resting	NK cells resting	0.115	
+T cells CD4 memory resting	NK cells activated	0.122	
+T cells CD4 memory resting	Monocytes	-0.038	
+T cells CD4 memory resting	Macrophages M0	-0.280	**
+T cells CD4 memory resting	Macrophages M1	0.260	**
+T cells CD4 memory resting	Macrophages M2	0.280	**
+T cells CD4 memory resting	Dendritic cells resting	0.280	**
+T cells CD4 memory resting	Dendritic cells activated	0.019	
+T cells CD4 memory resting	Mast cells resting	-0.065	
+T cells CD4 memory resting	Mast cells activated	-0.067	
+T cells CD4 memory resting	Eosinophils	-0.200	*
+T cells CD4 memory resting	Neutrophils	0.180	*
+T cells CD4 memory activated	B cells naive	0.126	
+T cells CD4 memory activated	B cells memory	0.124	
+T cells CD4 memory activated	Plasma cells	-0.052	
+T cells CD4 memory activated	T cells CD8	0.045	
+T cells CD4 memory activated	T cells CD4 naive	-0.019	
+T cells CD4 memory activated	T cells CD4 memory resting	-0.016	
+T cells CD4 memory activated	T cells CD4 memory activated	1.000	**
+T cells CD4 memory activated	T cells follicular helper	-0.360	**
+T cells CD4 memory activated	T cells regulatory (Tregs)	-0.260	**
+T cells CD4 memory activated	T cells gamma delta	-0.092	
+T cells CD4 memory activated	NK cells resting	0.200	*
+T cells CD4 memory activated	NK cells activated	-0.240	**
+T cells CD4 memory activated	Monocytes	0.142	
+T cells CD4 memory activated	Macrophages M0	0.220	*
+T cells CD4 memory activated	Macrophages M1	0.126	
+T cells CD4 memory activated	Macrophages M2	0.093	
+T cells CD4 memory activated	Dendritic cells resting	0.015	
+T cells CD4 memory activated	Dendritic cells activated	0.007	
+T cells CD4 memory activated	Mast cells resting	0.019	
+T cells CD4 memory activated	Mast cells activated	-0.280	**
+T cells CD4 memory activated	Eosinophils	0.021	
+T cells CD4 memory activated	Neutrophils	-0.010	
+T cells follicular helper	B cells naive	-0.022	
+T cells follicular helper	B cells memory	-0.057	
+T cells follicular helper	Plasma cells	0.089	
+T cells follicular helper	T cells CD8	0.023	
+T cells follicular helper	T cells CD4 naive	0.088	
+T cells follicular helper	T cells CD4 memory resting	-0.005	
+T cells follicular helper	T cells CD4 memory activated	-0.360	**
+T cells follicular helper	T cells follicular helper	1.000	**
+T cells follicular helper	T cells regulatory (Tregs)	-0.100	
+T cells follicular helper	T cells gamma delta	-0.102	
+T cells follicular helper	NK cells resting	-0.220	*
+T cells follicular helper	NK cells activated	0.200	*
+T cells follicular helper	Monocytes	0.146	
+T cells follicular helper	Macrophages M0	-0.260	**
+T cells follicular helper	Macrophages M1	0.260	**
+T cells follicular helper	Macrophages M2	0.005	
+T cells follicular helper	Dendritic cells resting	0.146	
+T cells follicular helper	Dendritic cells activated	-0.091	
+T cells follicular helper	Mast cells resting	0.026	
+T cells follicular helper	Mast cells activated	0.280	**
+T cells follicular helper	Eosinophils	-0.078	
+T cells follicular helper	Neutrophils	-0.064	
+T cells regulatory (Tregs)	B cells naive	-0.044	
+T cells regulatory (Tregs)	B cells memory	0.180	*
+T cells regulatory (Tregs)	Plasma cells	0.123	
+T cells regulatory (Tregs)	T cells CD8	0.260	**
+T cells regulatory (Tregs)	T cells CD4 naive	-0.280	**
+T cells regulatory (Tregs)	T cells CD4 memory resting	-0.066	
+T cells regulatory (Tregs)	T cells CD4 memory activated	-0.260	**
+T cells regulatory (Tregs)	T cells follicular helper	-0.100	
+T cells regulatory (Tregs)	T cells regulatory (Tregs)	1.000	**
+T cells regulatory (Tregs)	T cells gamma delta	-0.131	
+T cells regulatory (Tregs)	NK cells resting	-0.104	
+T cells regulatory (Tregs)	NK cells activated	0.135	
+T cells regulatory (Tregs)	Monocytes	-0.044	
+T cells regulatory (Tregs)	Macrophages M0	0.042	
+T cells regulatory (Tregs)	Macrophages M1	-0.000	
+T cells regulatory (Tregs)	Macrophages M2	-0.020	
+T cells regulatory (Tregs)	Dendritic cells resting	0.220	*
+T cells regulatory (Tregs)	Dendritic cells activated	0.020	
+T cells regulatory (Tregs)	Mast cells resting	-0.084	
+T cells regulatory (Tregs)	Mast cells activated	0.157	
+T cells regulatory (Tregs)	Eosinophils	0.105	
+T cells regulatory (Tregs)	Neutrophils	0.082	
+T cells gamma delta	B cells naive	0.043	
+T cells gamma delta	B cells memory	-0.079	
+T cells gamma delta	Plasma cells	0.130	
+T cells gamma delta	T cells CD8	-0.090	
+T cells gamma delta	T cells CD4 naive	-0.220	*
+T cells gamma delta	T cells CD4 memory resting	0.073	
+T cells gamma delta	T cells CD4 memory activated	-0.092	
+T cells gamma delta	T cells follicular helper	-0.102	
+T cells gamma delta	T cells regulatory (Tregs)	-0.131	
+T cells gamma delta	T cells gamma delta	1.000	**
+T cells gamma delta	NK cells resting	-0.320	**
+T cells gamma delta	NK cells activated	0.001	
+T cells gamma delta	Monocytes	-0.094	
+T cells gamma delta	Macrophages M0	-0.280	**
+T cells gamma delta	Macrophages M1	0.280	**
+T cells gamma delta	Macrophages M2	0.260	**
+T cells gamma delta	Dendritic cells resting	0.136	
+T cells gamma delta	Dendritic cells activated	-0.038	
+T cells gamma delta	Mast cells resting	-0.125	
+T cells gamma delta	Mast cells activated	-0.037	
+T cells gamma delta	Eosinophils	0.098	
+T cells gamma delta	Neutrophils	0.047	
+NK cells resting	B cells naive	0.034	
+NK cells resting	B cells memory	-0.084	
+NK cells resting	Plasma cells	0.155	
+NK cells resting	T cells CD8	-0.064	
+NK cells resting	T cells CD4 naive	0.092	
+NK cells resting	T cells CD4 memory resting	0.115	
+NK cells resting	T cells CD4 memory activated	0.200	*
+NK cells resting	T cells follicular helper	-0.220	*
+NK cells resting	T cells regulatory (Tregs)	-0.104	
+NK cells resting	T cells gamma delta	-0.320	**
+NK cells resting	NK cells resting	1.000	**
+NK cells resting	NK cells activated	-0.420	**
+NK cells resting	Monocytes	0.085	
+NK cells resting	Macrophages M0	0.098	
+NK cells resting	Macrophages M1	-0.220	*
+NK cells resting	Macrophages M2	-0.076	
+NK cells resting	Dendritic cells resting	0.137	
+NK cells resting	Dendritic cells activated	-0.009	
+NK cells resting	Mast cells resting	0.052	
+NK cells resting	Mast cells activated	-0.139	
+NK cells resting	Eosinophils	0.158	
+NK cells resting	Neutrophils	-0.056	
+NK cells activated	B cells naive	-0.017	
+NK cells activated	B cells memory	0.017	
+NK cells activated	Plasma cells	0.155	
+NK cells activated	T cells CD8	-0.092	
+NK cells activated	T cells CD4 naive	-0.078	
+NK cells activated	T cells CD4 memory resting	0.122	
+NK cells activated	T cells CD4 memory activated	-0.240	**
+NK cells activated	T cells follicular helper	0.200	*
+NK cells activated	T cells regulatory (Tregs)	0.135	
+NK cells activated	T cells gamma delta	0.001	
+NK cells activated	NK cells resting	-0.420	**
+NK cells activated	NK cells activated	1.000	**
+NK cells activated	Monocytes	-0.121	
+NK cells activated	Macrophages M0	-0.220	*
+NK cells activated	Macrophages M1	-0.003	
+NK cells activated	Macrophages M2	-0.101	
+NK cells activated	Dendritic cells resting	0.280	**
+NK cells activated	Dendritic cells activated	-0.094	
+NK cells activated	Mast cells resting	0.050	
+NK cells activated	Mast cells activated	-0.022	
+NK cells activated	Eosinophils	0.137	
+NK cells activated	Neutrophils	-0.044	
+Monocytes	B cells naive	0.041	
+Monocytes	B cells memory	0.001	
+Monocytes	Plasma cells	0.146	
+Monocytes	T cells CD8	0.220	*
+Monocytes	T cells CD4 naive	0.142	
+Monocytes	T cells CD4 memory resting	-0.038	
+Monocytes	T cells CD4 memory activated	0.142	
+Monocytes	T cells follicular helper	0.146	
+Monocytes	T cells regulatory (Tregs)	-0.044	
+Monocytes	T cells gamma delta	-0.094	
+Monocytes	NK cells resting	0.085	
+Monocytes	NK cells activated	-0.121	
+Monocytes	Monocytes	1.000	**
+Monocytes	Macrophages M0	0.078	
+Monocytes	Macrophages M1	-0.002	
+Monocytes	Macrophages M2	-0.220	*
+Monocytes	Dendritic cells resting	0.058	
+Monocytes	Dendritic cells activated	0.040	
+Monocytes	Mast cells resting	0.002	
+Monocytes	Mast cells activated	0.145	
+Monocytes	Eosinophils	-0.037	
+Monocytes	Neutrophils	-0.087	
+Macrophages M0	B cells naive	0.141	
+Macrophages M0	B cells memory	-0.062	
+Macrophages M0	Plasma cells	-0.320	**
+Macrophages M0	T cells CD8	-0.280	**
+Macrophages M0	T cells CD4 naive	-0.104	
+Macrophages M0	T cells CD4 memory resting	-0.280	**
+Macrophages M0	T cells CD4 memory activated	0.220	*
+Macrophages M0	T cells follicular helper	-0.260	**
+Macrophages M0	T cells regulatory (Tregs)	0.042	
+Macrophages M0	T cells gamma delta	-0.280	**
+Macrophages M0	NK cells resting	0.098	
+Macrophages M0	NK cells activated	-0.220	*
+Macrophages M0	Monocytes	0.078	
+Macrophages M0	Macrophages M0	1.000	**
+Macrophages M0	Macrophages M1	-0.220	*
+Macrophages M0	Macrophages M2	-0.450	**
+Macrophages M0	Dendritic cells resting	-0.380	**
+Macrophages M0	Dendritic cells activated	0.063	
+Macrophages M0	Mast cells resting	-0.280	**
+Macrophages M0	Mast cells activated	-0.280	**
+Macrophages M0	Eosinophils	0.114	
+Macrophages M0	Neutrophils	-0.320	**
+Macrophages M1	B cells naive	0.000	
+Macrophages M1	B cells memory	0.200	*
+Macrophages M1	Plasma cells	-0.118	
+Macrophages M1	T cells CD8	0.116	
+Macrophages M1	T cells CD4 naive	-0.240	**
+Macrophages M1	T cells CD4 memory resting	0.260	**
+Macrophages M1	T cells CD4 memory activated	0.126	
+Macrophages M1	T cells follicular helper	0.260	**
+Macrophages M1	T cells regulatory (Tregs)	-0.000	
+Macrophages M1	T cells gamma delta	0.280	**
+Macrophages M1	NK cells resting	-0.220	*
+Macrophages M1	NK cells activated	-0.003	
+Macrophages M1	Monocytes	-0.002	
+Macrophages M1	Macrophages M0	-0.220	*
+Macrophages M1	Macrophages M1	1.000	**
+Macrophages M1	Macrophages M2	-0.128	
+Macrophages M1	Dendritic cells resting	0.280	**
+Macrophages M1	Dendritic cells activated	-0.005	
+Macrophages M1	Mast cells resting	0.220	*
+Macrophages M1	Mast cells activated	0.128	
+Macrophages M1	Eosinophils	0.085	
+Macrophages M1	Neutrophils	0.158	
+Macrophages M2	B cells naive	-0.081	
+Macrophages M2	B cells memory	-0.126	
+Macrophages M2	Plasma cells	0.280	**
+Macrophages M2	T cells CD8	0.240	*
+Macrophages M2	T cells CD4 naive	-0.260	**
+Macrophages M2	T cells CD4 memory resting	0.280	**
+Macrophages M2	T cells CD4 memory activated	0.093	
+Macrophages M2	T cells follicular helper	0.005	
+Macrophages M2	T cells regulatory (Tregs)	-0.020	
+Macrophages M2	T cells gamma delta	0.260	**
+Macrophages M2	NK cells resting	-0.076	
+Macrophages M2	NK cells activated	-0.101	
+Macrophages M2	Monocytes	-0.220	*
+Macrophages M2	Macrophages M0	-0.450	**
+Macrophages M2	Macrophages M1	-0.128	
+Macrophages M2	Macrophages M2	1.000	**
+Macrophages M2	Dendritic cells resting	0.320	**
+Macrophages M2	Dendritic cells activated	0.019	
+Macrophages M2	Mast cells resting	0.280	**
+Macrophages M2	Mast cells activated	0.058	
+Macrophages M2	Eosinophils	-0.049	
+Macrophages M2	Neutrophils	0.260	**
+Dendritic cells resting	B cells naive	-0.027	
+Dendritic cells resting	B cells memory	0.180	*
+Dendritic cells resting	Plasma cells	0.240	*
+Dendritic cells resting	T cells CD8	0.280	**
+Dendritic cells resting	T cells CD4 naive	-0.220	*
+Dendritic cells resting	T cells CD4 memory resting	0.280	**
+Dendritic cells resting	T cells CD4 memory activated	0.015	
+Dendritic cells resting	T cells follicular helper	0.146	
+Dendritic cells resting	T cells regulatory (Tregs)	0.220	*
+Dendritic cells resting	T cells gamma delta	0.136	
+Dendritic cells resting	NK cells resting	0.137	
+Dendritic cells resting	NK cells activated	0.280	**
+Dendritic cells resting	Monocytes	0.058	
+Dendritic cells resting	Macrophages M0	-0.380	**
+Dendritic cells resting	Macrophages M1	0.280	**
+Dendritic cells resting	Macrophages M2	0.320	**
+Dendritic cells resting	Dendritic cells resting	1.000	**
+Dendritic cells resting	Dendritic cells activated	0.144	
+Dendritic cells resting	Mast cells resting	0.240	*
+Dendritic cells resting	Mast cells activated	-0.030	
+Dendritic cells resting	Eosinophils	0.082	
+Dendritic cells resting	Neutrophils	-0.019	
+Dendritic cells activated	B cells naive	-0.022	
+Dendritic cells activated	B cells memory	0.004	
+Dendritic cells activated	Plasma cells	-0.099	
+Dendritic cells activated	T cells CD8	0.035	
+Dendritic cells activated	T cells CD4 naive	0.129	
+Dendritic cells activated	T cells CD4 memory resting	0.019	
+Dendritic cells activated	T cells CD4 memory activated	0.007	
+Dendritic cells activated	T cells follicular helper	-0.091	
+Dendritic cells activated	T cells regulatory (Tregs)	0.020	
+Dendritic cells activated	T cells gamma delta	-0.038	
+Dendritic cells activated	NK cells resting	-0.009	
+Dendritic cells activated	NK cells activated	-0.094	
+Dendritic cells activated	Monocytes	0.040	
+Dendritic cells activated	Macrophages M0	0.063	
+Dendritic cells activated	Macrophages M1	-0.005	
+Dendritic cells activated	Macrophages M2	0.019	
+Dendritic cells activated	Dendritic cells resting	0.144	
+Dendritic cells activated	Dendritic cells activated	1.000	**
+Dendritic cells activated	Mast cells resting	0.029	
+Dendritic cells activated	Mast cells activated	0.076	
+Dendritic cells activated	Eosinophils	0.013	
+Dendritic cells activated	Neutrophils	0.132	
+Mast cells resting	B cells naive	-0.101	
+Mast cells resting	B cells memory	0.148	
+Mast cells resting	Plasma cells	0.220	*
+Mast cells resting	T cells CD8	0.220	*
+Mast cells resting	T cells CD4 naive	-0.110	
+Mast cells resting	T cells CD4 memory resting	-0.065	
+Mast cells resting	T cells CD4 memory activated	0.019	
+Mast cells resting	T cells follicular helper	0.026	
+Mast cells resting	T cells regulatory (Tregs)	-0.084	
+Mast cells resting	T cells gamma delta	-0.125	
+Mast cells resting	NK cells resting	0.052	
+Mast cells resting	NK cells activated	0.050	
+Mast cells resting	Monocytes	0.002	
+Mast cells resting	Macrophages M0	-0.280	**
+Mast cells resting	Macrophages M1	0.220	*
+Mast cells resting	Macrophages M2	0.280	**
+Mast cells resting	Dendritic cells resting	0.240	*
+Mast cells resting	Dendritic cells activated	0.029	
+Mast cells resting	Mast cells resting	1.000	**
+Mast cells resting	Mast cells activated	-0.360	**
+Mast cells resting	Eosinophils	-0.014	
+Mast cells resting	Neutrophils	0.054	
+Mast cells activated	B cells naive	-0.091	
+Mast cells activated	B cells memory	0.056	
+Mast cells activated	Plasma cells	-0.049	
+Mast cells activated	T cells CD8	0.081	
+Mast cells activated	T cells CD4 naive	-0.061	
+Mast cells activated	T cells CD4 memory resting	-0.067	
+Mast cells activated	T cells CD4 memory activated	-0.280	**
+Mast cells activated	T cells follicular helper	0.280	**
+Mast cells activated	T cells regulatory (Tregs)	0.157	
+Mast cells activated	T cells gamma delta	-0.037	
+Mast cells activated	NK cells resting	-0.139	
+Mast cells activated	NK cells activated	-0.022	
+Mast cells activated	Monocytes	0.145	
+Mast cells activated	Macrophages M0	-0.280	**
+Mast cells activated	Macrophages M1	0.128	
+Mast cells activated	Macrophages M2	0.058	
+Mast cells activated	Dendritic cells resting	-0.030	
+Mast cells activated	Dendritic cells activated	0.076	
+Mast cells activated	Mast cells resting	-0.360	**
+Mast cells activated	Mast cells activated	1.000	**
+Mast cells activated	Eosinophils	-0.037	
+Mast cells activated	Neutrophils	-0.018	
+Eosinophils	B cells naive	0.065	
+Eosinophils	B cells memory	0.009	
+Eosinophils	Plasma cells	0.026	
+Eosinophils	T cells CD8	-0.051	
+Eosinophils	T cells CD4 naive	0.114	
+Eosinophils	T cells CD4 memory resting	-0.200	*
+Eosinophils	T cells CD4 memory activated	0.021	
+Eosinophils	T cells follicular helper	-0.078	
+Eosinophils	T cells regulatory (Tregs)	0.105	
+Eosinophils	T cells gamma delta	0.098	
+Eosinophils	NK cells resting	0.158	
+Eosinophils	NK cells activated	0.137	
+Eosinophils	Monocytes	-0.037	
+Eosinophils	Macrophages M0	0.114	
+Eosinophils	Macrophages M1	0.085	
+Eosinophils	Macrophages M2	-0.049	
+Eosinophils	Dendritic cells resting	0.082	
+Eosinophils	Dendritic cells activated	0.013	
+Eosinophils	Mast cells resting	-0.014	
+Eosinophils	Mast cells activated	-0.037	
+Eosinophils	Eosinophils	1.000	**
+Eosinophils	Neutrophils	-0.008	
+Neutrophils	B cells naive	-0.038	
+Neutrophils	B cells memory	-0.107	
+Neutrophils	Plasma cells	-0.111	
+Neutrophils	T cells CD8	-0.029	
+Neutrophils	T cells CD4 naive	-0.086	
+Neutrophils	T cells CD4 memory resting	0.180	*
+Neutrophils	T cells CD4 memory activated	-0.010	
+Neutrophils	T cells follicular helper	-0.064	
+Neutrophils	T cells regulatory (Tregs)	0.082	
+Neutrophils	T cells gamma delta	0.047	
+Neutrophils	NK cells resting	-0.056	
+Neutrophils	NK cells activated	-0.044	
+Neutrophils	Monocytes	-0.087	
+Neutrophils	Macrophages M0	-0.320	**
+Neutrophils	Macrophages M1	0.158	
+Neutrophils	Macrophages M2	0.260	**
+Neutrophils	Dendritic cells resting	-0.019	
+Neutrophils	Dendritic cells activated	0.132	
+Neutrophils	Mast cells resting	0.054	
+Neutrophils	Mast cells activated	-0.018	
+Neutrophils	Eosinophils	-0.008	
+Neutrophils	Neutrophils	1.000	**

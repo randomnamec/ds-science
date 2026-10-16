@@ -1,0 +1,171 @@
+row_id	col_id	value	size	sig_label	col_group	right_label	cell_geom
+K02967	K02967	1.0	1.0		KO_self	small subunit ribosomal protein S2	circle
+K02967	K03701	0.0	0.0		KO_self	small subunit ribosomal protein S2	circle
+K02967	K00845	0.0	0.0		KO_self	small subunit ribosomal protein S2	circle
+K02967	K01990	0.0	0.0		KO_self	small subunit ribosomal protein S2	circle
+K02967	K06147	0.0	0.0		KO_self	small subunit ribosomal protein S2	circle
+K02967	K02014	0.0	0.0		KO_self	small subunit ribosomal protein S2	circle
+K02967	K01190	0.0	0.0		KO_self	small subunit ribosomal protein S2	circle
+K02967	K02529	0.0	0.0		KO_self	small subunit ribosomal protein S2	circle
+K02967	K01834	0.0	0.0		KO_self	small subunit ribosomal protein S2	circle
+K02967	K00927	0.0	0.0		KO_self	small subunit ribosomal protein S2	circle
+K02967	Escherichia coli	0.78	0.78		Species	small subunit ribosomal protein S2	circle
+K02967	Veillonella dispar	0.65	0.65		Species	small subunit ribosomal protein S2	circle
+K02967	Bacteroides plebeius	0.0	0.0		Species	small subunit ribosomal protein S2	circle
+K02967	Bacteroides uniformis	0.0	0.0		Species	small subunit ribosomal protein S2	circle
+K02967	Roseburia inulinivorans	0.0	0.0		Species	small subunit ribosomal protein S2	circle
+K02967	Eubacterium eligens	0.0	0.0		Species	small subunit ribosomal protein S2	circle
+K02967	Plaque	0.48	1.0	*	Plaque	small subunit ribosomal protein S2	tile
+K03701	K02967	0.42	0.42		KO_self	excinuclease ABC subunit A	circle
+K03701	K03701	1.0	1.0		KO_self	excinuclease ABC subunit A	circle
+K03701	K00845	0.0	0.0		KO_self	excinuclease ABC subunit A	circle
+K03701	K01990	0.0	0.0		KO_self	excinuclease ABC subunit A	circle
+K03701	K06147	0.0	0.0		KO_self	excinuclease ABC subunit A	circle
+K03701	K02014	0.0	0.0		KO_self	excinuclease ABC subunit A	circle
+K03701	K01190	0.0	0.0		KO_self	excinuclease ABC subunit A	circle
+K03701	K02529	0.0	0.0		KO_self	excinuclease ABC subunit A	circle
+K03701	K01834	0.0	0.0		KO_self	excinuclease ABC subunit A	circle
+K03701	K00927	0.0	0.0		KO_self	excinuclease ABC subunit A	circle
+K03701	Escherichia coli	0.0	0.0		Species	excinuclease ABC subunit A	circle
+K03701	Veillonella dispar	0.0	0.0		Species	excinuclease ABC subunit A	circle
+K03701	Bacteroides plebeius	0.52	0.52		Species	excinuclease ABC subunit A	circle
+K03701	Bacteroides uniformis	0.58	0.58		Species	excinuclease ABC subunit A	circle
+K03701	Roseburia inulinivorans	0.45	0.45		Species	excinuclease ABC subunit A	circle
+K03701	Eubacterium eligens	0.55	0.55		Species	excinuclease ABC subunit A	circle
+K03701	Plaque	-0.55	1.0	*	Plaque	excinuclease ABC subunit A	tile
+K00845	K02967	0.78	0.78		KO_self	glucokinase [EC:2.7.1.2]	circle
+K00845	K03701	0.72	0.72		KO_self	glucokinase [EC:2.7.1.2]	circle
+K00845	K00845	1.0	1.0		KO_self	glucokinase [EC:2.7.1.2]	circle
+K00845	K01990	0.0	0.0		KO_self	glucokinase [EC:2.7.1.2]	circle
+K00845	K06147	0.0	0.0		KO_self	glucokinase [EC:2.7.1.2]	circle
+K00845	K02014	0.0	0.0		KO_self	glucokinase [EC:2.7.1.2]	circle
+K00845	K01190	0.0	0.0		KO_self	glucokinase [EC:2.7.1.2]	circle
+K00845	K02529	0.0	0.0		KO_self	glucokinase [EC:2.7.1.2]	circle
+K00845	K01834	0.0	0.0		KO_self	glucokinase [EC:2.7.1.2]	circle
+K00845	K00927	0.0	0.0		KO_self	glucokinase [EC:2.7.1.2]	circle
+K00845	Escherichia coli	0.0	0.0		Species	glucokinase [EC:2.7.1.2]	circle
+K00845	Veillonella dispar	0.0	0.0		Species	glucokinase [EC:2.7.1.2]	circle
+K00845	Bacteroides plebeius	0.48	0.48		Species	glucokinase [EC:2.7.1.2]	circle
+K00845	Bacteroides uniformis	0.62	0.62		Species	glucokinase [EC:2.7.1.2]	circle
+K00845	Roseburia inulinivorans	0.58	0.58		Species	glucokinase [EC:2.7.1.2]	circle
+K00845	Eubacterium eligens	0.52	0.52		Species	glucokinase [EC:2.7.1.2]	circle
+K00845	Plaque	-0.52	1.0	*	Plaque	glucokinase [EC:2.7.1.2]	tile
+K01990	K02967	0.0	0.0		KO_self	ABC-2 type transport system ATP-binding protein	circle
+K01990	K03701	0.76	0.76		KO_self	ABC-2 type transport system ATP-binding protein	circle
+K01990	K00845	0.85	0.85		KO_self	ABC-2 type transport system ATP-binding protein	circle
+K01990	K01990	1.0	1.0		KO_self	ABC-2 type transport system ATP-binding protein	circle
+K01990	K06147	0.0	0.0		KO_self	ABC-2 type transport system ATP-binding protein	circle
+K01990	K02014	0.0	0.0		KO_self	ABC-2 type transport system ATP-binding protein	circle
+K01990	K01190	0.0	0.0		KO_self	ABC-2 type transport system ATP-binding protein	circle
+K01990	K02529	0.0	0.0		KO_self	ABC-2 type transport system ATP-binding protein	circle
+K01990	K01834	0.0	0.0		KO_self	ABC-2 type transport system ATP-binding protein	circle
+K01990	K00927	0.0	0.0		KO_self	ABC-2 type transport system ATP-binding protein	circle
+K01990	Escherichia coli	0.0	0.0		Species	ABC-2 type transport system ATP-binding protein	circle
+K01990	Veillonella dispar	0.0	0.0		Species	ABC-2 type transport system ATP-binding protein	circle
+K01990	Bacteroides plebeius	0.42	0.42		Species	ABC-2 type transport system ATP-binding protein	circle
+K01990	Bacteroides uniformis	0.48	0.48		Species	ABC-2 type transport system ATP-binding protein	circle
+K01990	Roseburia inulinivorans	0.55	0.55		Species	ABC-2 type transport system ATP-binding protein	circle
+K01990	Eubacterium eligens	0.6	0.6		Species	ABC-2 type transport system ATP-binding protein	circle
+K01990	Plaque	-0.48	1.0	*	Plaque	ABC-2 type transport system ATP-binding protein	tile
+K06147	K02967	0.0	0.0		KO_self	ATP-binding cassette, subfamily B, bacterial	circle
+K06147	K03701	0.68	0.68		KO_self	ATP-binding cassette, subfamily B, bacterial	circle
+K06147	K00845	0.78	0.78		KO_self	ATP-binding cassette, subfamily B, bacterial	circle
+K06147	K01990	0.92	0.92		KO_self	ATP-binding cassette, subfamily B, bacterial	circle
+K06147	K06147	1.0	1.0		KO_self	ATP-binding cassette, subfamily B, bacterial	circle
+K06147	K02014	0.0	0.0		KO_self	ATP-binding cassette, subfamily B, bacterial	circle
+K06147	K01190	0.0	0.0		KO_self	ATP-binding cassette, subfamily B, bacterial	circle
+K06147	K02529	0.0	0.0		KO_self	ATP-binding cassette, subfamily B, bacterial	circle
+K06147	K01834	0.0	0.0		KO_self	ATP-binding cassette, subfamily B, bacterial	circle
+K06147	K00927	0.0	0.0		KO_self	ATP-binding cassette, subfamily B, bacterial	circle
+K06147	Escherichia coli	0.0	0.0		Species	ATP-binding cassette, subfamily B, bacterial	circle
+K06147	Veillonella dispar	0.0	0.0		Species	ATP-binding cassette, subfamily B, bacterial	circle
+K06147	Bacteroides plebeius	0.4	0.4		Species	ATP-binding cassette, subfamily B, bacterial	circle
+K06147	Bacteroides uniformis	0.5	0.5		Species	ATP-binding cassette, subfamily B, bacterial	circle
+K06147	Roseburia inulinivorans	0.58	0.58		Species	ATP-binding cassette, subfamily B, bacterial	circle
+K06147	Eubacterium eligens	0.62	0.62		Species	ATP-binding cassette, subfamily B, bacterial	circle
+K06147	Plaque	-0.58	1.0	*	Plaque	ATP-binding cassette, subfamily B, bacterial	tile
+K02014	K02967	0.0	0.0		KO_self	iron complex outermembrane recepter protein	circle
+K02014	K03701	0.82	0.82		KO_self	iron complex outermembrane recepter protein	circle
+K02014	K00845	0.88	0.88		KO_self	iron complex outermembrane recepter protein	circle
+K02014	K01990	0.74	0.74		KO_self	iron complex outermembrane recepter protein	circle
+K02014	K06147	0.79	0.79		KO_self	iron complex outermembrane recepter protein	circle
+K02014	K02014	1.0	1.0		KO_self	iron complex outermembrane recepter protein	circle
+K02014	K01190	0.0	0.0		KO_self	iron complex outermembrane recepter protein	circle
+K02014	K02529	0.0	0.0		KO_self	iron complex outermembrane recepter protein	circle
+K02014	K01834	0.0	0.0		KO_self	iron complex outermembrane recepter protein	circle
+K02014	K00927	0.0	0.0		KO_self	iron complex outermembrane recepter protein	circle
+K02014	Escherichia coli	0.0	0.0		Species	iron complex outermembrane recepter protein	circle
+K02014	Veillonella dispar	0.0	0.0		Species	iron complex outermembrane recepter protein	circle
+K02014	Bacteroides plebeius	0.62	0.62		Species	iron complex outermembrane recepter protein	circle
+K02014	Bacteroides uniformis	0.72	0.72		Species	iron complex outermembrane recepter protein	circle
+K02014	Roseburia inulinivorans	0.38	0.38		Species	iron complex outermembrane recepter protein	circle
+K02014	Eubacterium eligens	0.0	0.0		Species	iron complex outermembrane recepter protein	circle
+K02014	Plaque	-0.62	1.0	*	Plaque	iron complex outermembrane recepter protein	tile
+K01190	K02967	0.0	0.0		KO_self	beta-galactosidase [EC:3.2.1.23]	circle
+K01190	K03701	0.62	0.62		KO_self	beta-galactosidase [EC:3.2.1.23]	circle
+K01190	K00845	0.71	0.71		KO_self	beta-galactosidase [EC:3.2.1.23]	circle
+K01190	K01990	0.81	0.81		KO_self	beta-galactosidase [EC:3.2.1.23]	circle
+K01190	K06147	0.86	0.86		KO_self	beta-galactosidase [EC:3.2.1.23]	circle
+K01190	K02014	0.75	0.75		KO_self	beta-galactosidase [EC:3.2.1.23]	circle
+K01190	K01190	1.0	1.0		KO_self	beta-galactosidase [EC:3.2.1.23]	circle
+K01190	K02529	0.0	0.0		KO_self	beta-galactosidase [EC:3.2.1.23]	circle
+K01190	K01834	0.0	0.0		KO_self	beta-galactosidase [EC:3.2.1.23]	circle
+K01190	K00927	0.0	0.0		KO_self	beta-galactosidase [EC:3.2.1.23]	circle
+K01190	Escherichia coli	0.0	0.0		Species	beta-galactosidase [EC:3.2.1.23]	circle
+K01190	Veillonella dispar	0.0	0.0		Species	beta-galactosidase [EC:3.2.1.23]	circle
+K01190	Bacteroides plebeius	0.48	0.48		Species	beta-galactosidase [EC:3.2.1.23]	circle
+K01190	Bacteroides uniformis	0.55	0.55		Species	beta-galactosidase [EC:3.2.1.23]	circle
+K01190	Roseburia inulinivorans	0.52	0.52		Species	beta-galactosidase [EC:3.2.1.23]	circle
+K01190	Eubacterium eligens	0.58	0.58		Species	beta-galactosidase [EC:3.2.1.23]	circle
+K01190	Plaque	-0.52	1.0	*	Plaque	beta-galactosidase [EC:3.2.1.23]	tile
+K02529	K02967	0.0	0.0		KO_self	LacI family transcriptional regulator	circle
+K02529	K03701	0.0	0.0		KO_self	LacI family transcriptional regulator	circle
+K02529	K00845	0.58	0.58		KO_self	LacI family transcriptional regulator	circle
+K02529	K01990	0.68	0.68		KO_self	LacI family transcriptional regulator	circle
+K02529	K06147	0.74	0.74		KO_self	LacI family transcriptional regulator	circle
+K02529	K02014	0.62	0.62		KO_self	LacI family transcriptional regulator	circle
+K02529	K01190	0.84	0.84		KO_self	LacI family transcriptional regulator	circle
+K02529	K02529	1.0	1.0		KO_self	LacI family transcriptional regulator	circle
+K02529	K01834	0.0	0.0		KO_self	LacI family transcriptional regulator	circle
+K02529	K00927	0.0	0.0		KO_self	LacI family transcriptional regulator	circle
+K02529	Escherichia coli	0.0	0.0		Species	LacI family transcriptional regulator	circle
+K02529	Veillonella dispar	0.0	0.0		Species	LacI family transcriptional regulator	circle
+K02529	Bacteroides plebeius	0.42	0.42		Species	LacI family transcriptional regulator	circle
+K02529	Bacteroides uniformis	0.48	0.48		Species	LacI family transcriptional regulator	circle
+K02529	Roseburia inulinivorans	0.45	0.45		Species	LacI family transcriptional regulator	circle
+K02529	Eubacterium eligens	0.52	0.52		Species	LacI family transcriptional regulator	circle
+K02529	Plaque	-0.48	1.0	*	Plaque	LacI family transcriptional regulator	tile
+K01834	K02967	0.82	0.82		KO_self	2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]	circle
+K01834	K03701	0.0	0.0		KO_self	2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]	circle
+K01834	K00845	0.0	0.0		KO_self	2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]	circle
+K01834	K01990	0.0	0.0		KO_self	2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]	circle
+K01834	K06147	0.0	0.0		KO_self	2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]	circle
+K01834	K02014	0.0	0.0		KO_self	2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]	circle
+K01834	K01190	0.0	0.0		KO_self	2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]	circle
+K01834	K02529	0.0	0.0		KO_self	2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]	circle
+K01834	K01834	1.0	1.0		KO_self	2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]	circle
+K01834	K00927	0.0	0.0		KO_self	2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]	circle
+K01834	Escherichia coli	0.82	0.82		Species	2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]	circle
+K01834	Veillonella dispar	0.68	0.68		Species	2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]	circle
+K01834	Bacteroides plebeius	0.0	0.0		Species	2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]	circle
+K01834	Bacteroides uniformis	0.0	0.0		Species	2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]	circle
+K01834	Roseburia inulinivorans	0.0	0.0		Species	2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]	circle
+K01834	Eubacterium eligens	-0.35	0.35		Species	2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]	circle
+K01834	Plaque	0.55	1.0	*	Plaque	2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]	tile
+K00927	K02967	0.0	0.0		KO_self	phosphoglycerate kinase [EC:2.7.2.3]	circle
+K00927	K03701	0.48	0.48		KO_self	phosphoglycerate kinase [EC:2.7.2.3]	circle
+K00927	K00845	0.65	0.65		KO_self	phosphoglycerate kinase [EC:2.7.2.3]	circle
+K00927	K01990	0.58	0.58		KO_self	phosphoglycerate kinase [EC:2.7.2.3]	circle
+K00927	K06147	0.62	0.62		KO_self	phosphoglycerate kinase [EC:2.7.2.3]	circle
+K00927	K02014	0.68	0.68		KO_self	phosphoglycerate kinase [EC:2.7.2.3]	circle
+K00927	K01190	0.54	0.54		KO_self	phosphoglycerate kinase [EC:2.7.2.3]	circle
+K00927	K02529	0.45	0.45		KO_self	phosphoglycerate kinase [EC:2.7.2.3]	circle
+K00927	K01834	0.0	0.0		KO_self	phosphoglycerate kinase [EC:2.7.2.3]	circle
+K00927	K00927	1.0	1.0		KO_self	phosphoglycerate kinase [EC:2.7.2.3]	circle
+K00927	Escherichia coli	0.0	0.0		Species	phosphoglycerate kinase [EC:2.7.2.3]	circle
+K00927	Veillonella dispar	0.0	0.0		Species	phosphoglycerate kinase [EC:2.7.2.3]	circle
+K00927	Bacteroides plebeius	0.38	0.38		Species	phosphoglycerate kinase [EC:2.7.2.3]	circle
+K00927	Bacteroides uniformis	0.42	0.42		Species	phosphoglycerate kinase [EC:2.7.2.3]	circle
+K00927	Roseburia inulinivorans	0.48	0.48		Species	phosphoglycerate kinase [EC:2.7.2.3]	circle
+K00927	Eubacterium eligens	0.52	0.52		Species	phosphoglycerate kinase [EC:2.7.2.3]	circle
+K00927	Plaque	-0.45	1.0	*	Plaque	phosphoglycerate kinase [EC:2.7.2.3]	tile

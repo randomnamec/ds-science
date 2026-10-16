@@ -1,0 +1,110 @@
+gene	row_group	Naive_1	Naive_2	Naive_3	Naive_4	IAV_1	IAV_2	IAV_3	IAV_4
+#col_group		Naive	Naive	Naive	Naive	IAV d10	IAV d10	IAV d10	IAV d10
+Epi_G01	Epithelial cells	-1.55	-0.94	-0.68	-1.64	1.01	1.38	1.60	1.09
+Epi_G02	Epithelial cells	-1.54	-0.97	-1.17	-0.69	1.18	0.77	1.48	1.13
+Epi_G03	Epithelial cells	-1.58	-1.01	-0.43	-0.79	0.80	1.42	0.77	1.16
+Epi_G04	Epithelial cells	-1.06	-1.48	-1.33	-0.44	0.73	1.55	1.35	1.15
+Epi_G05	Epithelial cells	-1.64	-1.54	-1.58	-0.97	1.81	1.67	0.39	0.76
+Epi_G06	Epithelial cells	-1.61	-0.39	-1.50	-1.55	1.28	1.18	0.69	1.36
+Epi_G07	Epithelial cells	-1.70	-1.82	-1.73	-1.30	1.81	1.17	1.48	0.83
+Epi_G08	Epithelial cells	-0.77	-0.40	-1.31	-0.35	1.31	1.47	0.73	1.31
+Epi_G09	Epithelial cells	-1.08	-0.42	-0.49	-1.25	1.77	1.68	1.24	0.47
+Epi_G10	Epithelial cells	-1.61	-1.73	-1.69	-0.38	0.67	1.39	1.30	1.30
+Epi_G11	Epithelial cells	-1.54	-0.98	-0.91	-0.99	0.63	1.43	0.46	1.24
+Epi_G12	Epithelial cells	-1.20	-1.47	-0.64	-1.59	1.75	1.68	0.89	0.81
+Epi_G13	Epithelial cells	-1.64	-0.48	-0.91	-1.80	1.12	0.48	1.21	1.11
+Epi_G14	Epithelial cells	-1.73	-0.63	-1.46	-1.04	1.31	1.79	1.09	1.73
+Epi_G15	Epithelial cells	-1.32	-0.56	-1.50	-0.79	0.48	1.83	1.78	1.01
+Epi_G16	Epithelial cells	-1.06	-0.95	-1.44	-0.84	1.40	1.14	0.57	1.73
+Epi_G17	Epithelial cells	-1.68	-0.91	-1.70	-1.63	0.38	0.90	1.31	1.13
+Epi_G18	Epithelial cells	-0.84	-0.84	-1.64	-1.76	1.29	1.33	1.19	0.72
+Epi_G19	Epithelial cells	-0.63	-1.74	-0.90	-1.67	1.33	0.98	1.43	0.43
+Epi_G20	Epithelial cells	-1.02	-1.63	-0.83	-1.67	0.46	1.42	0.45	0.69
+Epi_G21	Epithelial cells	-0.61	-0.64	-0.57	-1.36	1.14	1.51	0.56	1.44
+Epi_G22	Epithelial cells	-1.70	-0.48	-0.89	-1.11	1.08	0.62	0.87	1.44
+Epi_G23	Epithelial cells	-1.04	-1.06	-1.56	-0.81	0.94	0.62	1.77	1.11
+Epi_G24	Epithelial cells	-1.06	-0.38	-1.30	-0.44	1.39	1.30	0.70	0.43
+Epi_G25	Epithelial cells	-1.19	-1.83	-1.74	-0.96	1.44	0.60	1.45	1.77
+Epi_G26	Epithelial cells	-0.74	-0.67	-0.80	-1.51	0.89	1.77	1.34	1.53
+Epi_G27	Epithelial cells	-0.40	-1.50	-1.37	-0.88	0.39	1.21	1.56	1.27
+Epi_G28	Epithelial cells	-1.41	-0.76	-1.63	-0.51	0.50	1.65	1.10	0.99
+Epi_G29	Epithelial cells	0.75	1.60	1.12	0.22	-0.77	-1.47	-0.91	-0.71
+Epi_G30	Epithelial cells	0.97	1.71	0.83	0.27	-1.21	-1.25	-0.81	-1.36
+Epi_G31	Epithelial cells	0.98	1.54	1.32	0.28	-0.55	-0.63	-0.69	-1.34
+Epi_G32	Epithelial cells	1.08	1.96	1.17	0.00	-1.53	-1.00	-0.88	-1.21
+Epi_G33	Epithelial cells	0.68	1.79	0.82	0.28	-1.33	-1.50	-1.64	-0.71
+Epi_G34	Epithelial cells	1.00	1.55	0.91	0.02	-1.45	-0.84	-1.59	-1.05
+Epi_G35	Epithelial cells	0.67	1.73	1.10	-0.12	-1.41	-1.58	-1.52	-0.57
+Epi_G36	Epithelial cells	0.60	1.65	0.89	0.18	-0.63	-0.78	-0.98	-0.76
+Fib_G01	Fibroblasts	0.94	1.48	1.41	0.45	-1.06	-1.33	-1.55	-0.63
+Fib_G02	Fibroblasts	0.46	1.33	1.64	1.03	-1.20	-0.92	-0.68	-1.36
+Fib_G03	Fibroblasts	0.75	1.18	1.58	0.81	-1.20	-0.46	-1.44	-1.56
+Fib_G04	Fibroblasts	1.16	0.48	0.67	1.20	-0.86	-1.04	-1.19	-0.96
+Fib_G05	Fibroblasts	1.22	1.41	1.40	1.25	-0.58	-0.64	-1.49	-0.50
+Fib_G06	Fibroblasts	1.52	0.84	0.47	1.17	-1.12	-0.75	-1.02	-1.56
+Fib_G07	Fibroblasts	0.74	1.51	0.50	1.33	-1.30	-1.11	-1.01	-1.35
+Fib_G08	Fibroblasts	1.23	1.28	0.55	0.90	-0.76	-0.78	-1.00	-0.72
+Fib_G09	Fibroblasts	0.58	0.59	1.24	1.28	-0.67	-1.43	-1.03	-0.86
+Fib_G10	Fibroblasts	0.72	1.07	1.22	0.71	-1.20	-1.39	-0.57	-1.37
+Fib_G11	Fibroblasts	0.60	0.49	0.50	0.68	-0.92	-1.63	-1.31	-1.58
+Fib_G12	Fibroblasts	0.93	0.51	1.18	1.28	-0.77	-1.38	-0.61	-0.82
+Fib_G13	Fibroblasts	0.52	0.98	1.37	0.82	-1.19	-0.89	-1.58	-0.49
+Fib_G14	Fibroblasts	-1.52	-1.72	-1.74	-1.23	0.82	1.81	1.23	0.57
+Fib_G15	Fibroblasts	-1.17	-1.25	-1.69	-0.57	0.55	1.54	0.91	0.76
+Fib_G16	Fibroblasts	-1.46	-0.83	-0.83	-0.65	0.21	1.33	0.88	0.80
+Fib_G17	Fibroblasts	-0.50	-0.98	-1.47	-1.51	0.65	1.36	0.94	0.78
+Fib_G18	Fibroblasts	-1.24	-1.26	-1.70	-1.42	0.69	1.47	0.63	0.27
+Fib_G19	Fibroblasts	-1.63	-0.89	-0.95	-1.08	0.55	1.31	0.90	0.24
+Fib_G20	Fibroblasts	-0.55	-1.67	-1.20	-1.75	0.75	1.32	1.24	0.23
+Fib_G21	Fibroblasts	-0.68	-0.90	-1.43	-1.49	0.45	1.82	1.19	0.32
+Fib_G22	Fibroblasts	-1.29	-1.44	-1.59	-0.91	0.44	1.37	1.19	0.72
+Fib_G23	Fibroblasts	-0.74	-1.70	-0.56	-1.00	0.55	1.21	1.22	0.58
+Fib_G24	Fibroblasts	-0.68	-0.90	-0.71	-0.85	0.84	1.37	0.66	0.70
+Fib_G25	Fibroblasts	-1.10	-0.97	-0.83	-1.04	0.75	1.44	1.19	0.28
+Fib_G26	Fibroblasts	-0.93	-0.59	-1.42	-1.33	0.41	1.62	0.83	0.28
+Fib_G27	Fibroblasts	-0.59	-1.48	-1.06	-0.98	0.23	1.27	1.28	0.67
+Fib_G28	Fibroblasts	-1.71	-0.72	-1.09	-1.65	0.68	1.57	0.66	0.81
+Fib_G29	Fibroblasts	-1.37	-1.38	-1.40	-0.75	0.69	1.88	0.68	0.75
+Fib_G30	Fibroblasts	-1.01	-1.35	-1.70	-0.69	0.37	1.67	0.94	0.20
+Fib_G31	Fibroblasts	-0.46	-0.69	-1.12	-0.87	0.53	1.76	0.61	0.51
+Fib_G32	Fibroblasts	-1.31	-1.15	-1.16	-1.56	0.88	1.21	0.51	0.46
+Fib_G33	Fibroblasts	-0.94	-1.52	-1.06	-0.81	0.27	1.94	0.77	0.65
+Fib_G34	Fibroblasts	-1.61	-0.83	-0.66	-1.61	0.29	1.41	0.51	0.89
+Fib_G35	Fibroblasts	-0.97	-0.96	-0.50	-0.67	0.77	1.45	0.77	0.40
+Fib_G36	Fibroblasts	-1.30	-1.27	-1.57	-1.29	0.51	1.43	0.63	0.46
+Endo_G01	Endothelial cells	1.59	0.46	1.53	-0.68	-1.51	-1.22	-1.38	-1.11
+Endo_G02	Endothelial cells	1.89	0.19	1.29	-0.36	-0.99	-1.50	-1.37	-0.52
+Endo_G03	Endothelial cells	1.36	0.42	1.58	-0.64	-0.75	-1.36	-1.24	-1.21
+Endo_G04	Endothelial cells	1.90	0.21	1.18	-0.24	-1.37	-0.58	-0.83	-0.92
+Endo_G05	Endothelial cells	1.75	0.46	1.17	-0.20	-0.51	-0.56	-0.87	-0.97
+Endo_G06	Endothelial cells	1.62	0.11	1.40	-0.43	-0.83	-1.18	-1.03	-0.85
+Endo_G07	Endothelial cells	1.56	0.58	1.52	-0.80	-1.52	-0.79	-1.10	-0.63
+Endo_G08	Endothelial cells	1.40	0.11	1.33	-0.36	-0.48	-0.58	-1.02	-0.66
+Endo_G09	Endothelial cells	-1.14	-1.42	-0.66	0.42	1.97	-0.15	-0.13	0.52
+Endo_G10	Endothelial cells	-0.47	-1.62	-0.76	0.24	1.80	0.09	-0.08	0.67
+Endo_G11	Endothelial cells	-0.63	-1.46	-1.22	0.21	1.97	0.16	0.37	0.66
+Endo_G12	Endothelial cells	-0.54	-1.73	-1.00	0.63	1.28	-0.20	0.24	0.79
+Endo_G13	Endothelial cells	-0.67	-1.82	-0.62	0.21	1.39	0.38	0.34	0.85
+Endo_G14	Endothelial cells	-0.55	-1.36	-1.17	0.36	1.96	0.30	0.05	0.40
+Endo_G15	Endothelial cells	-0.96	-1.61	-0.71	0.11	1.55	0.36	0.18	0.46
+Endo_G16	Endothelial cells	-0.95	-1.79	-1.22	0.17	1.30	-0.19	0.01	0.11
+Endo_G17	Endothelial cells	-0.44	-1.76	-1.09	0.80	1.29	0.04	0.39	0.55
+Endo_G18	Endothelial cells	-1.03	-1.30	-0.85	0.39	1.24	-0.29	0.38	0.36
+Endo_G19	Endothelial cells	-1.09	-1.46	-0.66	0.11	1.24	0.90	0.27	0.48
+Endo_G20	Endothelial cells	-0.48	-1.82	-1.13	0.38	1.47	0.99	0.35	0.35
+Endo_G21	Endothelial cells	-0.60	-1.74	-0.95	0.40	1.63	0.53	0.47	0.82
+Endo_G22	Endothelial cells	-0.54	-1.18	-1.28	0.50	1.45	1.46	-0.07	0.28
+Endo_G23	Endothelial cells	-0.65	-1.78	-0.81	0.31	1.73	1.45	0.23	0.27
+Endo_G24	Endothelial cells	-1.16	-1.82	-1.33	0.56	1.48	0.69	-0.05	0.86
+Endo_G25	Endothelial cells	-1.10	-1.62	-1.02	0.10	1.94	0.52	0.28	0.60
+Endo_G26	Endothelial cells	-0.55	-1.36	-0.78	0.44	1.59	1.24	0.20	0.51
+Endo_G27	Endothelial cells	-1.04	-1.66	-1.11	0.11	1.53	0.40	1.52	0.66
+Endo_G28	Endothelial cells	-0.75	-1.33	-1.40	0.15	1.76	1.36	1.64	0.63
+Endo_G29	Endothelial cells	-0.63	-1.30	-0.82	0.69	-0.15	0.48	1.37	0.52
+Endo_G30	Endothelial cells	-0.59	-1.60	-1.18	0.73	-0.03	1.39	1.23	0.39
+Endo_G31	Endothelial cells	-0.88	-1.63	-1.40	0.29	0.04	0.78	1.69	0.14
+Endo_G32	Endothelial cells	-0.89	-1.82	-0.66	0.73	0.49	1.49	1.34	0.65
+Endo_G33	Endothelial cells	-0.95	-1.18	-1.07	0.40	0.44	0.29	1.82	0.15
+Endo_G34	Endothelial cells	-1.01	-1.62	-1.06	0.48	0.00	0.25	1.27	0.66
+Endo_G35	Endothelial cells	-0.52	-1.40	-1.12	0.25	-0.11	0.22	1.45	0.14
+Endo_G36	Endothelial cells	-0.41	-1.35	-0.72	0.45	0.47	-0.16	1.24	0.81

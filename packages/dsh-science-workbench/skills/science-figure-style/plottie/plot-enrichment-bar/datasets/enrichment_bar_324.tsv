@@ -1,0 +1,10 @@
+Description	Count	p.adjust	ONTOLOGY	geneID
+Exreacellular matrix organization	45	1.00e-20	BP	COL1A1/COL2A1/ACAN/FN1/COMP
+Ossification	41	1.58e-12	BP	RUNX2/SP7/ALPL/IBSP/BGLAP
+Cartilage development	28	1.58e-11	BP	SOX9/SOX5/SOX6/COL9A1/MATN3
+Osteoblast differentiation	19	6.31e-06	BP	BMP2/BMP4/SMAD1/DLX5/WNT5A
+Chondrocyte differentiation	19	1.00e-10	BP	FGFR3/IHH/PTHLH/COL10A1/MMP13
+Colagen metabolic process	18	3.16e-10	BP	COL3A1/COL5A2/LOX/PLOD2/MMP2
+Endochrondral morphogenesis	11	3.16e-06	BP	RUNX3/VEGFA/HIF1A/SPP1
+Endochondral ossification	8	5.01e-06	BP	PTH1R/FGF18/GLI2/MEF2C
+Cartilage condensation	8	2.51e-06	BP	CDH2/NCAM1/TGFB3/GDF5

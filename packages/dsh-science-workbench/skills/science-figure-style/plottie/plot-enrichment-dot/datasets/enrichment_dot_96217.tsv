@@ -1,0 +1,73 @@
+gene	cell_type	scaled_mean_expression	fraction_expressing
+AQP3	Basal	0.50	0.52
+AQP3	Cycling basal	1.70	0.88
+AQP3	Secretory	-0.20	0.55
+AQP3	Goblet	-0.30	0.62
+AQP3	Ciliated	-0.30	0.55
+AQP3	PNEC	-0.40	0.18
+AQP3	Tuft	-0.50	0.22
+AQP3	Ionocyte	-0.60	0.18
+AQP4	Basal	-0.30	0.45
+AQP4	Cycling basal	-0.60	0.62
+AQP4	Secretory	0.80	0.82
+AQP4	Goblet	0.40	0.82
+AQP4	Ciliated	1.10	0.82
+AQP4	PNEC	-0.80	0.45
+AQP4	Tuft	-0.20	0.45
+AQP4	Ionocyte	-0.80	0.32
+CLCN3	Basal	-0.60	0.45
+CLCN3	Cycling basal	-1.30	0.48
+CLCN3	Secretory	0.20	0.52
+CLCN3	Goblet	-0.10	0.48
+CLCN3	Ciliated	0.50	0.55
+CLCN3	PNEC	-0.10	0.55
+CLCN3	Tuft	0.90	0.48
+CLCN3	Ionocyte	-0.10	0.55
+TRPV2	Basal	-0.10	0.52
+TRPV2	Cycling basal	-0.50	0.68
+TRPV2	Secretory	-0.30	0.42
+TRPV2	Goblet	-0.30	0.42
+TRPV2	Ciliated	-0.80	0.32
+TRPV2	PNEC	-0.40	0.55
+TRPV2	Tuft	0.90	0.45
+TRPV2	Ionocyte	1.40	0.65
+ATP1B3	Basal	1.10	0.82
+ATP1B3	Cycling basal	1.30	0.88
+ATP1B3	Secretory	-0.30	0.48
+ATP1B3	Goblet	-0.60	0.42
+ATP1B3	Ciliated	-0.30	0.48
+ATP1B3	PNEC	-0.40	0.58
+ATP1B3	Tuft	-0.40	0.35
+ATP1B3	Ionocyte	-0.60	0.42
+TRPV4	Basal	0.20	0.32
+TRPV4	Cycling basal	-1.30	0.42
+TRPV4	Secretory	0.70	0.28
+TRPV4	Goblet	0.20	0.22
+TRPV4	Ciliated	0.30	0.22
+TRPV4	PNEC	-0.80	0.26
+TRPV4	Tuft	0.10	0.16
+TRPV4	Ionocyte	-0.10	0.16
+AQP5	Basal	0.10	0.24
+AQP5	Cycling basal	-0.10	0.52
+AQP5	Secretory	1.30	0.65
+AQP5	Goblet	0.40	0.68
+AQP5	Ciliated	-1.00	0.34
+AQP5	PNEC	-0.80	0.20
+AQP5	Tuft	0.30	0.24
+AQP5	Ionocyte	-0.50	0.18
+ATP1A1	Basal	-0.50	0.82
+ATP1A1	Cycling basal	-0.10	0.86
+ATP1A1	Secretory	-0.40	0.82
+ATP1A1	Goblet	-0.20	0.85
+ATP1A1	Ciliated	-0.30	0.78
+ATP1A1	PNEC	-0.40	0.78
+ATP1A1	Tuft	-0.50	0.75
+ATP1A1	Ionocyte	2.10	0.86
+ATP1B1	Basal	-0.80	0.82
+ATP1B1	Cycling basal	-0.80	0.88
+ATP1B1	Secretory	-0.10	0.85
+ATP1B1	Goblet	0.20	0.85
+ATP1B1	Ciliated	-0.70	0.78
+ATP1B1	PNEC	-0.20	0.78
+ATP1B1	Tuft	0.20	0.82
+ATP1B1	Ionocyte	1.50	0.86

@@ -1,0 +1,714 @@
+{
+  "_comment": "Single source of truth for the 10 Plottie enrichment_bar templates. Read by python/enrichment_bar_engine.py AND R/enrichment_bar_engine.R. Text supports markup _{sub} ^{sup} *italic* and placeholders {n_up} {n_down} {n_ns} {n_total} {n_sig} {x_cutoff}.",
+  "spec_version": "2.0.0",
+  "selection_rule": "Category 'enrichment_bar' on plottie.art, sorted by like_count DESC, views DESC. Excluded as mis-categorised (not rectangular enrichment bar plots): #10956 (Cell 2023 metabolomics LC-MS pipeline schematic), #5632 (Cell Metabolism 2024 circular/radial Nightingale plot), #90033 (Microbiome 2023 GSEA running enrichment score curve), #80131 (BMC Bioinformatics 2023 6-panel conceptual overview), #25763 (Cell Reports 2024 WGCNA clustered heatmap), #57326 (Cell Reports 2025 UpSet intersection matrix), #45367 (Nature Medicine 2025 GSEA running enrichment score curve).",
+  "defaults": {
+    "layout": "single",
+    "requires": [],
+    "x_metric": "neg_log10_p",
+    "font_family": "Arial",
+    "col_up": "#1F78B4",
+    "col_down": "#377EB8",
+    "col_mid": "#A982AF",
+    "col_ns": "#BDBDBD",
+    "bar_height": 0.72,
+    "bar_alpha": 1.0,
+    "bar_edge_color": null,
+    "bar_edge_width": 0.0,
+    "x_cutoff": 1.301,
+    "show_vline": false,
+    "vline_at_zero": false,
+    "cutoff_linetype": "dashed",
+    "cutoff_color": "#666666",
+    "cutoff_width": 0.7,
+    "top_n_terms": 30,
+    "show_counts": false,
+    "show_genes": false,
+    "inline_label": false,
+    "label_size": 7.5,
+    "label_bold": false,
+    "label_italic": false,
+    "label_color": "#111111",
+    "title": "",
+    "subtitle": "",
+    "title_size": 9.5,
+    "title_bold": true,
+    "title_color": "#111111",
+    "xlab": "−log_{10}(*P*_{adj})",
+    "ylab": "",
+    "axis_title_size": 8.5,
+    "axis_title_bold": false,
+    "tick_size": 7.5,
+    "tick_bold": false,
+    "frame": "classic",
+    "frame_color": "#111111",
+    "axis_line_width": 0.7,
+    "y_ticks": true,
+    "grid": false,
+    "legend": "none",
+    "legend_title": "",
+    "legend_labels": {
+      "up": "Up",
+      "down": "Down",
+      "ns": "NS"
+    },
+    "legend_size": 7.5,
+    "footnote": "",
+    "width": 4.8,
+    "height": 3.6,
+    "xlim": null,
+    "x_tick_step": null
+  },
+  "templates": [
+    {
+      "id": "enrichment_bar_105687",
+      "rank": 1,
+      "legacy_ids": [
+        "rank01_plot105687",
+        "plot_105687"
+      ],
+      "plot_id": 105687,
+      "likes": 2,
+      "views": 61,
+      "name": "Three-cluster GO enrichment bars with full-width pastel background bands & vertical dose strips",
+      "journal": "Nature Genetics",
+      "year": 2025,
+      "doi": "10.1038/s41588-025-02343-7",
+      "figure_panel": "Fig 5g",
+      "provenance": {
+        "data": "reconstructed_from_figure",
+        "style": "reconstructed_from_figure",
+        "code_repo": null,
+        "notes": "30 GO biological process terms across Low/Mid/High Klf4 dose clusters digitized from Fig 5g."
+      },
+      "demo_dataset": "enrichment_bar_105687.tsv",
+      "style": {
+        "layout": "cluster_bands",
+        "requires": [
+          "group"
+        ],
+        "x_metric": "neg_log10_p",
+        "col_up": "#E59A0C",
+        "col_down": "#5AB4E5",
+        "col_mid": "#069E73",
+        "cluster_styles": [
+          {
+            "group": "Cluster 1",
+            "strip_label": "Cluster 1\nLow *Klf4* dose",
+            "bar_color": "#E59A0C",
+            "bg_color": "#F9EBD2",
+            "text_color": "#D68C06"
+          },
+          {
+            "group": "Cluster 2",
+            "strip_label": "Cluster 2\nMid *Klf4* dose",
+            "bar_color": "#5AB4E5",
+            "bg_color": "#E1F2FB",
+            "text_color": "#459FD3"
+          },
+          {
+            "group": "Cluster 3",
+            "strip_label": "Cluster 3\nHigh *Klf4* dose",
+            "bar_color": "#069E73",
+            "bg_color": "#D8EFE8",
+            "text_color": "#058E66"
+          }
+        ],
+        "bar_height": 0.66,
+        "x_cutoff": 1.301,
+        "show_vline": true,
+        "cutoff_linetype": "dashed",
+        "cutoff_color": "#8E979E",
+        "cutoff_width": 0.75,
+        "xlab": "−log_{10}(*P*_{adj})",
+        "axis_title_size": 9.2,
+        "tick_size": 7.6,
+        "label_size": 7.5,
+        "frame": "classic",
+        "axis_line_width": 0.65,
+        "y_ticks": true,
+        "width": 5.4,
+        "height": 4.35,
+        "x_tick_step": 10
+      },
+      "demo_overrides": {
+        "xlim": [
+          0,
+          29.2
+        ]
+      }
+    },
+    {
+      "id": "enrichment_bar_324",
+      "rank": 2,
+      "legacy_ids": [
+        "rank02_plot324",
+        "plot_324"
+      ],
+      "plot_id": 324,
+      "likes": 1,
+      "views": 24,
+      "name": "GO (BP) gene-count bars with continuous pink-purple-blue significance gradient & inset colorbar",
+      "journal": "Nature Communications",
+      "year": 2025,
+      "doi": "10.1038/s41467-025-56112-5",
+      "figure_panel": "Fig 6a",
+      "provenance": {
+        "data": "reconstructed_from_figure",
+        "style": "reconstructed_from_figure",
+        "code_repo": null,
+        "notes": "9 chondrocyte-lineage GO BP terms ranked by gene count and colored by -log10(p value)."
+      },
+      "demo_dataset": "enrichment_bar_324.tsv",
+      "style": {
+        "layout": "gradient_bar",
+        "x_metric": "count",
+        "col_up": "#0076B6",
+        "col_mid": "#A982AF",
+        "col_down": "#FC8DA1",
+        "gradient_limits": [
+          5.0,
+          20.0
+        ],
+        "gradient_breaks": [
+          5,
+          20
+        ],
+        "bar_height": 0.78,
+        "title": "GO (BP) Pathway Analysis",
+        "title_size": 10.5,
+        "title_bold": false,
+        "xlab": "Gene count",
+        "legend_title": "-log10(*p* value)",
+        "legend": "inset_bottomright",
+        "legend_size": 8.5,
+        "axis_title_size": 9.2,
+        "tick_size": 8.6,
+        "label_size": 8.8,
+        "frame": "none",
+        "y_ticks": false,
+        "width": 5.2,
+        "height": 3.5,
+        "x_tick_step": 10
+      },
+      "demo_overrides": {
+        "xlim": [
+          0,
+          47
+        ]
+      }
+    },
+    {
+      "id": "enrichment_bar_101767",
+      "rank": 3,
+      "legacy_ids": [
+        "rank03_plot101767",
+        "plot_101767"
+      ],
+      "plot_id": 101767,
+      "likes": 1,
+      "views": 17,
+      "name": "Paired GSEA NES ratio horizontal bars (cyan vs coral) with vertical reference line at NES=1",
+      "journal": "Nature Communications",
+      "year": 2023,
+      "doi": "10.1038/s41467-023-42559-x",
+      "figure_panel": "Fig 3a",
+      "provenance": {
+        "data": "reconstructed_from_figure",
+        "style": "reconstructed_from_figure",
+        "code_repo": null,
+        "notes": "13 innate immune & coagulation pathways comparing D2/D58 NES ratio across two vaccine doses."
+      },
+      "demo_dataset": "enrichment_bar_101767.tsv",
+      "style": {
+        "layout": "grouped_bar",
+        "requires": [
+          "group"
+        ],
+        "x_metric": "x_val",
+        "col_up": "#00BFC4",
+        "col_down": "#F8766D",
+        "group_order": [
+          "5x10^10 vp",
+          "1x10^11 vp"
+        ],
+        "group_colors": {
+          "5x10^10 vp": "#00BFC4",
+          "1x10^11 vp": "#F8766D"
+        },
+        "bar_height": 0.78,
+        "x_cutoff": 1.0,
+        "show_vline": true,
+        "cutoff_linetype": "dashed",
+        "cutoff_color": "#111111",
+        "cutoff_width": 0.7,
+        "title": "Transcriptomics",
+        "title_size": 11.0,
+        "title_bold": true,
+        "xlab": "GSEA: NES (D2/D58)",
+        "axis_title_size": 9.2,
+        "tick_size": 8.4,
+        "label_size": 8.0,
+        "frame": "bottom_only",
+        "axis_line_width": 0.75,
+        "y_ticks": true,
+        "legend": "none",
+        "width": 5.1,
+        "height": 4.05,
+        "x_tick_step": 1
+      },
+      "demo_overrides": {
+        "xlim": [
+          0,
+          4.0
+        ]
+      }
+    },
+    {
+      "id": "enrichment_bar_8108",
+      "rank": 4,
+      "legacy_ids": [
+        "rank04_plot8108",
+        "plot_8108"
+      ],
+      "plot_id": 8108,
+      "likes": 0,
+      "views": 618,
+      "name": "Two-panel stacked GO enrichment bars (cyan Group 2 & gold Group 3 synaptic pathways)",
+      "journal": "Nature",
+      "year": 2024,
+      "doi": "10.1038/s41586-023-06984-8",
+      "figure_panel": "Fig 2h",
+      "provenance": {
+        "data": "reconstructed_from_figure",
+        "style": "reconstructed_from_figure",
+        "code_repo": null,
+        "notes": "Two stacked ATAC-seq peak-linked GO term panels (12 terms top, 8 terms bottom)."
+      },
+      "demo_dataset": "enrichment_bar_8108.tsv",
+      "style": {
+        "layout": "stacked_panels",
+        "requires": [
+          "group"
+        ],
+        "x_metric": "neg_log10_p",
+        "col_up": "#00C8FF",
+        "col_down": "#F2B000",
+        "panel_groups": [
+          {
+            "group": "Group 2",
+            "color": "#00C8FF"
+          },
+          {
+            "group": "Group 3",
+            "color": "#F2B000"
+          }
+        ],
+        "bar_height": 0.78,
+        "xlab": "−log_{10}(*P* value)",
+        "axis_title_size": 8.6,
+        "tick_size": 7.8,
+        "label_size": 7.6,
+        "frame": "classic",
+        "axis_line_width": 0.75,
+        "y_ticks": false,
+        "width": 3.8,
+        "height": 6.0,
+        "x_tick_step": 2
+      },
+      "demo_overrides": {
+        "xlim": [
+          0,
+          8.0
+        ]
+      }
+    },
+    {
+      "id": "enrichment_bar_83488",
+      "rank": 5,
+      "legacy_ids": [
+        "rank05_plot83488",
+        "plot_83488"
+      ],
+      "plot_id": 83488,
+      "likes": 0,
+      "views": 25,
+      "name": "2×2 faceted module GO enrichment bars (MG-M1..M4) with inline text labels inside bars",
+      "journal": "Cell Reports Methods",
+      "year": 2023,
+      "doi": "10.1016/j.crmeth.2023.100498",
+      "figure_panel": "Fig 6d",
+      "provenance": {
+        "data": "reconstructed_from_figure",
+        "style": "reconstructed_from_figure",
+        "code_repo": "https://github.com/smorabit/hdWGCNA",
+        "notes": "4 microglial hdWGCNA modules (MG-M1..MG-M4) with inline pathway text inside horizontal bars."
+      },
+      "demo_dataset": "enrichment_bar_83488.tsv",
+      "style": {
+        "layout": "inline_facet",
+        "requires": [
+          "group"
+        ],
+        "x_metric": "neg_log10_p",
+        "col_up": "#E57D5C",
+        "col_down": "#4799BD",
+        "col_mid": "#68C29B",
+        "inline_label": true,
+        "facet_styles": [
+          {
+            "group": "MG-M1",
+            "bar_color": "#E57D5C",
+            "title_color": "#D44D27",
+            "strip_bg": "#EAEAEA",
+            "xlim": [
+              0,
+              5.65
+            ],
+            "x_tick_step": 1
+          },
+          {
+            "group": "MG-M2",
+            "bar_color": "#4799BD",
+            "title_color": "#0A73A2",
+            "strip_bg": "#EAEAEA",
+            "xlim": [
+              0,
+              5.28
+            ],
+            "x_tick_step": 1
+          },
+          {
+            "group": "MG-M3",
+            "bar_color": "#68C29B",
+            "title_color": "#2E9971",
+            "strip_bg": "#EAEAEA",
+            "xlim": [
+              0,
+              5.6
+            ],
+            "x_tick_step": 1
+          },
+          {
+            "group": "MG-M4",
+            "bar_color": "#F8C478",
+            "title_color": "#F2AD4E",
+            "strip_bg": "#EAEAEA",
+            "xlim": [
+              0,
+              6.5
+            ],
+            "x_tick_step": 2
+          }
+        ],
+        "bar_height": 0.82,
+        "xlab": "log_{10}(Enrichment)",
+        "axis_title_size": 9.5,
+        "tick_size": 8.2,
+        "label_size": 7.6,
+        "title_size": 9.2,
+        "frame": "bottom_only",
+        "axis_line_width": 0.85,
+        "width": 5.3,
+        "height": 6.2
+      },
+      "demo_overrides": {}
+    },
+    {
+      "id": "enrichment_bar_1234",
+      "rank": 6,
+      "legacy_ids": [
+        "rank06_plot1234",
+        "plot_1234"
+      ],
+      "plot_id": 1234,
+      "likes": 0,
+      "views": 16,
+      "name": "Minimalist Nature Biotechnology monochrome horizontal GO enrichment bar plot",
+      "journal": "Nature Biotechnology",
+      "year": 2025,
+      "doi": "10.1038/s41587-024-02551-2",
+      "figure_panel": "Fig 3k",
+      "provenance": {
+        "data": "reconstructed_from_figure",
+        "style": "reconstructed_from_figure",
+        "code_repo": null,
+        "notes": "6 downregulated metabolic & cell-cycle GO terms with solid black bars."
+      },
+      "demo_dataset": "enrichment_bar_1234.tsv",
+      "style": {
+        "layout": "single",
+        "x_metric": "neg_log10_p",
+        "col_up": "#000000",
+        "col_down": "#555555",
+        "col_ns": "#BDBDBD",
+        "bar_height": 0.62,
+        "x_cutoff": 0.0,
+        "show_vline": false,
+        "title": "Downregulated",
+        "title_size": 9.8,
+        "title_bold": false,
+        "xlab": "−log_{10}(*P*-adj value)",
+        "axis_title_size": 9.0,
+        "tick_size": 8.4,
+        "label_size": 8.6,
+        "frame": "classic",
+        "axis_line_width": 0.65,
+        "y_ticks": true,
+        "width": 4.6,
+        "height": 2.8,
+        "x_tick_step": 5
+      },
+      "demo_overrides": {
+        "xlim": [
+          0,
+          15.0
+        ]
+      }
+    },
+    {
+      "id": "enrichment_bar_53567",
+      "rank": 7,
+      "legacy_ids": [
+        "rank07_plot53567",
+        "plot_53567"
+      ],
+      "plot_id": 53567,
+      "likes": 0,
+      "views": 11,
+      "name": "Three-cohort KEGG pathway bars with bar-tip gene counts & significance alpha fading",
+      "journal": "Genome Biology",
+      "year": 2025,
+      "doi": "10.1186/s13059-025-03600-y",
+      "figure_panel": "Fig 3f",
+      "provenance": {
+        "data": "reconstructed_from_figure",
+        "style": "reconstructed_from_figure",
+        "code_repo": null,
+        "notes": "7 KEGG signaling pathways across DEG, neural DEG, and exclusive neural DEG cohorts with bar-tip gene counts."
+      },
+      "demo_dataset": "enrichment_bar_53567.tsv",
+      "style": {
+        "layout": "grouped_counts",
+        "requires": [
+          "group"
+        ],
+        "x_metric": "neg_log10_p",
+        "col_up": "#362F99",
+        "col_mid": "#FCA873",
+        "col_down": "#AE2825",
+        "group_order": [
+          "DEG (n = 401)",
+          "neural DEG (n = 196)",
+          "exclusive neural DEG (n = 139)"
+        ],
+        "group_colors": {
+          "DEG (n = 401)": "#362F99",
+          "neural DEG (n = 196)": "#FCA873",
+          "exclusive neural DEG (n = 139)": "#AE2825"
+        },
+        "group_ns_colors": {
+          "DEG (n = 401)": "#C1BFE0",
+          "neural DEG (n = 196)": "#FDE0CA",
+          "exclusive neural DEG (n = 139)": "#E5BDBD"
+        },
+        "show_counts": true,
+        "bar_height": 0.78,
+        "x_cutoff": 1.301,
+        "show_vline": true,
+        "cutoff_linetype": "dashed",
+        "cutoff_color": "#111111",
+        "cutoff_width": 0.65,
+        "xlab": "−log(adjusted p−val)",
+        "ylab": "KEGG pathway",
+        "axis_title_size": 9.2,
+        "axis_title_bold": true,
+        "tick_size": 8.4,
+        "label_size": 8.0,
+        "frame": "classic",
+        "axis_line_width": 1.2,
+        "y_ticks": false,
+        "legend": "bottom",
+        "legend_size": 7.6,
+        "width": 4.4,
+        "height": 4.5,
+        "x_tick_step": 5
+      },
+      "demo_overrides": {
+        "xlim": [
+          0,
+          16.2
+        ]
+      }
+    },
+    {
+      "id": "enrichment_bar_81815",
+      "rank": 8,
+      "legacy_ids": [
+        "rank08_plot81815",
+        "plot_81815"
+      ],
+      "plot_id": 81815,
+      "likes": 0,
+      "views": 11,
+      "name": "Four-cluster grouped bars with colored left functional category strip boxes & category-colored terms",
+      "journal": "Cell Discovery",
+      "year": 2023,
+      "doi": "10.1038/s41421-023-00547-x",
+      "figure_panel": "Fig 4g",
+      "provenance": {
+        "data": "reconstructed_from_figure",
+        "style": "reconstructed_from_figure",
+        "code_repo": null,
+        "notes": "16 signaling and metabolic pathways across iNKT clusters C3, C6, C10, C16 with left category strip badges."
+      },
+      "demo_dataset": "enrichment_bar_81815.tsv",
+      "style": {
+        "layout": "category_strips",
+        "requires": [
+          "group"
+        ],
+        "x_metric": "neg_log10_p",
+        "col_up": "#B85D00",
+        "col_down": "#00A838",
+        "col_mid": "#2EB5F0",
+        "group_order": [
+          "C3",
+          "C6",
+          "C10",
+          "C16"
+        ],
+        "group_colors": {
+          "C3": "#B85D00",
+          "C6": "#00A838",
+          "C10": "#2EB5F0",
+          "C16": "#F02E8A"
+        },
+        "category_colors": {
+          "T cell receptor signaling\npathway": "#EE0000",
+          "Regulation of actin cytoskeleton": "#00B2BF",
+          "TNFR": "#7A0080",
+          "Cell death/\nExhaustion": "#C9A818",
+          "metabolism": "#00A359"
+        },
+        "bar_height": 0.78,
+        "xlab": "-log10(*P*-value)",
+        "axis_title_size": 9.8,
+        "tick_size": 8.4,
+        "label_size": 8.0,
+        "frame": "box",
+        "axis_line_width": 0.85,
+        "y_ticks": false,
+        "legend": "topright",
+        "legend_size": 8.5,
+        "width": 6.8,
+        "height": 3.55
+      },
+      "demo_overrides": {
+        "xlim": [
+          0,
+          8.2
+        ]
+      }
+    },
+    {
+      "id": "enrichment_bar_93929",
+      "rank": 9,
+      "legacy_ids": [
+        "rank09_plot93929",
+        "plot_93929"
+      ],
+      "plot_id": 93929,
+      "likes": 0,
+      "views": 9,
+      "name": "Bidirectional butterfly GSEA NES diverging bars (crimson DLRS-low vs sky-blue DLRS-high)",
+      "journal": "Cell Reports Medicine",
+      "year": 2023,
+      "doi": "10.1016/j.xcrm.2023.101146",
+      "figure_panel": "Fig 7a",
+      "provenance": {
+        "data": "reconstructed_from_figure",
+        "style": "reconstructed_from_figure",
+        "code_repo": null,
+        "notes": "19 pathways (11 positive NES, 8 negative NES) comparing DLRS low vs. DLRS high groups."
+      },
+      "demo_dataset": "enrichment_bar_93929.tsv",
+      "style": {
+        "layout": "diverging",
+        "x_metric": "x_val",
+        "col_up": "#990000",
+        "col_down": "#8FBFFF",
+        "bar_height": 0.8,
+        "title": "GSEA",
+        "title_size": 10.5,
+        "title_bold": false,
+        "xlab": "NES",
+        "subtitle": "DLRS low vs. DLRS high",
+        "axis_title_size": 8.8,
+        "tick_size": 8.2,
+        "label_size": 7.6,
+        "frame": "bottom_only",
+        "axis_line_width": 0.55,
+        "y_ticks": false,
+        "width": 5.3,
+        "height": 4.25,
+        "x_tick_step": 2
+      },
+      "demo_overrides": {
+        "xlim": [
+          -2.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "id": "enrichment_bar_23542",
+      "rank": 10,
+      "legacy_ids": [
+        "rank10_plot23542",
+        "plot_23542"
+      ],
+      "plot_id": 23542,
+      "likes": 0,
+      "views": 6,
+      "name": "Centered spine diverging GSEA hallmark bar plot (−log10(Q) × ΔNES with black-edged bars)",
+      "journal": "Nature Genetics",
+      "year": 2024,
+      "doi": "10.1038/s41588-024-01724-8",
+      "figure_panel": "Fig 5k",
+      "provenance": {
+        "data": "reconstructed_from_figure",
+        "style": "reconstructed_from_figure",
+        "code_repo": null,
+        "notes": "13 MSigDB hallmark gene sets ordered by directional -log10(Q) * delta(NES)."
+      },
+      "demo_dataset": "enrichment_bar_23542.tsv",
+      "style": {
+        "layout": "diverging_spine",
+        "x_metric": "x_val",
+        "col_up": "#4C78B8",
+        "col_down": "#4C78B8",
+        "bar_edge_color": "#111111",
+        "bar_edge_width": 0.65,
+        "bar_height": 0.78,
+        "vline_at_zero": true,
+        "xlab": "−log_{10}(*Q*) × Δ(NES)",
+        "axis_title_size": 8.8,
+        "tick_size": 8.0,
+        "label_size": 8.2,
+        "frame": "classic",
+        "axis_line_width": 0.65,
+        "y_ticks": true,
+        "width": 3.7,
+        "height": 4.9,
+        "x_tick_step": 10
+      },
+      "demo_overrides": {
+        "xlim": [
+          -11.5,
+          21.5
+        ]
+      }
+    }
+  ]
+}

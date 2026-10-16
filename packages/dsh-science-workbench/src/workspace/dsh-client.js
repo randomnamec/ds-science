@@ -109,29 +109,27 @@ window.__ModuleLoader__.load({
       },
       {
         id:'plotting',title:'各类生物信息学图像绘图与调整',
-        description:'从结果表绘制图形，调整配色、字体、标注、坐标轴、图例和多面板布局。',
-        inputs:['用于绘图的数据表或已登记的数据与绘图代码。','图形类型、列名含义、分组、尺寸、配色及导出格式要求。'],
-        prompt:`请根据 <results.csv> 绘制 <火山图 / 热图 / UMAP / 富集气泡图 / 生存曲线 / 其他图形>。
-列名与含义：<列名说明>；分组：<分组列>；图的重点：<希望展示的信息>。
-请先检查数据与统计结果是否适合该图形，再使用 R 或 Python 绘图。
-尺寸：<宽 × 高>；字体：<字体>；配色：<配色>；导出：<PDF / SVG / PNG，分辨率>。
-调整坐标轴、图例、标签、防止文字遮挡；需要多面板时统一字号和布局。
-保留源数据、实际绘图代码和参数，并说明如何继续调整。
-涉及统计标注时使用已验证的检验结果，缺失统计信息先列出。`,
-        outputs:'图稿、源数据、绘图脚本与参数；支持的图形可打开图形调参界面继续调整。',
+        description:'从结果表或内置 Plottie 72 套顶刊模板（Spec v2.0.0）绘制图形，支持 R/Python 双引擎 1:1 渲染与 Shiny 调参。',
+        inputs:['用于绘图的数据表（如 DESeq2/edgeR/clusterProfiler/WGCNA 结果表）或已登记的数据与绘图代码。','图形类型或 Plottie 顶刊模板 ID（如 volcano_104632、pca_17028、heatmap_79631、gsea_44807）、分组与样本量信息。'],
+        prompt:`请根据 <results.tsv> 使用 Plottie 顶刊模板 <volcano_104632 / pca_17028 / heatmap_79631 / gsea_44807 / enrichment_dot_52553 / enrichment_bar_105687 / wgcna_25763> 绘制 <火山图 / PCA / 热图 / GSEA / 富集气泡图 / 富集条形图 / WGCNA>。
+列名与含义：<自动映射或手动指定 col_x / col_y / feature_id>；样本量设计：<n_group1=3 vs n_group2=3>。
+请先通过 DataContract 与样本量统计护栏检查数据是否适合该图形（如 1v1 无重复禁止画普通 P 值火山图，WGCNA 需 N≥15），再调用 R 或 Python 双引擎 1:1 渲染。
+尺寸：<宽 × 高>；字体：<Arial>；配色：<模板原刊配色或自定义色板>；导出：<PDF / SVG / PNG 矢量与高分位图 + 零依赖独立 .R / .py 脚本>。
+调整坐标轴、阈值线、图例与 Top N 基因避让标注；并提供 Shiny Studio 交互调参入口以便继续微调。`,
+        outputs:'PDF/SVG/PNG 出版级图稿、零依赖可复跑 .R/.py 独立脚本、DataContract 诊断记录；可通过 Shiny Studio 交互微调。',
       },
       {
         id:'reconstruction',title:'复现好图',
-        description:'参考论文图片或自己的图稿，拆解布局、数据和样式，生成可调整的复现图。',
-        inputs:['参考图路径或论文 PDF 与页码，以及对应的原始数据。','希望复现的面板、数据列对应关系、尺寸与输出格式。'],
-        prompt:`请复现参考图：<参考图片路径 / 论文 PDF 与页码>，重点是 <面板编号>。
-对应数据：<data.csv>；列名与面板对应关系：<对应关系>。
-先拆解图形类型、布局、坐标轴、配色、标签和统计标注，列出缺失数据与歧义。
-根据真实数据建立绘图方案，生成可调整的 R / Python 图稿，逐项对照参考图检查。
-尺寸与导出要求：<要求>。保留代码、参数与数据来源。
-如果只有截图而没有原始数据，请说明可复现的外观范围；若需演示数据，先征求我的同意并明确标注模拟数据。
+        description:'参考论文图片或直接选用 Plottie 顶刊归档模板，1:1 复刻版式、配色与字体，生成 R/Python 双引擎可调复现图。',
+        inputs:['参考图路径、论文 PDF 与页码，或 Plottie 模板编号（7 大核心技能 72 套 Spec v2.0.0 模板 / 32 类组学 477 套预设）。','对应真实数据表、列名映射关系、样本量实验设计、尺寸与输出格式要求。'],
+        prompt:`请复现参考图：<参考图片路径 / Plottie 模板 ID 如 volcano_104632 (Molecular Cell 2025 Fig 5f)>，重点是 <面板编号>。
+对应数据：<data.tsv>；列名与面板对应关系：<自动别名识别或指定对应关系>。
+先拆解图形类型、布局、坐标轴、配色、标签和统计标注，核对 DataContract 列名映射与样本量统计护栏，列出缺失数据与歧义。
+根据真实数据调用 Python 与 R 双引擎 1:1 建立可调整的复现图稿，导出零依赖独立脚本并逐项对照参考图检查。
+尺寸与导出要求：<PDF / SVG / PNG>。保留代码、参数与数据来源（provenance）。
+如果只有截图而没有原始数据，请说明可复现的外观范围；若需演示数据，先征求我的同意并明确标注 synthetic 模拟数据。
 不要把外观相似当作科学结果已经复现。`,
-        outputs:'参考图拆解、数据需求、复现图稿、可调整参数、差异检查和绘图代码。',
+        outputs:'参考图拆解、数据契约映射报告、Python/R 1:1 复现图稿、零依赖独立脚本与 Shiny 对照调参入口。',
       },
       {
         id:'report',title:'生成解读报告',
@@ -187,26 +185,24 @@ For suitable chromatin assays, analyze peaks, differential regions, annotations 
 Keep assay-specific steps distinct, and report multiple-testing correction and replicate concordance.
 Deliver QC, signal tracks / heatmaps, region tables, reproducible code and methods.`,
         outputs:'Assay-specific QC, signal or methylation figures, differential regions, annotations, statistics and scripts.'},
-      plotting:{title:'Plotting & refinement',description:'Make clear scientific figures and refine colors, labels, axes, legends and panel layouts.',
-        inputs:['The source result table, or registered data and plotting code.','Plot type, column definitions, groups, dimensions, colors and export requirements.'],
-        prompt:`Plot <volcano / heatmap / UMAP / enrichment bubble plot / survival curve / other> from <results.csv>.
-Column definitions: <definitions>; groups: <group column>; focus: <message to show>.
-First check that the data and statistical results support this plot, then use R or Python.
-Dimensions: <width × height>; font: <font>; palette: <colors>; export: <PDF / SVG / PNG and resolution>.
-Refine axes, legends and labels without overlapping text; keep fonts and layout consistent across panels.
-Keep source data, the actual plotting code and parameters, and explain how to make further adjustments.
-Use verified test results for statistical annotations; list any missing statistical information first.`,
-        outputs:'Figures, source data, plotting code and parameters; supported plots can be refined in the figure editor.'},
-      reconstruction:{title:'Figure reconstruction',description:'Recreate a reference figure with real data, editable code and a clear record of differences.',
-        inputs:['A reference image or a paper PDF and page, plus the corresponding source data.','Target panels, column-to-panel mapping, dimensions and export format.'],
-        prompt:`Recreate <reference image / paper PDF and page>, focusing on <panel labels>.
-Source data: <data.csv>; column-to-panel mapping: <mapping>.
-First identify plot types, layout, axes, colors, labels and statistical annotations; list missing data and ambiguities.
-Build an editable R / Python figure from real data and check it against the reference.
-Dimensions and exports: <requirements>. Preserve code, parameters and provenance.
+      plotting:{title:'Plotting & refinement',description:'Render publication figures with 72 Plottie Spec v2.0.0 journal templates (1:1 R & Python engines) and Shiny Studio refinement.',
+        inputs:['The source result table (e.g. DESeq2, edgeR, clusterProfiler, WGCNA), or registered data and plotting code.','Plot type or Plottie template ID (e.g. volcano_104632, pca_17028, heatmap_79631, gsea_44807), sample-size design and export requirements.'],
+        prompt:`Plot <volcano / PCA / heatmap / GSEA / enrichment dot / enrichment bar / WGCNA> from <results.tsv> using Plottie template <volcano_104632 / pca_17028 / heatmap_79631 / gsea_44807>.
+Column definitions: <auto-detect via DataContract or specify col_x / col_y>; sample-size design: <n_group1=3 vs n_group2=3>.
+First verify that the data and sample-size statistical guardrails support this plot, then render via the 1:1 R or Python engine.
+Dimensions: <width × height>; font: <Arial>; palette: <journal template palette or custom>; export: <PDF / SVG / PNG + standalone .R / .py script>.
+Refine axes, threshold lines, legends and non-overlapping Top N labels; provide a Shiny Studio entry for interactive parameter tuning.`,
+        outputs:'Publication PDF/SVG/PNG figures, zero-dependency standalone .R/.py scripts, DataContract diagnostics and interactive Shiny Studio refinement.'},
+      reconstruction:{title:'Figure reconstruction',description:'Recreate a reference figure or apply a curated Plottie journal template with 1:1 R/Python code and provenance tracking.',
+        inputs:['A reference image, paper PDF and page, or a Plottie template ID (72 Spec v2.0.0 templates across 7 core skills / 477 presets across 32 omics categories).','Source data table, column-to-panel mapping, sample-size design, dimensions and export format.'],
+        prompt:`Recreate <reference image / Plottie template ID e.g. volcano_104632 (Molecular Cell 2025 Fig 5f)>, focusing on <panel labels>.
+Source data: <data.tsv>; column-to-panel mapping: <auto-mapped or explicit mapping>.
+First identify plot types, layout, axes, colors, labels and statistical annotations; check DataContract mapping and sample-size guardrails.
+Build an editable 1:1 R / Python figure from real data, export a standalone script, and check it against the reference.
+Dimensions and exports: <PDF / SVG / PNG>. Preserve code, parameters and provenance.
 If only a screenshot is available, explain what can be reproduced visually. Ask before using demonstration data and clearly label synthetic data.
 Do not treat visual similarity as reproduction of the scientific result.`,
-        outputs:'Reference breakdown, data requirements, editable figure, parameters, comparison checks and code.'},
+        outputs:'Reference breakdown, DataContract report, 1:1 R/Python figure, standalone script, comparison checks and Shiny refinement.'},
       report:{title:'Interpretation reports',description:'Turn analysis outputs into a readable report with traceable evidence and clear limitations.',
         inputs:['The result directory, figures, statistics, methods and execution records.','Research question, experimental design, audience, language and length.'],
         prompt:`Create a <language> interpretation report from <result directory>.
@@ -223,13 +219,75 @@ Deliver a traceable report and figure index, identifying completed and outstandi
       'single-cell':[['Scanpy','QC, clustering and annotation','质控、聚类与注释'],['scvi-tools','Integration models','数据整合模型'],['AnnData','Single-cell data objects','单细胞数据对象']],
       spatial:[['Scanpy','Expression analysis','表达分析'],['AnnData','Expression and spatial metadata','表达与空间信息'],['R / Python','Spatial statistics and maps','空间统计与绘图']],
       epigenetics:[['nf-core/atacseq','Chromatin accessibility','染色质可及性'],['nf-core/chipseq','Binding and enrichment','结合位点与富集'],['deepTools','Signal tracks and heatmaps','信号轨迹与热图']],
-      plotting:[['ggplot2','R figures','R 科研绘图'],['matplotlib','Python figures','Python 科研绘图'],['Shiny','Supported plot refinement','支持图形的交互调参']],
-      reconstruction:[['FigureRecipe','Reference layout and plot recipe','参考布局与绘图配方'],['DataContract','Data requirements and mapping','数据需求与对应关系'],['Shiny','Reference comparison and refinement','参考对照与调参']],
+      plotting:[['ggplot2','R figures & Plottie 1:1 engine','R 科研绘图与 Plottie 1:1 引擎'],['matplotlib','Python figures & Plottie 1:1 engine','Python 科研绘图与 Plottie 1:1 引擎'],['Shiny','Interactive Studio & script export','交互调参门户与独立脚本导出']],
+      reconstruction:[['FigureRecipe','Plottie 72 journal templates & recipe','Plottie 72 套顶刊模板与配方'],['DataContract','Auto column mapping & guardrails','自动列名识别与统计护栏'],['Shiny','3-way comparison & live refinement','原图/Python/R 三联对照与调参']],
       report:[['science_synthesis_register','Fixed report and evidence links','固定报告与证据关联'],['science_synthesis_finalize','Local delivery checks','本地交付检查'],['science_review','Configured independent review','已配置的独立复核']],
     };
+    const plottieTutorials={
+      default:{
+        zh:{
+          steps:[
+            '1. 浏览顶刊模板库：运行 science-workbench plottie list 查看 7 大核心双引擎技能（plot-volcano、plot-pca、plot-heatmap、plot-gsea、plot-enrichment-dot、plot-enrichment-bar、plot-wgcna，共 72 套 Spec v2.0.0 顶刊模板）及 32 类组学 477 套预设。',
+            '2. 自动列名映射与统计护栏：传入上游结果表（如 DESeq2、edgeR、Seurat、clusterProfiler、WGCNA），DataContract 自动识别 gene_symbol / log2FoldChange / padj 等别名；无匹配列时严格抛错 DataContractError（绝不按列序号盲猜），并检查样本量护栏（如 1v1 拦截 P 值火山图、WGCNA 要求 N≥15）。',
+            '3. 双引擎 1:1 渲染与导出独立脚本：指定 --engine python 或 --engine r，一键输出 PDF / PNG / SVG 并通过 --export-script 导出零外部配置依赖的独立 .R 或 .py 脚本。',
+            '4. 新图自动分析复刻入库与 Shiny 调参：运行 science-workbench plottie ingest --image <新图路径> 自动提取色板/边框/网格、Python+R 双引擎 1:1 复刻并注册到模板库；或运行 plottie studio 启动可视化调参门户。',
+          ],
+          code:`# 1) 查看火山图 12 套顶刊模板 (Nature / Cell / Nature Medicine / Molecular Cell 等)
+node packages/dsh-science-workbench/bin/science.mjs plottie list plot-volcano
+
+# 2) 用 DESeq2 结果表渲染 Molecular Cell 2025 (volcano_104632) 模板并导出独立 R 脚本
+node packages/dsh-science-workbench/bin/science.mjs plottie render \\
+  --skill plot-volcano --template volcano_104632 \\
+  --input ./deseq2_results.tsv --engine python \\
+  --output-prefix ./output/volcano_104632 \\
+  --export-script ./output/volcano_104632_standalone.R \\
+  --params '{"x_cutoff":1.0,"p_cutoff":0.05,"top_n_labels":8}' \\
+  --design '{"n_group1":3,"n_group2":3}'
+
+# 3) 传入新的好看图片，自动分析色板与版式、Python+R 双引擎 1:1 复刻并永久加入模板库
+node packages/dsh-science-workbench/bin/science.mjs plottie ingest \\
+  --image ./my_new_figure.png --skill plot-volcano \\
+  --template-id volcano_my_custom_2026 --name "Custom Volcano" \\
+  --input ./deseq2_results.tsv
+
+# 4) 运行完整 RNA-seq 下游端到端示例或启动交互式 Web Studio
+node packages/dsh-science-workbench/examples/plottie-rnaseq-downstream/run_example.mjs
+node packages/dsh-science-workbench/bin/science.mjs plottie studio --port 8780`,
+        },
+        en:{
+          steps:[
+            '1. Browse journal templates: Run science-workbench plottie list to inspect 7 core dual-engine skills (plot-volcano, plot-pca, plot-heatmap, plot-gsea, plot-enrichment-dot, plot-enrichment-bar, plot-wgcna; 72 Spec v2.0.0 templates) plus 477 presets across 32 omics categories.',
+            '2. Auto column mapping & statistical guardrails: Pass upstream tables (DESeq2, edgeR, Seurat, clusterProfiler, WGCNA); DataContract maps aliases automatically, raises DataContractError on unknown headers (never guessing by column index), and enforces sample-size guardrails (blocking 1v1 p-value volcanos or N<8 WGCNA).',
+            '3. 1:1 Python & R rendering + standalone script export: Choose --engine python or --engine r to generate PDF / PNG / SVG and export a self-contained .R or .py script via --export-script.',
+            '4. Auto-ingest new figures & Shiny Studio: Run science-workbench plottie ingest --image <figure.png> to auto-extract palette/frame/grid, reproduce in Python & R, and register into the template library; or run plottie studio for live tuning.',
+          ],
+          code:`# 1) List the 12 curated volcano templates (Nature / Cell / Molecular Cell, etc.)
+node packages/dsh-science-workbench/bin/science.mjs plottie list plot-volcano
+
+# 2) Render Molecular Cell 2025 (volcano_104632) from DESeq2 table & export standalone R script
+node packages/dsh-science-workbench/bin/science.mjs plottie render \\
+  --skill plot-volcano --template volcano_104632 \\
+  --input ./deseq2_results.tsv --engine python \\
+  --output-prefix ./output/volcano_104632 \\
+  --export-script ./output/volcano_104632_standalone.R \\
+  --params '{"x_cutoff":1.0,"p_cutoff":0.05,"top_n_labels":8}' \\
+  --design '{"n_group1":3,"n_group2":3}'
+
+# 3) Give ds-science a new figure to auto-analyze, 1:1 reproduce (Python + R) & add to library
+node packages/dsh-science-workbench/bin/science.mjs plottie ingest \\
+  --image ./my_new_figure.png --skill plot-volcano \\
+  --template-id volcano_my_custom_2026 --name "Custom Volcano" \\
+  --input ./deseq2_results.tsv
+
+# 4) Run the end-to-end RNA-seq downstream example or launch the Web Studio Hub
+node packages/dsh-science-workbench/examples/plottie-rnaseq-downstream/run_example.mjs
+node packages/dsh-science-workbench/bin/science.mjs plottie studio --port 8780`,
+        },
+      },
+    };
     const copy={
-      en:{title:'How to use',intro:'Choose a workflow. Bring your data. Start with a clear question.',workflows:'Analysis workflows',open:'Open example',back:'All workflows',prompt:'Prompt',inputs:'Data & inputs',tools:'Tools & methods',outputs:'Deliverables',copy:'Copy prompt',copied:'Copied. Paste into the conversation and replace the <…> placeholders.',manual:'Select the prompt and press Ctrl+C / ⌘C to copy it.',toolNote:'Bundled methods and workflow helpers; software dependencies are checked for the chosen analysis.',headerTitle:'Browse analysis, plotting and reporting examples',cover:'illustration',language:'Help language'},
-      zh:{title:'如何使用',intro:'选择分析场景，准备数据，从一个清晰的问题开始。',workflows:'分析场景',open:'打开示例',back:'全部分析场景',prompt:'提示词',inputs:'数据与材料',tools:'可用工具与方法',outputs:'预期产物',copy:'复制提示词',copied:'已复制，请粘贴到对话框并替换 <…> 中的内容。',manual:'请选中提示词，按 Ctrl+C / ⌘C 复制。',toolNote:'工作台技能与流程工具；具体分析使用前需核对软件依赖。',headerTitle:'查看分析、绘图和报告的使用示例',cover:'简笔画封面',language:'帮助页语言'},
+      en:{title:'How to use',intro:'Choose a workflow. Bring your data. Start with a clear question.',workflows:'Analysis workflows',open:'Open example',back:'All workflows',prompt:'Prompt',inputs:'Data & inputs',tools:'Tools & methods',outputs:'Deliverables',tutorial:'Plottie journal template tutorial & example',copy:'Copy prompt',copied:'Copied. Paste into the conversation and replace the <…> placeholders.',manual:'Select the prompt and press Ctrl+C / ⌘C to copy it.',toolNote:'Bundled methods and workflow helpers; software dependencies are checked for the chosen analysis.',headerTitle:'Browse analysis, plotting and reporting examples',cover:'illustration',language:'Help language'},
+      zh:{title:'如何使用',intro:'选择分析场景，准备数据，从一个清晰的问题开始。',workflows:'分析场景',open:'打开示例',back:'全部分析场景',prompt:'提示词',inputs:'数据与材料',tools:'可用工具与方法',outputs:'预期产物',tutorial:'Plottie 顶刊模板教程与实战例子',copy:'复制提示词',copied:'已复制，请粘贴到对话框并替换 <…> 中的内容。',manual:'请选中提示词，按 Ctrl+C / ⌘C 复制。',toolNote:'工作台技能与流程工具；具体分析使用前需核对软件依赖。',headerTitle:'查看分析、绘图和报告的使用示例',cover:'简笔画封面',language:'帮助页语言'},
     };
     const languageKey='science-workbench:help-language',languageEvent='science-help-language';
     let memoryLanguage=null;
@@ -287,6 +345,7 @@ Deliver a traceable report and figure index, identifying completed and outstandi
     }
     function HelpExample({example,language,onBack,onLearn,headingRef,canLearn}) {
       const text=localize(example,language),labels=copy[language],prompt=useRef(null),[status,setStatus]=useState('');
+      const tut=(plottieTutorials[example.id]||plottieTutorials.default)[language];
       async function copyPrompt() {
         try {await navigator.clipboard.writeText(text.prompt);setStatus(labels.copied);}
         catch {prompt.current?.focus();prompt.current?.select();setStatus(labels.manual);}
@@ -311,7 +370,11 @@ Deliver a traceable report and figure index, identifying completed and outstandi
               createElement('li',{key:tool[0]},createElement('span',{className:'science-help-tool-name'},tool[0]),
                 createElement('span',{className:'science-help-muted'},tool[language==='en'?1:2])))),
             createElement('p',{className:'science-help-note'},labels.toolNote))),
-        createElement('section',{className:'science-help-outputs'},createElement('h3',null,labels.outputs),createElement('p',null,text.outputs)));
+        createElement('section',{className:'science-help-outputs'},createElement('h3',null,labels.outputs),createElement('p',null,text.outputs)),
+        tut&&createElement('section',{className:'science-help-tutorial'},
+          createElement('h3',null,labels.tutorial),
+          createElement('ul',null,...tut.steps.map(step=>createElement('li',{key:step},step))),
+          createElement('pre',{className:'science-help-code'},createElement('code',null,tut.code))));
     }
     function UsageHelp({scienceSessionId}) {
       const [language,setLanguage]=useLanguage(),[selected,setSelected]=useState(null);

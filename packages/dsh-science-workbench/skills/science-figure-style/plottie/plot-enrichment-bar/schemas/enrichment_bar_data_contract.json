@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DS-Science Enrichment Bar Standardized Input Data Contract (v2.0.0)",
+  "description": "Unified tabular input schema (CSV/TSV/TXT/DataFrame) supporting pathway and gene-set enrichment bar plots across clusterProfiler, Metascape, Enrichr, DAVID, fgsea/GSEA, Ingenuity Pathway Analysis (IPA), and PROGENy/DoRothEA. Canonical alias registry is shared at spec/column_aliases.json.",
+  "type": "object",
+  "required": ["term", "x_val"],
+  "properties": {
+    "term": {
+      "type": "string",
+      "description": "Biological pathway, GO term, hallmark gene set, or regulon identifier mapped to the categorical bar axis or inline bar text.",
+      "aliases": [
+        "Description", "Term", "pathway", "ID", "GO_term", "geneset", "name",
+        "Ingenuity Canonical Pathways", "source", "regulon", "tf"
+      ]
+    },
+    "x_val": {
+      "type": "number",
+      "description": "Quantitative enrichment metric mapped to bar length (e.g., -log10(padj), -log10(P), NES, FoldEnrichment, RichFactor, Count, Combined.Score, zscore). If only p.adjust/padj/FDR/pvalue is provided and the template plots -log10(P), -log10(P) is automatically computed.",
+      "aliases": [
+        "neg_log10_p", "-log10(padj)", "-log10(P)", "NES", "FoldEnrichment", "Fold Enrichment",
+        "RichFactor", "Count", "Combined.Score", "Combined Score", "zscore", "z-score",
+        "Enrichment Ratio", "Log(q-value)", "LogP", "score", "activity"
+      ]
+    },
+    "p_val": {
+      "type": ["number", "null"],
+      "description": "Adjusted (preferred) or nominal P-value used for significance thresholding, continuous colorbars, or automatic -log10(P) transformation when a dedicated x_val column is absent.",
+      "aliases_adjusted_p": [
+        "p.adjust", "padj", "FDR", "qvalue", "q_value", "Adjusted P-value", "Benjamini", "Bonferroni", "Log(q-value)"
+      ],
+      "aliases_raw_p": [
+        "pvalue", "PValue", "P-value", "pval", "p_value", "P"
+      ],
+      "aliases_neglog10": [
+        "neg_log10_p", "-log10(padj)", "-log10(P)", "-log(p-value)", "LogP", "Log(q-value)"
+      ]
+    },
+    "group": {
+      "type": ["string", "null"],
+      "description": "Optional grouping, ontology (BP/CC/MF), direction (Up/Down), cluster, or facet panel identifier.",
+      "aliases": ["ONTOLOGY", "Category", "direction", "Up", "Down", "cluster", "cell_type", "group", "panel"]
+    },
+    "count": {
+      "type": ["number", "null"],
+      "description": "Optional enriched gene count for bar-tip annotations or count-based bar lengths.",
+      "aliases": ["Count", "gene_count", "size", "n_genes"]
+    },
+    "genes": {
+      "type": ["string", "null"],
+      "description": "Optional delimiter-separated list of enriched/core genes for inline or sub-bar gene annotations.",
+      "aliases": ["geneID", "core_enrichment", "genes", "overlap_genes", "Genes", "Symbols", "leadingEdge", "Molecules"]
+    }
+  },
+  "design_guardrails": {
+    "raw_p_without_fdr": "level='caution' — Plotting raw unadjusted P-values (pvalue/PValue) without multiple-testing correction (FDR/BH/padj) inflates false-positive pathway discoveries.",
+    "fewer_than_3_terms": "level='caution' — Providing fewer than 3 enriched terms produces an under-populated bar chart; consider relaxing cutoff thresholds or checking upstream gene list size.",
+    "unreplicated_1v1": "level='block' — 1 vs 1 un-replicated upstream differential expression lacks biological variance."
+  },
+  "upstream_pipeline_mappings": {
+    "clusterProfiler (enrichGO / enrichKEGG)": {
+      "term": "Description (fallback: ID)",
+      "x_val": "Count or auto-computed -log10(p.adjust)",
+      "p_val": "p.adjust (fallback: qvalue, pvalue)",
+      "group": "ONTOLOGY / Cluster",
+      "count": "Count",
+      "genes": "geneID"
+    },
+    "Metascape": {
+      "term": "Description / Term",
+      "x_val": "Log(q-value) / LogP (negated to positive -log10)",
+      "p_val": "Log(q-value)",
+      "group": "Category",
+      "genes": "Symbols / Genes"
+    },
+    "Enrichr": {
+      "term": "Term",
+      "x_val": "Combined.Score / Combined Score (or -log10(Adjusted P-value))",
+      "p_val": "Adjusted P-value (fallback: P-value)",
+      "genes": "Genes"
+    },
+    "DAVID": {
+      "term": "Term",
+      "x_val": "Fold Enrichment / FoldEnrichment",
+      "p_val": "FDR / Benjamini (fallback: PValue)",
+      "group": "Category",
+      "count": "Count",
+      "genes": "Genes"
+    },
+    "fgsea / GSEA": {
+      "term": "pathway",
+      "x_val": "NES",
+      "p_val": "padj (fallback: pval)",
+      "count": "size",
+      "genes": "leadingEdge / core_enrichment"
+    },
+    "IPA (Ingenuity Pathway Analysis)": {
+      "term": "Ingenuity Canonical Pathways / pathway",
+      "x_val": "zscore / z-score / -log(p-value)",
+      "p_val": "-log(p-value)",
+      "genes": "Molecules"
+    },
+    "PROGENy / DoRothEA": {
+      "term": "pathway / source / tf / name",
+      "x_val": "zscore / score / NES / activity",
+      "p_val": "padj / FDR / p_value",
+      "group": "direction / cluster / cell_type"
+    }
+  }
+}

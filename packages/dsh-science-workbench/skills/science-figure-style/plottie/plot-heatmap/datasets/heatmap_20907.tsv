@@ -1,0 +1,60 @@
+gene	row_group	Met-EV	EV	PBS
+Mdm2	Cell senescence	-1.10	-1.00	1.10
+Ccl20	Cell senescence	-1.00	-0.90	1.30
+Plau	Cell senescence	-0.80	-0.70	1.20
+Iqgap2	Cell senescence	-0.90	-0.60	1.30
+Fas	Cell senescence	-1.10	-0.80	1.20
+Mapkapk3	Cell senescence	-0.90	-1.00	1.10
+Ereg	Cell senescence	-1.00	-1.10	1.10
+Egfr	Cell senescence	-1.10	-1.00	0.90
+Areg	Cell senescence	-1.10	-1.10	0.80
+Cdkn1a	Cell senescence	-1.20	-1.10	0.90
+Gdf15	Cell senescence	-1.20	-1.20	0.70
+Csf2	Cell senescence	-0.80	-0.90	1.40
+Vgf	Cell senescence	-1.00	-0.20	1.10
+Eed	Cell senescence	-1.20	-1.10	1.50
+Fos	Cell senescence	-1.30	-1.20	1.10
+Mmp12	Cell senescence	-0.70	-0.60	1.90
+Vnn1	Inflammation	-1.10	-1.10	1.20
+Il1rn	Inflammation	-1.10	-0.50	1.40
+Aoc3	Inflammation	-1.30	1.10	0.90
+Fcgr1	Inflammation	-1.20	0.20	1.60
+Gstp1	Inflammation	0.30	-0.80	1.90
+Alox5	Glycolysis	-0.80	-0.90	1.10
+Adam8	Glycolysis	-1.00	-1.00	1.20
+Aaas	Glycolysis	-1.10	-1.00	1.30
+Nup50	Glycolysis	-1.10	-1.10	0.60
+Gnpda1	Glycolysis	-1.20	-1.10	0.50
+Eno3	Glycolysis	-1.20	-1.20	1.10
+Nupl2	Glycolysis	-1.10	-1.10	1.20
+Gckr	Glycolysis	-1.00	-1.00	1.30
+Nup210	Glycolysis	-0.90	-1.10	0.80
+Ndc1	Glycolysis	-1.20	-1.10	1.20
+Pfkfb2	Glycolysis	-1.40	0.90	0.80
+Sec13	Glycolysis	-1.10	0.10	1.70
+Pgam2	Glycolysis	-1.00	-0.90	1.10
+Aldob	Glycolysis	-0.90	-0.80	1.50
+Ndufa4l2	TCA cycle & OXPHOS	1.30	1.00	-0.90
+Atp5g2	TCA cycle & OXPHOS	1.20	0.90	-0.80
+Ldha	TCA cycle & OXPHOS	1.30	0.80	-0.90
+Vdac1	TCA cycle & OXPHOS	1.30	0.90	-0.80
+Slc25a27	TCA cycle & OXPHOS	1.10	1.10	-0.90
+Ndufv3	TCA cycle & OXPHOS	1.20	1.00	-0.80
+L2hgdh	TCA cycle & OXPHOS	1.10	1.10	-0.90
+Adhfe1	TCA cycle & OXPHOS	1.00	1.20	-1.10
+D2hgdh	TCA cycle & OXPHOS	1.10	0.60	-1.20
+Atp5d	TCA cycle & OXPHOS	1.30	1.00	-1.10
+Ndufb5	TCA cycle & OXPHOS	1.00	1.40	-0.90
+Atp5c1	TCA cycle & OXPHOS	0.70	1.80	-1.10
+Me1	TCA cycle & OXPHOS	0.90	0.70	1.20
+Ndufs8	TCA cycle & OXPHOS	1.10	0.80	-1.30
+Glo1	TCA cycle & OXPHOS	1.20	0.60	-1.50
+Me2	TCA cycle & OXPHOS	1.10	1.20	-0.90
+Pdk1	TCA cycle & OXPHOS	1.20	1.30	-1.00
+Cs	TCA cycle & OXPHOS	1.00	0.90	-1.10
+Idh2	TCA cycle & OXPHOS	1.20	0.80	-1.20
+Idh3g	TCA cycle & OXPHOS	1.30	0.60	-0.90
+Pdp2	TCA cycle & OXPHOS	1.00	1.30	-0.90
+Pdk2	TCA cycle & OXPHOS	0.90	0.90	-1.80
+Fh1	TCA cycle & OXPHOS	0.80	0.60	-1.50
+Suclg2	TCA cycle & OXPHOS	0.80	0.90	-1.40

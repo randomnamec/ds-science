@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DS-Science GSEA Plot Standardized Input Data Contract (v2.0.0)",
+  "description": "Unified dual-format tabular input schema (CSV/TSV/TXT/DataFrame) supporting Format A (Running Enrichment Curve / Ranked Gene List Table from GSEA/gseapy/enrichplot) and Format B (Summary Table from clusterProfiler / fgsea / Broad GSEA). Canonical alias registry is shared at spec/column_aliases.json.",
+  "type": "object",
+  "oneOf": [
+    {
+      "title": "Format A: Running Enrichment Curve / Ranked Gene List Table",
+      "required": ["rank", "running_es"],
+      "properties": {
+        "rank": {
+          "type": "number",
+          "description": "1-based or 0-based gene rank position along the ordered gene list.",
+          "aliases": ["rank", "x", "position", "gene_rank", "rank_in_gene_list", "idx"]
+        },
+        "running_es": {
+          "type": "number",
+          "description": "Running enrichment score (ES / RES) at the given rank position.",
+          "aliases": ["running_es", "ES", "RES", "enrichment_score", "score"]
+        },
+        "hit": {
+          "type": ["boolean", "integer", "string"],
+          "description": "Whether the gene at this rank belongs to the pathway (1/true = barcode tick).",
+          "aliases": ["hit", "in_pathway", "barcode", "is_member"]
+        },
+        "metric": {
+          "type": ["number", "null"],
+          "description": "Ranking metric (e.g., log2FC, signal-to-noise, Wald stat, -log10(P)*log2FC).",
+          "aliases": ["metric", "log2FC", "stat", "rank_metric"]
+        },
+        "pathway": {
+          "type": ["string", "null"],
+          "description": "Pathway or gene set identifier (used for multi-curve overlay or facet panels).",
+          "aliases": ["pathway", "Description", "term", "gs_name", "ID"]
+        },
+        "nes": {
+          "type": ["number", "null"],
+          "description": "Normalized Enrichment Score (NES) for dynamic annotation.",
+          "aliases": ["NES", "nes"]
+        },
+        "pval": {
+          "type": ["number", "null"],
+          "description": "Nominal p-value for dynamic annotation.",
+          "aliases": ["pvalue", "pval", "NOM_p_val"]
+        },
+        "fdr": {
+          "type": ["number", "null"],
+          "description": "FDR q-value or BH-adjusted p-value for dynamic annotation and guardrails.",
+          "aliases": ["padj", "FDR", "qvalue", "FDR_q_val", "p.adjust"]
+        },
+        "gene": {
+          "type": ["string", "null"],
+          "description": "Gene symbol for leading-edge callouts.",
+          "aliases": ["gene", "symbol", "label"]
+        }
+      }
+    },
+    {
+      "title": "Format B: clusterProfiler / fgsea / Broad GSEA Summary Table",
+      "required": ["pathway", "nes"],
+      "properties": {
+        "pathway": {
+          "type": "string",
+          "description": "Pathway / gene set name or ID.",
+          "aliases": ["Description", "ID", "pathway", "Term", "gs_name", "NAME"]
+        },
+        "nes": {
+          "type": "number",
+          "description": "Normalized Enrichment Score (NES).",
+          "aliases": ["NES", "nes", "normalized_enrichment_score"]
+        },
+        "fdr": {
+          "type": ["number", "null"],
+          "description": "Adjusted p-value or False Discovery Rate (FDR q-value).",
+          "aliases": ["p.adjust", "padj", "FDR", "qvalues", "qvalue", "FDR_q_val"]
+        },
+        "pval": {
+          "type": ["number", "null"],
+          "description": "Nominal p-value.",
+          "aliases": ["pvalue", "pval", "NOM_p_val"]
+        },
+        "core_enrichment": {
+          "type": ["string", "null"],
+          "description": "Slash- or comma-separated leading-edge core enrichment genes.",
+          "aliases": ["core_enrichment", "leadingEdge", "leading_edge"]
+        }
+      }
+    }
+  ],
+  "experimental_design_guardrails": {
+    "n_genes_ranked": "Total number of ranked background genes input to GSEA",
+    "fdr_cutoff": "Standard GSEA FDR cutoff (0.25 for Broad GSEA, 0.05 for BH padj)",
+    "rules": {
+      "n_genes_ranked_lt_100": "level='block' — Ranking fewer than 100 genes violates GSEA's genome-wide background assumption; do not run GSEA on a pre-filtered top DEG list.",
+      "fdr_gt_0.25": "level='caution' — Pathways with FDR > 0.25 exceed the canonical GSEA significance threshold (FDR < 0.25 / padj < 0.05)."
+    }
+  }
+}

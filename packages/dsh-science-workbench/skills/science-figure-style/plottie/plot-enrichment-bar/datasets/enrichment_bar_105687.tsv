@@ -1,0 +1,31 @@
+Description	neg_log10_p	p.adjust	cluster	Count	geneID
+Cytoplasmic translation	27.6	2.51e-28	Cluster 1	68	Rpl4/Rpl5/Rpl7/Rps3/Rps6
+Ossification	11.2	6.31e-12	Cluster 1	42	Runx2/Sp7/Alpl/Bglap/Col1a1
+Skeletal system morphogenesis	6.6	2.51e-07	Cluster 1	31	Sox9/Bmp2/Bmp4/Msx2/Fgfr2
+Extracellular structure organization	6.5	3.16e-07	Cluster 1	35	Col1a2/Col3a1/Fn1/Lox/Postn
+Cardiac chamber morphogenesis	5.9	1.26e-06	Cluster 1	24	Gata4/Nkx2-5/Tbx5/Hand2
+Ribosomal small subunit biogenesis	5.3	5.01e-06	Cluster 1	22	Rps14/Rps19/Fbl/Nop56
+Collagen fibril organization	4.8	1.58e-05	Cluster 1	19	Col5a1/Col11a1/Lum/Dcn
+Odontogenesis	4.6	2.51e-05	Cluster 1	17	Dspp/Amelx/Enam/Msx1
+Glomerulus morphogenesis	4.4	3.98e-05	Cluster 1	15	Wt1/Nphs1/Nphs2/Podxl
+Replacement ossification	3.7	1.99e-04	Cluster 1	14	Ihh/Pth1r/Vegfa/Mmp13
+Reg. of cellular component size	14.1	7.94e-15	Cluster 2	54	Actb/Myh9/Rhoa/Rac1/Cdc42
+Cell-substrate adhesion	13.6	2.51e-14	Cluster 2	51	Itgb1/Itga5/Ptk2/Vcl/Pxn
+Dendrite development	13.0	1.00e-13	Cluster 2	46	Map2/Bdnf/Ntrk2/Camk2a
+Reg. of protein-containing complex assembly	12.2	6.31e-13	Cluster 2	44	Arpc2/Arpc3/Wasf2/Cfl1
+Actin filament organization	12.2	6.31e-13	Cluster 2	43	Actn1/Actn4/Gsn/Tpm1
+Reg. of apoptotic signaling pathway	11.8	1.58e-12	Cluster 2	41	Bcl2/Bax/Bak1/Mcl1/Casp3
+Ras protein signal transduction	11.8	1.58e-12	Cluster 2	39	Kras/Hras/Nras/Sos1/Grb2
+Protein localization to plasma membrane	11.7	2.00e-12	Cluster 2	38	Rab11a/Rab8a/Exoc4/Stx4a
+Reg. of intracellular transport	11.7	2.00e-12	Cluster 2	37	Dynein/Kif5b/Rab5a/Rab7a
+Cell-substrate junction organization	9.9	1.26e-10	Cluster 2	33	Tln1/Zyx/Ilk/Parva
+Reg. of supramolecular fiber organization	6.3	5.01e-07	Cluster 3	29	Vim/Des/Krt8/Krt18
+Reg. of developmental growth	5.5	3.16e-06	Cluster 3	26	Igf1/Igf1r/Fgfr1/Tgfb1
+Camera-type eye development	5.0	1.00e-05	Cluster 3	23	Pax6/Six3/Rx/Otx2
+Wound healing	4.8	1.58e-05	Cluster 3	25	Tgfa/Egfr/Pdgfb/Fn1
+Pos. reg. of GTPase activity	4.7	2.00e-05	Cluster 3	24	Arhgap1/Rasa1/Dock1/Vav2
+Pos. reg. of Cys-type endopeptidase activity	4.2	6.31e-05	Cluster 3	18	Cycs/Apaf1/Casp8/Casp9
+Epithelial cell development	4.1	7.94e-05	Cluster 3	21	Cdh1/Tjp1/Ocln/Klf4
+Reg. of cell junction assembly	4.0	1.00e-04	Cluster 3	19	Ctnnb1/Ctnna1/Jup/Pkp2
+Pos. reg. of nervous system development	4.0	1.00e-04	Cluster 3	22	Neurod1/Ascl1/Sox2/Notch1
+Face development	3.9	1.26e-04	Cluster 3	16	Tfap2a/Edn1/Dlx5/Dlx6

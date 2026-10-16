@@ -79,6 +79,38 @@ science-workbench nfcore list
 
 0.8.0 提供 [Docker 简化运行方式](docs/NFCORE_DOCKER.zh-CN.md)：一次构建把 Java、Nextflow 和 nf-core/tools 封装到运行镜像，宿主机使用 Docker 与 Python 3.9+。`science-workbench nfcore docker build --execute` 构建后，可用 `docker smoke` 检查真实容器任务与缓存，再用 `docker run --project PROJECT -- prepare/launch/resume ...` 处理研究。这里的 `docker ...` 子命令均接在 `science-workbench nfcore` 后面。项目、缓存和日志留在磁盘；流程各步骤使用自己的镜像。
 
+## Plottie 顶刊可复现绘图与 Shiny 调参（Spec v2.0.0）
+
+工作台内置 7 大核心双引擎绘图技能（`plot-volcano`、`plot-pca`、`plot-heatmap`、`plot-gsea`、`plot-enrichment-dot`、`plot-enrichment-bar`、`plot-wgcna`，共 **72 套顶刊 1:1 模板** + **32 类组学 477 套预设**），每个技能均具备语义化列名映射（`DataContract`）、样本量统计护栏（`design_guardrail`）、Python (`matplotlib`) 与 R (`ggplot2`) 1:1 双引擎渲染、零外部依赖独立脚本导出及交互式 Shiny Studio。
+
+```sh
+# 1) 浏览模板与完整性校验
+science-workbench plottie list plot-volcano
+science-workbench plottie verify
+
+# 2) 使用上游结果表一键渲染 PDF/PNG/SVG 并导出独立 R 脚本
+science-workbench plottie render \
+  --skill plot-volcano --template volcano_104632 \
+  --input ./deseq2_results.tsv --engine python \
+  --output-prefix ./output/volcano_104632 \
+  --export-script ./output/volcano_104632_standalone.R \
+  --params '{"x_cutoff":1.0,"p_cutoff":0.05,"top_n_labels":8}' \
+  --design '{"n_group1":3,"n_group2":3}'
+
+# 3) 传入新图片，自动分析色板与版式、Python+R 双引擎 1:1 复刻并加入模板库
+science-workbench plottie analyze --image ./my_new_figure.png
+science-workbench plottie ingest \
+  --image ./my_new_figure.png --skill plot-volcano \
+  --template-id volcano_my_custom_2026 --name "Custom Volcano" \
+  --input ./deseq2_results.tsv
+
+# 4) 运行完整 RNA-seq 下游端到端示例或启动 Web Studio 门户
+node examples/plottie-rnaseq-downstream/run_example.mjs
+science-workbench plottie studio --port 8780
+```
+
+详细教程与代码示例见 [使用帮助画廊](docs/USAGE_HELP.zh-CN.md#plottie-顶刊可复现绘图系统spec-v200教程与例子) 与 [RNA-seq 下游示例](examples/plottie-rnaseq-downstream/README.md)。
+
 ## 独立复核与外部模型
 
 默认 `reviewerEnabled: true`、`reviewPolicy.mode: FULL_DELIVERABLES`；完整交付通过 `science_workflow_complete` 调度复核。已有 profile 的显式关闭保留。配置 `reviewerProvider` 和 `reviewerModel` 使用已有原生 provider。独立复核通过 `ctx.llm.stream` 调用已配置 provider，使用独立上下文且不提供工具；这会产生该 provider 的正常调用费用。每任务最多两个不同交付版本、每会话最多四次尝试和保守 token 总预算；长报告按真实覆盖显示部分复核。

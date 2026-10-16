@@ -1,0 +1,49 @@
+group	module	trait	cor	pval	module_color	label	eigengene	replicates
+heatmap	MEblue	-/LA	0.82	0.00005	#2B57B5	****	0	
+heatmap	MEblue	MitoOr	0.78	0.00040	#2B57B5	***	0	
+heatmap	MEblue	OCR	0.72	0.01800	#2B57B5	*	0	
+heatmap	MEgold	-/LA	0.22	0.35000	#E5B81B		0	
+heatmap	MEgold	MitoOr	0.22	0.35000	#E5B81B		0	
+heatmap	MEgold	OCR	0.20	0.38000	#E5B81B		0	
+heatmap	MEorchid	-/LA	-0.16	0.48000	#D870C8		0	
+heatmap	MEorchid	MitoOr	-0.24	0.31000	#D870C8		0	
+heatmap	MEorchid	OCR	0.10	0.65000	#D870C8		0	
+heatmap	MEbrown	-/LA	-0.62	0.02400	#704214	*	0	
+heatmap	MEbrown	MitoOr	-0.68	0.01500	#704214	*	0	
+heatmap	MEbrown	OCR	-0.54	0.09000	#704214	0.09	0	
+heatmap	MEkhaki	-/LA	-0.42	0.14000	#C9B972		0	
+heatmap	MEkhaki	MitoOr	-0.44	0.12000	#C9B972		0	
+heatmap	MEkhaki	OCR	-0.38	0.18000	#C9B972		0	
+heatmap	MEgreen	-/LA	-0.46	0.11000	#4EA33B		0	
+heatmap	MEgreen	MitoOr	-0.48	0.10000	#4EA33B		0	
+heatmap	MEgreen	OCR	-0.24	0.31000	#4EA33B		0	
+heatmap	MEmagenta	-/LA	0.24	0.31000	#E000F0		0	
+heatmap	MEmagenta	MitoOr	0.22	0.35000	#E000F0		0	
+heatmap	MEmagenta	OCR	0.38	0.18000	#E000F0		0	
+heatmap	MEdarkred	-/LA	0.44	0.12000	#903737		0	
+heatmap	MEdarkred	MitoOr	0.42	0.14000	#903737		0	
+heatmap	MEdarkred	OCR	0.56	0.06500	#903737		0	
+heatmap	MEcadetblue	-/LA	-0.08	0.72000	#5E95AC		0	
+heatmap	MEcadetblue	MitoOr	-0.16	0.48000	#5E95AC		0	
+heatmap	MEcadetblue	OCR	0.12	0.60000	#5E95AC		0	
+heatmap	MEindigo	-/LA	0.12	0.60000	#4B158C		0	
+heatmap	MEindigo	MitoOr	0.22	0.35000	#4B158C		0	
+heatmap	MEindigo	OCR	-0.10	0.65000	#4B158C		0	
+heatmap	MEblack	-/LA	-0.34	0.22000	#050505		0	
+heatmap	MEblack	MitoOr	-0.24	0.31000	#050505		0	
+heatmap	MEblack	OCR	-0.64	0.02100	#050505	*	0	
+heatmap	MEturquoise	-/LA	-0.68	0.00400	#4B92E3	**	0	
+heatmap	MEturquoise	MitoOr	-0.64	0.02100	#4B92E3	*	0	
+heatmap	MEturquoise	OCR	-0.64	0.02100	#4B92E3	*	0	
+heatmap	MEyellowgreen	-/LA	0.22	0.35000	#8BC33B		0	
+heatmap	MEyellowgreen	MitoOr	0.28	0.26000	#8BC33B		0	
+heatmap	MEyellowgreen	OCR	-0.02	0.92000	#8BC33B		0	
+heatmap	MEpink	-/LA	0.16	0.48000	#DE86B8		0	
+heatmap	MEpink	MitoOr	0.22	0.35000	#DE86B8		0	
+heatmap	MEpink	OCR	-0.08	0.72000	#DE86B8		0	
+boxplot	ME blue	-	-0.40	0.01	#3B5998		-0.40	-0.55;-0.55;-0.40;-0.27;-0.27
+boxplot	ME blue	LA	0.42	0.01	#3B5998		0.42	0.35;0.35;0.42;0.48;0.48
+boxplot	ME brown	-	0.35	0.01	#654321		0.35	0.08;0.08;0.35;0.62;0.62
+boxplot	ME brown	LA	-0.35	0.01	#654321		-0.35	-0.60;-0.60;-0.35;-0.08;-0.08
+boxplot	ME turquoise	-	0.36	0.01	#4B92E3		0.36	0.04;0.04;0.36;0.58;0.58
+boxplot	ME turquoise	LA	-0.35	0.01	#4B92E3		-0.35	-0.48;-0.48;-0.35;-0.22;-0.22

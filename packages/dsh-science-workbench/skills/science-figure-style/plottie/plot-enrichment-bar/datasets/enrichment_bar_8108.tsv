@@ -1,0 +1,21 @@
+Term	neg_log10_p	padj	group	Count	genes
+Chemical synaptic transmission	6.75	1.78e-07	Group 2	34	SYT1/SNAP25/STX1A/GRIN2A/GRIA1
+Peptidyl-tyrosine dephosphorylation	6.45	3.55e-07	Group 2	18	PTPRD/PTPRS/PTPRG/PTPN11
+Axon guidance	5.22	6.03e-06	Group 2	29	ROBO1/ROBO2/SLIT2/NTN1/DCC
+Positive regulation of GTPase activity	4.70	2.00e-05	Group 2	25	ARHGAP35/TIAM1/KALRN/SOS1
+Nervous system development	2.70	1.99e-03	Group 2	22	DCX/NEUROD2/TBR1/SOX11
+Axonogenesis	2.30	5.01e-03	Group 2	16	MAP1B/GAP43/L1CAM/NCAM1
+Positive regulation of synapse assembly	2.10	7.94e-03	Group 2	12	NRXN1/NLGN1/LRRTM2/IL1RAPL1
+Ionotropic glutamate receptor sig. pathway	2.10	7.94e-03	Group 2	11	GRIN1/GRIN2B/GRIA2/GRIK2
+Behavioural fear response	2.10	7.94e-03	Group 2	9	BDNF/CRHR1/NR3C1/ADCYAP1R1
+Regulation of ion transmembrane transport	2.10	7.94e-03	Group 2	19	KCNQ2/KCND2/SCN2A/CACNA1B
+Protein dephosphorylation	2.10	7.94e-03	Group 2	14	PPP3CA/PPP2R5C/DUSP6
+Neuron migration	2.10	7.94e-03	Group 2	13	RELN/DAB1/PAFAH1B1/CDK5
+Chemical synaptic transmission	6.55	2.82e-07	Group 3	32	SYN1/VAMP2/GAD1/GABRA1/SHANK2
+Nervous system development	5.95	1.12e-06	Group 3	28	MEF2C/FOXP2/POU3F2/ZBTB18
+Axon guidance	4.75	1.78e-05	Group 3	24	EPHA4/EPHB2/SEMA3A/PLXNA4
+Cell adhesion	3.35	4.47e-04	Group 3	27	CDH8/CDH10/PCDH9/CNTNAP2
+Synapse assembly	2.80	1.58e-03	Group 3	15	NRXN3/NLGN3/ADGRL2/CBLN1
+Positive regulation of synapse assembly	2.80	1.58e-03	Group 3	14	NTRK3/PTPRF/SLITRK1/LRFN5
+Positive regulation of GTPase activity	2.75	1.78e-03	Group 3	18	ARHGEF7/FGD1/PREX1/RGS4
+Intracellular signal transduction	2.10	7.94e-03	Group 3	21	PRKCA/PRKCB/CAMK4/MAPK8

@@ -1,0 +1,18 @@
+Description	cell_type	GeneRatio	FDR	Count	ONTOLOGY
+transmembrane transporter complex	Neuron	4/80	0.005	18	Cellular component
+synaptic membrane	Bulk	6/95	0.005	22	Cellular component
+synaptic membrane	Neuron	5/80	0.006	19	Cellular component
+regulation of neuron projection development	Bulk	5/95	0.009	15	Biological process
+postsynaptic specialization membrane	Neuron	5/80	0.006	18	Cellular component
+postsynaptic specialization	Astrocyte	4/75	0.009	14	Cellular component
+postsynaptic membrane	Neuron	5/80	0.006	18	Cellular component
+postsynaptic density	Astrocyte	4/75	0.009	14	Cellular component
+postsynapse	Neuron	5/80	0.006	19	Cellular component
+plasma membrane region	Astrocyte	5/75	0.008	16	Cellular component
+nucleoside–triphosphatase regulator activity	Bulk	5/95	0.007	17	Molecular function
+nucleoside–triphosphatase regulator activity	Microglia	3/60	0.015	9	Molecular function
+neuron projection	Astrocyte	4/75	0.009	14	Cellular component
+GTPase regulator activity	Bulk	5/95	0.007	17	Molecular function
+GTPase regulator activity	Microglia	3/60	0.015	9	Molecular function
+GTPase activator activity	Bulk	5/95	0.008	16	Molecular function
+asymmetric synapse	Astrocyte	4/75	0.009	14	Cellular component

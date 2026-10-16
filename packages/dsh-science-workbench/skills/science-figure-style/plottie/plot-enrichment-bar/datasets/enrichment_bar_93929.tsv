@@ -1,0 +1,20 @@
+pathway	NES	padj	direction	size	core_enrichment
+Regulation of lymphocyte activation	1.05	0.018	Up	45	CD3D/LCK/ZAP70/ICOS/CD28
+T cell apoptotic process	1.28	0.012	Up	28	FAS/FASLG/CASP8/BCL2L11
+Negative regulation of immune system process	1.40	0.008	Up	52	TGFB1/IL10/CTLA4/PDCD1/FOXP3
+Negative regulation of immune effector process	3.06	1e-05	Up	64	CD274/IDO1/LGALS9/HAVCR2
+MTORC1 sigaling	1.25	0.014	Up	78	RPTOR/MLST8/EIF4EBP1/RPS6KB1
+MYC signaling	2.92	2e-05	Up	95	MYC/MAX/CDK4/CCND2/ODC1
+DNA repair	1.52	0.005	Up	61	BRCA1/BRCA2/RAD51/ATM/CHEK2
+Oxidative phosphopylation	3.74	1e-06	Up	112	NDUFA1/SDHA/UQCRC2/COX4I1/ATP5F1A
+Epithelial mesenchymal transition	1.99	0.001	Up	84	VIM/FN1/CDH2/SNAI1/TWIST1
+Fatty acid metabolism	1.61	0.003	Up	58	CPT1A/ACADL/ACADM/FASN/SCD
+Glycolysis	1.25	0.015	Up	67	HK2/PFKP/ALDOA/GAPDH/LDHA
+Modification dependent protein binding	-1.33	0.011	Down	42	CBX3/CBX5/CHD4/BPTF
+Protein acetylation	-1.53	0.005	Down	39	EP300/CREBBP/KAT2A/HDAC1
+CDH1 targets 1 up	-1.58	0.004	Down	47	CDH1/CTNND1/DSP/PKP3
+Hypoxia via HIF1A down	-1.37	0.009	Down	51	HIF1A/VEGFA/SLC2A1/CA9
+KRAS signaling down	-1.66	0.003	Down	63	SPRY2/DUSP6/ETV4/ETV5
+TGF-β signaling	-1.53	0.005	Down	54	SMAD2/SMAD3/SMAD4/TGFBR2
+TNF signaling	-1.81	0.001	Down	72	TNFAIP3/NFKBIA/CCL2/CXCL2
+IL13 signaling	-1.44	0.007	Down	36	IL13RA1/STAT6/ALOX15/CCL26

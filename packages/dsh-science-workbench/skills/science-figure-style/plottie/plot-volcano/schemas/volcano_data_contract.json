@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DS-Science Volcano Plot Standardized Input Data Contract (v2.0.0)",
+  "description": "Unified tabular input schema (CSV/TSV/TXT/DataFrame) supporting standard DEG volcano plots (DESeq2, nf-core/differentialabundance, edgeR, limma, Seurat) and advanced publication variants (Multi-Contrast Grid, Clinical Cox HR + Log-Rank, Proteomics Complex Interactome, Bubble Volcano, TOBIAS Motif Footprint Volcano). Canonical alias registry is shared at spec/column_aliases.json.",
+  "type": "object",
+  "required": ["feature_id", "x_val", "y_val"],
+  "properties": {
+    "feature_id": {
+      "type": "string",
+      "description": "Primary identifier for each point (e.g., gene symbol, protein ID, TF motif, clinical variable). Also supports unnamed first column ('', 'Unnamed: 0', 'X', 'V1') from R write.csv(..., row.names=TRUE).",
+      "aliases": [
+        "feature_id", "gene", "genes", "gene_name", "gene_symbol", "symbol", "GeneSymbol", "Gene",
+        "Gene.Names", "Protein.Names", "protein", "biomarker", "name", "motif", "id", "ID",
+        "Row.names", "rowname", "gene_id", "ensembl_id", "ClusterID", "feature", "variable"
+      ]
+    },
+    "x_val": {
+      "type": "number",
+      "description": "Effect size mapped to the X-axis (e.g., log2FoldChange, logFC, avg_log2FC, log2_ratio, TOBIAS differential binding score, log10(Cox HR), Poisson Estimate). Never guessed by column position.",
+      "aliases": [
+        "x_val", "log2FoldChange", "log2FC", "logFC", "avg_log2FC", "LFC", "lfc",
+        "log2_ratio", "diff", "difference", "change", "diff_binding_score",
+        "log10_HR", "log2_HR", "logHR", "beta", "Estimate", "estimate", "log2OR",
+        "Log2(FC)", "Log2foldchange", "coef"
+      ]
+    },
+    "y_val": {
+      "type": "number",
+      "description": "Statistical significance metric mapped to the Y-axis. Raw/adjusted p-values in [0, 1] are transformed via -log10(max(p, 1e-300)); pre-computed -log10(P) columns are used directly when y_is_neglog10=true or column name matches a neglog10 alias.",
+      "aliases_adjusted_p": [
+        "y_val", "padj", "FDR", "fdr", "adj.P.Val", "p_val_adj", "q_value", "qval", "q.value",
+        "p.adjust", "p_adj", "padj_value", "BH"
+      ],
+      "aliases_raw_p": [
+        "pvalue", "PValue", "P.Value", "p_value", "p_val", "p.value", "p.val", "pval", "P", "Pr(>|z|)", "Pr(>|t|)", "logrank_p"
+      ],
+      "aliases_neglog10": [
+        "neg_log10_p", "neg_log10_padj", "minus_log10_p", "-log10(p)", "-log10(padj)", "-log10(FDR)", "Log10(Adj. P-value)"
+      ]
+    },
+    "label": {
+      "type": ["string", "null"],
+      "description": "Optional explicit callout label for a row. When empty, top_n_labels most significant features and user-specified label_genes are labeled.",
+      "aliases": ["label", "label_text", "callout", "gene_label", "show_label"]
+    },
+    "group": {
+      "type": ["string", "null"],
+      "description": "Optional biological or statistical category (e.g., protein complex in volcano_104632 or clinical significance group in volcano_102499).",
+      "aliases": ["group", "category", "complex", "complex_annotation", "pathway", "sig_group", "direction", "regulon", "class"]
+    },
+    "size": {
+      "type": ["number", "null"],
+      "description": "Optional quantitative variable mapped to point area (e.g., patient mutation count in volcano_4246 bubble volcano, or baseMean).",
+      "aliases": ["size", "size_val", "n_patients", "count", "baseMean", "AveExpr", "logCPM", "pct.1", "abundance"]
+    },
+    "highlight": {
+      "type": ["string", "boolean", "number", "null"],
+      "description": "Optional secondary flag mapped to point shape or highlight layer (e.g., Cox P < 0.05 in volcano_102499, diamond marker in volcano_65267, green IEG highlight in volcano_20695).",
+      "aliases": ["highlight", "shape_flag", "is_highlight", "cox_sig", "cox_p_lt_0.05", "shape_group", "is_marker", "tier"]
+    },
+    "contrast": {
+      "type": ["string", "null"],
+      "description": "Optional facet/comparison identifier for multi-panel volcano grids (e.g., 4 tissue comparisons in volcano_37292).",
+      "aliases": ["contrast", "panel", "comparison", "cluster", "cell_type", "tissue_contrast", "facet", "condition_pair"]
+    },
+    "exclusive_side": {
+      "type": ["string", "null"],
+      "enum": ["", "normal", "left_only", "right_only", null],
+      "description": "Optional flag for features detected exclusively in one group (mapped to the 'Detected only in this group' left/right marginal strips in volcano_37292).",
+      "aliases": ["exclusive_side", "detected_only", "exclusive"]
+    }
+  },
+  "experimental_design_guardrails": {
+    "n_group1": "Integer biological sample count in group 1",
+    "n_group2": "Integer biological sample count in group 2",
+    "paired": "Boolean indicating paired/matched design",
+    "single_cell_pseudobulk": "Boolean indicating whether scRNA-seq counts were aggregated to donor-level pseudobulk before DE testing",
+    "rules": {
+      "min_n_ equal_1": "level='block' — 1 vs 1 un-replicated comparisons lack biological variance; recommend MA plot or log2FC rank plot instead of p-value volcano.",
+      "min_n_equal_2": "level='caution' — 2 vs 2 has low statistical power and noisy dispersion estimates.",
+      "single_cell_cell_level": "level='caution' — treating individual cells as independent replicates inflates -log10(P) via pseudoreplication."
+    }
+  },
+  "upstream_pipeline_mappings": {
+    "nf-core/rnaseq (DESeq2)": {
+      "feature_id": "gene_name / gene_id / unnamed rownames",
+      "x_val": "log2FoldChange",
+      "y_val": "padj (fallback: pvalue)"
+    },
+    "nf-core/differentialabundance (limma / edgeR / DESeq2)": {
+      "feature_id": "gene_symbol / gene_id",
+      "x_val": "logFC / log2FoldChange",
+      "y_val": "adj.P.Val / FDR / padj"
+    },
+    "edgeR::topTags": {
+      "feature_id": "genes / symbol / unnamed rownames",
+      "x_val": "logFC",
+      "y_val": "FDR (fallback: PValue)"
+    },
+    "limma::topTable": {
+      "feature_id": "ID / symbol / unnamed rownames",
+      "x_val": "logFC",
+      "y_val": "adj.P.Val (fallback: P.Value)"
+    },
+    "nf-core/scrnaseq (Seurat::FindMarkers)": {
+      "feature_id": "gene / unnamed rownames",
+      "x_val": "avg_log2FC",
+      "y_val": "p_val_adj (fallback: p_val)"
+    },
+    "nf-core/quantms (Perseus / DEP proteomics)": {
+      "feature_id": "Gene.Names / Protein.Names",
+      "x_val": "log2_ratio / difference",
+      "y_val": "q_value / p_value",
+      "group": "complex_annotation"
+    },
+    "nf-core/atacseq (TOBIAS BINDetect)": {
+      "feature_id": "name / motif",
+      "x_val": "change / diff_binding_score",
+      "y_val": "pvalue"
+    },
+    "Survival / Clinical Biomarker (Cox + Log-rank)": {
+      "feature_id": "biomarker",
+      "x_val": "log10_HR / log2_HR",
+      "y_val": "logrank_p / Pr(>|z|)",
+      "highlight": "cox_p_lt_0.05 / cox_sig"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "_comment": "Shared column-alias table for the enrichment_dot DataContract (Spec v2.0.0). Read by BOTH python/enrichment_dot_engine.py and R/enrichment_dot_engine.R. Matching is case-insensitive and ignores all non-alphanumeric characters (so 'p.adjust' == 'p_adjust' == 'PADJUST'). Order = priority.",
+  "term": [
+    "term", "description", "term_name", "pathway", "features.plot", "features_plot",
+    "go_term", "goterm", "geneset", "gene_set", "signature", "annotation",
+    "feature", "feature_id", "gene_symbol", "gene_name", "symbol", "gene", "genes",
+    "id", "term_id", "go_id", "row.names", "rownames", "unnamed: 0"
+  ],
+  "x_quantitative": [
+    "x_val", "generatio", "gene_ratio", "richfactor", "rich_factor",
+    "foldenrichment", "fold_enrichment", "enrichment_ratio", "enrichmentratio",
+    "recall", "precision", "nes", "normalized_enrichment_score", "log2or", "log2_or",
+    "log_odds_ratio", "logoddsratio", "odds_ratio", "oddsratio",
+    "zscore", "z_score", "combined_score", "combinedscore", "overlap"
+  ],
+  "x_categorical": [
+    "cluster", "cell_type", "celltype", "condition", "group", "sample",
+    "timepoint", "subcluster", "cohort", "subtype", "id", "column"
+  ],
+  "color_p_adj": [
+    "color_val", "p.adjust", "padj", "p_adj", "p_val_adj", "adj.p.val", "adj_pval",
+    "adjusted_p_value", "adjusted p-value", "fdr", "qvalue", "q_value", "q.value",
+    "q-value", "qval", "benjamini", "bh"
+  ],
+  "color_neglog10": [
+    "neg_log10_p", "neg_log10_padj", "neg_log10_fdr", "neglog10p", "neglog10fdr",
+    "-log10(p)", "-log10(padj)", "-log10(fdr)", "minus_log10_p", "log10_fdr", "log(q-value)"
+  ],
+  "color_score": [
+    "avg.exp.scaled", "avg_exp_scaled", "scaled_expression", "scaled_mean_expression",
+    "avg.exp", "avg_exp", "average_expression", "enrichment_score",
+    "normalized_score", "pathways_normalized_score", "score", "beta",
+    "log2fc", "avg_log2fc", "strand_or", "nes", "log2or", "odds_ratio"
+  ],
+  "color_p_raw": [
+    "pvalue", "p.value", "p_value", "p-value", "pval", "p_val", "p"
+  ],
+  "size_val": [
+    "size_val", "count", "gene_count", "genecount", "intersection_size", "intersectionsize",
+    "pct.exp", "pct_exp", "percent_expressed", "per_cent_expressed", "pct_expressed",
+    "fraction_expressing", "fraction", "size", "setsize", "set_size",
+    "n_genes", "ngenes", "neg_log10_fdr", "fdr_size", "generatio", "gene_ratio", "overlap"
+  ],
+  "optional": {
+    "category": [
+      "category", "ontology", "source", "go_category", "gocategory", "zfin_go_term",
+      "module", "pathway_group", "direction", "type", "group", "class"
+    ],
+    "cluster": [
+      "cluster", "cell_type", "celltype", "condition", "sample", "timepoint",
+      "subcluster", "cohort", "subtype", "id", "column"
+    ],
+    "panel_col": [
+      "panel_col", "column_group", "layout_col", "side"
+    ],
+    "label": [
+      "label", "label_text", "callout"
+    ],
+    "highlight": [
+      "highlight", "is_highlight", "significant", "sig"
+    ]
+  },
+  "highlight_true_values": ["true", "t", "yes", "y", "1", "sig", "significant", "highlight"]
+}

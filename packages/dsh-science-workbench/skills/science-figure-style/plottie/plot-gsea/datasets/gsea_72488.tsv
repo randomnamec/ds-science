@@ -1,0 +1,74 @@
+pathway	group	NES	FDR	pvalue	highlight
+kegg t cell receptor signaling pathway	Cohort_3	1.40	0.24	0.12	false
+kegg t cell receptor signaling pathway	Cohort_1	1.46	0.24	0.12	false
+kegg t cell receptor signaling pathway	Cohort_2	2.04	0.012	0.002	true
+kegg natural killer cell mediated cytotoxicity	Cohort_3	1.58	0.24	0.12	false
+kegg natural killer cell mediated cytotoxicity	Cohort_1	1.72	0.012	0.002	true
+kegg natural killer cell mediated cytotoxicity	Cohort_2	2.13	0.012	0.002	true
+kegg chemokine signaling pathway	Cohort_3	1.52	0.24	0.12	false
+kegg chemokine signaling pathway	Cohort_1	1.68	0.012	0.002	true
+kegg chemokine signaling pathway	Cohort_2	1.80	0.012	0.002	true
+kegg cell cycle	Cohort_2	-1.45	0.012	0.002	true
+kegg cell cycle	Cohort_1	-0.42	0.24	0.12	false
+kegg cell cycle	Cohort_3	0.91	0.24	0.12	false
+hallmark unfolded protein response	Cohort_2	-1.42	0.012	0.002	true
+hallmark unfolded protein response	Cohort_1	0.62	0.24	0.12	false
+hallmark unfolded protein response	Cohort_3	1.48	0.012	0.002	true
+hallmark tnfa signaling via nfkb	Cohort_3	1.38	0.012	0.002	true
+hallmark tnfa signaling via nfkb	Cohort_2	1.53	0.012	0.002	true
+hallmark pancreas beta cells	Cohort_2	-1.49	0.24	0.12	false
+hallmark pancreas beta cells	Cohort_3	-1.13	0.24	0.12	false
+hallmark pancreas beta cells	Cohort_1	-1.01	0.24	0.12	false
+hallmark myogenesis	Cohort_3	2.04	0.012	0.002	true
+hallmark myogenesis	Cohort_2	2.78	0.012	0.002	true
+hallmark myc targets v2	Cohort_2	-1.38	0.012	0.002	true
+hallmark myc targets v2	Cohort_1	0.86	0.24	0.12	false
+hallmark myc targets v2	Cohort_3	1.52	0.012	0.002	true
+hallmark myc targets v1	Cohort_2	-1.93	0.012	0.002	true
+hallmark myc targets v1	Cohort_1	0.49	0.24	0.12	false
+hallmark myc targets v1	Cohort_3	1.49	0.012	0.002	true
+hallmark kras signaling up	Cohort_3	-1.08	0.24	0.12	false
+hallmark kras signaling up	Cohort_1	-0.96	0.24	0.12	false
+hallmark kras signaling up	Cohort_2	1.51	0.012	0.002	true
+hallmark kras signaling dn	Cohort_3	-1.56	0.012	0.002	true
+hallmark kras signaling dn	Cohort_1	-1.40	0.012	0.002	true
+hallmark kras signaling dn	Cohort_2	1.52	0.012	0.002	true
+hallmark interferon gamma response	Cohort_3	1.64	0.012	0.002	true
+hallmark interferon gamma response	Cohort_1	1.96	0.012	0.002	true
+hallmark interferon gamma response	Cohort_2	2.18	0.012	0.002	true
+hallmark interferon alpha response	Cohort_3	1.14	0.24	0.12	false
+hallmark interferon alpha response	Cohort_1	1.39	0.24	0.12	false
+hallmark interferon alpha response	Cohort_2	1.70	0.012	0.002	true
+hallmark inflammatory response	Cohort_3	0.97	0.24	0.12	false
+hallmark inflammatory response	Cohort_1	1.26	0.24	0.12	false
+hallmark inflammatory response	Cohort_2	2.08	0.012	0.002	true
+hallmark il6 jak stat3 signaling	Cohort_3	1.35	0.24	0.12	false
+hallmark il6 jak stat3 signaling	Cohort_1	1.66	0.012	0.002	true
+hallmark il6 jak stat3 signaling	Cohort_2	1.94	0.012	0.002	true
+hallmark il2 stat5 signaling	Cohort_3	0.92	0.24	0.12	false
+hallmark il2 stat5 signaling	Cohort_1	1.22	0.24	0.12	false
+hallmark il2 stat5 signaling	Cohort_2	1.56	0.012	0.002	true
+hallmark g2m checkpoint	Cohort_2	-1.52	0.012	0.002	true
+hallmark g2m checkpoint	Cohort_1	0.72	0.24	0.12	false
+hallmark g2m checkpoint	Cohort_3	1.56	0.012	0.002	true
+hallmark estrogen response late	Cohort_3	-1.62	0.012	0.002	true
+hallmark estrogen response late	Cohort_2	-1.02	0.24	0.12	false
+hallmark estrogen response early	Cohort_3	-1.50	0.012	0.002	true
+hallmark estrogen response early	Cohort_2	-1.09	0.24	0.12	false
+hallmark epithelial mesenchymal transition	Cohort_3	-1.32	0.24	0.12	false
+hallmark epithelial mesenchymal transition	Cohort_1	-1.20	0.24	0.12	false
+hallmark epithelial mesenchymal transition	Cohort_2	1.14	0.24	0.12	false
+hallmark e2f targets	Cohort_2	-1.71	0.012	0.002	true
+hallmark e2f targets	Cohort_1	0.98	0.24	0.12	false
+hallmark e2f targets	Cohort_3	1.82	0.012	0.002	true
+hallmark complement	Cohort_3	-0.68	0.24	0.12	false
+hallmark complement	Cohort_1	1.40	0.012	0.002	true
+hallmark complement	Cohort_2	2.03	0.012	0.002	true
+hallmark apical junction	Cohort_3	-1.21	0.24	0.12	false
+hallmark apical junction	Cohort_1	-0.94	0.24	0.12	false
+hallmark apical junction	Cohort_2	1.33	0.012	0.002	true
+hallmark allograft rejection	Cohort_3	2.11	0.012	0.002	true
+hallmark allograft rejection	Cohort_2	2.29	0.012	0.002	true
+hallmark adipogenesis	Cohort_3	-0.73	0.24	0.12	false
+hallmark adipogenesis	Cohort_1	0.93	0.24	0.12	false
+hallmark adipogenesis	Cohort_2	1.67	0.012	0.002	true

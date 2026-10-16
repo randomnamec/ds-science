@@ -1,0 +1,307 @@
+term	cell_type	p.adjust	size_val	category
+Female vs Male	Cancer	0.035	22.0	Male
+Female vs Male	B cell	0.035	32.0	Female
+Female vs Male	Neutrophil	0.035	16.0	Female
+Female vs Male	NK cell	0.45	4.0	Male
+Female vs Male	Dendritic cell	0.035	18.0	Male
+Female vs Male	Endothelial cell	0.45	4.0	Male
+Female vs Male	Mast cell	0.035	32.0	Female
+Female vs Male	T_{C}	0.45	4.0	Male
+Female vs Male	T_{H}	0.0005	85.0	Female
+Female vs Male	T_{reg}	0.035	38.0	Female
+Female vs Male	T other	0.45	4.0	Female
+Female vs Male	CD163^{-} Mac	0.45	4.0	Male
+Female vs Male	CD163^{+} Mac	0.45	4.0	Female
+Female vs Male	Cl Mo	0.45	4.0	Male
+Female vs Male	Non-Cl Mo	0.45	4.0	Female
+Female vs Male	Int Mo	0.45	4.0	Male
+Female vs Male	Undefined	0.45	4.0	Female
+<75 vs >=75 years	Cancer	0.45	4.0	≥75 years of age
+<75 vs >=75 years	B cell	0.45	4.0	<75 years of age
+<75 vs >=75 years	Neutrophil	0.45	4.0	≥75 years of age
+<75 vs >=75 years	NK cell	0.45	4.0	<75 years of age
+<75 vs >=75 years	Dendritic cell	0.45	4.0	≥75 years of age
+<75 vs >=75 years	Endothelial cell	0.45	4.0	<75 years of age
+<75 vs >=75 years	Mast cell	0.45	4.0	≥75 years of age
+<75 vs >=75 years	T_{C}	0.008	42.0	<75 years of age
+<75 vs >=75 years	T_{H}	0.45	4.0	≥75 years of age
+<75 vs >=75 years	T_{reg}	0.45	4.0	<75 years of age
+<75 vs >=75 years	T other	0.45	4.0	≥75 years of age
+<75 vs >=75 years	CD163^{-} Mac	0.45	4.0	<75 years of age
+<75 vs >=75 years	CD163^{+} Mac	0.45	4.0	≥75 years of age
+<75 vs >=75 years	Cl Mo	0.45	4.0	<75 years of age
+<75 vs >=75 years	Non-Cl Mo	0.45	4.0	≥75 years of age
+<75 vs >=75 years	Int Mo	0.45	4.0	<75 years of age
+<75 vs >=75 years	Undefined	0.45	4.0	≥75 years of age
+BMI <30 vs >=30	Cancer	0.45	4.0	BMI <30
+BMI <30 vs >=30	B cell	0.45	4.0	BMI ≥30
+BMI <30 vs >=30	Neutrophil	0.45	4.0	BMI <30
+BMI <30 vs >=30	NK cell	0.45	4.0	BMI ≥30
+BMI <30 vs >=30	Dendritic cell	0.45	4.0	BMI <30
+BMI <30 vs >=30	Endothelial cell	0.45	4.0	BMI ≥30
+BMI <30 vs >=30	Mast cell	0.035	28.0	BMI ≥30
+BMI <30 vs >=30	T_{C}	0.45	4.0	BMI ≥30
+BMI <30 vs >=30	T_{H}	0.45	4.0	BMI <30
+BMI <30 vs >=30	T_{reg}	0.45	4.0	BMI ≥30
+BMI <30 vs >=30	T other	0.45	4.0	BMI <30
+BMI <30 vs >=30	CD163^{-} Mac	0.45	4.0	BMI ≥30
+BMI <30 vs >=30	CD163^{+} Mac	0.45	4.0	BMI <30
+BMI <30 vs >=30	Cl Mo	0.45	4.0	BMI ≥30
+BMI <30 vs >=30	Non-Cl Mo	0.45	4.0	BMI <30
+BMI <30 vs >=30	Int Mo	0.45	4.0	BMI ≥30
+BMI <30 vs >=30	Undefined	0.45	4.0	BMI <30
+Non-smoker vs Smoker	Cancer	0.45	4.0	Smoker
+Non-smoker vs Smoker	B cell	0.45	4.0	Non-smoker
+Non-smoker vs Smoker	Neutrophil	0.45	4.0	Smoker
+Non-smoker vs Smoker	NK cell	0.45	4.0	Non-smoker
+Non-smoker vs Smoker	Dendritic cell	0.45	4.0	Smoker
+Non-smoker vs Smoker	Endothelial cell	0.45	4.0	Non-smoker
+Non-smoker vs Smoker	Mast cell	0.0005	86.0	Non-smoker
+Non-smoker vs Smoker	T_{C}	0.008	48.0	Smoker
+Non-smoker vs Smoker	T_{H}	0.45	4.0	Smoker
+Non-smoker vs Smoker	T_{reg}	0.035	38.0	Smoker
+Non-smoker vs Smoker	T other	0.45	4.0	Smoker
+Non-smoker vs Smoker	CD163^{-} Mac	0.45	4.0	Non-smoker
+Non-smoker vs Smoker	CD163^{+} Mac	0.45	4.0	Smoker
+Non-smoker vs Smoker	Cl Mo	0.45	4.0	Non-smoker
+Non-smoker vs Smoker	Non-Cl Mo	0.45	4.0	Smoker
+Non-smoker vs Smoker	Int Mo	0.035	26.0	Smoker
+Non-smoker vs Smoker	Undefined	0.45	4.0	Smoker
+1-30 vs >=30 pack-years	Cancer	0.0005	82.0	1–30 pack-years
+1-30 vs >=30 pack-years	B cell	0.45	4.0	≥30 pack-years
+1-30 vs >=30 pack-years	Neutrophil	0.45	4.0	1–30 pack-years
+1-30 vs >=30 pack-years	NK cell	0.45	4.0	≥30 pack-years
+1-30 vs >=30 pack-years	Dendritic cell	0.45	4.0	1–30 pack-years
+1-30 vs >=30 pack-years	Endothelial cell	0.45	4.0	≥30 pack-years
+1-30 vs >=30 pack-years	Mast cell	0.45	4.0	1–30 pack-years
+1-30 vs >=30 pack-years	T_{C}	0.008	46.0	≥30 pack-years
+1-30 vs >=30 pack-years	T_{H}	0.45	4.0	1–30 pack-years
+1-30 vs >=30 pack-years	T_{reg}	0.008	42.0	≥30 pack-years
+1-30 vs >=30 pack-years	T other	0.035	32.0	≥30 pack-years
+1-30 vs >=30 pack-years	CD163^{-} Mac	0.45	4.0	≥30 pack-years
+1-30 vs >=30 pack-years	CD163^{+} Mac	0.45	4.0	1–30 pack-years
+1-30 vs >=30 pack-years	Cl Mo	0.035	22.0	≥30 pack-years
+1-30 vs >=30 pack-years	Non-Cl Mo	0.008	62.0	≥30 pack-years
+1-30 vs >=30 pack-years	Int Mo	0.008	68.0	≥30 pack-years
+1-30 vs >=30 pack-years	Undefined	0.035	26.0	≥30 pack-years
+Stages I-II vs III-IV	Cancer	0.45	4.0	Stages III–IV
+Stages I-II vs III-IV	B cell	0.035	28.0	Stages I–II
+Stages I-II vs III-IV	Neutrophil	0.0005	95.0	Stages III–IV
+Stages I-II vs III-IV	NK cell	0.45	4.0	Stages I–II
+Stages I-II vs III-IV	Dendritic cell	0.45	4.0	Stages III–IV
+Stages I-II vs III-IV	Endothelial cell	0.45	4.0	Stages I–II
+Stages I-II vs III-IV	Mast cell	0.0005	76.0	Stages I–II
+Stages I-II vs III-IV	T_{C}	0.035	22.0	Stages I–II
+Stages I-II vs III-IV	T_{H}	0.035	28.0	Stages I–II
+Stages I-II vs III-IV	T_{reg}	0.45	4.0	Stages I–II
+Stages I-II vs III-IV	T other	0.45	4.0	Stages III–IV
+Stages I-II vs III-IV	CD163^{-} Mac	0.45	4.0	Stages I–II
+Stages I-II vs III-IV	CD163^{+} Mac	0.45	4.0	Stages III–IV
+Stages I-II vs III-IV	Cl Mo	0.45	4.0	Stages I–II
+Stages I-II vs III-IV	Non-Cl Mo	0.45	4.0	Stages III–IV
+Stages I-II vs III-IV	Int Mo	0.45	4.0	Stages I–II
+Stages I-II vs III-IV	Undefined	0.45	4.0	Stages III–IV
+No progression vs Progression	Cancer	0.45	4.0	No progression
+No progression vs Progression	B cell	0.45	4.0	Progression
+No progression vs Progression	Neutrophil	0.45	4.0	No progression
+No progression vs Progression	NK cell	0.45	4.0	Progression
+No progression vs Progression	Dendritic cell	0.45	4.0	No progression
+No progression vs Progression	Endothelial cell	0.45	4.0	Progression
+No progression vs Progression	Mast cell	0.45	4.0	No progression
+No progression vs Progression	T_{C}	0.45	4.0	Progression
+No progression vs Progression	T_{H}	0.45	4.0	No progression
+No progression vs Progression	T_{reg}	0.035	36.0	No progression
+No progression vs Progression	T other	0.45	4.0	No progression
+No progression vs Progression	CD163^{-} Mac	0.45	4.0	Progression
+No progression vs Progression	CD163^{+} Mac	0.45	4.0	No progression
+No progression vs Progression	Cl Mo	0.45	4.0	Progression
+No progression vs Progression	Non-Cl Mo	0.45	4.0	No progression
+No progression vs Progression	Int Mo	0.45	4.0	Progression
+No progression vs Progression	Undefined	0.45	4.0	No progression
+Survival low vs high	Cancer	0.45	4.0	Survival^{high}
+Survival low vs high	B cell	0.0005	96.0	Survival^{high}
+Survival low vs high	Neutrophil	0.035	20.0	Survival^{low}
+Survival low vs high	NK cell	0.45	4.0	Survival^{low}
+Survival low vs high	Dendritic cell	0.45	4.0	Survival^{high}
+Survival low vs high	Endothelial cell	0.035	22.0	Survival^{high}
+Survival low vs high	Mast cell	0.008	48.0	Survival^{high}
+Survival low vs high	T_{C}	0.45	4.0	Survival^{low}
+Survival low vs high	T_{H}	0.008	46.0	Survival^{high}
+Survival low vs high	T_{reg}	0.035	22.0	Survival^{low}
+Survival low vs high	T other	0.45	4.0	Survival^{high}
+Survival low vs high	CD163^{-} Mac	0.45	4.0	Survival^{low}
+Survival low vs high	CD163^{+} Mac	0.0005	88.0	Survival^{low}
+Survival low vs high	Cl Mo	0.45	4.0	Survival^{low}
+Survival low vs high	Non-Cl Mo	0.008	54.0	Survival^{low}
+Survival low vs high	Int Mo	0.0005	76.0	Survival^{low}
+Survival low vs high	Undefined	0.008	46.0	Survival^{low}
+Lepidic vs Papillary	Cancer	0.45	4.0	Lepidic
+Lepidic vs Papillary	B cell	0.45	4.0	Papillary
+Lepidic vs Papillary	Neutrophil	0.45	4.0	Lepidic
+Lepidic vs Papillary	NK cell	0.035	26.0	Lepidic
+Lepidic vs Papillary	Dendritic cell	0.45	4.0	Lepidic
+Lepidic vs Papillary	Endothelial cell	0.45	4.0	Papillary
+Lepidic vs Papillary	Mast cell	0.45	4.0	Lepidic
+Lepidic vs Papillary	T_{C}	0.45	4.0	Papillary
+Lepidic vs Papillary	T_{H}	0.45	4.0	Lepidic
+Lepidic vs Papillary	T_{reg}	0.45	4.0	Papillary
+Lepidic vs Papillary	T other	0.45	4.0	Lepidic
+Lepidic vs Papillary	CD163^{-} Mac	0.45	4.0	Papillary
+Lepidic vs Papillary	CD163^{+} Mac	0.035	20.0	Lepidic
+Lepidic vs Papillary	Cl Mo	0.008	42.0	Papillary
+Lepidic vs Papillary	Non-Cl Mo	0.45	4.0	Lepidic
+Lepidic vs Papillary	Int Mo	0.45	4.0	Papillary
+Lepidic vs Papillary	Undefined	0.45	4.0	Lepidic
+Lepidic vs Acinar	Cancer	0.008	46.0	Lepidic
+Lepidic vs Acinar	B cell	0.45	4.0	Lepidic
+Lepidic vs Acinar	Neutrophil	0.45	4.0	Acinar
+Lepidic vs Acinar	NK cell	0.45	4.0	Lepidic
+Lepidic vs Acinar	Dendritic cell	0.45	4.0	Acinar
+Lepidic vs Acinar	Endothelial cell	0.45	4.0	Lepidic
+Lepidic vs Acinar	Mast cell	0.035	22.0	Lepidic
+Lepidic vs Acinar	T_{C}	0.45	4.0	Lepidic
+Lepidic vs Acinar	T_{H}	0.45	4.0	Acinar
+Lepidic vs Acinar	T_{reg}	0.45	4.0	Lepidic
+Lepidic vs Acinar	T other	0.035	18.0	Acinar
+Lepidic vs Acinar	CD163^{-} Mac	0.008	46.0	Acinar
+Lepidic vs Acinar	CD163^{+} Mac	0.45	4.0	Acinar
+Lepidic vs Acinar	Cl Mo	0.035	20.0	Acinar
+Lepidic vs Acinar	Non-Cl Mo	0.45	4.0	Acinar
+Lepidic vs Acinar	Int Mo	0.45	4.0	Lepidic
+Lepidic vs Acinar	Undefined	0.45	4.0	Acinar
+Lepidic vs Micropapillary	Cancer	0.45	4.0	Lepidic
+Lepidic vs Micropapillary	B cell	0.45	4.0	Micropapillary
+Lepidic vs Micropapillary	Neutrophil	0.45	4.0	Lepidic
+Lepidic vs Micropapillary	NK cell	0.45	4.0	Micropapillary
+Lepidic vs Micropapillary	Dendritic cell	0.45	4.0	Lepidic
+Lepidic vs Micropapillary	Endothelial cell	0.45	4.0	Micropapillary
+Lepidic vs Micropapillary	Mast cell	0.008	46.0	Lepidic
+Lepidic vs Micropapillary	T_{C}	0.45	4.0	Micropapillary
+Lepidic vs Micropapillary	T_{H}	0.45	4.0	Lepidic
+Lepidic vs Micropapillary	T_{reg}	0.45	4.0	Micropapillary
+Lepidic vs Micropapillary	T other	0.45	4.0	Lepidic
+Lepidic vs Micropapillary	CD163^{-} Mac	0.45	4.0	Micropapillary
+Lepidic vs Micropapillary	CD163^{+} Mac	0.45	4.0	Lepidic
+Lepidic vs Micropapillary	Cl Mo	0.035	34.0	Micropapillary
+Lepidic vs Micropapillary	Non-Cl Mo	0.45	4.0	Lepidic
+Lepidic vs Micropapillary	Int Mo	0.45	4.0	Micropapillary
+Lepidic vs Micropapillary	Undefined	0.45	4.0	Lepidic
+Lepidic vs Solid	Cancer	0.0005	82.0	Lepidic
+Lepidic vs Solid	B cell	0.45	4.0	Lepidic
+Lepidic vs Solid	Neutrophil	0.008	68.0	Solid
+Lepidic vs Solid	NK cell	0.45	4.0	Lepidic
+Lepidic vs Solid	Dendritic cell	0.45	4.0	Solid
+Lepidic vs Solid	Endothelial cell	0.45	4.0	Lepidic
+Lepidic vs Solid	Mast cell	0.0005	85.0	Lepidic
+Lepidic vs Solid	T_{C}	0.035	34.0	Solid
+Lepidic vs Solid	T_{H}	0.45	4.0	Solid
+Lepidic vs Solid	T_{reg}	0.035	28.0	Solid
+Lepidic vs Solid	T other	0.008	42.0	Solid
+Lepidic vs Solid	CD163^{-} Mac	0.45	4.0	Lepidic
+Lepidic vs Solid	CD163^{+} Mac	0.035	18.0	Solid
+Lepidic vs Solid	Cl Mo	0.008	62.0	Solid
+Lepidic vs Solid	Non-Cl Mo	0.008	56.0	Solid
+Lepidic vs Solid	Int Mo	0.0005	94.0	Solid
+Lepidic vs Solid	Undefined	0.45	4.0	Solid
+Papillary vs Acinar	Cancer	0.035	34.0	Papillary
+Papillary vs Acinar	B cell	0.45	4.0	Acinar
+Papillary vs Acinar	Neutrophil	0.45	4.0	Papillary
+Papillary vs Acinar	NK cell	0.035	18.0	Acinar
+Papillary vs Acinar	Dendritic cell	0.45	4.0	Papillary
+Papillary vs Acinar	Endothelial cell	0.45	4.0	Acinar
+Papillary vs Acinar	Mast cell	0.45	4.0	Papillary
+Papillary vs Acinar	T_{C}	0.45	4.0	Acinar
+Papillary vs Acinar	T_{H}	0.035	38.0	Acinar
+Papillary vs Acinar	T_{reg}	0.45	4.0	Acinar
+Papillary vs Acinar	T other	0.45	4.0	Papillary
+Papillary vs Acinar	CD163^{-} Mac	0.45	4.0	Acinar
+Papillary vs Acinar	CD163^{+} Mac	0.45	4.0	Papillary
+Papillary vs Acinar	Cl Mo	0.45	4.0	Acinar
+Papillary vs Acinar	Non-Cl Mo	0.45	4.0	Papillary
+Papillary vs Acinar	Int Mo	0.45	4.0	Acinar
+Papillary vs Acinar	Undefined	0.45	4.0	Papillary
+Papillary vs Micropapillary	Cancer	0.45	4.0	Micropapillary
+Papillary vs Micropapillary	B cell	0.45	4.0	Papillary
+Papillary vs Micropapillary	Neutrophil	0.45	4.0	Micropapillary
+Papillary vs Micropapillary	NK cell	0.45	4.0	Papillary
+Papillary vs Micropapillary	Dendritic cell	0.45	4.0	Micropapillary
+Papillary vs Micropapillary	Endothelial cell	0.45	4.0	Papillary
+Papillary vs Micropapillary	Mast cell	0.035	20.0	Papillary
+Papillary vs Micropapillary	T_{C}	0.45	4.0	Papillary
+Papillary vs Micropapillary	T_{H}	0.45	4.0	Micropapillary
+Papillary vs Micropapillary	T_{reg}	0.45	4.0	Papillary
+Papillary vs Micropapillary	T other	0.45	4.0	Micropapillary
+Papillary vs Micropapillary	CD163^{-} Mac	0.45	4.0	Papillary
+Papillary vs Micropapillary	CD163^{+} Mac	0.45	4.0	Micropapillary
+Papillary vs Micropapillary	Cl Mo	0.45	4.0	Papillary
+Papillary vs Micropapillary	Non-Cl Mo	0.45	4.0	Micropapillary
+Papillary vs Micropapillary	Int Mo	0.45	4.0	Papillary
+Papillary vs Micropapillary	Undefined	0.45	4.0	Micropapillary
+Papillary vs Solid	Cancer	0.0005	74.0	Papillary
+Papillary vs Solid	B cell	0.45	4.0	Solid
+Papillary vs Solid	Neutrophil	0.035	38.0	Solid
+Papillary vs Solid	NK cell	0.45	4.0	Solid
+Papillary vs Solid	Dendritic cell	0.45	4.0	Papillary
+Papillary vs Solid	Endothelial cell	0.45	4.0	Solid
+Papillary vs Solid	Mast cell	0.035	34.0	Papillary
+Papillary vs Solid	T_{C}	0.0005	78.0	Solid
+Papillary vs Solid	T_{H}	0.45	4.0	Papillary
+Papillary vs Solid	T_{reg}	0.008	64.0	Solid
+Papillary vs Solid	T other	0.035	34.0	Solid
+Papillary vs Solid	CD163^{-} Mac	0.45	4.0	Solid
+Papillary vs Solid	CD163^{+} Mac	0.0005	94.0	Solid
+Papillary vs Solid	Cl Mo	0.45	4.0	Solid
+Papillary vs Solid	Non-Cl Mo	0.008	42.0	Solid
+Papillary vs Solid	Int Mo	0.0005	96.0	Solid
+Papillary vs Solid	Undefined	0.45	4.0	Papillary
+Acinar vs Micropapillary	Cancer	0.45	4.0	Micropapillary
+Acinar vs Micropapillary	B cell	0.45	4.0	Acinar
+Acinar vs Micropapillary	Neutrophil	0.45	4.0	Micropapillary
+Acinar vs Micropapillary	NK cell	0.45	4.0	Acinar
+Acinar vs Micropapillary	Dendritic cell	0.45	4.0	Micropapillary
+Acinar vs Micropapillary	Endothelial cell	0.45	4.0	Acinar
+Acinar vs Micropapillary	Mast cell	0.008	68.0	Acinar
+Acinar vs Micropapillary	T_{C}	0.45	4.0	Acinar
+Acinar vs Micropapillary	T_{H}	0.45	4.0	Micropapillary
+Acinar vs Micropapillary	T_{reg}	0.45	4.0	Acinar
+Acinar vs Micropapillary	T other	0.45	4.0	Micropapillary
+Acinar vs Micropapillary	CD163^{-} Mac	0.45	4.0	Acinar
+Acinar vs Micropapillary	CD163^{+} Mac	0.45	4.0	Micropapillary
+Acinar vs Micropapillary	Cl Mo	0.45	4.0	Acinar
+Acinar vs Micropapillary	Non-Cl Mo	0.45	4.0	Micropapillary
+Acinar vs Micropapillary	Int Mo	0.45	4.0	Acinar
+Acinar vs Micropapillary	Undefined	0.035	24.0	Micropapillary
+Acinar vs Solid	Cancer	0.035	26.0	Solid
+Acinar vs Solid	B cell	0.45	4.0	Solid
+Acinar vs Solid	Neutrophil	0.0005	78.0	Solid
+Acinar vs Solid	NK cell	0.45	4.0	Solid
+Acinar vs Solid	Dendritic cell	0.45	4.0	Acinar
+Acinar vs Solid	Endothelial cell	0.45	4.0	Solid
+Acinar vs Solid	Mast cell	0.0005	92.0	Acinar
+Acinar vs Solid	T_{C}	0.0005	78.0	Solid
+Acinar vs Solid	T_{H}	0.45	4.0	Acinar
+Acinar vs Solid	T_{reg}	0.008	46.0	Solid
+Acinar vs Solid	T other	0.45	4.0	Acinar
+Acinar vs Solid	CD163^{-} Mac	0.45	4.0	Solid
+Acinar vs Solid	CD163^{+} Mac	0.0005	94.0	Solid
+Acinar vs Solid	Cl Mo	0.035	26.0	Solid
+Acinar vs Solid	Non-Cl Mo	0.0005	76.0	Solid
+Acinar vs Solid	Int Mo	0.0005	96.0	Solid
+Acinar vs Solid	Undefined	0.45	4.0	Acinar
+Micropapillary vs Solid	Cancer	0.035	38.0	Micropapillary
+Micropapillary vs Solid	B cell	0.45	4.0	Micropapillary
+Micropapillary vs Solid	Neutrophil	0.035	36.0	Solid
+Micropapillary vs Solid	NK cell	0.45	4.0	Micropapillary
+Micropapillary vs Solid	Dendritic cell	0.45	4.0	Solid
+Micropapillary vs Solid	Endothelial cell	0.45	4.0	Micropapillary
+Micropapillary vs Solid	Mast cell	0.45	4.0	Solid
+Micropapillary vs Solid	T_{C}	0.008	42.0	Solid
+Micropapillary vs Solid	T_{H}	0.45	4.0	Solid
+Micropapillary vs Solid	T_{reg}	0.035	32.0	Solid
+Micropapillary vs Solid	T other	0.45	4.0	Solid
+Micropapillary vs Solid	CD163^{-} Mac	0.45	4.0	Micropapillary
+Micropapillary vs Solid	CD163^{+} Mac	0.035	36.0	Solid
+Micropapillary vs Solid	Cl Mo	0.45	4.0	Micropapillary
+Micropapillary vs Solid	Non-Cl Mo	0.45	4.0	Solid
+Micropapillary vs Solid	Int Mo	0.008	62.0	Solid
+Micropapillary vs Solid	Undefined	0.45	4.0	Solid

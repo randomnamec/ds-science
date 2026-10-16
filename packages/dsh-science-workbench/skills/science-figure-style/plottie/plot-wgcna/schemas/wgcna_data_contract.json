@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DS-Science WGCNA Standardized Input Data Contract (v2.0.0)",
+  "description": "Unified tabular input schema (CSV/TSV/TXT/DataFrame) supporting standard WGCNA, hdWGCNA, CEMiTool, and PyWGCNA downstream tables across 4 core analytical layouts (Module-Trait Correlation Heatmap, Gene Significance vs Module Membership Scatter, Module Eigengene / Enrichment Composite, Soft-Threshold Power Diagnostic) and publication dendrogram/network panels. Canonical alias registry is shared at spec/column_aliases.json.",
+  "type": "object",
+  "layouts": {
+    "module_trait": {
+      "description": "Layout 1: Module-Trait correlation & p-value table (long format or wide ME x trait matrix). Formats cells as '0.74\\n(2e-4)' or significance stars.",
+      "required_any": [
+        ["module", "trait", "cor"],
+        ["module", "<wide_trait_columns>"]
+      ],
+      "optional": ["pval", "n_genes", "module_color", "group", "label"]
+    },
+    "gs_mm": {
+      "description": "Layout 2: Gene Significance (GS) vs Module Membership (MM / kME) scatter with linear trend line and dynamically computed 'cor = {r}, p = {p}' header.",
+      "required": ["mm", "gs"],
+      "optional": ["gene", "module", "module_color", "pval", "label"]
+    },
+    "eigengene_bar": {
+      "description": "Layout 3: Module eigengene expression across conditions/samples or module pathway enrichment bubble/bar composite.",
+      "required_any": [
+        ["module", "eigengene"],
+        ["module", "pathway", "neg_log10_p"]
+      ],
+      "optional": ["trait", "group", "sd", "replicates", "n_genes", "pval"]
+    },
+    "soft_power": {
+      "description": "Layout 4: Scale-free topology fit index (R^2) and mean connectivity (k) vs soft threshold power (beta).",
+      "required": ["power", "sft_r2", "mean_k"],
+      "optional": ["slope"]
+    }
+  },
+  "experimental_design_guardrails": {
+    "n_samples": "Total biological samples used to construct the co-expression network (Langfelder & Horvath WGCNA FAQ recommendation: N >= 15, ideally N >= 20).",
+    "rules": {
+      "n_samples_lt_8": "level='block' — WGCNA co-expression correlations on <8 samples have extreme false-positive noise and unstable scale-free topology; use DESeq2/limma + hierarchical clustering instead.",
+      "n_samples_8_to_14": "level='caution' — WGCNA authors recommend N >= 15 biological samples (ideally >= 20) for robust module detection and stable eigengenes.",
+      "n_samples_ge_15": "level='ok' — Sample size meets WGCNA minimum requirement."
+    }
+  },
+  "upstream_pipeline_mappings": {
+    "WGCNA::moduleTraitCor + moduleTraitPvalue": {
+      "layout": "module_trait",
+      "module": "module / ME / rownames",
+      "trait": "trait / column names",
+      "cor": "cor / r / matrix values",
+      "pval": "pval / padj"
+    },
+    "WGCNA / hdWGCNA geneModuleMembership + geneTraitSignificance": {
+      "layout": "gs_mm",
+      "gene": "gene / gene_symbol",
+      "mm": "MM / kME / module_membership",
+      "gs": "GS / gene_significance",
+      "module": "module / module_color"
+    },
+    "WGCNA::moduleEigengenes / CEMiTool": {
+      "layout": "eigengene_bar",
+      "module": "module / ME",
+      "trait": "condition / sample",
+      "eigengene": "eigengeneExp / expression_value"
+    },
+    "WGCNA::pickSoftThreshold (sft$fitIndices)": {
+      "layout": "soft_power",
+      "power": "Power",
+      "sft_r2": "SFT.R.sq",
+      "mean_k": "mean.k."
+    }
+  }
+}

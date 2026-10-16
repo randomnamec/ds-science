@@ -1,0 +1,58 @@
+{
+  "_comment": "Shared column-alias table for the enrichment_bar DataContract. Read by BOTH python/enrichment_bar_engine.py and R/enrichment_bar_engine.R. Matching is case-insensitive and ignores non-alphanumeric characters (except leading '-' for -log10 detection). Order = priority.",
+  "term": [
+    "description", "term", "pathway", "pathway_name", "term_name", "go_term", "goterm",
+    "ingenuity_canonical_pathways", "canonical_pathway", " canonical_pathways",
+    "geneset", "gene_set", "geneset_name", "hallmark", "module", "regulon", "tf", "source",
+    "name", "id", "go_id", "kegg_id", "pathway_id", "feature_id", "row.names", "rownames", "unnamed: 0"
+  ],
+  "x_val": [
+    "x_val", "neg_log10_p", "neg_log10_padj", "neg_log10_fdr", "neglog10p", "neglog10padj",
+    "negative_log10_of_adjusted_p_value",
+    "-log10(padj)", "-log10(p)", "-log10(fdr)", "-log10(q)", "-log10(p-value)", "-log10(p.adjust)", "-log10(p_adj)",
+    "-log(p-value)", "-log(padj)", "-log(fdr)", "minus_log10_p", "mlog10p",
+    "log10_enrichment", "log10(enrichment)", "log(q-value)", "logqvalue", "logp", "log10p",
+    "nes", "normalized_enrichment_score", "delta_nes", "dnes", "log10q_dnes",
+    "zscore", "z_score", "z-score", "activation_z_score", "activation_zscore",
+    "combined.score", "combined_score", "combinedscore",
+    "foldenrichment", "fold_enrichment", "fold.enrichment", "enrichment_ratio", "enrichmentratio",
+    "richfactor", "rich_factor", "rich.factor", "generatio_num",
+    "score", "enrichment_score", "es", "activity",
+    "count", "gene_count", "genecount"
+  ],
+  "neg_log10_p": [
+    "neg_log10_p", "neg_log10_padj", "neg_log10_fdr", "neglog10p", "neglog10padj",
+    "negative_log10_of_adjusted_p_value",
+    "-log10(padj)", "-log10(p)", "-log10(fdr)", "-log10(q)", "-log10(p-value)", "-log10(p.adjust)", "-log10(p_adj)",
+    "-log(p-value)", "-log(padj)", "-log(fdr)", "minus_log10_p", "mlog10p",
+    "log10_enrichment", "log10(enrichment)", "log(q-value)", "logqvalue", "logp", "log10p"
+  ],
+  "p_adjusted": [
+    "padj", "p.adjust", "p_adj", "adj.p.val", "adj_pval", "adj.pval",
+    "adjusted_p_value", "adjusted p-value", "adjusted.p.value", "p_val_adj",
+    "fdr", "fdr_q_val", "fdr.q.val", "fdr_bh",
+    "qvalue", "q_value", "q.value", "qval", "bh", "benjamini", "bonferroni"
+  ],
+  "p_raw": [
+    "pvalue", "p.value", "p_value", "pval", "p-value", "p", "nominal_p_val", "fisher.exact", "old_p_value"
+  ],
+  "optional": {
+    "group": [
+      "group", "cluster", "cohort", "module", "condition", "cell_type", "celltype",
+      "panel", "facet", "ontology", "direction", "up_down", "regulation", "category"
+    ],
+    "category": [
+      "category", "pathway_category", "functional_category", "class", "super_pathway", "strip_group", "ontology"
+    ],
+    "count": [
+      "count", "gene_count", "genecount", "size", "n_genes", "ngenes", "intersections", "overlap_count", "in_term"
+    ],
+    "genes": [
+      "genes", "geneid", "gene_id", "core_enrichment", "leadingedge", "leading_edge",
+      "overlap_genes", "symbols", "gene_symbols", "molecules", "hit_genes"
+    ],
+    "label": [
+      "label", "inline_label", "bar_label", "display_name"
+    ]
+  }
+}

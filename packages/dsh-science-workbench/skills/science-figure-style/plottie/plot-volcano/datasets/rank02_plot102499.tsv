@@ -1,0 +1,35 @@
+feature_id	x_val	y_val	neg_log10_y	group	size_val	shape_flag	label_text	contrast	exclusive_side
+CCL3	1.0086	0.005754	2.24	Cox+logR	48	True	CCL3	MFS restaging urine proteins	normal
+Gal-9	0.9956	0.006607	2.18	Cox+logR	48	True	Gal-9	MFS restaging urine proteins	normal
+CASP-8	0.9777	0.008511	2.07	Cox+logR	48	True	CASP-8	MFS restaging urine proteins	normal
+TNFSF14	0.716	0.019498	1.71	Cox+logR	48	True	TNFSF14	MFS restaging urine proteins	normal
+EGF	0.6902	0.023442	1.63	Cox+logR	48	True	EGF	MFS restaging urine proteins	normal
+LAG3	0.6812	0.027542	1.56	Cox+logR	48	True	LAG3	MFS restaging urine proteins	normal
+Biomarker_7	0.6721	0.029512	1.53	Cox+logR	48	True		MFS restaging urine proteins	normal
+Biomarker_8	0.6628	0.032359	1.49	logR	48	False		MFS restaging urine proteins	normal
+Biomarker_9	0.6532	0.035481	1.45	logR	48	False		MFS restaging urine proteins	normal
+Biomarker_10	0.6435	0.038019	1.42	logR	48	False		MFS restaging urine proteins	normal
+Biomarker_11	0.6335	0.041687	1.38	logR	48	False		MFS restaging urine proteins	normal
+Biomarker_12	0.6284	0.044668	1.35	logR	48	False		MFS restaging urine proteins	normal
+Biomarker_13	0.6128	0.051286	1.29	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_14	0.6021	0.056234	1.25	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_15	0.4314	0.128825	0.89	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_16	0.4232	0.144544	0.84	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_17	0.4065	0.162181	0.79	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_18	0.3979	0.17378	0.76	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_19	0.3802	0.190546	0.72	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_20	0.2672	0.338844	0.47	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_21	0.2227	0.416869	0.38	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_22	0.2095	0.446684	0.35	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_23	0.1987	0.47863	0.32	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_24	0.1818	0.512861	0.29	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_25	0.1703	0.537032	0.27	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_26	0.0492	0.851138	0.07	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_27	0.0334	0.891251	0.05	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_28	0.017	0.933254	0.03	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_29	0.0	0.988553	0.005	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_30	-0.0223	0.933254	0.03	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_31	-0.041	0.870964	0.06	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_32	-0.1871	0.489779	0.31	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_33	-0.2076	0.446684	0.35	NA	48	False		MFS restaging urine proteins	normal
+Biomarker_34	-0.3768	0.190546	0.72	NA	48	False		MFS restaging urine proteins	normal

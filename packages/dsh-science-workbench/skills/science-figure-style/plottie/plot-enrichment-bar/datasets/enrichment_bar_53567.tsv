@@ -1,0 +1,22 @@
+pathway	neg_log10_p	padj	group	Count	genes
+Axon guidance	6.80	1.58e-07	DEG (n = 401)	20	ROBO1/SLIT2/NTN1/DCC/EPHA4
+Axon guidance	5.50	3.16e-06	neural DEG (n = 196)	13	ROBO1/SLIT2/NTN1/DCC
+Axon guidance	6.50	3.16e-07	exclusive neural DEG (n = 139)	12	ROBO1/SLIT2/NTN1/SEMA3A
+Wnt signaling pathway	1.75	0.0178	DEG (n = 401)	12	CTNNB1/WNT5A/FZD7/LEF1
+Wnt signaling pathway	3.15	7.08e-04	neural DEG (n = 196)	10	CTNNB1/WNT5A/FZD7
+Wnt signaling pathway	3.85	1.41e-04	exclusive neural DEG (n = 139)	9	CTNNB1/WNT5A/TCF7L2
+Ribosome	14.50	3.16e-15	DEG (n = 401)	28	RPL4/RPL5/RPS3/RPS6/RPL11
+Ribosome	13.10	7.94e-14	neural DEG (n = 196)	20	RPL4/RPL5/RPS3/RPS6
+Ribosome	3.25	5.62e-04	exclusive neural DEG (n = 139)	8	RPL4/RPS3
+Signaling pathways\nregulating pluripotency\nof stem cells	1.10	0.0794	DEG (n = 401)	9	SOX2/KLF4/SMAD1
+Signaling pathways\nregulating pluripotency\nof stem cells	1.65	0.0224	neural DEG (n = 196)	7	SOX2/KLF4/FGFR1
+Signaling pathways\nregulating pluripotency\nof stem cells	2.85	1.41e-03	exclusive neural DEG (n = 139)	7	SOX2/KLF4/BMPR2
+Basal cell carcinoma	1.15	0.0708	DEG (n = 401)	6	GLI2/PTCH1/SMO
+Basal cell carcinoma	1.75	0.0178	neural DEG (n = 196)	5	GLI2/PTCH1
+Basal cell carcinoma	1.70	0.0200	exclusive neural DEG (n = 139)	4	GLI2/SUFU
+Proteoglycans in cancer	1.20	0.0631	DEG (n = 401)	12	GPC1/SDC1/CD44
+Proteoglycans in cancer	1.40	0.0398	neural DEG (n = 196)	8	GPC1/SDC1
+Proteoglycans in cancer	0.90	0.1259	exclusive neural DEG (n = 139)	5	GPC1
+Cell adhesion molecules	2.05	0.0089	DEG (n = 401)	12	NCAM1/L1CAM/CDH2/NRXN1
+Cell adhesion molecules	0.15	0.7079	neural DEG (n = 196)	4	NCAM1/CDH2
+Cell adhesion molecules	0.12	0.7586	exclusive neural DEG (n = 139)	1	NCAM1

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DS-Science PCA / Ordination Standardized Input Data Contract (v2.0.0)",
+  "description": "Unified tabular input schema (CSV/TSV/TXT/DataFrame) supporting both Mode A (Pre-computed PCA/PCoA/MDS/PLS-DA/Harmony coordinates) and Mode B (Features × Samples or Samples × Features numeric matrix, automatically projected via SVD / stats::prcomp with exact variance explained). Canonical alias registry is shared at spec/column_aliases.json.",
+  "type": "object",
+  "oneOf": [
+    {
+      "title": "Mode A: Pre-computed Ordination Coordinates Table",
+      "required": ["sample_id", "pc1", "pc2"],
+      "properties": {
+        "sample_id": {
+          "type": "string",
+          "description": "Primary identifier for each sample, cell, or observation. Supports unnamed first column ('', 'Unnamed: 0', 'X') from R write.csv/write.table.",
+          "aliases": [
+            "sample_id", "sample", "samples", "sample_name", "id", "cell_id", "cell", "barcode",
+            "obs_id", "observation", "individual", "accession", "name", "row.names", "Unnamed: 0"
+          ]
+        },
+        "pc1": {
+          "type": "number",
+          "description": "Primary ordination coordinate mapped to the X-axis (PC1, Dim.1, Axis.1, PCoA1, MDS1, t1, HARMONY_1). Never guessed by column position.",
+          "aliases": [
+            "PC1", "PC_1", "pc1", "Dim.1", "dim1", "Axis.1", "axis1", "PCoA1", "MDS1",
+            "NMDS1", "t1", "HARMONY_1", "Comp.1", "score1", "x_val"
+          ]
+        },
+        "pc2": {
+          "type": "number",
+          "description": "Secondary ordination coordinate mapped to the Y-axis (PC2, Dim.2, Axis.2, PCoA2, MDS2, t2, HARMONY_2, or PC3 when plotting PC1 vs PC3).",
+          "aliases": [
+            "PC2", "PC_2", "pc2", "Dim.2", "dim2", "Axis.2", "axis2", "PCoA2", "MDS2",
+            "NMDS2", "t2", "HARMONY_2", "Comp.2", "score2", "y_val", "PC3", "PC_3", "Dim.3"
+          ]
+        },
+        "group": {
+          "type": ["string", "null"],
+          "description": "Optional categorical grouping mapped to point color and/or 95% confidence ellipses.",
+          "aliases": [
+            "group", "condition", "cell_type", "cluster", "subtype", "cohort", "batch",
+            "tissue", "treatment", "population", "category", "disease", "state", "sample_origin"
+          ]
+        },
+        "ellipse_group": {
+          "type": ["string", "null"],
+          "description": "Optional explicit cluster identifier for confidence ellipses when multiple point subtypes share a super-cluster ellipse (e.g., pca_42459).",
+          "aliases": ["ellipse_group", "cluster_ellipse", "supergroup", "region_group"]
+        },
+        "shape": {
+          "type": ["string", "null"],
+          "description": "Optional secondary categorical variable mapped to marker shape (e.g., donor, sex, timepoint, replicate, technology).",
+          "aliases": ["shape", "donor", "sex", "timepoint", "replicate", "technology", "point_shape"]
+        },
+        "score": {
+          "type": ["number", "null"],
+          "description": "Optional continuous variable mapped to color gradient or point size (e.g., normalized gene expression in pca_105838, Fish EC50 in pca_17028, pixel density in pca_5153).",
+          "aliases": ["score", "value", "expression", "norm_exp", "ec50", "log_ec50", "color_val", "pixel_count", "size", "abundance"]
+        },
+        "facet": {
+          "type": ["string", "null"],
+          "description": "Optional facet panel identifier for multi-panel ordination grids (e.g., 6 marker genes in pca_105838 or 6 batch-integration panels in pca_55309).",
+          "aliases": ["facet", "panel", "marker", "gene_panel", "contrast", "view"]
+        },
+        "pc1_var": {
+          "type": ["number", "null"],
+          "description": "Optional percentage of variance explained by axis 1 (e.g., 47.4 for 47.4%, or R2=0.73). Replaces {pc1_var} dynamically in axis titles.",
+          "aliases": ["pc1_var", "pc1_variance", "pc1_pct", "var_pc1", "var1", "r2_pc1"]
+        },
+        "pc2_var": {
+          "type": ["number", "null"],
+          "description": "Optional percentage of variance explained by axis 2 (e.g., 16.9 for 16.9%, or R2=0.07). Replaces {pc2_var} dynamically in axis titles.",
+          "aliases": ["pc2_var", "pc2_variance", "pc2_pct", "var_pc2", "var2", "r2_pc2"]
+        },
+        "label": {
+          "type": ["string", "null"],
+          "description": "Optional explicit text label for in-plot sample/cluster callouts.",
+          "aliases": ["label", "label_text", "callout", "sample_label", "annotation"]
+        }
+      }
+    },
+    {
+      "title": "Mode B: Numeric Expression / Abundance Matrix (Features × Samples or Samples × Features)",
+      "description": "Numeric matrix with >= 3 samples and >= 3 features. Both Python (np.linalg.svd) and R (stats::prcomp) center features, compute exact PC1 and PC2 scores with deterministic sign alignment, and populate {pc1_var} and {pc2_var} dynamically."
+    }
+  ],
+  "experimental_design_guardrails": {
+    "n_samples": "Total biological samples across all groups",
+    "min_group_n": "Minimum biological replicates in any group when confidence ellipses are requested",
+    "rules": {
+      "total_samples_lt_3": "level='block' — PCA on 1–2 total samples is mathematically degenerate (collapses to a point or 1D line segment).",
+      "ellipse_group_lt_3": "level='caution' — 2D covariance confidence ellipse requires n >= 3 replicates per group; groups with < 3 points automatically skip ellipse rendering with a warning."
+    }
+  }
+}

@@ -1,0 +1,962 @@
+row_id	col_id	value	size	row_group	col_group
+MYH7	Mat_vCM	2.40	78.0	CM markers	CM
+MYH7	Mat_aCM	-0.45	10.0	CM markers	CM
+MYH7	MetAct_vCM_1	2.10	72.0	CM markers	CM
+MYH7	MetAct_vCM_2	0.80	52.0	CM markers	CM
+MYH7	MetAct_aCM	0.40	35.0	CM markers	CM
+MYH7	Prol_CM	0.90	55.0	CM markers	CM
+MYH7	Immat_CM	0.95	58.0	CM markers	CM
+MYH7	TMSB10^{high}_C_1	-0.45	10.0	CM markers	TMSB10
+MYH7	TMSB10^{high}_C_2	-0.45	10.0	CM markers	TMSB10
+MYH7	MacroVasc_EC	-0.45	10.0	CM markers	EC
+MYH7	MicroVasc_EC	-0.45	10.0	CM markers	EC
+MYH7	PDE4C^{high}_EC	-0.45	10.0	CM markers	EC
+MYH7	LEC	-0.45	10.0	CM markers	EC
+MYH7	Endoc_EC	-0.45	10.0	CM markers	EC
+MYH7	EndocCush_EC	-0.45	10.0	CM markers	EC
+MYH7	Valve_MC	-0.45	10.0	CM markers	MC-FB
+MYH7	PDE4C^{high}_FB	-0.45	10.0	CM markers	MC-FB
+MYH7	Int_FB	-0.45	10.0	CM markers	MC-FB
+MYH7	Peric_MC	-0.45	10.0	CM markers	MC-FB
+MYH7	OFT_FB	-0.45	10.0	CM markers	MC-FB
+MYH7	EPDC	-0.45	10.0	CM markers	MC-FB
+MYH7	AnnFibr_FB	-0.45	10.0	CM markers	MC-FB
+MYH7	Prol_FB	-0.45	10.0	CM markers	MC-FB
+MYH7	OFT_SMC	-0.45	10.0	CM markers	Tail
+MYH7	CA_SMC	-0.45	10.0	CM markers	Tail
+MYH7	PC	-0.45	10.0	CM markers	Tail
+MYH7	EpC	-0.45	10.0	CM markers	Tail
+MYH7	NB-N	-0.45	10.0	CM markers	Tail
+MYH7	SCP-GC	-0.45	10.0	CM markers	Tail
+MYH7	MyC	-0.45	10.0	CM markers	Tail
+MYH7	LyC	-0.45	10.0	CM markers	Tail
+MYH6	Mat_vCM	-0.45	10.0	CM markers	CM
+MYH6	Mat_aCM	2.50	80.0	CM markers	CM
+MYH6	MetAct_vCM_1	-0.45	10.0	CM markers	CM
+MYH6	MetAct_vCM_2	-0.45	10.0	CM markers	CM
+MYH6	MetAct_aCM	2.20	65.0	CM markers	CM
+MYH6	Prol_CM	-0.45	10.0	CM markers	CM
+MYH6	Immat_CM	-0.45	10.0	CM markers	CM
+MYH6	TMSB10^{high}_C_1	-0.45	10.0	CM markers	TMSB10
+MYH6	TMSB10^{high}_C_2	-0.45	10.0	CM markers	TMSB10
+MYH6	MacroVasc_EC	-0.45	10.0	CM markers	EC
+MYH6	MicroVasc_EC	-0.45	10.0	CM markers	EC
+MYH6	PDE4C^{high}_EC	-0.45	10.0	CM markers	EC
+MYH6	LEC	-0.45	10.0	CM markers	EC
+MYH6	Endoc_EC	-0.45	10.0	CM markers	EC
+MYH6	EndocCush_EC	-0.45	10.0	CM markers	EC
+MYH6	Valve_MC	-0.45	10.0	CM markers	MC-FB
+MYH6	PDE4C^{high}_FB	-0.45	10.0	CM markers	MC-FB
+MYH6	Int_FB	-0.45	10.0	CM markers	MC-FB
+MYH6	Peric_MC	-0.45	10.0	CM markers	MC-FB
+MYH6	OFT_FB	-0.45	10.0	CM markers	MC-FB
+MYH6	EPDC	-0.45	10.0	CM markers	MC-FB
+MYH6	AnnFibr_FB	-0.45	10.0	CM markers	MC-FB
+MYH6	Prol_FB	-0.45	10.0	CM markers	MC-FB
+MYH6	OFT_SMC	-0.45	10.0	CM markers	Tail
+MYH6	CA_SMC	-0.45	10.0	CM markers	Tail
+MYH6	PC	-0.45	10.0	CM markers	Tail
+MYH6	EpC	-0.45	10.0	CM markers	Tail
+MYH6	NB-N	-0.45	10.0	CM markers	Tail
+MYH6	SCP-GC	-0.45	10.0	CM markers	Tail
+MYH6	MyC	-0.45	10.0	CM markers	Tail
+MYH6	LyC	-0.45	10.0	CM markers	Tail
+MYBPC3	Mat_vCM	2.30	76.0	CM markers	CM
+MYBPC3	Mat_aCM	2.40	78.0	CM markers	CM
+MYBPC3	MetAct_vCM_1	0.50	48.0	CM markers	CM
+MYBPC3	MetAct_vCM_2	0.30	40.0	CM markers	CM
+MYBPC3	MetAct_aCM	-0.45	10.0	CM markers	CM
+MYBPC3	Prol_CM	-0.45	10.0	CM markers	CM
+MYBPC3	Immat_CM	-0.45	10.0	CM markers	CM
+MYBPC3	TMSB10^{high}_C_1	-0.45	10.0	CM markers	TMSB10
+MYBPC3	TMSB10^{high}_C_2	-0.45	10.0	CM markers	TMSB10
+MYBPC3	MacroVasc_EC	-0.45	10.0	CM markers	EC
+MYBPC3	MicroVasc_EC	-0.45	10.0	CM markers	EC
+MYBPC3	PDE4C^{high}_EC	-0.45	10.0	CM markers	EC
+MYBPC3	LEC	-0.45	10.0	CM markers	EC
+MYBPC3	Endoc_EC	-0.45	10.0	CM markers	EC
+MYBPC3	EndocCush_EC	-0.45	10.0	CM markers	EC
+MYBPC3	Valve_MC	-0.45	10.0	CM markers	MC-FB
+MYBPC3	PDE4C^{high}_FB	-0.45	10.0	CM markers	MC-FB
+MYBPC3	Int_FB	-0.45	10.0	CM markers	MC-FB
+MYBPC3	Peric_MC	-0.45	10.0	CM markers	MC-FB
+MYBPC3	OFT_FB	-0.45	10.0	CM markers	MC-FB
+MYBPC3	EPDC	-0.45	10.0	CM markers	MC-FB
+MYBPC3	AnnFibr_FB	-0.45	10.0	CM markers	MC-FB
+MYBPC3	Prol_FB	-0.45	10.0	CM markers	MC-FB
+MYBPC3	OFT_SMC	-0.45	10.0	CM markers	Tail
+MYBPC3	CA_SMC	-0.45	10.0	CM markers	Tail
+MYBPC3	PC	-0.45	10.0	CM markers	Tail
+MYBPC3	EpC	-0.45	10.0	CM markers	Tail
+MYBPC3	NB-N	-0.45	10.0	CM markers	Tail
+MYBPC3	SCP-GC	-0.45	10.0	CM markers	Tail
+MYBPC3	MyC	-0.45	10.0	CM markers	Tail
+MYBPC3	LyC	-0.45	10.0	CM markers	Tail
+TNNI1	Mat_vCM	0.60	55.0	CM markers	CM
+TNNI1	Mat_aCM	-0.45	10.0	CM markers	CM
+TNNI1	MetAct_vCM_1	2.50	82.0	CM markers	CM
+TNNI1	MetAct_vCM_2	2.00	78.0	CM markers	CM
+TNNI1	MetAct_aCM	1.60	74.0	CM markers	CM
+TNNI1	Prol_CM	1.70	75.0	CM markers	CM
+TNNI1	Immat_CM	1.90	76.0	CM markers	CM
+TNNI1	TMSB10^{high}_C_1	-0.55	38.0	CM markers	TMSB10
+TNNI1	TMSB10^{high}_C_2	-0.55	38.0	CM markers	TMSB10
+TNNI1	MacroVasc_EC	-0.55	38.0	CM markers	EC
+TNNI1	MicroVasc_EC	-0.55	38.0	CM markers	EC
+TNNI1	PDE4C^{high}_EC	-0.55	38.0	CM markers	EC
+TNNI1	LEC	-0.55	38.0	CM markers	EC
+TNNI1	Endoc_EC	-0.55	38.0	CM markers	EC
+TNNI1	EndocCush_EC	-0.55	38.0	CM markers	EC
+TNNI1	Valve_MC	-0.55	38.0	CM markers	MC-FB
+TNNI1	PDE4C^{high}_FB	-0.55	38.0	CM markers	MC-FB
+TNNI1	Int_FB	-0.55	38.0	CM markers	MC-FB
+TNNI1	Peric_MC	-0.55	38.0	CM markers	MC-FB
+TNNI1	OFT_FB	-0.55	38.0	CM markers	MC-FB
+TNNI1	EPDC	-0.35	38.0	CM markers	MC-FB
+TNNI1	AnnFibr_FB	-0.55	38.0	CM markers	MC-FB
+TNNI1	Prol_FB	-0.55	38.0	CM markers	MC-FB
+TNNI1	OFT_SMC	-0.55	38.0	CM markers	Tail
+TNNI1	CA_SMC	-0.55	38.0	CM markers	Tail
+TNNI1	PC	-0.55	38.0	CM markers	Tail
+TNNI1	EpC	-0.35	38.0	CM markers	Tail
+TNNI1	NB-N	-0.55	38.0	CM markers	Tail
+TNNI1	SCP-GC	-0.55	38.0	CM markers	Tail
+TNNI1	MyC	-0.55	38.0	CM markers	Tail
+TNNI1	LyC	-0.55	38.0	CM markers	Tail
+MYOZ2	Mat_vCM	-0.45	10.0	CM markers	CM
+MYOZ2	Mat_aCM	0.50	42.0	CM markers	CM
+MYOZ2	MetAct_vCM_1	2.40	75.0	CM markers	CM
+MYOZ2	MetAct_vCM_2	2.30	74.0	CM markers	CM
+MYOZ2	MetAct_aCM	1.90	68.0	CM markers	CM
+MYOZ2	Prol_CM	1.40	60.0	CM markers	CM
+MYOZ2	Immat_CM	1.60	58.0	CM markers	CM
+MYOZ2	TMSB10^{high}_C_1	-0.55	22.0	CM markers	TMSB10
+MYOZ2	TMSB10^{high}_C_2	-0.55	22.0	CM markers	TMSB10
+MYOZ2	MacroVasc_EC	-0.55	22.0	CM markers	EC
+MYOZ2	MicroVasc_EC	-0.55	22.0	CM markers	EC
+MYOZ2	PDE4C^{high}_EC	-0.55	22.0	CM markers	EC
+MYOZ2	LEC	-0.55	22.0	CM markers	EC
+MYOZ2	Endoc_EC	-0.55	22.0	CM markers	EC
+MYOZ2	EndocCush_EC	-0.55	22.0	CM markers	EC
+MYOZ2	Valve_MC	-0.55	22.0	CM markers	MC-FB
+MYOZ2	PDE4C^{high}_FB	-0.55	22.0	CM markers	MC-FB
+MYOZ2	Int_FB	-0.55	22.0	CM markers	MC-FB
+MYOZ2	Peric_MC	-0.55	22.0	CM markers	MC-FB
+MYOZ2	OFT_FB	-0.55	22.0	CM markers	MC-FB
+MYOZ2	EPDC	-0.35	22.0	CM markers	MC-FB
+MYOZ2	AnnFibr_FB	-0.55	22.0	CM markers	MC-FB
+MYOZ2	Prol_FB	-0.55	22.0	CM markers	MC-FB
+MYOZ2	OFT_SMC	-0.55	22.0	CM markers	Tail
+MYOZ2	CA_SMC	-0.55	22.0	CM markers	Tail
+MYOZ2	PC	-0.55	22.0	CM markers	Tail
+MYOZ2	EpC	-0.35	22.0	CM markers	Tail
+MYOZ2	NB-N	-0.55	22.0	CM markers	Tail
+MYOZ2	SCP-GC	-0.55	22.0	CM markers	Tail
+MYOZ2	MyC	-0.55	22.0	CM markers	Tail
+MYOZ2	LyC	-0.55	22.0	CM markers	Tail
+FABP3	Mat_vCM	0.90	58.0	CM markers	CM
+FABP3	Mat_aCM	-0.45	10.0	CM markers	CM
+FABP3	MetAct_vCM_1	2.50	82.0	CM markers	CM
+FABP3	MetAct_vCM_2	2.10	78.0	CM markers	CM
+FABP3	MetAct_aCM	1.60	70.0	CM markers	CM
+FABP3	Prol_CM	1.70	72.0	CM markers	CM
+FABP3	Immat_CM	1.50	68.0	CM markers	CM
+FABP3	TMSB10^{high}_C_1	-0.55	42.0	CM markers	TMSB10
+FABP3	TMSB10^{high}_C_2	-0.55	42.0	CM markers	TMSB10
+FABP3	MacroVasc_EC	-0.55	42.0	CM markers	EC
+FABP3	MicroVasc_EC	-0.55	42.0	CM markers	EC
+FABP3	PDE4C^{high}_EC	-0.55	42.0	CM markers	EC
+FABP3	LEC	-0.55	42.0	CM markers	EC
+FABP3	Endoc_EC	-0.55	42.0	CM markers	EC
+FABP3	EndocCush_EC	-0.55	42.0	CM markers	EC
+FABP3	Valve_MC	-0.55	42.0	CM markers	MC-FB
+FABP3	PDE4C^{high}_FB	-0.55	42.0	CM markers	MC-FB
+FABP3	Int_FB	-0.55	42.0	CM markers	MC-FB
+FABP3	Peric_MC	-0.55	42.0	CM markers	MC-FB
+FABP3	OFT_FB	-0.55	42.0	CM markers	MC-FB
+FABP3	EPDC	-0.35	42.0	CM markers	MC-FB
+FABP3	AnnFibr_FB	-0.55	42.0	CM markers	MC-FB
+FABP3	Prol_FB	-0.55	42.0	CM markers	MC-FB
+FABP3	OFT_SMC	-0.55	42.0	CM markers	Tail
+FABP3	CA_SMC	-0.55	42.0	CM markers	Tail
+FABP3	PC	-0.55	42.0	CM markers	Tail
+FABP3	EpC	-0.35	42.0	CM markers	Tail
+FABP3	NB-N	-0.55	42.0	CM markers	Tail
+FABP3	SCP-GC	-0.55	42.0	CM markers	Tail
+FABP3	MyC	-0.55	42.0	CM markers	Tail
+FABP3	LyC	-0.55	42.0	CM markers	Tail
+TMSB10	Mat_vCM	-0.95	78.0	Other_1	CM
+TMSB10	Mat_aCM	-0.95	78.0	Other_1	CM
+TMSB10	MetAct_vCM_1	-0.95	78.0	Other_1	CM
+TMSB10	MetAct_vCM_2	-0.95	78.0	Other_1	CM
+TMSB10	MetAct_aCM	-0.95	78.0	Other_1	CM
+TMSB10	Prol_CM	-0.95	78.0	Other_1	CM
+TMSB10	Immat_CM	-0.95	78.0	Other_1	CM
+TMSB10	TMSB10^{high}_C_1	2.50	85.0	Other_1	TMSB10
+TMSB10	TMSB10^{high}_C_2	2.40	82.0	Other_1	TMSB10
+TMSB10	MacroVasc_EC	1.50	78.0	Other_1	EC
+TMSB10	MicroVasc_EC	1.60	80.0	Other_1	EC
+TMSB10	PDE4C^{high}_EC	0.50	72.0	Other_1	EC
+TMSB10	LEC	0.60	70.0	Other_1	EC
+TMSB10	Endoc_EC	0.80	74.0	Other_1	EC
+TMSB10	EndocCush_EC	0.50	70.0	Other_1	EC
+TMSB10	Valve_MC	-0.75	76.0	Other_1	MC-FB
+TMSB10	PDE4C^{high}_FB	-0.75	76.0	Other_1	MC-FB
+TMSB10	Int_FB	-0.75	76.0	Other_1	MC-FB
+TMSB10	Peric_MC	-0.75	76.0	Other_1	MC-FB
+TMSB10	OFT_FB	-0.75	76.0	Other_1	MC-FB
+TMSB10	EPDC	-0.75	76.0	Other_1	MC-FB
+TMSB10	AnnFibr_FB	-0.75	76.0	Other_1	MC-FB
+TMSB10	Prol_FB	-0.75	76.0	Other_1	MC-FB
+TMSB10	OFT_SMC	-0.75	76.0	Other_1	Tail
+TMSB10	CA_SMC	-0.75	76.0	Other_1	Tail
+TMSB10	PC	-0.75	76.0	Other_1	Tail
+TMSB10	EpC	0.45	76.0	Other_1	Tail
+TMSB10	NB-N	0.45	76.0	Other_1	Tail
+TMSB10	SCP-GC	-0.75	76.0	Other_1	Tail
+TMSB10	MyC	0.45	76.0	Other_1	Tail
+TMSB10	LyC	-0.75	76.0	Other_1	Tail
+S100A11	Mat_vCM	-0.45	10.0	Other_1	CM
+S100A11	Mat_aCM	-0.45	10.0	Other_1	CM
+S100A11	MetAct_vCM_1	-0.45	10.0	Other_1	CM
+S100A11	MetAct_vCM_2	-0.45	10.0	Other_1	CM
+S100A11	MetAct_aCM	-0.45	10.0	Other_1	CM
+S100A11	Prol_CM	-0.45	10.0	Other_1	CM
+S100A11	Immat_CM	-0.45	10.0	Other_1	CM
+S100A11	TMSB10^{high}_C_1	2.30	68.0	Other_1	TMSB10
+S100A11	TMSB10^{high}_C_2	0.90	45.0	Other_1	TMSB10
+S100A11	MacroVasc_EC	-0.45	10.0	Other_1	EC
+S100A11	MicroVasc_EC	-0.45	10.0	Other_1	EC
+S100A11	PDE4C^{high}_EC	-0.45	10.0	Other_1	EC
+S100A11	LEC	0.70	62.0	Other_1	EC
+S100A11	Endoc_EC	0.90	66.0	Other_1	EC
+S100A11	EndocCush_EC	0.40	55.0	Other_1	EC
+S100A11	Valve_MC	0.50	58.0	Other_1	MC-FB
+S100A11	PDE4C^{high}_FB	0.60	60.0	Other_1	MC-FB
+S100A11	Int_FB	0.50	58.0	Other_1	MC-FB
+S100A11	Peric_MC	0.60	60.0	Other_1	MC-FB
+S100A11	OFT_FB	0.60	62.0	Other_1	MC-FB
+S100A11	EPDC	0.60	60.0	Other_1	MC-FB
+S100A11	AnnFibr_FB	0.50	58.0	Other_1	MC-FB
+S100A11	Prol_FB	-0.45	10.0	Other_1	MC-FB
+S100A11	OFT_SMC	1.10	66.0	Other_1	Tail
+S100A11	CA_SMC	0.50	58.0	Other_1	Tail
+S100A11	PC	0.60	55.0	Other_1	Tail
+S100A11	EpC	-0.45	10.0	Other_1	Tail
+S100A11	NB-N	-0.45	10.0	Other_1	Tail
+S100A11	SCP-GC	-0.45	10.0	Other_1	Tail
+S100A11	MyC	1.30	68.0	Other_1	Tail
+S100A11	LyC	-0.45	10.0	Other_1	Tail
+GNG11	Mat_vCM	-0.45	10.0	Other_1	CM
+GNG11	Mat_aCM	-0.45	10.0	Other_1	CM
+GNG11	MetAct_vCM_1	-0.45	10.0	Other_1	CM
+GNG11	MetAct_vCM_2	-0.45	10.0	Other_1	CM
+GNG11	MetAct_aCM	-0.45	10.0	Other_1	CM
+GNG11	Prol_CM	-0.45	10.0	Other_1	CM
+GNG11	Immat_CM	-0.45	10.0	Other_1	CM
+GNG11	TMSB10^{high}_C_1	0.60	35.0	Other_1	TMSB10
+GNG11	TMSB10^{high}_C_2	2.30	55.0	Other_1	TMSB10
+GNG11	MacroVasc_EC	1.80	74.0	Other_1	EC
+GNG11	MicroVasc_EC	2.10	78.0	Other_1	EC
+GNG11	PDE4C^{high}_EC	1.50	72.0	Other_1	EC
+GNG11	LEC	2.30	76.0	Other_1	EC
+GNG11	Endoc_EC	-0.55	62.0	Other_1	EC
+GNG11	EndocCush_EC	-0.55	62.0	Other_1	EC
+GNG11	Valve_MC	-0.55	62.0	Other_1	MC-FB
+GNG11	PDE4C^{high}_FB	-0.55	62.0	Other_1	MC-FB
+GNG11	Int_FB	-0.55	62.0	Other_1	MC-FB
+GNG11	Peric_MC	-0.55	62.0	Other_1	MC-FB
+GNG11	OFT_FB	-0.55	62.0	Other_1	MC-FB
+GNG11	EPDC	-0.55	62.0	Other_1	MC-FB
+GNG11	AnnFibr_FB	-0.55	62.0	Other_1	MC-FB
+GNG11	Prol_FB	-0.55	62.0	Other_1	MC-FB
+GNG11	OFT_SMC	-0.55	62.0	Other_1	Tail
+GNG11	CA_SMC	-0.55	62.0	Other_1	Tail
+GNG11	PC	-0.55	62.0	Other_1	Tail
+GNG11	EpC	-0.55	62.0	Other_1	Tail
+GNG11	NB-N	-0.55	62.0	Other_1	Tail
+GNG11	SCP-GC	-0.55	62.0	Other_1	Tail
+GNG11	MyC	-0.55	62.0	Other_1	Tail
+GNG11	LyC	-0.55	62.0	Other_1	Tail
+FABP4	Mat_vCM	-0.45	10.0	EC markers	CM
+FABP4	Mat_aCM	-0.45	10.0	EC markers	CM
+FABP4	MetAct_vCM_1	-0.45	10.0	EC markers	CM
+FABP4	MetAct_vCM_2	-0.45	10.0	EC markers	CM
+FABP4	MetAct_aCM	-0.45	10.0	EC markers	CM
+FABP4	Prol_CM	-0.45	10.0	EC markers	CM
+FABP4	Immat_CM	-0.45	10.0	EC markers	CM
+FABP4	TMSB10^{high}_C_1	-0.45	10.0	EC markers	TMSB10
+FABP4	TMSB10^{high}_C_2	1.90	32.0	EC markers	TMSB10
+FABP4	MacroVasc_EC	2.40	70.0	EC markers	EC
+FABP4	MicroVasc_EC	2.40	72.0	EC markers	EC
+FABP4	PDE4C^{high}_EC	2.50	74.0	EC markers	EC
+FABP4	LEC	-0.45	10.0	EC markers	EC
+FABP4	Endoc_EC	-0.45	10.0	EC markers	EC
+FABP4	EndocCush_EC	-0.45	10.0	EC markers	EC
+FABP4	Valve_MC	-0.45	10.0	EC markers	MC-FB
+FABP4	PDE4C^{high}_FB	-0.45	10.0	EC markers	MC-FB
+FABP4	Int_FB	-0.45	10.0	EC markers	MC-FB
+FABP4	Peric_MC	-0.45	10.0	EC markers	MC-FB
+FABP4	OFT_FB	-0.45	10.0	EC markers	MC-FB
+FABP4	EPDC	-0.45	10.0	EC markers	MC-FB
+FABP4	AnnFibr_FB	-0.45	10.0	EC markers	MC-FB
+FABP4	Prol_FB	-0.45	10.0	EC markers	MC-FB
+FABP4	OFT_SMC	-0.45	10.0	EC markers	Tail
+FABP4	CA_SMC	-0.45	10.0	EC markers	Tail
+FABP4	PC	-0.45	10.0	EC markers	Tail
+FABP4	EpC	-0.45	10.0	EC markers	Tail
+FABP4	NB-N	-0.45	10.0	EC markers	Tail
+FABP4	SCP-GC	-0.45	10.0	EC markers	Tail
+FABP4	MyC	-0.45	10.0	EC markers	Tail
+FABP4	LyC	-0.45	10.0	EC markers	Tail
+VWF	Mat_vCM	-0.45	10.0	EC markers	CM
+VWF	Mat_aCM	-0.45	10.0	EC markers	CM
+VWF	MetAct_vCM_1	-0.45	10.0	EC markers	CM
+VWF	MetAct_vCM_2	-0.45	10.0	EC markers	CM
+VWF	MetAct_aCM	-0.45	10.0	EC markers	CM
+VWF	Prol_CM	-0.45	10.0	EC markers	CM
+VWF	Immat_CM	-0.45	10.0	EC markers	CM
+VWF	TMSB10^{high}_C_1	-0.45	10.0	EC markers	TMSB10
+VWF	TMSB10^{high}_C_2	1.70	30.0	EC markers	TMSB10
+VWF	MacroVasc_EC	2.40	74.0	EC markers	EC
+VWF	MicroVasc_EC	2.10	70.0	EC markers	EC
+VWF	PDE4C^{high}_EC	1.40	68.0	EC markers	EC
+VWF	LEC	-0.45	10.0	EC markers	EC
+VWF	Endoc_EC	-0.45	10.0	EC markers	EC
+VWF	EndocCush_EC	-0.45	10.0	EC markers	EC
+VWF	Valve_MC	-0.45	10.0	EC markers	MC-FB
+VWF	PDE4C^{high}_FB	-0.45	10.0	EC markers	MC-FB
+VWF	Int_FB	-0.45	10.0	EC markers	MC-FB
+VWF	Peric_MC	-0.45	10.0	EC markers	MC-FB
+VWF	OFT_FB	-0.45	10.0	EC markers	MC-FB
+VWF	EPDC	-0.45	10.0	EC markers	MC-FB
+VWF	AnnFibr_FB	-0.45	10.0	EC markers	MC-FB
+VWF	Prol_FB	-0.45	10.0	EC markers	MC-FB
+VWF	OFT_SMC	-0.45	10.0	EC markers	Tail
+VWF	CA_SMC	-0.45	10.0	EC markers	Tail
+VWF	PC	-0.45	10.0	EC markers	Tail
+VWF	EpC	-0.45	10.0	EC markers	Tail
+VWF	NB-N	-0.45	10.0	EC markers	Tail
+VWF	SCP-GC	-0.45	10.0	EC markers	Tail
+VWF	MyC	-0.45	10.0	EC markers	Tail
+VWF	LyC	-0.45	10.0	EC markers	Tail
+CDH5	Mat_vCM	-0.45	10.0	EC markers	CM
+CDH5	Mat_aCM	-0.45	10.0	EC markers	CM
+CDH5	MetAct_vCM_1	-0.45	10.0	EC markers	CM
+CDH5	MetAct_vCM_2	-0.45	10.0	EC markers	CM
+CDH5	MetAct_aCM	-0.45	10.0	EC markers	CM
+CDH5	Prol_CM	-0.45	10.0	EC markers	CM
+CDH5	Immat_CM	-0.45	10.0	EC markers	CM
+CDH5	TMSB10^{high}_C_1	-0.45	10.0	EC markers	TMSB10
+CDH5	TMSB10^{high}_C_2	2.00	32.0	EC markers	TMSB10
+CDH5	MacroVasc_EC	2.50	76.0	EC markers	EC
+CDH5	MicroVasc_EC	2.40	75.0	EC markers	EC
+CDH5	PDE4C^{high}_EC	1.30	68.0	EC markers	EC
+CDH5	LEC	-0.45	10.0	EC markers	EC
+CDH5	Endoc_EC	-0.45	10.0	EC markers	EC
+CDH5	EndocCush_EC	-0.45	10.0	EC markers	EC
+CDH5	Valve_MC	-0.45	10.0	EC markers	MC-FB
+CDH5	PDE4C^{high}_FB	-0.45	10.0	EC markers	MC-FB
+CDH5	Int_FB	-0.45	10.0	EC markers	MC-FB
+CDH5	Peric_MC	-0.45	10.0	EC markers	MC-FB
+CDH5	OFT_FB	-0.45	10.0	EC markers	MC-FB
+CDH5	EPDC	-0.45	10.0	EC markers	MC-FB
+CDH5	AnnFibr_FB	-0.45	10.0	EC markers	MC-FB
+CDH5	Prol_FB	-0.45	10.0	EC markers	MC-FB
+CDH5	OFT_SMC	-0.45	10.0	EC markers	Tail
+CDH5	CA_SMC	-0.45	10.0	EC markers	Tail
+CDH5	PC	-0.45	10.0	EC markers	Tail
+CDH5	EpC	-0.45	10.0	EC markers	Tail
+CDH5	NB-N	-0.45	10.0	EC markers	Tail
+CDH5	SCP-GC	-0.45	10.0	EC markers	Tail
+CDH5	MyC	-0.45	10.0	EC markers	Tail
+CDH5	LyC	-0.45	10.0	EC markers	Tail
+PECAM1	Mat_vCM	-0.45	10.0	EC markers	CM
+PECAM1	Mat_aCM	-0.45	10.0	EC markers	CM
+PECAM1	MetAct_vCM_1	-0.45	10.0	EC markers	CM
+PECAM1	MetAct_vCM_2	-0.45	10.0	EC markers	CM
+PECAM1	MetAct_aCM	-0.45	10.0	EC markers	CM
+PECAM1	Prol_CM	-0.45	10.0	EC markers	CM
+PECAM1	Immat_CM	-0.45	10.0	EC markers	CM
+PECAM1	TMSB10^{high}_C_1	-0.45	10.0	EC markers	TMSB10
+PECAM1	TMSB10^{high}_C_2	1.40	35.0	EC markers	TMSB10
+PECAM1	MacroVasc_EC	2.50	80.0	EC markers	EC
+PECAM1	MicroVasc_EC	2.50	80.0	EC markers	EC
+PECAM1	PDE4C^{high}_EC	1.30	72.0	EC markers	EC
+PECAM1	LEC	0.80	65.0	EC markers	EC
+PECAM1	Endoc_EC	0.80	65.0	EC markers	EC
+PECAM1	EndocCush_EC	0.90	66.0	EC markers	EC
+PECAM1	Valve_MC	-0.45	10.0	EC markers	MC-FB
+PECAM1	PDE4C^{high}_FB	-0.45	10.0	EC markers	MC-FB
+PECAM1	Int_FB	-0.45	10.0	EC markers	MC-FB
+PECAM1	Peric_MC	-0.45	10.0	EC markers	MC-FB
+PECAM1	OFT_FB	-0.45	10.0	EC markers	MC-FB
+PECAM1	EPDC	-0.45	10.0	EC markers	MC-FB
+PECAM1	AnnFibr_FB	-0.45	10.0	EC markers	MC-FB
+PECAM1	Prol_FB	-0.45	10.0	EC markers	MC-FB
+PECAM1	OFT_SMC	-0.45	10.0	EC markers	Tail
+PECAM1	CA_SMC	-0.45	10.0	EC markers	Tail
+PECAM1	PC	-0.45	10.0	EC markers	Tail
+PECAM1	EpC	-0.45	10.0	EC markers	Tail
+PECAM1	NB-N	-0.45	10.0	EC markers	Tail
+PECAM1	SCP-GC	-0.45	10.0	EC markers	Tail
+PECAM1	MyC	-0.45	10.0	EC markers	Tail
+PECAM1	LyC	-0.45	10.0	EC markers	Tail
+LYVE1	Mat_vCM	-0.45	10.0	EC markers	CM
+LYVE1	Mat_aCM	-0.45	10.0	EC markers	CM
+LYVE1	MetAct_vCM_1	-0.45	10.0	EC markers	CM
+LYVE1	MetAct_vCM_2	-0.45	10.0	EC markers	CM
+LYVE1	MetAct_aCM	-0.45	10.0	EC markers	CM
+LYVE1	Prol_CM	-0.45	10.0	EC markers	CM
+LYVE1	Immat_CM	-0.45	10.0	EC markers	CM
+LYVE1	TMSB10^{high}_C_1	-0.45	10.0	EC markers	TMSB10
+LYVE1	TMSB10^{high}_C_2	-0.45	10.0	EC markers	TMSB10
+LYVE1	MacroVasc_EC	-0.45	10.0	EC markers	EC
+LYVE1	MicroVasc_EC	-0.45	10.0	EC markers	EC
+LYVE1	PDE4C^{high}_EC	-0.45	10.0	EC markers	EC
+LYVE1	LEC	2.50	70.0	EC markers	EC
+LYVE1	Endoc_EC	-0.45	10.0	EC markers	EC
+LYVE1	EndocCush_EC	-0.45	10.0	EC markers	EC
+LYVE1	Valve_MC	-0.45	10.0	EC markers	MC-FB
+LYVE1	PDE4C^{high}_FB	-0.45	10.0	EC markers	MC-FB
+LYVE1	Int_FB	-0.45	10.0	EC markers	MC-FB
+LYVE1	Peric_MC	-0.45	10.0	EC markers	MC-FB
+LYVE1	OFT_FB	-0.45	10.0	EC markers	MC-FB
+LYVE1	EPDC	-0.45	10.0	EC markers	MC-FB
+LYVE1	AnnFibr_FB	-0.45	10.0	EC markers	MC-FB
+LYVE1	Prol_FB	-0.45	10.0	EC markers	MC-FB
+LYVE1	OFT_SMC	-0.45	10.0	EC markers	Tail
+LYVE1	CA_SMC	-0.45	10.0	EC markers	Tail
+LYVE1	PC	-0.45	10.0	EC markers	Tail
+LYVE1	EpC	-0.45	10.0	EC markers	Tail
+LYVE1	NB-N	-0.45	10.0	EC markers	Tail
+LYVE1	SCP-GC	-0.45	10.0	EC markers	Tail
+LYVE1	MyC	2.40	62.0	EC markers	Tail
+LYVE1	LyC	-0.45	10.0	EC markers	Tail
+NPR3	Mat_vCM	-0.45	10.0	EC markers	CM
+NPR3	Mat_aCM	-0.45	10.0	EC markers	CM
+NPR3	MetAct_vCM_1	-0.45	10.0	EC markers	CM
+NPR3	MetAct_vCM_2	-0.45	10.0	EC markers	CM
+NPR3	MetAct_aCM	-0.45	10.0	EC markers	CM
+NPR3	Prol_CM	-0.45	10.0	EC markers	CM
+NPR3	Immat_CM	-0.45	10.0	EC markers	CM
+NPR3	TMSB10^{high}_C_1	-0.45	10.0	EC markers	TMSB10
+NPR3	TMSB10^{high}_C_2	-0.45	10.0	EC markers	TMSB10
+NPR3	MacroVasc_EC	-0.45	10.0	EC markers	EC
+NPR3	MicroVasc_EC	-0.45	10.0	EC markers	EC
+NPR3	PDE4C^{high}_EC	-0.45	10.0	EC markers	EC
+NPR3	LEC	-0.45	10.0	EC markers	EC
+NPR3	Endoc_EC	2.40	68.0	EC markers	EC
+NPR3	EndocCush_EC	-0.45	10.0	EC markers	EC
+NPR3	Valve_MC	-0.45	10.0	EC markers	MC-FB
+NPR3	PDE4C^{high}_FB	-0.45	10.0	EC markers	MC-FB
+NPR3	Int_FB	-0.45	10.0	EC markers	MC-FB
+NPR3	Peric_MC	-0.45	10.0	EC markers	MC-FB
+NPR3	OFT_FB	-0.45	10.0	EC markers	MC-FB
+NPR3	EPDC	-0.45	10.0	EC markers	MC-FB
+NPR3	AnnFibr_FB	-0.45	10.0	EC markers	MC-FB
+NPR3	Prol_FB	-0.45	10.0	EC markers	MC-FB
+NPR3	OFT_SMC	-0.45	10.0	EC markers	Tail
+NPR3	CA_SMC	-0.45	10.0	EC markers	Tail
+NPR3	PC	-0.45	10.0	EC markers	Tail
+NPR3	EpC	0.70	45.0	EC markers	Tail
+NPR3	NB-N	-0.45	10.0	EC markers	Tail
+NPR3	SCP-GC	1.70	55.0	EC markers	Tail
+NPR3	MyC	-0.45	10.0	EC markers	Tail
+NPR3	LyC	-0.45	10.0	EC markers	Tail
+BMPER	Mat_vCM	-0.45	10.0	EC markers	CM
+BMPER	Mat_aCM	-0.45	10.0	EC markers	CM
+BMPER	MetAct_vCM_1	-0.45	10.0	EC markers	CM
+BMPER	MetAct_vCM_2	-0.45	10.0	EC markers	CM
+BMPER	MetAct_aCM	-0.45	10.0	EC markers	CM
+BMPER	Prol_CM	-0.45	10.0	EC markers	CM
+BMPER	Immat_CM	-0.45	10.0	EC markers	CM
+BMPER	TMSB10^{high}_C_1	-0.45	10.0	EC markers	TMSB10
+BMPER	TMSB10^{high}_C_2	-0.45	10.0	EC markers	TMSB10
+BMPER	MacroVasc_EC	-0.45	10.0	EC markers	EC
+BMPER	MicroVasc_EC	-0.45	10.0	EC markers	EC
+BMPER	PDE4C^{high}_EC	-0.45	10.0	EC markers	EC
+BMPER	LEC	-0.45	10.0	EC markers	EC
+BMPER	Endoc_EC	2.40	68.0	EC markers	EC
+BMPER	EndocCush_EC	2.50	70.0	EC markers	EC
+BMPER	Valve_MC	-0.45	10.0	EC markers	MC-FB
+BMPER	PDE4C^{high}_FB	-0.45	10.0	EC markers	MC-FB
+BMPER	Int_FB	-0.45	10.0	EC markers	MC-FB
+BMPER	Peric_MC	-0.45	10.0	EC markers	MC-FB
+BMPER	OFT_FB	-0.45	10.0	EC markers	MC-FB
+BMPER	EPDC	-0.45	10.0	EC markers	MC-FB
+BMPER	AnnFibr_FB	1.10	42.0	EC markers	MC-FB
+BMPER	Prol_FB	-0.45	10.0	EC markers	MC-FB
+BMPER	OFT_SMC	-0.45	10.0	EC markers	Tail
+BMPER	CA_SMC	-0.45	10.0	EC markers	Tail
+BMPER	PC	-0.45	10.0	EC markers	Tail
+BMPER	EpC	-0.45	10.0	EC markers	Tail
+BMPER	NB-N	-0.45	10.0	EC markers	Tail
+BMPER	SCP-GC	-0.45	10.0	EC markers	Tail
+BMPER	MyC	-0.45	10.0	EC markers	Tail
+BMPER	LyC	-0.45	10.0	EC markers	Tail
+POSTN	Mat_vCM	-0.45	10.0	Other_2	CM
+POSTN	Mat_aCM	-0.45	10.0	Other_2	CM
+POSTN	MetAct_vCM_1	-0.45	10.0	Other_2	CM
+POSTN	MetAct_vCM_2	-0.45	10.0	Other_2	CM
+POSTN	MetAct_aCM	-0.45	10.0	Other_2	CM
+POSTN	Prol_CM	-0.45	10.0	Other_2	CM
+POSTN	Immat_CM	-0.45	10.0	Other_2	CM
+POSTN	TMSB10^{high}_C_1	-0.45	10.0	Other_2	TMSB10
+POSTN	TMSB10^{high}_C_2	-0.45	10.0	Other_2	TMSB10
+POSTN	MacroVasc_EC	-0.45	10.0	Other_2	EC
+POSTN	MicroVasc_EC	-0.45	10.0	Other_2	EC
+POSTN	PDE4C^{high}_EC	-0.45	10.0	Other_2	EC
+POSTN	LEC	-0.45	10.0	Other_2	EC
+POSTN	Endoc_EC	2.50	78.0	Other_2	EC
+POSTN	EndocCush_EC	0.70	55.0	Other_2	EC
+POSTN	Valve_MC	2.30	74.0	Other_2	MC-FB
+POSTN	PDE4C^{high}_FB	-0.45	10.0	Other_2	MC-FB
+POSTN	Int_FB	0.60	55.0	Other_2	MC-FB
+POSTN	Peric_MC	-0.45	10.0	Other_2	MC-FB
+POSTN	OFT_FB	-0.45	10.0	Other_2	MC-FB
+POSTN	EPDC	1.50	68.0	Other_2	MC-FB
+POSTN	AnnFibr_FB	2.00	76.0	Other_2	MC-FB
+POSTN	Prol_FB	0.60	55.0	Other_2	MC-FB
+POSTN	OFT_SMC	-0.45	10.0	Other_2	Tail
+POSTN	CA_SMC	-0.45	10.0	Other_2	Tail
+POSTN	PC	-0.45	10.0	Other_2	Tail
+POSTN	EpC	-0.45	10.0	Other_2	Tail
+POSTN	NB-N	-0.45	10.0	Other_2	Tail
+POSTN	SCP-GC	-0.45	10.0	Other_2	Tail
+POSTN	MyC	-0.45	10.0	Other_2	Tail
+POSTN	LyC	-0.45	10.0	Other_2	Tail
+APCDD1	Mat_vCM	-0.45	10.0	Other_2	CM
+APCDD1	Mat_aCM	-0.45	10.0	Other_2	CM
+APCDD1	MetAct_vCM_1	-0.45	10.0	Other_2	CM
+APCDD1	MetAct_vCM_2	-0.45	10.0	Other_2	CM
+APCDD1	MetAct_aCM	-0.45	10.0	Other_2	CM
+APCDD1	Prol_CM	-0.45	10.0	Other_2	CM
+APCDD1	Immat_CM	-0.45	10.0	Other_2	CM
+APCDD1	TMSB10^{high}_C_1	-0.45	10.0	Other_2	TMSB10
+APCDD1	TMSB10^{high}_C_2	-0.45	10.0	Other_2	TMSB10
+APCDD1	MacroVasc_EC	-0.45	10.0	Other_2	EC
+APCDD1	MicroVasc_EC	-0.45	10.0	Other_2	EC
+APCDD1	PDE4C^{high}_EC	-0.45	10.0	Other_2	EC
+APCDD1	LEC	-0.45	10.0	Other_2	EC
+APCDD1	Endoc_EC	-0.45	10.0	Other_2	EC
+APCDD1	EndocCush_EC	2.40	66.0	Other_2	EC
+APCDD1	Valve_MC	2.20	48.0	Other_2	MC-FB
+APCDD1	PDE4C^{high}_FB	-0.45	10.0	Other_2	MC-FB
+APCDD1	Int_FB	-0.45	10.0	Other_2	MC-FB
+APCDD1	Peric_MC	-0.45	10.0	Other_2	MC-FB
+APCDD1	OFT_FB	-0.45	10.0	Other_2	MC-FB
+APCDD1	EPDC	-0.45	10.0	Other_2	MC-FB
+APCDD1	AnnFibr_FB	-0.45	10.0	Other_2	MC-FB
+APCDD1	Prol_FB	-0.45	10.0	Other_2	MC-FB
+APCDD1	OFT_SMC	-0.45	10.0	Other_2	Tail
+APCDD1	CA_SMC	-0.45	10.0	Other_2	Tail
+APCDD1	PC	-0.45	10.0	Other_2	Tail
+APCDD1	EpC	-0.45	10.0	Other_2	Tail
+APCDD1	NB-N	-0.45	10.0	Other_2	Tail
+APCDD1	SCP-GC	-0.45	10.0	Other_2	Tail
+APCDD1	MyC	-0.45	10.0	Other_2	Tail
+APCDD1	LyC	-0.45	10.0	Other_2	Tail
+TWIST1	Mat_vCM	-0.45	10.0	Other_2	CM
+TWIST1	Mat_aCM	-0.45	10.0	Other_2	CM
+TWIST1	MetAct_vCM_1	-0.45	10.0	Other_2	CM
+TWIST1	MetAct_vCM_2	-0.45	10.0	Other_2	CM
+TWIST1	MetAct_aCM	-0.45	10.0	Other_2	CM
+TWIST1	Prol_CM	-0.45	10.0	Other_2	CM
+TWIST1	Immat_CM	-0.45	10.0	Other_2	CM
+TWIST1	TMSB10^{high}_C_1	-0.45	10.0	Other_2	TMSB10
+TWIST1	TMSB10^{high}_C_2	-0.45	10.0	Other_2	TMSB10
+TWIST1	MacroVasc_EC	-0.45	10.0	Other_2	EC
+TWIST1	MicroVasc_EC	-0.45	10.0	Other_2	EC
+TWIST1	PDE4C^{high}_EC	-0.45	10.0	Other_2	EC
+TWIST1	LEC	-0.45	10.0	Other_2	EC
+TWIST1	Endoc_EC	-0.45	10.0	Other_2	EC
+TWIST1	EndocCush_EC	-0.45	10.0	Other_2	EC
+TWIST1	Valve_MC	2.30	64.0	Other_2	MC-FB
+TWIST1	PDE4C^{high}_FB	2.10	70.0	Other_2	MC-FB
+TWIST1	Int_FB	0.50	45.0	Other_2	MC-FB
+TWIST1	Peric_MC	-0.45	10.0	Other_2	MC-FB
+TWIST1	OFT_FB	0.60	45.0	Other_2	MC-FB
+TWIST1	EPDC	-0.45	10.0	Other_2	MC-FB
+TWIST1	AnnFibr_FB	0.70	45.0	Other_2	MC-FB
+TWIST1	Prol_FB	2.00	68.0	Other_2	MC-FB
+TWIST1	OFT_SMC	-0.45	10.0	Other_2	Tail
+TWIST1	CA_SMC	-0.45	10.0	Other_2	Tail
+TWIST1	PC	-0.45	10.0	Other_2	Tail
+TWIST1	EpC	-0.45	10.0	Other_2	Tail
+TWIST1	NB-N	-0.45	10.0	Other_2	Tail
+TWIST1	SCP-GC	-0.45	10.0	Other_2	Tail
+TWIST1	MyC	-0.45	10.0	Other_2	Tail
+TWIST1	LyC	-0.45	10.0	Other_2	Tail
+DDR2	Mat_vCM	-0.45	10.0	FB markers	CM
+DDR2	Mat_aCM	-0.45	10.0	FB markers	CM
+DDR2	MetAct_vCM_1	-0.45	10.0	FB markers	CM
+DDR2	MetAct_vCM_2	-0.45	10.0	FB markers	CM
+DDR2	MetAct_aCM	-0.45	10.0	FB markers	CM
+DDR2	Prol_CM	-0.45	10.0	FB markers	CM
+DDR2	Immat_CM	-0.45	10.0	FB markers	CM
+DDR2	TMSB10^{high}_C_1	-0.45	10.0	FB markers	TMSB10
+DDR2	TMSB10^{high}_C_2	-0.45	10.0	FB markers	TMSB10
+DDR2	MacroVasc_EC	-0.45	10.0	FB markers	EC
+DDR2	MicroVasc_EC	-0.45	10.0	FB markers	EC
+DDR2	PDE4C^{high}_EC	-0.45	10.0	FB markers	EC
+DDR2	LEC	-0.45	10.0	FB markers	EC
+DDR2	Endoc_EC	-0.45	10.0	FB markers	EC
+DDR2	EndocCush_EC	-0.45	10.0	FB markers	EC
+DDR2	Valve_MC	0.90	52.0	FB markers	MC-FB
+DDR2	PDE4C^{high}_FB	1.80	68.0	FB markers	MC-FB
+DDR2	Int_FB	1.10	60.0	FB markers	MC-FB
+DDR2	Peric_MC	1.10	58.0	FB markers	MC-FB
+DDR2	OFT_FB	1.30	60.0	FB markers	MC-FB
+DDR2	EPDC	0.80	52.0	FB markers	MC-FB
+DDR2	AnnFibr_FB	-0.45	10.0	FB markers	MC-FB
+DDR2	Prol_FB	1.80	70.0	FB markers	MC-FB
+DDR2	OFT_SMC	-0.45	10.0	FB markers	Tail
+DDR2	CA_SMC	1.00	55.0	FB markers	Tail
+DDR2	PC	1.20	58.0	FB markers	Tail
+DDR2	EpC	-0.45	10.0	FB markers	Tail
+DDR2	NB-N	-0.45	10.0	FB markers	Tail
+DDR2	SCP-GC	-0.45	10.0	FB markers	Tail
+DDR2	MyC	-0.45	10.0	FB markers	Tail
+DDR2	LyC	-0.45	10.0	FB markers	Tail
+TCF21	Mat_vCM	-0.45	10.0	FB markers	CM
+TCF21	Mat_aCM	-0.45	10.0	FB markers	CM
+TCF21	MetAct_vCM_1	-0.45	10.0	FB markers	CM
+TCF21	MetAct_vCM_2	-0.45	10.0	FB markers	CM
+TCF21	MetAct_aCM	-0.45	10.0	FB markers	CM
+TCF21	Prol_CM	-0.45	10.0	FB markers	CM
+TCF21	Immat_CM	-0.45	10.0	FB markers	CM
+TCF21	TMSB10^{high}_C_1	-0.45	10.0	FB markers	TMSB10
+TCF21	TMSB10^{high}_C_2	-0.45	10.0	FB markers	TMSB10
+TCF21	MacroVasc_EC	-0.45	10.0	FB markers	EC
+TCF21	MicroVasc_EC	-0.45	10.0	FB markers	EC
+TCF21	PDE4C^{high}_EC	-0.45	10.0	FB markers	EC
+TCF21	LEC	-0.45	10.0	FB markers	EC
+TCF21	Endoc_EC	-0.45	10.0	FB markers	EC
+TCF21	EndocCush_EC	-0.45	10.0	FB markers	EC
+TCF21	Valve_MC	-0.45	10.0	FB markers	MC-FB
+TCF21	PDE4C^{high}_FB	-0.45	10.0	FB markers	MC-FB
+TCF21	Int_FB	2.40	72.0	FB markers	MC-FB
+TCF21	Peric_MC	1.70	66.0	FB markers	MC-FB
+TCF21	OFT_FB	-0.45	10.0	FB markers	MC-FB
+TCF21	EPDC	2.10	72.0	FB markers	MC-FB
+TCF21	AnnFibr_FB	1.70	68.0	FB markers	MC-FB
+TCF21	Prol_FB	2.30	74.0	FB markers	MC-FB
+TCF21	OFT_SMC	-0.45	10.0	FB markers	Tail
+TCF21	CA_SMC	-0.45	10.0	FB markers	Tail
+TCF21	PC	-0.45	10.0	FB markers	Tail
+TCF21	EpC	-0.45	10.0	FB markers	Tail
+TCF21	NB-N	-0.45	10.0	FB markers	Tail
+TCF21	SCP-GC	-0.45	10.0	FB markers	Tail
+TCF21	MyC	-0.45	10.0	FB markers	Tail
+TCF21	LyC	-0.45	10.0	FB markers	Tail
+COL1A1	Mat_vCM	-0.55	42.0	FB markers	CM
+COL1A1	Mat_aCM	-0.55	42.0	FB markers	CM
+COL1A1	MetAct_vCM_1	-0.55	42.0	FB markers	CM
+COL1A1	MetAct_vCM_2	-0.55	42.0	FB markers	CM
+COL1A1	MetAct_aCM	-0.55	42.0	FB markers	CM
+COL1A1	Prol_CM	-0.55	42.0	FB markers	CM
+COL1A1	Immat_CM	-0.55	42.0	FB markers	CM
+COL1A1	TMSB10^{high}_C_1	-0.55	42.0	FB markers	TMSB10
+COL1A1	TMSB10^{high}_C_2	-0.55	42.0	FB markers	TMSB10
+COL1A1	MacroVasc_EC	-0.55	42.0	FB markers	EC
+COL1A1	MicroVasc_EC	-0.55	42.0	FB markers	EC
+COL1A1	PDE4C^{high}_EC	-0.55	42.0	FB markers	EC
+COL1A1	LEC	-0.55	42.0	FB markers	EC
+COL1A1	Endoc_EC	-0.55	42.0	FB markers	EC
+COL1A1	EndocCush_EC	-0.55	42.0	FB markers	EC
+COL1A1	Valve_MC	0.80	74.0	FB markers	MC-FB
+COL1A1	PDE4C^{high}_FB	0.90	76.0	FB markers	MC-FB
+COL1A1	Int_FB	0.80	75.0	FB markers	MC-FB
+COL1A1	Peric_MC	2.10	82.0	FB markers	MC-FB
+COL1A1	OFT_FB	2.30	84.0	FB markers	MC-FB
+COL1A1	EPDC	2.50	85.0	FB markers	MC-FB
+COL1A1	AnnFibr_FB	1.10	78.0	FB markers	MC-FB
+COL1A1	Prol_FB	0.90	76.0	FB markers	MC-FB
+COL1A1	OFT_SMC	0.40	68.0	FB markers	Tail
+COL1A1	CA_SMC	-0.50	62.0	FB markers	Tail
+COL1A1	PC	-0.50	62.0	FB markers	Tail
+COL1A1	EpC	-0.50	62.0	FB markers	Tail
+COL1A1	NB-N	-0.50	62.0	FB markers	Tail
+COL1A1	SCP-GC	-0.50	62.0	FB markers	Tail
+COL1A1	MyC	-0.50	62.0	FB markers	Tail
+COL1A1	LyC	-0.50	62.0	FB markers	Tail
+MYH11	Mat_vCM	-0.45	10.0	Other_3	CM
+MYH11	Mat_aCM	-0.45	10.0	Other_3	CM
+MYH11	MetAct_vCM_1	-0.45	10.0	Other_3	CM
+MYH11	MetAct_vCM_2	-0.45	10.0	Other_3	CM
+MYH11	MetAct_aCM	-0.45	10.0	Other_3	CM
+MYH11	Prol_CM	-0.45	10.0	Other_3	CM
+MYH11	Immat_CM	-0.45	10.0	Other_3	CM
+MYH11	TMSB10^{high}_C_1	-0.45	10.0	Other_3	TMSB10
+MYH11	TMSB10^{high}_C_2	-0.45	10.0	Other_3	TMSB10
+MYH11	MacroVasc_EC	-0.45	10.0	Other_3	EC
+MYH11	MicroVasc_EC	-0.45	10.0	Other_3	EC
+MYH11	PDE4C^{high}_EC	-0.45	10.0	Other_3	EC
+MYH11	LEC	-0.45	10.0	Other_3	EC
+MYH11	Endoc_EC	-0.45	10.0	Other_3	EC
+MYH11	EndocCush_EC	-0.45	10.0	Other_3	EC
+MYH11	Valve_MC	-0.45	10.0	Other_3	MC-FB
+MYH11	PDE4C^{high}_FB	-0.45	10.0	Other_3	MC-FB
+MYH11	Int_FB	-0.45	10.0	Other_3	MC-FB
+MYH11	Peric_MC	-0.45	10.0	Other_3	MC-FB
+MYH11	OFT_FB	-0.45	10.0	Other_3	MC-FB
+MYH11	EPDC	-0.45	10.0	Other_3	MC-FB
+MYH11	AnnFibr_FB	-0.45	10.0	Other_3	MC-FB
+MYH11	Prol_FB	-0.45	10.0	Other_3	MC-FB
+MYH11	OFT_SMC	2.40	70.0	Other_3	Tail
+MYH11	CA_SMC	2.50	72.0	Other_3	Tail
+MYH11	PC	-0.45	10.0	Other_3	Tail
+MYH11	EpC	-0.45	10.0	Other_3	Tail
+MYH11	NB-N	-0.45	10.0	Other_3	Tail
+MYH11	SCP-GC	-0.45	10.0	Other_3	Tail
+MYH11	MyC	-0.45	10.0	Other_3	Tail
+MYH11	LyC	-0.45	10.0	Other_3	Tail
+ENPEP	Mat_vCM	-0.45	10.0	Other_3	CM
+ENPEP	Mat_aCM	-0.45	10.0	Other_3	CM
+ENPEP	MetAct_vCM_1	-0.45	10.0	Other_3	CM
+ENPEP	MetAct_vCM_2	-0.45	10.0	Other_3	CM
+ENPEP	MetAct_aCM	-0.45	10.0	Other_3	CM
+ENPEP	Prol_CM	-0.45	10.0	Other_3	CM
+ENPEP	Immat_CM	-0.45	10.0	Other_3	CM
+ENPEP	TMSB10^{high}_C_1	-0.45	10.0	Other_3	TMSB10
+ENPEP	TMSB10^{high}_C_2	-0.45	10.0	Other_3	TMSB10
+ENPEP	MacroVasc_EC	-0.45	10.0	Other_3	EC
+ENPEP	MicroVasc_EC	-0.45	10.0	Other_3	EC
+ENPEP	PDE4C^{high}_EC	-0.45	10.0	Other_3	EC
+ENPEP	LEC	-0.45	10.0	Other_3	EC
+ENPEP	Endoc_EC	-0.45	10.0	Other_3	EC
+ENPEP	EndocCush_EC	-0.45	10.0	Other_3	EC
+ENPEP	Valve_MC	-0.45	10.0	Other_3	MC-FB
+ENPEP	PDE4C^{high}_FB	-0.45	10.0	Other_3	MC-FB
+ENPEP	Int_FB	-0.45	10.0	Other_3	MC-FB
+ENPEP	Peric_MC	-0.45	10.0	Other_3	MC-FB
+ENPEP	OFT_FB	-0.45	10.0	Other_3	MC-FB
+ENPEP	EPDC	-0.45	10.0	Other_3	MC-FB
+ENPEP	AnnFibr_FB	-0.45	10.0	Other_3	MC-FB
+ENPEP	Prol_FB	-0.45	10.0	Other_3	MC-FB
+ENPEP	OFT_SMC	-0.45	10.0	Other_3	Tail
+ENPEP	CA_SMC	2.40	72.0	Other_3	Tail
+ENPEP	PC	2.50	74.0	Other_3	Tail
+ENPEP	EpC	-0.45	10.0	Other_3	Tail
+ENPEP	NB-N	-0.45	10.0	Other_3	Tail
+ENPEP	SCP-GC	-0.45	10.0	Other_3	Tail
+ENPEP	MyC	-0.45	10.0	Other_3	Tail
+ENPEP	LyC	-0.45	10.0	Other_3	Tail
+ITLN1	Mat_vCM	-0.45	10.0	Other_3	CM
+ITLN1	Mat_aCM	-0.45	10.0	Other_3	CM
+ITLN1	MetAct_vCM_1	-0.45	10.0	Other_3	CM
+ITLN1	MetAct_vCM_2	-0.45	10.0	Other_3	CM
+ITLN1	MetAct_aCM	-0.45	10.0	Other_3	CM
+ITLN1	Prol_CM	-0.45	10.0	Other_3	CM
+ITLN1	Immat_CM	-0.45	10.0	Other_3	CM
+ITLN1	TMSB10^{high}_C_1	-0.45	10.0	Other_3	TMSB10
+ITLN1	TMSB10^{high}_C_2	-0.45	10.0	Other_3	TMSB10
+ITLN1	MacroVasc_EC	-0.45	10.0	Other_3	EC
+ITLN1	MicroVasc_EC	-0.45	10.0	Other_3	EC
+ITLN1	PDE4C^{high}_EC	-0.45	10.0	Other_3	EC
+ITLN1	LEC	-0.45	10.0	Other_3	EC
+ITLN1	Endoc_EC	-0.45	10.0	Other_3	EC
+ITLN1	EndocCush_EC	-0.45	10.0	Other_3	EC
+ITLN1	Valve_MC	-0.45	10.0	Other_3	MC-FB
+ITLN1	PDE4C^{high}_FB	-0.45	10.0	Other_3	MC-FB
+ITLN1	Int_FB	-0.45	10.0	Other_3	MC-FB
+ITLN1	Peric_MC	-0.45	10.0	Other_3	MC-FB
+ITLN1	OFT_FB	-0.45	10.0	Other_3	MC-FB
+ITLN1	EPDC	-0.45	10.0	Other_3	MC-FB
+ITLN1	AnnFibr_FB	-0.45	10.0	Other_3	MC-FB
+ITLN1	Prol_FB	-0.45	10.0	Other_3	MC-FB
+ITLN1	OFT_SMC	-0.45	10.0	Other_3	Tail
+ITLN1	CA_SMC	-0.45	10.0	Other_3	Tail
+ITLN1	PC	-0.45	10.0	Other_3	Tail
+ITLN1	EpC	2.50	76.0	Other_3	Tail
+ITLN1	NB-N	-0.45	10.0	Other_3	Tail
+ITLN1	SCP-GC	-0.45	10.0	Other_3	Tail
+ITLN1	MyC	-0.45	10.0	Other_3	Tail
+ITLN1	LyC	-0.45	10.0	Other_3	Tail
+PCSK1N	Mat_vCM	-0.45	10.0	Other_3	CM
+PCSK1N	Mat_aCM	-0.45	10.0	Other_3	CM
+PCSK1N	MetAct_vCM_1	-0.45	10.0	Other_3	CM
+PCSK1N	MetAct_vCM_2	-0.45	10.0	Other_3	CM
+PCSK1N	MetAct_aCM	-0.45	10.0	Other_3	CM
+PCSK1N	Prol_CM	-0.45	10.0	Other_3	CM
+PCSK1N	Immat_CM	-0.45	10.0	Other_3	CM
+PCSK1N	TMSB10^{high}_C_1	-0.45	10.0	Other_3	TMSB10
+PCSK1N	TMSB10^{high}_C_2	-0.45	10.0	Other_3	TMSB10
+PCSK1N	MacroVasc_EC	-0.45	10.0	Other_3	EC
+PCSK1N	MicroVasc_EC	-0.45	10.0	Other_3	EC
+PCSK1N	PDE4C^{high}_EC	-0.45	10.0	Other_3	EC
+PCSK1N	LEC	-0.45	10.0	Other_3	EC
+PCSK1N	Endoc_EC	-0.45	10.0	Other_3	EC
+PCSK1N	EndocCush_EC	-0.45	10.0	Other_3	EC
+PCSK1N	Valve_MC	-0.45	10.0	Other_3	MC-FB
+PCSK1N	PDE4C^{high}_FB	-0.45	10.0	Other_3	MC-FB
+PCSK1N	Int_FB	-0.45	10.0	Other_3	MC-FB
+PCSK1N	Peric_MC	-0.45	10.0	Other_3	MC-FB
+PCSK1N	OFT_FB	-0.45	10.0	Other_3	MC-FB
+PCSK1N	EPDC	-0.45	10.0	Other_3	MC-FB
+PCSK1N	AnnFibr_FB	-0.45	10.0	Other_3	MC-FB
+PCSK1N	Prol_FB	-0.45	10.0	Other_3	MC-FB
+PCSK1N	OFT_SMC	-0.45	10.0	Other_3	Tail
+PCSK1N	CA_SMC	-0.45	10.0	Other_3	Tail
+PCSK1N	PC	-0.45	10.0	Other_3	Tail
+PCSK1N	EpC	-0.45	10.0	Other_3	Tail
+PCSK1N	NB-N	2.50	72.0	Other_3	Tail
+PCSK1N	SCP-GC	-0.45	10.0	Other_3	Tail
+PCSK1N	MyC	-0.45	10.0	Other_3	Tail
+PCSK1N	LyC	-0.45	10.0	Other_3	Tail
+MPZ	Mat_vCM	-0.45	10.0	Other_3	CM
+MPZ	Mat_aCM	-0.45	10.0	Other_3	CM
+MPZ	MetAct_vCM_1	-0.45	10.0	Other_3	CM
+MPZ	MetAct_vCM_2	-0.45	10.0	Other_3	CM
+MPZ	MetAct_aCM	-0.45	10.0	Other_3	CM
+MPZ	Prol_CM	-0.45	10.0	Other_3	CM
+MPZ	Immat_CM	-0.45	10.0	Other_3	CM
+MPZ	TMSB10^{high}_C_1	-0.45	10.0	Other_3	TMSB10
+MPZ	TMSB10^{high}_C_2	-0.45	10.0	Other_3	TMSB10
+MPZ	MacroVasc_EC	-0.45	10.0	Other_3	EC
+MPZ	MicroVasc_EC	-0.45	10.0	Other_3	EC
+MPZ	PDE4C^{high}_EC	-0.45	10.0	Other_3	EC
+MPZ	LEC	-0.45	10.0	Other_3	EC
+MPZ	Endoc_EC	-0.45	10.0	Other_3	EC
+MPZ	EndocCush_EC	-0.45	10.0	Other_3	EC
+MPZ	Valve_MC	-0.45	10.0	Other_3	MC-FB
+MPZ	PDE4C^{high}_FB	-0.45	10.0	Other_3	MC-FB
+MPZ	Int_FB	-0.45	10.0	Other_3	MC-FB
+MPZ	Peric_MC	-0.45	10.0	Other_3	MC-FB
+MPZ	OFT_FB	-0.45	10.0	Other_3	MC-FB
+MPZ	EPDC	-0.45	10.0	Other_3	MC-FB
+MPZ	AnnFibr_FB	-0.45	10.0	Other_3	MC-FB
+MPZ	Prol_FB	-0.45	10.0	Other_3	MC-FB
+MPZ	OFT_SMC	-0.45	10.0	Other_3	Tail
+MPZ	CA_SMC	-0.45	10.0	Other_3	Tail
+MPZ	PC	-0.45	10.0	Other_3	Tail
+MPZ	EpC	-0.45	10.0	Other_3	Tail
+MPZ	NB-N	-0.45	10.0	Other_3	Tail
+MPZ	SCP-GC	2.50	78.0	Other_3	Tail
+MPZ	MyC	-0.45	10.0	Other_3	Tail
+MPZ	LyC	-0.45	10.0	Other_3	Tail
+C1QC	Mat_vCM	-0.45	10.0	Other_3	CM
+C1QC	Mat_aCM	-0.45	10.0	Other_3	CM
+C1QC	MetAct_vCM_1	-0.45	10.0	Other_3	CM
+C1QC	MetAct_vCM_2	-0.45	10.0	Other_3	CM
+C1QC	MetAct_aCM	-0.45	10.0	Other_3	CM
+C1QC	Prol_CM	-0.45	10.0	Other_3	CM
+C1QC	Immat_CM	-0.45	10.0	Other_3	CM
+C1QC	TMSB10^{high}_C_1	-0.45	10.0	Other_3	TMSB10
+C1QC	TMSB10^{high}_C_2	-0.45	10.0	Other_3	TMSB10
+C1QC	MacroVasc_EC	-0.45	10.0	Other_3	EC
+C1QC	MicroVasc_EC	-0.45	10.0	Other_3	EC
+C1QC	PDE4C^{high}_EC	-0.45	10.0	Other_3	EC
+C1QC	LEC	-0.45	10.0	Other_3	EC
+C1QC	Endoc_EC	-0.45	10.0	Other_3	EC
+C1QC	EndocCush_EC	-0.45	10.0	Other_3	EC
+C1QC	Valve_MC	-0.45	10.0	Other_3	MC-FB
+C1QC	PDE4C^{high}_FB	-0.45	10.0	Other_3	MC-FB
+C1QC	Int_FB	-0.45	10.0	Other_3	MC-FB
+C1QC	Peric_MC	-0.45	10.0	Other_3	MC-FB
+C1QC	OFT_FB	-0.45	10.0	Other_3	MC-FB
+C1QC	EPDC	-0.45	10.0	Other_3	MC-FB
+C1QC	AnnFibr_FB	-0.45	10.0	Other_3	MC-FB
+C1QC	Prol_FB	-0.45	10.0	Other_3	MC-FB
+C1QC	OFT_SMC	-0.45	10.0	Other_3	Tail
+C1QC	CA_SMC	-0.45	10.0	Other_3	Tail
+C1QC	PC	-0.45	10.0	Other_3	Tail
+C1QC	EpC	-0.45	10.0	Other_3	Tail
+C1QC	NB-N	-0.45	10.0	Other_3	Tail
+C1QC	SCP-GC	-0.45	10.0	Other_3	Tail
+C1QC	MyC	2.50	78.0	Other_3	Tail
+C1QC	LyC	-0.45	10.0	Other_3	Tail
+JCHAIN	Mat_vCM	-0.45	10.0	Other_3	CM
+JCHAIN	Mat_aCM	-0.45	10.0	Other_3	CM
+JCHAIN	MetAct_vCM_1	-0.45	10.0	Other_3	CM
+JCHAIN	MetAct_vCM_2	-0.45	10.0	Other_3	CM
+JCHAIN	MetAct_aCM	-0.45	10.0	Other_3	CM
+JCHAIN	Prol_CM	-0.45	10.0	Other_3	CM
+JCHAIN	Immat_CM	-0.45	10.0	Other_3	CM
+JCHAIN	TMSB10^{high}_C_1	-0.45	10.0	Other_3	TMSB10
+JCHAIN	TMSB10^{high}_C_2	-0.45	10.0	Other_3	TMSB10
+JCHAIN	MacroVasc_EC	-0.45	10.0	Other_3	EC
+JCHAIN	MicroVasc_EC	-0.45	10.0	Other_3	EC
+JCHAIN	PDE4C^{high}_EC	-0.45	10.0	Other_3	EC
+JCHAIN	LEC	-0.45	10.0	Other_3	EC
+JCHAIN	Endoc_EC	-0.45	10.0	Other_3	EC
+JCHAIN	EndocCush_EC	-0.45	10.0	Other_3	EC
+JCHAIN	Valve_MC	-0.45	10.0	Other_3	MC-FB
+JCHAIN	PDE4C^{high}_FB	-0.45	10.0	Other_3	MC-FB
+JCHAIN	Int_FB	-0.45	10.0	Other_3	MC-FB
+JCHAIN	Peric_MC	-0.45	10.0	Other_3	MC-FB
+JCHAIN	OFT_FB	-0.45	10.0	Other_3	MC-FB
+JCHAIN	EPDC	-0.45	10.0	Other_3	MC-FB
+JCHAIN	AnnFibr_FB	-0.45	10.0	Other_3	MC-FB
+JCHAIN	Prol_FB	-0.45	10.0	Other_3	MC-FB
+JCHAIN	OFT_SMC	-0.45	10.0	Other_3	Tail
+JCHAIN	CA_SMC	-0.45	10.0	Other_3	Tail
+JCHAIN	PC	-0.45	10.0	Other_3	Tail
+JCHAIN	EpC	-0.45	10.0	Other_3	Tail
+JCHAIN	NB-N	-0.45	10.0	Other_3	Tail
+JCHAIN	SCP-GC	-0.45	10.0	Other_3	Tail
+JCHAIN	MyC	-0.45	10.0	Other_3	Tail
+JCHAIN	LyC	2.40	45.0	Other_3	Tail
+CD3E	Mat_vCM	-0.45	10.0	Other_3	CM
+CD3E	Mat_aCM	-0.45	10.0	Other_3	CM
+CD3E	MetAct_vCM_1	-0.45	10.0	Other_3	CM
+CD3E	MetAct_vCM_2	-0.45	10.0	Other_3	CM
+CD3E	MetAct_aCM	-0.45	10.0	Other_3	CM
+CD3E	Prol_CM	-0.45	10.0	Other_3	CM
+CD3E	Immat_CM	-0.45	10.0	Other_3	CM
+CD3E	TMSB10^{high}_C_1	-0.45	10.0	Other_3	TMSB10
+CD3E	TMSB10^{high}_C_2	-0.45	10.0	Other_3	TMSB10
+CD3E	MacroVasc_EC	-0.45	10.0	Other_3	EC
+CD3E	MicroVasc_EC	-0.45	10.0	Other_3	EC
+CD3E	PDE4C^{high}_EC	-0.45	10.0	Other_3	EC
+CD3E	LEC	-0.45	10.0	Other_3	EC
+CD3E	Endoc_EC	-0.45	10.0	Other_3	EC
+CD3E	EndocCush_EC	-0.45	10.0	Other_3	EC
+CD3E	Valve_MC	-0.45	10.0	Other_3	MC-FB
+CD3E	PDE4C^{high}_FB	-0.45	10.0	Other_3	MC-FB
+CD3E	Int_FB	-0.45	10.0	Other_3	MC-FB
+CD3E	Peric_MC	-0.45	10.0	Other_3	MC-FB
+CD3E	OFT_FB	-0.45	10.0	Other_3	MC-FB
+CD3E	EPDC	-0.45	10.0	Other_3	MC-FB
+CD3E	AnnFibr_FB	-0.45	10.0	Other_3	MC-FB
+CD3E	Prol_FB	-0.45	10.0	Other_3	MC-FB
+CD3E	OFT_SMC	-0.45	10.0	Other_3	Tail
+CD3E	CA_SMC	-0.45	10.0	Other_3	Tail
+CD3E	PC	-0.45	10.0	Other_3	Tail
+CD3E	EpC	-0.45	10.0	Other_3	Tail
+CD3E	NB-N	-0.45	10.0	Other_3	Tail
+CD3E	SCP-GC	-0.45	10.0	Other_3	Tail
+CD3E	MyC	-0.45	10.0	Other_3	Tail
+CD3E	LyC	2.50	70.0	Other_3	Tail
+KLRB1	Mat_vCM	-0.45	10.0	Other_3	CM
+KLRB1	Mat_aCM	-0.45	10.0	Other_3	CM
+KLRB1	MetAct_vCM_1	-0.45	10.0	Other_3	CM
+KLRB1	MetAct_vCM_2	-0.45	10.0	Other_3	CM
+KLRB1	MetAct_aCM	-0.45	10.0	Other_3	CM
+KLRB1	Prol_CM	-0.45	10.0	Other_3	CM
+KLRB1	Immat_CM	-0.45	10.0	Other_3	CM
+KLRB1	TMSB10^{high}_C_1	-0.45	10.0	Other_3	TMSB10
+KLRB1	TMSB10^{high}_C_2	-0.45	10.0	Other_3	TMSB10
+KLRB1	MacroVasc_EC	-0.45	10.0	Other_3	EC
+KLRB1	MicroVasc_EC	-0.45	10.0	Other_3	EC
+KLRB1	PDE4C^{high}_EC	-0.45	10.0	Other_3	EC
+KLRB1	LEC	-0.45	10.0	Other_3	EC
+KLRB1	Endoc_EC	-0.45	10.0	Other_3	EC
+KLRB1	EndocCush_EC	-0.45	10.0	Other_3	EC
+KLRB1	Valve_MC	-0.45	10.0	Other_3	MC-FB
+KLRB1	PDE4C^{high}_FB	-0.45	10.0	Other_3	MC-FB
+KLRB1	Int_FB	-0.45	10.0	Other_3	MC-FB
+KLRB1	Peric_MC	-0.45	10.0	Other_3	MC-FB
+KLRB1	OFT_FB	-0.45	10.0	Other_3	MC-FB
+KLRB1	EPDC	-0.45	10.0	Other_3	MC-FB
+KLRB1	AnnFibr_FB	-0.45	10.0	Other_3	MC-FB
+KLRB1	Prol_FB	-0.45	10.0	Other_3	MC-FB
+KLRB1	OFT_SMC	-0.45	10.0	Other_3	Tail
+KLRB1	CA_SMC	-0.45	10.0	Other_3	Tail
+KLRB1	PC	-0.45	10.0	Other_3	Tail
+KLRB1	EpC	-0.45	10.0	Other_3	Tail
+KLRB1	NB-N	-0.45	10.0	Other_3	Tail
+KLRB1	SCP-GC	-0.45	10.0	Other_3	Tail
+KLRB1	MyC	-0.45	10.0	Other_3	Tail
+KLRB1	LyC	2.50	48.0	Other_3	Tail

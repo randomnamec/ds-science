@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DS-Science Heatmap Standardized Input Data Contract (v2.0.0)",
+  "description": "Unified dual-format tabular input schema (CSV/TSV/TXT/DataFrame) supporting Format A (Wide Numeric Matrix: first column row_id, remaining columns sample values, optional row_group/right_label columns and #col_group header rows) and Format B (Tidy Long Table: row_id, col_id, value, plus optional size, sig_label, row_group, col_group, right_label, cell_geom). Shared alias registry at spec/column_aliases.json.",
+  "type": "object",
+  "oneOf": [
+    {
+      "title": "Format A: Wide Matrix Table",
+      "required": ["row_id", "value_columns"],
+      "properties": {
+        "row_id": {
+          "type": "string",
+          "description": "Primary identifier for each row (gene, feature_id, id, pathway, taxon, brain_region, cell_type, or unnamed first column '', 'Unnamed: 0', 'X', 'V1')."
+        },
+        "value_columns": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "number" },
+          "description": "Two or more numeric columns representing samples, conditions, clusters, or timepoints."
+        },
+        "row_group": {
+          "type": ["string", "null"],
+          "description": "Optional row grouping / module / pathway / ploidy / cell-population annotation column."
+        },
+        "right_label": {
+          "type": ["string", "null"],
+          "description": "Optional secondary row description displayed on the right side of the heatmap."
+        }
+      }
+    },
+    {
+      "title": "Format B: Tidy Long Table",
+      "required": ["row_id", "col_id", "value"],
+      "properties": {
+        "row_id": {
+          "type": "string",
+          "description": "Row identifier (gene, feature, pathway, taxon, KEGG ortholog, accession, cell_type)."
+        },
+        "col_id": {
+          "type": "string",
+          "description": "Column identifier (sample, condition, cluster, timepoint, species, clinical variable)."
+        },
+        "value": {
+          "type": "number",
+          "description": "Quantitative cell value mapped to fill color (expression, Z-score, log2FC, Spearman r, beta coefficient, normalized FPKM, log CN ratio)."
+        },
+        "size": {
+          "type": ["number", "null"],
+          "description": "Optional quantitative metric mapped to circle/dot area in dot-heatmaps (e.g., percentage of expressing cells pct_exp, |Spearman r|)."
+        },
+        "sig_label": {
+          "type": ["string", "number", "null"],
+          "description": "Optional cell text or statistical significance marker ('*', '**', '***', formatted numeric value, or p-value/padj in [0, 1] automatically converted to stars)."
+        },
+        "row_group": {
+          "type": ["string", "null"],
+          "description": "Optional row block / module / pathway / lineage / ploidy grouping."
+        },
+        "col_group": {
+          "type": ["string", "null"],
+          "description": "Optional column block / sample group / chromosome / lineage grouping."
+        },
+        "right_label": {
+          "type": ["string", "null"],
+          "description": "Optional right-margin row annotation (e.g., EC enzyme name)."
+        },
+        "cell_geom": {
+          "type": ["string", "null"],
+          "enum": ["", "tile", "circle", null],
+          "description": "Optional per-cell or per-block geometry override ('tile' vs 'circle') for composite correlation/regression heatmaps."
+        }
+      }
+    }
+  ],
+  "experimental_design_guardrails": {
+    "scale": "Normalization mode: 'none' (raw/pre-scaled), 'row' (row-wise Z-score), or 'col' (column-wise Z-score).",
+    "n_group1": "Optional integer biological replicate count in group 1.",
+    "n_group2": "Optional integer biological replicate count in group 2.",
+    "rules": {
+      "row_zscore_lt_3_cols": "level='caution' — Row-wise Z-score (scale='row') with < 3 columns collapses values to trivial +/-1 (or +/-0.707) and discards effect-size magnitude.",
+      "zero_variance_row_or_col": "Zero-variance rows/columns during Z-score normalization are automatically set to 0.0 (never NaN) with an explicit diagnostic warning.",
+      "min_n_equal_1": "level='block' — 1 vs 1 un-replicated comparisons cannot support p-value significance stars.",
+      "min_n_equal_2": "level='caution' — 2 vs 2 has low statistical power."
+    }
+  },
+  "upstream_pipeline_mappings": {
+    "DESeq2 / edgeR / limma normalized expression matrix (Wide CSV/TSV)": {
+      "format": "wide",
+      "row_id": "gene / gene_symbol / unnamed rownames",
+      "value_columns": "sample_1 .. sample_N",
+      "scale": "row"
+    },
+    "Seurat::DotPlot / Scanpy sc.pl.dotplot export (Long TSV/CSV)": {
+      "format": "long",
+      "row_id": "features.plot / gene",
+      "col_id": "id / cluster",
+      "value": "avg.exp.scaled / avg_exp",
+      "size": "pct.exp / pct_exp"
+    },
+    "CIBERSORT / Spearman / Pearson Correlation Matrix (Long or Wide)": {
+      "format": "long or wide",
+      "row_id": "row_id / cell_type_1",
+      "col_id": "col_id / cell_type_2",
+      "value": "cor / r",
+      "sig_label": "stars / padj / pvalue"
+    },
+    "inferCNV / CopyKat Genome-Wide CNV Matrix": {
+      "format": "long or wide",
+      "row_id": "cell_id / sample",
+      "col_id": "bin_id / gene",
+      "value": "log_cn_ratio",
+      "row_group": "ploidy (Aneuploid / Diploid)",
+      "col_group": "chromosome (1..X)"
+    }
+  }
+}

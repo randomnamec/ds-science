@@ -1,0 +1,10 @@
+sample_id	PC1	PC2	group	ellipse_group	pc1_var	pc2_var
+iAEC_rep1	-39.8	-16.2	iAECs	iAECs	31	23
+iAEC_rep2	-35.4	-5.8	iAECs	iAECs	31	23
+iAEC_rep3	-33.2	-7.2	iAECs	iAECs	31	23
+iVEC_RA_rep1	-2.9	12.1	iVECs-RA	iVECs-RA	31	23
+iVEC_RA_rep2	6.4	46.8	iVECs-RA	iVECs-RA	31	23
+iVEC_RA_rep3	12.6	34.6	iVECs-RA	iVECs-RA	31	23
+iVEC_rep1	18.2	-29.8	iVECs	iVECs	31	23
+iVEC_rep2	35.1	-11.0	iVECs	iVECs	31	23
+iVEC_rep3	39.4	-22.1	iVECs	iVECs	31	23

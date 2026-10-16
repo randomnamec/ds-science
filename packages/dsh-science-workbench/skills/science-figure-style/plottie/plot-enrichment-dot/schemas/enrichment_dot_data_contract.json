@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DS-Science Enrichment Dot / Bubble Plot Standardized Input Data Contract (v2.0.0)",
+  "description": "Unified tabular input schema (CSV/TSV/TXT/DataFrame) supporting pathway and functional enrichment dot/bubble plots across clusterProfiler (enrichGO, enrichKEGG, compareCluster), gprofiler2, Metascape, DAVID, Enrichr, fgsea/GSEA, and Seurat::DotPlot marker matrices. Canonical alias registry is shared at spec/column_aliases.json.",
+  "type": "object",
+  "required": ["term", "x_val", "color_val", "size_val"],
+  "properties": {
+    "term": {
+      "type": "string",
+      "description": "Pathway description, GO term name, mutational signature, clinical comparison, or marker gene symbol mapped to the Y-axis (or X-axis when flip_axes=true).",
+      "aliases": [
+        "term", "Description", "Term", "term_name", "pathway", "features.plot", "ID",
+        "GO_term", "geneset", "feature", "gene", "signature", "annotation"
+      ]
+    },
+    "x_val": {
+      "type": ["number", "string"],
+      "description": "Enrichment ratio / effect score for continuous-X dot plots (e.g., GeneRatio '15/120' automatically parsed to 0.125, RichFactor, FoldEnrichment, enrichment_ratio, NES, log2OR, zscore) OR categorical cluster / cell_type / condition for multi-group compareCluster / Seurat dot matrix plots.",
+      "aliases_quantitative": [
+        "x_val", "GeneRatio", "RichFactor", "FoldEnrichment", "Fold Enrichment",
+        "enrichment_ratio", "NES", "log2OR", "Log Odds Ratio", "Odds Ratio", "zscore",
+        "Combined Score", "Overlap"
+      ],
+      "aliases_categorical": [
+        "Cluster", "cell_type", "condition", "group", "sample", "timepoint", "id", "subtype"
+      ]
+    },
+    "color_val": {
+      "type": "number",
+      "description": "Quantitative metric mapped to dot fill colour (adjusted p-value / FDR / q-value, -log10(P), GSEA NES, or Seurat scaled average expression). Raw p-values trigger a multiple-testing guardrail warning.",
+      "aliases_adjusted_p": [
+        "color_val", "p.adjust", "padj", "FDR", "qvalue", "q_value", "q-value",
+        "Adjusted P-value", "Benjamini", "adj.P.Val", "p_val_adj"
+      ],
+      "aliases_neglog10": [
+        "neg_log10_p", "neg_log10_padj", "neg_log10_fdr", "-log10(p)", "-log10(FDR)", "Log(q-value)"
+      ],
+      "aliases_score": [
+        "avg.exp.scaled", "avg_exp_scaled", "avg.exp", "avg_exp", "NES", "score",
+        "pathways_normalized_score", "strand_or", "log2OR"
+      ],
+      "aliases_raw_p": [
+        "pvalue", "PValue", "p_value", "P-value", "pval", "p_val"
+      ]
+    },
+    "size_val": {
+      "type": "number",
+      "description": "Quantitative metric mapped to dot area/diameter (gene Count, intersection_size, SetSize, Seurat pct.exp / fraction expressing, or -log10(FDR) / GeneRatio).",
+      "aliases": [
+        "size_val", "Count", "count", "gene_count", "intersection_size",
+        "pct.exp", "pct_exp", "size", "SetSize", "fraction_expressing",
+        "neg_log10_fdr", "GeneRatio", "Overlap"
+      ]
+    },
+    "category": {
+      "type": ["string", "null"],
+      "description": "Optional biological ontology or module grouping (e.g., ONTOLOGY BP/CC/MF in clusterProfiler, source in gprofiler2, ZFIN GO category in plot_3800, pathway module in plot_102883, or 5mC Hyper/Hypo in plot_103241).",
+      "aliases": [
+        "category", "ONTOLOGY", "Category", "source", "go_category",
+        "zfin_go_term", "module", "direction", "type", "group"
+      ]
+    },
+    "cluster": {
+      "type": ["string", "null"],
+      "description": "Optional cluster, cell type, timepoint, or condition identifier for multi-group compareCluster and Seurat DotPlot matrices.",
+      "aliases": [
+        "Cluster", "cluster", "condition", "cell_type", "sample", "timepoint", "id", "subtype"
+      ]
+    }
+  },
+  "experimental_design_guardrails": {
+    "gene_list_size": "Integer size of input query gene list for over-representation analysis (ORA)",
+    "n_group1": "Optional integer biological replicate count in group 1",
+    "n_group2": "Optional integer biological replicate count in group 2",
+    "rules": {
+      "gene_list_lt_5": "level='caution' — Hypergeometric / Fisher ORA on < 5 input genes is statistically unstable and dominated by single-gene hits; recommend expanding DEG cutoffs or switching to rank-based GSEA.",
+      "raw_pvalue_without_fdr": "level='caution' — Using raw unadjusted pvalue across hundreds/thousands of GO/KEGG pathways inflates false discoveries; recommend BH/FDR adjusted p.adjust or qvalue.",
+      "min_n_equal_1": "level='block' — 1 vs 1 un-replicated upstream DE lacks biological variance.",
+      "min_n_equal_2": "level='caution' — 2 vs 2 upstream DE has low statistical power."
+    }
+  },
+  "upstream_pipeline_mappings": {
+    "clusterProfiler (enrichGO / enrichKEGG)": {
+      "term": "Description",
+      "x_val": "GeneRatio (fraction 'k/n' parsed to float)",
+      "color_val": "p.adjust (or qvalue)",
+      "size_val": "Count",
+      "category": "ONTOLOGY (BP / CC / MF)"
+    },
+    "clusterProfiler (compareCluster)": {
+      "term": "Description",
+      "x_val": "GeneRatio (or Cluster)",
+      "color_val": "p.adjust / qvalue",
+      "size_val": "Count (or GeneRatio)",
+      "cluster": "Cluster"
+    },
+    "gprofiler2 (gost)": {
+      "term": "term_name",
+      "x_val": "enrichment_ratio",
+      "color_val": "p_value",
+      "size_val": "intersection_size",
+      "category": "source"
+    },
+    "DAVID Functional Annotation": {
+      "term": "Term",
+      "x_val": "FoldEnrichment",
+      "color_val": "FDR / Benjamini",
+      "size_val": "Count",
+      "category": "Category"
+    },
+    "Enrichr": {
+      "term": "Term",
+      "x_val": "Odds Ratio / Combined Score",
+      "color_val": "Adjusted P-value",
+      "size_val": "Overlap (parsed fraction/count)"
+    },
+    "fgsea / GSEA": {
+      "term": "pathway",
+      "x_val": "NES",
+      "color_val": "padj",
+      "size_val": "size"
+    },
+    "Seurat::DotPlot": {
+      "term": "features.plot / gene",
+      "x_val": "id / cell_type",
+      "color_val": "avg.exp.scaled",
+      "size_val": "pct.exp",
+      "cluster": "id / cell_type"
+    }
+  }
+}

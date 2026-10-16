@@ -1,0 +1,21 @@
+Description	Cluster	GeneRatio	qvalue	Count
+Cytokinin ...	C1	12/1000	0.008	12
+Embryo sac ...	C1	9/1000	0.009	9
+Chromosome segregation	C1	6/1000	0.008	6
+... Shoot apical meristem ...	C1	4/1000	0.008	4
+... Shoot apical meristem ...	C3	2/1000	0.025	2
+DNA endoreduplication	C1	7/1000	0.017	7
+Meristem ...	C2	8/1000	0.011	8
+Stem cell development	C2	7/1000	0.018	7
+Stem cell development	C3	6/1000	0.011	6
+Polarity specification ...	C3	13/1000	0.009	13
+Polarity specification ...	C4	7/1000	0.032	7
+Xylem and phloem ...	C3	11/1000	0.010	11
+Auxin biosynthetic ...	C3	7/1000	0.009	7
+Auxin biosynthetic ...	C4	5/1000	0.018	5
+Lateral root formation	C3	7/1000	0.008	7
+Epidermis development	C3	3/1000	0.008	3
+Starch catabolic process	C4	4/1000	0.010	4
+Cell wall biogenesis	C4	7/1000	0.012	7
+Gibberellin biosynthetic ...	C4	7/1000	0.016	7
+Lipid storage	C4	7/1000	0.017	7

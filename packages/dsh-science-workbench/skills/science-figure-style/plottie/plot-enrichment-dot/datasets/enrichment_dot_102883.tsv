@@ -1,0 +1,405 @@
+pathway	timepoint	NES	size	category	panel_col
+INTERFERON_GAMMA_RESPONSE	D1	2.90	85.0	Interferon, proinflammatory signaling	left
+INTERFERON_GAMMA_RESPONSE	D2	2.80	82.0	Interferon, proinflammatory signaling	left
+INTERFERON_GAMMA_RESPONSE	D4	2.20	65.0	Interferon, proinflammatory signaling	left
+INTERFERON_GAMMA_RESPONSE	Necropsy	1.60	52.0	Interferon, proinflammatory signaling	left
+INTERFERON_ALPHA_RESPONSE	D1	2.90	85.0	Interferon, proinflammatory signaling	left
+INTERFERON_ALPHA_RESPONSE	D2	2.80	82.0	Interferon, proinflammatory signaling	left
+INTERFERON_ALPHA_RESPONSE	D4	2.20	65.0	Interferon, proinflammatory signaling	left
+INTERFERON_ALPHA_RESPONSE	Necropsy	1.50	50.0	Interferon, proinflammatory signaling	left
+HECKER_IFNB1_TARGETS	D1	2.60	82.0	Interferon, proinflammatory signaling	left
+HECKER_IFNB1_TARGETS	D2	2.90	85.0	Interferon, proinflammatory signaling	left
+HECKER_IFNB1_TARGETS	D4	2.50	72.0	Interferon, proinflammatory signaling	left
+HECKER_IFNB1_TARGETS	Necropsy	1.80	58.0	Interferon, proinflammatory signaling	left
+TLR AND INFLAMMATORY SIGNALING	D1	2.40	76.0	Interferon, proinflammatory signaling	left
+TLR AND INFLAMMATORY SIGNALING	D2	2.50	78.0	Interferon, proinflammatory signaling	left
+TLR AND INFLAMMATORY SIGNALING	D4	1.80	56.0	Interferon, proinflammatory signaling	left
+TLR AND INFLAMMATORY SIGNALING	Necropsy	1.30	44.0	Interferon, proinflammatory signaling	left
+INFLAMMATORY_RESPONSE	D1	2.10	68.0	Interferon, proinflammatory signaling	left
+INFLAMMATORY_RESPONSE	D2	2.10	68.0	Interferon, proinflammatory signaling	left
+INFLAMMATORY_RESPONSE	D4	1.80	56.0	Interferon, proinflammatory signaling	left
+INFLAMMATORY_RESPONSE	Necropsy	1.40	46.0	Interferon, proinflammatory signaling	left
+TNFA_SIGNALING_VIA_NFKB	D1	1.90	62.0	Interferon, proinflammatory signaling	left
+TNFA_SIGNALING_VIA_NFKB	D2	2.10	68.0	Interferon, proinflammatory signaling	left
+TNFA_SIGNALING_VIA_NFKB	D4	1.50	48.0	Interferon, proinflammatory signaling	left
+TNFA_SIGNALING_VIA_NFKB	Necropsy	1.30	44.0	Interferon, proinflammatory signaling	left
+JAK_STAT_SIGNALING_PATHWAY	D1	1.50	50.0	Interferon, proinflammatory signaling	left
+JAK_STAT_SIGNALING_PATHWAY	D2	1.60	52.0	Interferon, proinflammatory signaling	left
+JAK_STAT_SIGNALING_PATHWAY	D4	1.10	38.0	Interferon, proinflammatory signaling	left
+JAK_STAT_SIGNALING_PATHWAY	Necropsy	1.00	36.0	Interferon, proinflammatory signaling	left
+RIG−1 LIKE RECEPTOR SIGNALING	D1	1.50	50.0	Interferon, proinflammatory signaling	left
+RIG−1 LIKE RECEPTOR SIGNALING	D2	1.60	52.0	Interferon, proinflammatory signaling	left
+RIG−1 LIKE RECEPTOR SIGNALING	D4	1.60	52.0	Interferon, proinflammatory signaling	left
+RIG−1 LIKE RECEPTOR SIGNALING	Necropsy	1.10	38.0	Interferon, proinflammatory signaling	left
+IL3_PATHWAY	D1	1.50	48.0	Interferon, proinflammatory signaling	left
+IL3_PATHWAY	D2	1.20	40.0	Interferon, proinflammatory signaling	left
+IL3_PATHWAY	D4	1.40	46.0	Interferon, proinflammatory signaling	left
+IL3_PATHWAY	Necropsy	1.30	42.0	Interferon, proinflammatory signaling	left
+LXR_RXR_ACTIVATION	D1	1.50	48.0	Interferon, proinflammatory signaling	left
+LXR_RXR_ACTIVATION	D2	1.60	52.0	Interferon, proinflammatory signaling	left
+LXR_RXR_ACTIVATION	D4	1.80	58.0	Interferon, proinflammatory signaling	left
+LXR_RXR_ACTIVATION	Necropsy	1.20	40.0	Interferon, proinflammatory signaling	left
+IL18_SIGNALING_PATHWAY	D1	1.10	38.0	Interferon, proinflammatory signaling	left
+IL18_SIGNALING_PATHWAY	D2	1.10	38.0	Interferon, proinflammatory signaling	left
+IL18_SIGNALING_PATHWAY	D4	1.40	46.0	Interferon, proinflammatory signaling	left
+IL18_SIGNALING_PATHWAY	Necropsy	1.20	40.0	Interferon, proinflammatory signaling	left
+IL6_JAK_STAT3_SIGNALING	D1	2.00	64.0	Interferon, proinflammatory signaling	left
+IL6_JAK_STAT3_SIGNALING	D2	2.20	70.0	Interferon, proinflammatory signaling	left
+IL6_JAK_STAT3_SIGNALING	D4	1.80	58.0	Interferon, proinflammatory signaling	left
+IL6_JAK_STAT3_SIGNALING	Necropsy	1.40	46.0	Interferon, proinflammatory signaling	left
+CHEMOKINE CLUSTER	D1	1.80	58.0	Interferon, proinflammatory signaling	left
+CHEMOKINE CLUSTER	D2	1.60	52.0	Interferon, proinflammatory signaling	left
+CHEMOKINE CLUSTER	D4	1.50	48.0	Interferon, proinflammatory signaling	left
+CHEMOKINE CLUSTER	Necropsy	1.40	46.0	Interferon, proinflammatory signaling	left
+IL1_FAMILY_SIGNALING	D1	1.80	56.0	Interferon, proinflammatory signaling	left
+IL1_FAMILY_SIGNALING	D2	1.60	52.0	Interferon, proinflammatory signaling	left
+IL1_FAMILY_SIGNALING	D4	1.50	48.0	Interferon, proinflammatory signaling	left
+IL1_FAMILY_SIGNALING	Necropsy	1.10	38.0	Interferon, proinflammatory signaling	left
+IL6_FAMILY_SIGNALING	D1	1.60	52.0	Interferon, proinflammatory signaling	left
+IL6_FAMILY_SIGNALING	D2	1.70	54.0	Interferon, proinflammatory signaling	left
+IL6_FAMILY_SIGNALING	D4	1.30	44.0	Interferon, proinflammatory signaling	left
+IL6_FAMILY_SIGNALING	Necropsy	1.10	38.0	Interferon, proinflammatory signaling	left
+IL23_PATHWAY	D1	1.60	52.0	Interferon, proinflammatory signaling	left
+IL23_PATHWAY	D2	1.50	48.0	Interferon, proinflammatory signaling	left
+IL23_PATHWAY	D4	1.40	46.0	Interferon, proinflammatory signaling	left
+IL23_PATHWAY	Necropsy	1.50	48.0	Interferon, proinflammatory signaling	left
+IL1R_PATHWAY	D1	1.60	52.0	Interferon, proinflammatory signaling	left
+IL1R_PATHWAY	D2	1.60	52.0	Interferon, proinflammatory signaling	left
+IL1R_PATHWAY	D4	1.30	42.0	Interferon, proinflammatory signaling	left
+IL1R_PATHWAY	Necropsy	0.60	14.0	Interferon, proinflammatory signaling	left
+IL6_7_PATHWAY	D1	1.50	48.0	Interferon, proinflammatory signaling	left
+IL6_7_PATHWAY	D2	1.60	52.0	Interferon, proinflammatory signaling	left
+IL6_7_PATHWAY	D4	1.20	40.0	Interferon, proinflammatory signaling	left
+IL6_7_PATHWAY	Necropsy	0.60	14.0	Interferon, proinflammatory signaling	left
+MYD88_INDEPENDENT_TLR4_CASCADE	D1	1.50	48.0	Interferon, proinflammatory signaling	left
+MYD88_INDEPENDENT_TLR4_CASCADE	D2	1.30	44.0	Interferon, proinflammatory signaling	left
+MYD88_INDEPENDENT_TLR4_CASCADE	D4	1.10	38.0	Interferon, proinflammatory signaling	left
+MYD88_INDEPENDENT_TLR4_CASCADE	Necropsy	0.50	12.0	Interferon, proinflammatory signaling	left
+IL10_PATHWAY	D1	1.50	48.0	Interferon, proinflammatory signaling	left
+IL10_PATHWAY	D2	1.40	46.0	Interferon, proinflammatory signaling	left
+IL10_PATHWAY	D4	1.30	44.0	Interferon, proinflammatory signaling	left
+IL10_PATHWAY	Necropsy	0.60	14.0	Interferon, proinflammatory signaling	left
+IL12_PATHWAY	D1	1.50	48.0	Interferon, proinflammatory signaling	left
+IL12_PATHWAY	D2	1.40	46.0	Interferon, proinflammatory signaling	left
+IL12_PATHWAY	D4	1.40	46.0	Interferon, proinflammatory signaling	left
+IL12_PATHWAY	Necropsy	0.60	14.0	Interferon, proinflammatory signaling	left
+IL−17A_SIGNALING_IN_FIBROBLASTS	D1	1.50	48.0	Interferon, proinflammatory signaling	left
+IL−17A_SIGNALING_IN_FIBROBLASTS	D2	1.40	46.0	Interferon, proinflammatory signaling	left
+IL−17A_SIGNALING_IN_FIBROBLASTS	D4	1.30	44.0	Interferon, proinflammatory signaling	left
+IL−17A_SIGNALING_IN_FIBROBLASTS	Necropsy	0.60	14.0	Interferon, proinflammatory signaling	left
+ENRICHED IN MONOCYTES	D1	2.80	82.0	"Monocytes, macrophages,
+complement"	left
+ENRICHED IN MONOCYTES	D2	2.80	82.0	"Monocytes, macrophages,
+complement"	left
+ENRICHED IN MONOCYTES	D4	2.80	82.0	"Monocytes, macrophages,
+complement"	left
+ENRICHED IN MONOCYTES	Necropsy	1.70	54.0	"Monocytes, macrophages,
+complement"	left
+M2 MACROPHAGES	D1	1.70	54.0	"Monocytes, macrophages,
+complement"	left
+M2 MACROPHAGES	D2	1.60	52.0	"Monocytes, macrophages,
+complement"	left
+M2 MACROPHAGES	D4	1.50	48.0	"Monocytes, macrophages,
+complement"	left
+M2 MACROPHAGES	Necropsy	1.50	48.0	"Monocytes, macrophages,
+complement"	left
+M1 MACROPHAGES	D1	2.70	80.0	"Monocytes, macrophages,
+complement"	left
+M1 MACROPHAGES	D2	2.60	78.0	"Monocytes, macrophages,
+complement"	left
+M1 MACROPHAGES	D4	2.30	70.0	"Monocytes, macrophages,
+complement"	left
+M1 MACROPHAGES	Necropsy	1.60	52.0	"Monocytes, macrophages,
+complement"	left
+ENRICHED IN ACTIVATED DENDRITIC CELLS	D1	2.60	78.0	"Monocytes, macrophages,
+complement"	left
+ENRICHED IN ACTIVATED DENDRITIC CELLS	D2	2.80	82.0	"Monocytes, macrophages,
+complement"	left
+ENRICHED IN ACTIVATED DENDRITIC CELLS	D4	2.70	80.0	"Monocytes, macrophages,
+complement"	left
+ENRICHED IN ACTIVATED DENDRITIC CELLS	Necropsy	1.70	54.0	"Monocytes, macrophages,
+complement"	left
+ENRICHED IN NEUTROPHILS	D1	2.20	68.0	"Monocytes, macrophages,
+complement"	left
+ENRICHED IN NEUTROPHILS	D2	2.30	70.0	"Monocytes, macrophages,
+complement"	left
+ENRICHED IN NEUTROPHILS	D4	1.50	48.0	"Monocytes, macrophages,
+complement"	left
+ENRICHED IN NEUTROPHILS	Necropsy	1.40	46.0	"Monocytes, macrophages,
+complement"	left
+COMPLEMENT	D1	1.80	58.0	"Monocytes, macrophages,
+complement"	left
+COMPLEMENT	D2	1.40	46.0	"Monocytes, macrophages,
+complement"	left
+COMPLEMENT	D4	1.60	52.0	"Monocytes, macrophages,
+complement"	left
+COMPLEMENT	Necropsy	1.40	46.0	"Monocytes, macrophages,
+complement"	left
+EXTRACELLULAR MATRIX	D1	1.80	58.0	"Monocytes, macrophages,
+complement"	left
+EXTRACELLULAR MATRIX	D2	1.50	48.0	"Monocytes, macrophages,
+complement"	left
+EXTRACELLULAR MATRIX	D4	1.50	48.0	"Monocytes, macrophages,
+complement"	left
+EXTRACELLULAR MATRIX	Necropsy	1.40	46.0	"Monocytes, macrophages,
+complement"	left
+COMPLEMENT CASCADE	D1	1.60	52.0	"Monocytes, macrophages,
+complement"	left
+COMPLEMENT CASCADE	D2	1.40	46.0	"Monocytes, macrophages,
+complement"	left
+COMPLEMENT CASCADE	D4	1.60	52.0	"Monocytes, macrophages,
+complement"	left
+COMPLEMENT CASCADE	Necropsy	1.40	46.0	"Monocytes, macrophages,
+complement"	left
+COMPLEMENT_AND_COAGULATION_CASCADES	D1	1.50	48.0	"Monocytes, macrophages,
+complement"	left
+COMPLEMENT_AND_COAGULATION_CASCADES	D2	1.50	48.0	"Monocytes, macrophages,
+complement"	left
+COMPLEMENT_AND_COAGULATION_CASCADES	D4	1.50	48.0	"Monocytes, macrophages,
+complement"	left
+COMPLEMENT_AND_COAGULATION_CASCADES	Necropsy	1.30	44.0	"Monocytes, macrophages,
+complement"	left
+ENRICHED IN ANTIGEN PRESENTATION	D1	1.50	48.0	"Monocytes, macrophages,
+complement"	left
+ENRICHED IN ANTIGEN PRESENTATION	D2	1.40	46.0	"Monocytes, macrophages,
+complement"	left
+ENRICHED IN ANTIGEN PRESENTATION	D4	0.50	12.0	"Monocytes, macrophages,
+complement"	left
+ENRICHED IN ANTIGEN PRESENTATION	Necropsy	0.50	12.0	"Monocytes, macrophages,
+complement"	left
+CLOTTING CASCADE	D1	1.40	46.0	"Monocytes, macrophages,
+complement"	left
+CLOTTING CASCADE	D2	1.50	48.0	"Monocytes, macrophages,
+complement"	left
+CLOTTING CASCADE	D4	1.60	52.0	"Monocytes, macrophages,
+complement"	left
+CLOTTING CASCADE	Necropsy	1.40	46.0	"Monocytes, macrophages,
+complement"	left
+ROLE_OF_HYPERCYTOKINEMIA_IN_FLU	D1	2.10	78.0	"Pathogenesis
+of FLU"	left
+ROLE_OF_HYPERCYTOKINEMIA_IN_FLU	D2	2.10	78.0	"Pathogenesis
+of FLU"	left
+ROLE_OF_HYPERCYTOKINEMIA_IN_FLU	D4	2.20	80.0	"Pathogenesis
+of FLU"	left
+ROLE_OF_HYPERCYTOKINEMIA_IN_FLU	Necropsy	0.50	12.0	"Pathogenesis
+of FLU"	left
+PLATELET_ACTIVATION_AND_AGGREGATION	D1	2.00	74.0	"Pathogenesis
+of FLU"	left
+PLATELET_ACTIVATION_AND_AGGREGATION	D2	2.00	74.0	"Pathogenesis
+of FLU"	left
+PLATELET_ACTIVATION_AND_AGGREGATION	D4	2.40	84.0	"Pathogenesis
+of FLU"	left
+PLATELET_ACTIVATION_AND_AGGREGATION	Necropsy	2.00	72.0	"Pathogenesis
+of FLU"	left
+SIGNATURE OF NECROSIS	D1	2.00	74.0	"Pathogenesis
+of FLU"	left
+SIGNATURE OF NECROSIS	D2	2.00	74.0	"Pathogenesis
+of FLU"	left
+SIGNATURE OF NECROSIS	D4	0.50	12.0	"Pathogenesis
+of FLU"	left
+SIGNATURE OF NECROSIS	Necropsy	0.50	12.0	"Pathogenesis
+of FLU"	left
+"ROLE_OF_MAPK_SIGNALING_IN_
+THE_PATHOGENESIS_OF_INFLUENZA"	D1	1.40	48.0	"Pathogenesis
+of FLU"	left
+"ROLE_OF_MAPK_SIGNALING_IN_
+THE_PATHOGENESIS_OF_INFLUENZA"	D2	1.20	42.0	"Pathogenesis
+of FLU"	left
+"ROLE_OF_MAPK_SIGNALING_IN_
+THE_PATHOGENESIS_OF_INFLUENZA"	D4	1.60	58.0	"Pathogenesis
+of FLU"	left
+"ROLE_OF_MAPK_SIGNALING_IN_
+THE_PATHOGENESIS_OF_INFLUENZA"	Necropsy	1.60	58.0	"Pathogenesis
+of FLU"	left
+HYPOXIA	D1	2.30	70.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+HYPOXIA	D2	2.10	64.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+HYPOXIA	D4	2.20	68.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+HYPOXIA	Necropsy	1.90	60.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+TRAF3_DEPENDENT_IRF_ACTIVATION_PATHWAY	D1	1.60	52.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+TRAF3_DEPENDENT_IRF_ACTIVATION_PATHWAY	D2	1.70	56.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+TRAF3_DEPENDENT_IRF_ACTIVATION_PATHWAY	D4	1.80	58.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+TRAF3_DEPENDENT_IRF_ACTIVATION_PATHWAY	Necropsy	0.60	14.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+DEATH_RECEPTOR_SIGNALING	D1	2.10	68.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+DEATH_RECEPTOR_SIGNALING	D2	2.00	66.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+DEATH_RECEPTOR_SIGNALING	D4	0.60	14.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+DEATH_RECEPTOR_SIGNALING	Necropsy	0.60	14.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+APOPTOSIS	D1	1.90	60.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+APOPTOSIS	D2	1.80	58.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+APOPTOSIS	D4	1.80	58.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+APOPTOSIS	Necropsy	1.70	56.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+SENESE_HDAC1_AND_HDAC2_TARGETS_UP	D1	2.00	62.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+SENESE_HDAC1_AND_HDAC2_TARGETS_UP	D2	2.00	62.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+SENESE_HDAC1_AND_HDAC2_TARGETS_UP	D4	2.00	62.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+SENESE_HDAC1_AND_HDAC2_TARGETS_UP	Necropsy	1.80	58.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+ONCOSTATIN_M_SIGNALING	D1	1.90	60.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+ONCOSTATIN_M_SIGNALING	D2	2.10	66.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+ONCOSTATIN_M_SIGNALING	D4	1.90	60.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+ONCOSTATIN_M_SIGNALING	Necropsy	1.90	60.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+EPITHELIAL_MESENCHYMAL_TRANSITION	D1	1.80	58.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+EPITHELIAL_MESENCHYMAL_TRANSITION	D2	1.90	60.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+EPITHELIAL_MESENCHYMAL_TRANSITION	D4	2.70	82.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+EPITHELIAL_MESENCHYMAL_TRANSITION	Necropsy	2.30	72.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+AMINOSUGARS_METABOLISM	D1	1.80	58.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+AMINOSUGARS_METABOLISM	D2	1.60	52.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+AMINOSUGARS_METABOLISM	D4	2.00	64.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+AMINOSUGARS_METABOLISM	Necropsy	1.80	58.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+CELL CYCLE AND TRANSCRIPTION	D1	1.80	58.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+CELL CYCLE AND TRANSCRIPTION	D2	1.80	58.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+CELL CYCLE AND TRANSCRIPTION	D4	2.80	84.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+CELL CYCLE AND TRANSCRIPTION	Necropsy	2.60	78.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+PRIMARY_BILE_ACID_BIOSYNTHESIS	D1	1.70	56.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+PRIMARY_BILE_ACID_BIOSYNTHESIS	D2	1.70	56.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+PRIMARY_BILE_ACID_BIOSYNTHESIS	D4	1.70	56.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+PRIMARY_BILE_ACID_BIOSYNTHESIS	Necropsy	1.60	52.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+LYSINE_BIOSYNTHESIS	D1	1.70	56.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+LYSINE_BIOSYNTHESIS	D2	1.70	56.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+LYSINE_BIOSYNTHESIS	D4	1.80	58.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+LYSINE_BIOSYNTHESIS	Necropsy	1.60	52.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+CAVEOLAR−MEDIATED_ENDOCYTOSIS_SIGNALING	D1	1.70	56.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+CAVEOLAR−MEDIATED_ENDOCYTOSIS_SIGNALING	D2	1.60	52.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+CAVEOLAR−MEDIATED_ENDOCYTOSIS_SIGNALING	D4	1.50	48.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+CAVEOLAR−MEDIATED_ENDOCYTOSIS_SIGNALING	Necropsy	1.40	46.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+GLYCOLYSIS	D1	1.70	56.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+GLYCOLYSIS	D2	1.60	52.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+GLYCOLYSIS	D4	2.00	64.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+GLYCOLYSIS	Necropsy	1.80	58.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+FIBROSIS_HEPATIC_STELLATE_CELL_ACTIVATION	D1	1.90	60.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+FIBROSIS_HEPATIC_STELLATE_CELL_ACTIVATION	D2	2.00	64.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+FIBROSIS_HEPATIC_STELLATE_CELL_ACTIVATION	D4	2.50	78.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+FIBROSIS_HEPATIC_STELLATE_CELL_ACTIVATION	Necropsy	1.70	56.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+LDL_INFLUENCE_ON_CD14_AND_TLR4	D1	1.90	60.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+LDL_INFLUENCE_ON_CD14_AND_TLR4	D2	1.90	60.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+LDL_INFLUENCE_ON_CD14_AND_TLR4	D4	1.60	52.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+LDL_INFLUENCE_ON_CD14_AND_TLR4	Necropsy	0.60	14.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+PD−1 SIGNALING	D1	1.50	48.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+PD−1 SIGNALING	D2	1.50	48.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+PD−1 SIGNALING	D4	0.60	14.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+PD−1 SIGNALING	Necropsy	0.60	14.0	"Apoptosis, metabolism and immune
+dysregulaiton"	right
+IL2, IL7, TCR NETWORK	D1	-2.10	66.0	T cell and B cell signatures	right
+IL2, IL7, TCR NETWORK	D2	-2.00	64.0	T cell and B cell signatures	right
+IL2, IL7, TCR NETWORK	D4	-1.90	60.0	T cell and B cell signatures	right
+IL2, IL7, TCR NETWORK	Necropsy	-1.80	58.0	T cell and B cell signatures	right
+IL2 SIGNALING	D1	-2.10	66.0	T cell and B cell signatures	right
+IL2 SIGNALING	D2	-1.90	60.0	T cell and B cell signatures	right
+IL2 SIGNALING	D4	-1.90	60.0	T cell and B cell signatures	right
+IL2 SIGNALING	Necropsy	-1.80	58.0	T cell and B cell signatures	right
+LYMPHOCYTE GENERIC CLUSTER	D1	-2.00	62.0	T cell and B cell signatures	right
+LYMPHOCYTE GENERIC CLUSTER	D2	-1.90	60.0	T cell and B cell signatures	right
+LYMPHOCYTE GENERIC CLUSTER	D4	-1.90	60.0	T cell and B cell signatures	right
+LYMPHOCYTE GENERIC CLUSTER	Necropsy	-1.80	58.0	T cell and B cell signatures	right
+CD4 T CELL SURFACE SIGNATURE	D1	-2.00	62.0	T cell and B cell signatures	right
+CD4 T CELL SURFACE SIGNATURE	D2	-1.90	60.0	T cell and B cell signatures	right
+CD4 T CELL SURFACE SIGNATURE	D4	-1.80	58.0	T cell and B cell signatures	right
+CD4 T CELL SURFACE SIGNATURE	Necropsy	-1.60	52.0	T cell and B cell signatures	right
+SIGNATURE OF CD8 T CELL	D1	-2.90	84.0	T cell and B cell signatures	right
+SIGNATURE OF CD8 T CELL	D2	-2.50	76.0	T cell and B cell signatures	right
+SIGNATURE OF CD8 T CELL	D4	-2.10	66.0	T cell and B cell signatures	right
+SIGNATURE OF CD8 T CELL	Necropsy	-1.70	56.0	T cell and B cell signatures	right
+SIGNATURE OF CD4 T CELL	D1	-2.40	74.0	T cell and B cell signatures	right
+SIGNATURE OF CD4 T CELL	D2	-2.30	72.0	T cell and B cell signatures	right
+SIGNATURE OF CD4 T CELL	D4	-2.10	66.0	T cell and B cell signatures	right
+SIGNATURE OF CD4 T CELL	Necropsy	-1.90	60.0	T cell and B cell signatures	right
+TFH	D1	-2.30	72.0	T cell and B cell signatures	right
+TFH	D2	-2.10	66.0	T cell and B cell signatures	right
+TFH	D4	-1.90	60.0	T cell and B cell signatures	right
+TFH	Necropsy	-1.80	58.0	T cell and B cell signatures	right
+T CELL DIFFERENTIATION	D1	-2.20	68.0	T cell and B cell signatures	right
+T CELL DIFFERENTIATION	D2	-2.10	66.0	T cell and B cell signatures	right
+T CELL DIFFERENTIATION	D4	-1.90	60.0	T cell and B cell signatures	right
+T CELL DIFFERENTIATION	Necropsy	-1.80	58.0	T cell and B cell signatures	right
+T CELL ACTIVATION AND SIGNALING	D1	-2.20	68.0	T cell and B cell signatures	right
+T CELL ACTIVATION AND SIGNALING	D2	-2.20	68.0	T cell and B cell signatures	right
+T CELL ACTIVATION AND SIGNALING	D4	-2.10	66.0	T cell and B cell signatures	right
+T CELL ACTIVATION AND SIGNALING	Necropsy	-2.00	64.0	T cell and B cell signatures	right
+T CELL GAMMA.DELTA	D1	-2.20	68.0	T cell and B cell signatures	right
+T CELL GAMMA.DELTA	D2	-2.00	62.0	T cell and B cell signatures	right
+T CELL GAMMA.DELTA	D4	-1.90	60.0	T cell and B cell signatures	right
+T CELL GAMMA.DELTA	Necropsy	-1.80	58.0	T cell and B cell signatures	right
+T & B CELL DEVELOPMENT	D1	-1.90	60.0	T cell and B cell signatures	right
+T & B CELL DEVELOPMENT	D2	-1.80	58.0	T cell and B cell signatures	right
+T & B CELL DEVELOPMENT	D4	-1.50	48.0	T cell and B cell signatures	right
+T & B CELL DEVELOPMENT	Necropsy	-1.50	48.0	T cell and B cell signatures	right
+B CELL SURFACE SIGNATURE	D1	-1.90	60.0	T cell and B cell signatures	right
+B CELL SURFACE SIGNATURE	D2	-1.80	58.0	T cell and B cell signatures	right
+B CELL SURFACE SIGNATURE	D4	-1.80	58.0	T cell and B cell signatures	right
+B CELL SURFACE SIGNATURE	Necropsy	-1.80	58.0	T cell and B cell signatures	right
+ENRICHED IN B CELLS	D1	-2.10	66.0	T cell and B cell signatures	right
+ENRICHED IN B CELLS	D2	-2.20	68.0	T cell and B cell signatures	right
+ENRICHED IN B CELLS	D4	-2.20	68.0	T cell and B cell signatures	right
+ENRICHED IN B CELLS	Necropsy	-2.60	78.0	T cell and B cell signatures	right
+CTLA4_PATHWAY	D1	-1.80	58.0	T cell and B cell signatures	right
+CTLA4_PATHWAY	D2	-1.70	56.0	T cell and B cell signatures	right
+CTLA4_PATHWAY	D4	-1.60	52.0	T cell and B cell signatures	right
+CTLA4_PATHWAY	Necropsy	-0.80	22.0	T cell and B cell signatures	right
+ENRICHED IN NK CELLS	D1	-2.30	70.0	T cell and B cell signatures	right
+ENRICHED IN NK CELLS	D2	-2.10	64.0	T cell and B cell signatures	right
+ENRICHED IN NK CELLS	D4	-1.70	54.0	T cell and B cell signatures	right
+ENRICHED IN NK CELLS	Necropsy	-1.80	58.0	T cell and B cell signatures	right
+ACTIVATED MAST CELLS	D1	-1.90	58.0	T cell and B cell signatures	right
+ACTIVATED MAST CELLS	D2	-2.10	62.0	T cell and B cell signatures	right
+ACTIVATED MAST CELLS	D4	-0.80	20.0	T cell and B cell signatures	right
+ACTIVATED MAST CELLS	Necropsy	1.50	52.0	T cell and B cell signatures	right

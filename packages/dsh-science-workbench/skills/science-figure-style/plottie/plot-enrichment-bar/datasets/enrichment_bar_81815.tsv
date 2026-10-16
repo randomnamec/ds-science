@@ -1,0 +1,69 @@
+pathway	neg_log10_p	padj	cluster	category	Count	genes
+T Cell Receptor Signaling	1.55	0.0282	C3	T cell receptor signaling\npathway	12	Cd3d/Cd3e/Lck/Zap70
+T Cell Receptor Signaling	3.70	0.0002	C6	T cell receptor signaling\npathway	24	Cd3d/Cd3e/Lck/Zap70/Lat
+T Cell Receptor Signaling	0.00	1.0000	C10	T cell receptor signaling\npathway	0	
+T Cell Receptor Signaling	0.00	1.0000	C16	T cell receptor signaling\npathway	0	
+iCOS-iCOSL Signaling in T Helper Cells	2.30	0.0050	C3	T cell receptor signaling\npathway	14	Icos/Cd28/Pik3cd/Akt1
+iCOS-iCOSL Signaling in T Helper Cells	5.55	2.82e-06	C6	T cell receptor signaling\npathway	28	Icos/Cd28/Pik3cd/Akt1/Nfatc1
+iCOS-iCOSL Signaling in T Helper Cells	0.50	0.3162	C10	T cell receptor signaling\npathway	4	Icos
+iCOS-iCOSL Signaling in T Helper Cells	0.60	0.2512	C16	T cell receptor signaling\npathway	5	Icos/Pik3r1
+CD28 Signaling in T Helper Cells	2.20	0.0063	C3	T cell receptor signaling\npathway	13	Cd28/Grap2/Vav1/Itk
+CD28 Signaling in T Helper Cells	5.30	5.01e-06	C6	T cell receptor signaling\npathway	27	Cd28/Grap2/Vav1/Itk/Prkcq
+CD28 Signaling in T Helper Cells	0.00	1.0000	C10	T cell receptor signaling\npathway	0	
+CD28 Signaling in T Helper Cells	0.55	0.2818	C16	T cell receptor signaling\npathway	4	Cd28
+Role of NFAT in Regulation of the Immune Response	1.60	0.0251	C3	T cell receptor signaling\npathway	11	Nfatc1/Nfatc2/Ppp3ca
+Role of NFAT in Regulation of the Immune Response	4.85	1.41e-05	C6	T cell receptor signaling\npathway	25	Nfatc1/Nfatc2/Ppp3ca/Fos/Jun
+Role of NFAT in Regulation of the Immune Response	0.00	1.0000	C10	T cell receptor signaling\npathway	0	
+Role of NFAT in Regulation of the Immune Response	0.55	0.2818	C16	T cell receptor signaling\npathway	4	Nfatc1
+ILK Signaling	4.95	1.12e-05	C3	Regulation of actin cytoskeleton	26	Ilk/Actb/Rhoa/Myh9
+ILK Signaling	0.65	0.2239	C6	Regulation of actin cytoskeleton	5	Ilk/Actb
+ILK Signaling	1.80	0.0158	C10	Regulation of actin cytoskeleton	12	Ilk/Parva/Pxn
+ILK Signaling	0.00	1.0000	C16	Regulation of actin cytoskeleton	0	
+Integrin Signaling	2.05	0.0089	C3	Regulation of actin cytoskeleton	15	Itgb1/Itga4/Tln1/Vcl
+Integrin Signaling	1.50	0.0316	C6	Regulation of actin cytoskeleton	11	Itgb1/Itgal/Ptk2
+Integrin Signaling	0.30	0.5012	C10	Regulation of actin cytoskeleton	3	Itgb1
+Integrin Signaling	0.00	1.0000	C16	Regulation of actin cytoskeleton	0	
+Signaling by Rho Family GTPases	1.80	0.0158	C3	Regulation of actin cytoskeleton	14	Rhoa/Rac1/Cdc42/Rock1
+Signaling by Rho Family GTPases	1.80	0.0158	C6	Regulation of actin cytoskeleton	14	Rac2/Pak1/Arpc2/Limk1
+Signaling by Rho Family GTPases	0.28	0.5248	C10	Regulation of actin cytoskeleton	3	Rhoa
+Signaling by Rho Family GTPases	0.00	1.0000	C16	Regulation of actin cytoskeleton	0	
+OX40 Signaling Pathway	2.90	0.0013	C3	TNFR	16	Tnfrsf4/Traf2/Nfkb1
+OX40 Signaling Pathway	5.60	2.51e-06	C6	TNFR	29	Tnfrsf4/Traf2/Traf5/Bcl2l1
+OX40 Signaling Pathway	0.65	0.2239	C10	TNFR	5	Tnfrsf4
+OX40 Signaling Pathway	0.95	0.1122	C16	TNFR	7	Tnfrsf4/Bcl2
+TNFR1 Signaling	0.60	0.2512	C3	TNFR	5	Tnfrsf1a/Tradd
+TNFR1 Signaling	2.30	0.0050	C6	TNFR	15	Tnfrsf1a/Tradd/Ripk1/Casp8
+TNFR1 Signaling	0.00	1.0000	C10	TNFR	0	
+TNFR1 Signaling	0.32	0.4786	C16	TNFR	3	Tnfrsf1a
+TNFR2 Signaling	0.85	0.1413	C3	TNFR	6	Tnfrsf1b/Traf1
+TNFR2 Signaling	3.05	0.0009	C6	TNFR	18	Tnfrsf1b/Traf1/Traf2/Birc3
+TNFR2 Signaling	0.00	1.0000	C10	TNFR	0	
+TNFR2 Signaling	0.00	1.0000	C16	TNFR	0	
+Apoptosis Signaling	1.00	0.1000	C3	Cell death/\nExhaustion	8	Casp3/Bax
+Apoptosis Signaling	2.25	0.0056	C6	Cell death/\nExhaustion	15	Casp3/Casp9/Bid/Bcl2
+Apoptosis Signaling	0.62	0.2399	C10	Cell death/\nExhaustion	5	Bax
+Apoptosis Signaling	0.40	0.3981	C16	Cell death/\nExhaustion	4	Bcl2
+PKCθ Signaling in T Lymphocytes	1.12	0.0759	C3	Cell death/\nExhaustion	9	Prkcq/Card11
+PKCθ Signaling in T Lymphocytes	4.50	3.16e-05	C6	Cell death/\nExhaustion	24	Prkcq/Card11/Bcl10/Malt1
+PKCθ Signaling in T Lymphocytes	0.00	1.0000	C10	Cell death/\nExhaustion	0	
+PKCθ Signaling in T Lymphocytes	0.00	1.0000	C16	Cell death/\nExhaustion	0	
+T Cell Exhaustion Signaling Pathway	1.05	0.0891	C3	Cell death/\nExhaustion	8	Pdcd1/Lag3
+T Cell Exhaustion Signaling Pathway	2.55	0.0028	C6	Cell death/\nExhaustion	17	Pdcd1/Ctla4/Tigit/Tox
+T Cell Exhaustion Signaling Pathway	0.00	1.0000	C10	Cell death/\nExhaustion	0	
+T Cell Exhaustion Signaling Pathway	0.32	0.4786	C16	Cell death/\nExhaustion	3	Pdcd1
+Calcium-induced T Lymphocyte Apoptosis	1.30	0.0501	C3	Cell death/\nExhaustion	10	Calm1/Ppp3cb
+Calcium-induced T Lymphocyte Apoptosis	4.10	7.94e-05	C6	Cell death/\nExhaustion	21	Calm1/Ppp3cb/Nr4a1/Fasl
+Calcium-induced T Lymphocyte Apoptosis	0.00	1.0000	C10	Cell death/\nExhaustion	0	
+Calcium-induced T Lymphocyte Apoptosis	1.30	0.0501	C16	Cell death/\nExhaustion	10	Calm1/Nr4a1
+Ethanol Degradation II	0.00	1.0000	C3	metabolism	0	
+Ethanol Degradation II	0.00	1.0000	C6	metabolism	0	
+Ethanol Degradation II	0.00	1.0000	C10	metabolism	0	
+Ethanol Degradation II	2.20	0.0063	C16	metabolism	12	Aldh2/Adh5/Acss2
+Glycolysis I	2.20	0.0063	C3	metabolism	13	Hk1/Pfkl/Aldoa
+Glycolysis I	0.00	1.0000	C6	metabolism	0	
+Glycolysis I	0.00	1.0000	C10	metabolism	0	
+Glycolysis I	6.00	1.00e-06	C16	metabolism	26	Gapdh/Pgk1/Eno1/Pkm/Ldha
+Oxidative Phosphorylation	1.65	0.0224	C3	metabolism	14	Ndufa4/Cox5a
+Oxidative Phosphorylation	2.90	0.0013	C6	metabolism	19	Ndufa4/Cox5a/Atp5f1a
+Oxidative Phosphorylation	3.90	0.0001	C10	metabolism	23	Uqcrc1/Cox6c/Atp5mc1
+Oxidative Phosphorylation	12.50	3.16e-13	C16	metabolism	52	Ndufs1/Sdha/Uqcrc2/Cox4i1/Atp5a1

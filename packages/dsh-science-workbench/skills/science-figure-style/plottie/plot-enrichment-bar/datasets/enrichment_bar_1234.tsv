@@ -1,0 +1,7 @@
+Description	neg_log10_p	padj	Count	geneID
+Oxidative phosphorylation	11.4	3.98e-12	38	Ndufa1/Ndufb8/Sdha/Uqcrc2/Cox4i1/Atp5a1
+Fatty acid beta-oxidation	5.5	3.16e-06	19	Cpt1a/Cpt2/Acadl/Acadm/Hadha/Echs1
+Cell division	4.8	1.58e-05	27	Ccnb1/Cdc20/Bub1/Aurka/Plk1/Prc1
+Ribosomal small subunit assembly	3.7	1.99e-04	14	Rps5/Rps14/Rps19/Rps28/BySL
+Mitotic DNA replication	2.8	1.58e-03	15	Mcm2/Mcm4/Mcm6/Pcna/Pold1/Rfc4
+Cell cycle	1.3	5.01e-02	21	Cdk1/Ccna2/Ccnd1/E2f1/Chek1

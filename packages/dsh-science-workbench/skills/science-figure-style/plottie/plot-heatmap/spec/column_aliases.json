@@ -1,0 +1,57 @@
+{
+  "_comment": "Shared column-alias table for the heatmap DataContract (Spec v2.0.0). Read by BOTH python/heatmap_engine.py and R/heatmap_engine.R. Supports Format A (Wide Matrix CSV/TSV) and Format B (Tidy Long Table CSV/TSV). Matching is case-insensitive and ignores non-alphanumeric characters.",
+  "row_id": [
+    "row_id", "features.plot", "gene", "genes", "gene_name", "gene_symbol", "symbol", "genesymbol",
+    "feature", "feature_id", "var1", "row_var", "ko_id", "pathway", "taxon", "ko", "kegg_ortholog",
+    "region", "brain_region", "cell_type", "cell_type_row", "accession",
+    "protein", "protein_id", "gene.names", "protein.names", "biomarker",
+    "row", "row.names", "rownames", "id", "unnamed: 0", "x", "v1"
+  ],
+  "col_id": [
+    "col_id", "sample", "sample_id", "samples", "condition", "cluster", "cell_cluster",
+    "col", "column", "var2", "col_var", "id", "timepoint", "time", "dpa", "stage", "cell_type_col",
+    "target", "variable", "region_col", "group_col"
+  ],
+  "value": [
+    "value", "val", "zscore", "z_score", "z", "log2fc", "log2foldchange", "logfc",
+    "avg_log2fc", "expression", "expr", "avg_exp", "avg.exp", "avg.exp.scaled", "scaled_exp", "scaled_expression",
+    "cor", "correlation", "r", "spearman_r", "pearson_r", "beta", "beta_coef", "coefficient",
+    "score", "fpkm", "normalized_fpkm", "tpm", "cpm", "cn_ratio", "log_cn_ratio", "intensity"
+  ],
+  "optional": {
+    "sig_label": [
+      "sig_label", "stars", "sig", "significance", "asterisk", "label", "text", "cell_text",
+      "padj", "p_adj", "p.adj", "adj.p.val", "p_val_adj", "fdr", "q_value", "qval",
+      "pvalue", "p_value", "p.value", "pval", "p_val"
+    ],
+    "size": [
+      "size", "size_value", "pct_exp", "pct.exp", "pct", "proportion", "prop_exp", "percent_expressed",
+      "circle_size", "dot_size", "abs_r", "abundance", "n_cells"
+    ],
+    "row_group": [
+      "row_group", "feature.groups", "group", "category", "module", "pathway_group", "lineage", "marker_group",
+      "pattern_group", "block", "row_block", "ploidy", "cell_population", "tissue_group"
+    ],
+    "col_group": [
+      "col_group", "panel", "sample_group", "condition_group", "lineage_col", "cluster_group",
+      "block_col", "col_block", "chromosome", "chr", "phase", "response_phase", "panel_group"
+    ],
+    "right_label": [
+      "right_label", "description", "enzyme_name", "enzyme", "full_name", "annotation", "callout"
+    ],
+    "cell_geom": [
+      "cell_geom", "geom", "panel_type", "plot_type"
+    ],
+    "col_callout": [
+      "col_callout", "gene_callout", "bottom_label", "chr_gene"
+    ]
+  },
+  "p_value_columns": [
+    "padj", "p_adj", "p.adj", "adj.p.val", "p_val_adj", "fdr", "q_value", "qval",
+    "pvalue", "p_value", "p.value", "pval", "p_val"
+  ],
+  "wide_meta_row_keys": {
+    "col_group": ["#col_group", "col_group", "sample_group", "condition", "group", "phase", "chromosome", "chr", "lineage"],
+    "col_callout": ["#col_callout", "col_callout", "gene_callout", "bottom_label"]
+  }
+}

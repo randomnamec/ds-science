@@ -1,0 +1,23 @@
+annotation	log2OR	FDR	neg_log10_fdr	type
+CpG	-1.18	0.35	3.0	5mC Hyper
+CpG	-0.68	0.35	3.0	5mC Hypo
+CpG:exon	-1.20	0.35	3.0	5mC Hyper
+CpG:exon	-2.48	0.35	3.0	5mC Hypo
+CpG:no exon	-0.82	0.35	3.0	5mC Hyper
+CpG:no exon	1.42	1e-42	42.0	5mC Hypo
+Exon	-0.05	0.45	3.0	5mC Hyper
+Exon	-1.92	0.35	3.0	5mC Hypo
+LINE	-1.12	0.35	3.0	5mC Hyper
+LINE	1.75	1e-68	68.0	5mC Hypo
+SINE	0.18	0.35	3.5	5mC Hyper
+SINE	-0.78	0.35	3.0	5mC Hypo
+LTR	-0.28	0.35	3.0	5mC Hyper
+LTR	2.45	1e-142	142.0	5mC Hypo
+ERV1	-0.78	0.35	3.0	5mC Hyper
+ERV1	1.18	1e-22	22.0	5mC Hypo
+"ERVL-
+MaLR"	-0.48	0.35	3.0	5mC Hyper
+"ERVL-
+MaLR"	0.76	1e-16	16.0	5mC Hypo
+ERVK	-0.18	0.35	3.0	5mC Hyper
+ERVK	2.85	1e-150	150.0	5mC Hypo

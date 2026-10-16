@@ -1,0 +1,70 @@
+{
+  "_comment": "Shared column-alias registry for the WGCNA DataContract (spec v2.0.0). Read by BOTH python/wgcna_engine.py and R/wgcna_engine.R. Matching is case-insensitive and strips non-alphanumeric characters.",
+  "module": [
+    "module", "module_id", "module_name", "modulename", "me", "module_eigengene", "eigengene_id",
+    "module_color", "modulecolor", "color", "colour", "cluster", "cluster_id", "gnmg", "pmg", "subnetwork"
+  ],
+  "module_color": [
+    "module_color", "modulecolor", "color", "colour", "me_color", "hex", "module_hex"
+  ],
+  "trait": [
+    "trait", "phenotype", "condition", "clinical_trait", "variable", "contrast", "group_trait",
+    "cell_cluster", "cnmg", "sample_id", "sample", "donor", "cohort"
+  ],
+  "cor": [
+    "cor", "corr", "correlation", "r", "pearson_r", "pearson_corr", "bicor", "spearman_r",
+    "module_trait_cor", "moduletraitcor", "zscore", "z_score", "scaled_expr", "scaled_value", "activity"
+  ],
+  "pval": [
+    "padj", "p.adj", "p_adj", "adj.p.val", "adj_pval", "fdr", "q_value", "qvalue", "q.value", "qval",
+    "pval", "p_value", "pvalue", "p.value", "p_val", "p", "cor_p", "module_trait_p", "moduletraitpvalue", "p.gs"
+  ],
+  "neg_log10_p": [
+    "neg_log10_p", "neg_log10_q", "neglog10p", "neglog10q", "-log10(p)", "-log10(q)",
+    "-log10q-value", "scaled_neg_log10_p", "mlog10p"
+  ],
+  "gene": [
+    "gene", "genes", "gene_symbol", "genesymbol", "symbol", "gene_name", "genename",
+    "feature_id", "feature", "protein", "node", "id", "gene_id", "ensembl_id"
+  ],
+  "mm": [
+    "mm", "kme", "module_membership", "modulemembership", "kme_val", "cor_gene_me", "intramodular_connectivity", "kwithin",
+    "mm.turquoise", "mm.blue", "mm.brown", "kme.turquoise", "kme.blue"
+  ],
+  "gs": [
+    "gs", "gene_significance", "genesignificance", "cor_gene_trait", "trait_significance", "gs_val",
+    "gs.trait", "gstrait", "gs.weight", "gs.disease", "gs.score", "gs.phenotype"
+  ],
+  "eigengene": [
+    "eigengene", "eigengeneexp", "eigengene_exp", "me_expr", "me_value", "expression_value",
+    "scaled_mean_expr", "mean_expr", "expr", "value", "y_val"
+  ],
+  "power": [
+    "power", "soft_power", "softthreshold", "beta", "powers"
+  ],
+  "sft_r2": [
+    "sft_r2", "sft.r.sq", "sftrsq", "scale_free_r2", "r2", "signed_r2", "truncated.r.sq"
+  ],
+  "mean_k": [
+    "mean_k", "mean.k.", "meank", "mean_connectivity", "connectivity", "median.k."
+  ],
+  "pathway": [
+    "pathway", "go_term", "kegg_term", "term", "process", "biological_process", "function", "annotation"
+  ],
+  "n_genes": [
+    "n_genes", "ngenes", "genes_count", "gene_count", "module_size", "size", "count"
+  ],
+  "optional": {
+    "label": ["label", "label_text", "gene_label", "callout", "star", "sig_label"],
+    "group": ["group", "sample_group", "donor_group", "compartment", "category", "panel_kind", "section"],
+    "sd": ["sd", "se", "sem", "err", "error"],
+    "replicates": ["replicates", "replicate_vals", "dots", "points"],
+    "x": ["x", "umap_1", "umap1", "tsne_1", "pos_x", "x_pos"],
+    "y": ["y", "height", "dissimilarity", "umap_2", "umap2", "tsne_2", "pos_y", "y_pos"],
+    "xend": ["xend", "parent_x", "to_x", "x2"],
+    "yend": ["yend", "parent_height", "to_y", "y2"],
+    "track2": ["track2", "sbc_testing", "testing_module"],
+    "track3": ["track3", "fcc_validation", "validation_module"],
+    "track4": ["track4", "fcc_subthreshold", "subthreshold_module"]
+  }
+}

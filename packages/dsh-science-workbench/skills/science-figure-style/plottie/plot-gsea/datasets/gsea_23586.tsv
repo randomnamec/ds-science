@@ -1,0 +1,67 @@
+pathway	NES	nes_y	padj	pvalue	size	group	highlight	label
+Unknown	-3.22	2.75	1.00e-45	1.00e-46	45.0	Accessory	true	Unknown
+HGT	-1.9	2.84	1.00e-28	1.00e-29	28.0	Accessory	true	HGT
+Ancestral	-2.14	2.32	1.00e-36	1.00e-37	36.0	Accessory	true	Ancestral
+Introgressed	-1.32	1.48	1.00e-14	1.00e-15	14.0	Accessory	true	Introgressed
+GO_Ribosome_biogenesis	3.74	1.08	1.00e-58	1.00e-59	58.0	Abundance	false	
+GO_Translation	2.63	1.45	1.00e-42	1.00e-43	42.0	Both	true	
+GO_Cytoplasmic_translation	2.63	1.64	1.00e-32	1.00e-33	32.0	Both	true	
+GO_rRNA_processing	2.76	1.04	1.00e-34	1.00e-35	34.0	Abundance	false	
+GO_tRNA_metabolic_process	2.46	1.0	1.00e-24	1.00e-25	24.0	Abundance	false	
+GO_Amino_acid_biosynthesis	2.38	1.07	1.00e-26	1.00e-27	26.0	Abundance	false	
+GO_ATP_metabolic_process	2.42	1.19	1.00e-24	1.00e-25	24.0	Abundance	false	
+GO_Glycolytic_process	2.33	1.46	1.00e-20	1.00e-21	20.0	Abundance	false	
+GO_Cellular_respiration	1.98	1.71	1.00e-18	1.00e-19	18.0	Both	true	
+GO_Oxidation_reduction	2.02	1.69	1.00e-16	1.00e-17	16.0	Both	true	
+GO_Purine_metabolism	1.71	0.62	1.00e-14	1.00e-15	14.0	Abundance	false	
+GO_Lipid_biosynthesis	1.42	1.46	1.00e-12	1.00e-13	12.0	Both	true	
+GO_Cofactor_metabolism	1.12	1.52	1.00e-12	1.00e-13	12.0	Dispersion	false	
+GO_Carbohydrate_metabolism	0.7	0.66	1.20e-01	1.20e-02	4.0	NS	false	
+GO_Nucleobase_metabolism	0.98	0.56	1.50e-01	1.50e-02	4.0	NS	false	
+GO_Vitamin_metabolism	1.36	0.62	1.00e-01	1.00e-02	5.0	NS	false	
+GO_Chromatin_organization	3.28	-1.5	1.00e-52	1.00e-53	52.0	Both	true	
+GO_RNA_polymerase_II_transcription	1.55	-1.01	1.00e-10	1.00e-11	10.0	Abundance	false	
+GO_mRNA_processing	1.88	-1.05	1.00e-18	1.00e-19	18.0	Abundance	false	
+GO_Protein_folding	2.01	-1.05	1.00e-16	1.00e-17	16.0	Abundance	false	
+GO_Endoplasmic_reticulum_transport	0.61	-1.5	1.00e-12	1.00e-13	12.0	Dispersion	false	
+GO_Golgi_vesicle_transport	1.68	-1.64	1.00e-16	1.00e-17	16.0	Both	true	
+GO_Endosomal_transport	1.66	-1.8	1.00e-16	1.00e-17	16.0	Both	true	
+GO_Vacuolar_transport	1.87	-1.73	1.00e-18	1.00e-19	18.0	Both	true	
+GO_Autophagy	1.72	-2.08	1.00e-16	1.00e-17	16.0	Both	true	
+GO_Proteasome_degradation	1.93	-2.12	1.00e-18	1.00e-19	18.0	Both	true	
+GO_Ubiquitin_catabolic_process	2.08	-2.42	1.00e-26	1.00e-27	26.0	Both	true	
+GO_Membrane_organization	2.48	-2.18	1.00e-28	1.00e-29	28.0	Both	true	
+GO_Cytoskeleton_organization	1.3	-2.03	1.00e-16	1.00e-17	16.0	Dispersion	false	
+GO_Actin_filament_organization	1.48	-2.08	1.00e-16	1.00e-17	16.0	Both	true	
+GO_Cell_wall_organization	0.69	-2.29	1.00e-18	1.00e-19	18.0	Dispersion	false	
+GO_Mitotic_spindle_organization	1.06	-2.39	1.00e-22	1.00e-23	22.0	Dispersion	false	
+GO_Peroxisome_organization	1.12	-2.42	1.00e-22	1.00e-23	22.0	Dispersion	false	
+GO_Mitochondrion_organization	1.6	-2.48	1.00e-22	1.00e-23	22.0	Both	true	
+GO_Organelle_fission	0.99	-2.51	1.00e-24	1.00e-25	24.0	Dispersion	false	
+GO_Protein_targeting	0.86	-2.54	1.00e-26	1.00e-27	26.0	Dispersion	false	
+GO_Nuclear_transport	0.71	-2.63	1.00e-24	1.00e-25	24.0	Dispersion	false	
+GO_Histone_modification	0.87	-2.64	1.00e-26	1.00e-27	26.0	Dispersion	false	
+GO_Transcription_elongation	0.96	-2.61	1.00e-26	1.00e-27	26.0	Dispersion	false	
+GO_mRNA_transport	1.31	-2.6	1.00e-24	1.00e-25	24.0	Dispersion	false	
+GO_DNA_templated_transcription	1.31	-2.66	1.00e-24	1.00e-25	24.0	Dispersion	false	
+GO_Chromatin_remodeling_Q2	0.5	-2.74	1.00e-24	1.00e-25	24.0	Dispersion	false	
+GO_Protein_dephosphorylation	1.88	-2.75	1.00e-26	1.00e-27	26.0	Both	true	
+GO_Protein_phosphorylation	0.92	-2.99	1.00e-28	1.00e-29	28.0	Dispersion	false	
+GO_Vesicle_mediated_transport	0.66	-3.05	1.00e-34	1.00e-35	34.0	Dispersion	false	
+GO_Cell_budding	0.8	-3.08	1.00e-42	1.00e-43	42.0	Dispersion	false	
+GO_Signal_transduction	1.83	-2.98	1.00e-26	1.00e-27	26.0	Both	true	
+GO_Regulation_of_cell_cycle	1.8	-3.08	1.00e-24	1.00e-25	24.0	Both	true	
+GO_Response_to_stress	1.04	-3.22	1.00e-36	1.00e-37	36.0	Dispersion	false	
+GO_Cellular_homeostasis	2.27	-3.25	1.00e-34	1.00e-35	34.0	Both	true	
+GO_Exocytosis	1.69	-3.44	1.00e-40	1.00e-41	40.0	Both	true	
+GO_DNA_recombination	-2.14	-1.8	1.00e-22	1.00e-23	22.0	Both	true	
+GO_Telomere_maintenance	-1.03	-1.77	1.00e-14	1.00e-15	14.0	Dispersion	false	
+GO_DNA_double_strand_break_repair	-0.99	-1.82	1.00e-16	1.00e-17	16.0	Dispersion	false	
+GO_Meiotic_cell_cycle	-1.3	-2.17	1.00e-18	1.00e-19	18.0	Dispersion	false	
+GO_DNA_replication	-1.08	-2.1	1.00e-22	1.00e-23	22.0	Dispersion	false	
+GO_Chromosome_segregation	-0.82	-2.11	1.00e-16	1.00e-17	16.0	Dispersion	false	
+GO_Mismatch_repair	-0.71	-2.08	1.00e-16	1.00e-17	16.0	Dispersion	false	
+GO_Nucleotide_excision_repair	-1.43	-2.33	1.00e-18	1.00e-19	18.0	Both	true	
+GO_Mitotic_recombination	-1.72	-2.54	1.00e-28	1.00e-29	28.0	Both	true	
+GO_Sister_chromatid_cohesion	-1.35	-2.76	1.00e-36	1.00e-37	36.0	Both	true	
+GO_DNA_repair_Q3	-1.21	-2.97	1.00e-34	1.00e-35	34.0	Dispersion	false	

@@ -1,0 +1,59 @@
+{
+  "_comment": "Shared column-alias registry for the plot-gsea DataContract (Spec v2.0.0). Read by BOTH python/gsea_engine.py and R/gsea_engine.R. Matching is case-insensitive and ignores non-alphanumeric characters. Supports Format A (Running Enrichment Curve / Ranked Gene List Table) and Format B (clusterProfiler / fgsea / GSEA Summary Table).",
+  "format_a_running": {
+    "rank": [
+      "rank", "x", "position", "gene_rank", "rank_in_gene_list", "rank_index", "idx", "step"
+    ],
+    "running_es": [
+      "running_es", "es", "res", "enrichment_score", "score", "running_enrichment_score", "running_score", "y"
+    ],
+    "hit": [
+      "hit", "in_pathway", "barcode", "is_member", "member", "core_enrichment_hit", "is_hit"
+    ],
+    "metric": [
+      "metric", "log2fc", "log2foldchange", "stat", "rank_metric", "ranking_metric", "signal2noise", "t_stat", "score_metric"
+    ]
+  },
+  "format_b_summary": {
+    "pathway": [
+      "pathway", "description", "id", "term", "gs_name", "gene_set", "geneset", "pathway_name", "name", "signature", "row.names", "rownames", "unnamed: 0"
+    ],
+    "nes": [
+      "nes", "normalized_enrichment_score", "normalizedenrichmentscore", "enrichmentscore", "es_summary", "x_val", "nes_x"
+    ],
+    "fdr": [
+      "fdr", "p.adjust", "padj", "qvalue", "qvalues", "fdr_q_val", "fdr.q.val", "q_val", "q.value", "adj.p.val", "p_val_adj", "p_adj", "fdr_qval", "fwer_p_val"
+    ],
+    "pval": [
+      "pval", "pvalue", "nom_p_val", "nom.p.val", "p.value", "p_value", "p_val", "p", "nom_pval"
+    ]
+  },
+  "optional": {
+    "gene": [
+      "gene", "symbol", "gene_symbol", "gene_name", "feature_id", "leading_gene"
+    ],
+    "core_enrichment": [
+      "core_enrichment", "leadingedge", "leading_edge", "hit_genes", "core_genes"
+    ],
+    "size": [
+      "size", "setsize", "set_size", "count", "gene_ratio", "pct_genes", "percent_genes", "neg_log10_fdr"
+    ],
+    "nes_y": [
+      "nes_y", "dispersion_nes", "nes_dispersion", "nes2", "y_val"
+    ],
+    "group": [
+      "group", "category", "cohort", "subset", "direction", "epigenetic", "epigenetic_pathway", "cluster", "sig_group"
+    ],
+    "contrast": [
+      "contrast", "comparison", "panel", "source_ref", "histology_comparison", "condition"
+    ],
+    "highlight": [
+      "highlight", "is_highlight", "significant", "sig", "is_epigenetic", "red_label"
+    ],
+    "label": [
+      "label", "callout", "show_label", "pathway_label", "quadrant_label"
+    ]
+  },
+  "hit_true_values": ["true", "t", "yes", "y", "1", "hit", "member"],
+  "highlight_true_values": ["true", "t", "yes", "y", "1", "highlight", "significant", "epigenetic"]
+}

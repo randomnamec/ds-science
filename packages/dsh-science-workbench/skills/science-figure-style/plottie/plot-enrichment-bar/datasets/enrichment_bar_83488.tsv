@@ -1,0 +1,25 @@
+Term	log10_enrichment	padj	module	Count	genes
+microglial cell activation	5.60	2.51e-06	MG-M1	24	TREM2/TYROBP/CX3CR1/AIF1/P2RY12
+regulation of T cell mediated\ncytotoxicity	4.24	5.75e-05	MG-M1	16	HLA-A/HLA-B/HLA-C/B2M/TAP1
+maintenance of blood–brain barrier	4.18	6.61e-05	MG-M1	15	CLDN5/OCLN/TJP1/JAM2/APOE
+amyloid fibril formation	4.02	9.55e-05	MG-M1	12	APP/APOE/CST3/ITM2B/CLU
+interferon-gamma-mediated\nsignaling pathway	3.90	1.26e-04	MG-M1	18	STAT1/IRF1/GBP2/IFITM3/HLA-DRA
+positive regulation of cytokine\nproduction	3.36	4.37e-04	MG-M1	21	IL1B/TNF/TLR2/TLR4/MYD88
+response to macrophage\ncolony-stimulating factor	5.22	6.03e-06	MG-M2	19	CSF1R/SPI1/INPP5D/SYK/PLCG2
+positive regulation of GTPase\nactivity	5.12	7.59e-06	MG-M2	26	DOCK2/DOCK8/VAV1/ARHGAP15
+regulation of granulocyte\nchemotaxis	4.79	1.62e-05	MG-M2	14	CCL3/CCL4/CCR1/CXCL16/LYN
+cellular macromolecule catabolic\nprocess	4.29	5.13e-05	MG-M2	28	CTSB/CTSD/CTSS/LGMN/HEXB
+synapse organization	4.18	6.61e-05	MG-M2	17	C1QA/C1QB/C1QC/MEGF10/MERTK
+regulation of cell migration	4.00	1.00e-04	MG-M2	22	ITGAM/ITGB2/ICAM1/PTK2B/CORO1A
+regulation of B cell receptor\nsignaling pathway	5.55	2.82e-06	MG-M3	15	LYN/SYK/BLNK/BTK/PLCG2
+positive regulation of Ras protein\nsignal transduction	4.72	1.91e-05	MG-M3	18	SOS1/GRB2/KRAS/MAPK1/RAF1
+regulation of cell–matrix adhesion	4.68	2.09e-05	MG-M3	16	ITGAV/ITGB3/SPP1/FN1/THBS1
+lipid homeostasis	4.00	1.00e-04	MG-M3	19	ABCA1/ABCG1/APOE/LPL/TREM2
+positive regulation of endothelial\ncell migration	3.52	3.02e-04	MG-M3	13	VEGFA/NRP1/FLT1/ANGPT2/HIF1A
+axon guidance	3.37	4.27e-04	MG-M3	20	SEMA4D/PLXNB2/NRP2/EPHB2
+cellular response to\ninterleukin-15	6.45	3.55e-07	MG-M4	14	IL2RG/JAK1/JAK3/STAT5B/BCL2
+regulation of actin filament-based\nmovement	5.84	1.45e-06	MG-M4	17	MYO1F/MYO1G/ACTB/WIPF1/WAS
+myeloid cell differentiation	5.03	9.33e-06	MG-M4	23	RUNX1/SPI1/CEBPA/IRF8/MAFB
+regulation of phagocytosis	4.86	1.38e-05	MG-M4	18	FCGR1A/FCGR2A/FCGR3A/MERTK/AXL
+cytokine-mediated signaling\npathway	4.40	3.98e-05	MG-M4	29	IL6ST/IFNAR1/TNFRSF1A/STAT3
+neutrophil activation involved in\nimmune response	3.36	4.37e-04	MG-M4	21	CD63/LAMP1/NPC2/GRN/PSAP

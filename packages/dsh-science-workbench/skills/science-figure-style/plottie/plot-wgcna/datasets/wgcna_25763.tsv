@@ -1,0 +1,913 @@
+group	module	trait	cor	neg_log10_p	n_genes	module_color
+expression	gNMG9	cNMG9	-1.50	0.0	180	#40E0D0
+expression	gNMG9	cNMG12	-1.80	0.0	180	#40E0D0
+expression	gNMG9	cNMG5	-0.50	0.0	180	#40E0D0
+expression	gNMG9	cNMG2	0.80	0.0	180	#40E0D0
+expression	gNMG9	cNMG11	-0.20	0.0	180	#40E0D0
+expression	gNMG9	cNMG6	1.80	0.0	180	#40E0D0
+expression	gNMG9	cNMG10	2.40	0.0	180	#40E0D0
+expression	gNMG9	cNMG1	0.40	0.0	180	#40E0D0
+expression	gNMG9	cNMG4	0.50	0.0	180	#40E0D0
+expression	gNMG9	cNMG3	0.80	0.0	180	#40E0D0
+expression	gNMG9	cNMG7	0.20	0.0	180	#40E0D0
+expression	gNMG9	cNMG8	-1.60	0.0	180	#40E0D0
+pathway	gNMG9	Spliceosome	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Pathways of neurodegeneration - multiple diseases	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Huntington disease	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Oxidative phosphorylation	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Amyotrophic lateral sclerosis	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Parkinson disease	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Alzheimer disease	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Prion disease	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Leishmaniasis	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Osteoclast differentiation	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Lipid and atherosclerosis	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Salmonella infection	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Tuberculosis	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Yersinia infection	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Chemokine signaling pathway	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Fc gamma R-mediated phagocytosis	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Protein processing in endoplasmic reticulum	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Lysosome	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Various types of N-glycan biosynthesis	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Autophagy - animal	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Glycosaminoglycan degradation	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Sphingolipid metabolism	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Chagas disease	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Endocytosis	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Phagosome	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Rheumatoid arthritis	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Cytosolic DNA-sensing pathway	0.0	2.90	180	#40E0D0
+pathway	gNMG9	Hepatitis C	0.0	2.90	180	#40E0D0
+pathway	gNMG9	RIG-I-like receptor signaling pathway	0.0	2.80	180	#40E0D0
+pathway	gNMG9	Influenza A	0.0	2.90	180	#40E0D0
+pathway	gNMG9	NOD-like receptor signaling pathway	0.0	2.90	180	#40E0D0
+pathway	gNMG9	Ribosome	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Coronavirus disease - COVID-19	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Asthma	0.0	0.70	180	#40E0D0
+pathway	gNMG9	Measles	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Epstein-Barr virus infection	0.0	2.10	180	#40E0D0
+pathway	gNMG9	Ubiquitin mediated proteolysis	0.0	1.40	180	#40E0D0
+pathway	gNMG9	Apoptosis	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Human T-cell leukemia virus 1 infection	0.0	0.00	180	#40E0D0
+pathway	gNMG9	NF-kappa B signaling pathway	0.0	0.00	180	#40E0D0
+pathway	gNMG9	TNF signaling pathway	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Toxoplasmosis	0.0	1.30	180	#40E0D0
+pathway	gNMG9	Antigen processing and presentation	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Graft-versus-host disease	0.0	0.00	180	#40E0D0
+pathway	gNMG9	Intestinal immune network for IgA production	0.0	0.00	180	#40E0D0
+expression	gNMG7	cNMG9	-2.20	0.0	290	#2E8B57
+expression	gNMG7	cNMG12	-1.80	0.0	290	#2E8B57
+expression	gNMG7	cNMG5	0.40	0.0	290	#2E8B57
+expression	gNMG7	cNMG2	0.80	0.0	290	#2E8B57
+expression	gNMG7	cNMG11	-0.80	0.0	290	#2E8B57
+expression	gNMG7	cNMG6	0.60	0.0	290	#2E8B57
+expression	gNMG7	cNMG10	0.50	0.0	290	#2E8B57
+expression	gNMG7	cNMG1	0.80	0.0	290	#2E8B57
+expression	gNMG7	cNMG4	1.20	0.0	290	#2E8B57
+expression	gNMG7	cNMG3	0.60	0.0	290	#2E8B57
+expression	gNMG7	cNMG7	0.40	0.0	290	#2E8B57
+expression	gNMG7	cNMG8	-2.50	0.0	290	#2E8B57
+pathway	gNMG7	Spliceosome	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Pathways of neurodegeneration - multiple diseases	0.0	0.80	290	#2E8B57
+pathway	gNMG7	Huntington disease	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Oxidative phosphorylation	0.0	0.80	290	#2E8B57
+pathway	gNMG7	Amyotrophic lateral sclerosis	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Parkinson disease	0.0	0.80	290	#2E8B57
+pathway	gNMG7	Alzheimer disease	0.0	0.80	290	#2E8B57
+pathway	gNMG7	Prion disease	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Leishmaniasis	0.0	2.20	290	#2E8B57
+pathway	gNMG7	Osteoclast differentiation	0.0	2.60	290	#2E8B57
+pathway	gNMG7	Lipid and atherosclerosis	0.0	2.50	290	#2E8B57
+pathway	gNMG7	Salmonella infection	0.0	2.20	290	#2E8B57
+pathway	gNMG7	Tuberculosis	0.0	2.20	290	#2E8B57
+pathway	gNMG7	Yersinia infection	0.0	2.90	290	#2E8B57
+pathway	gNMG7	Chemokine signaling pathway	0.0	2.90	290	#2E8B57
+pathway	gNMG7	Fc gamma R-mediated phagocytosis	0.0	2.90	290	#2E8B57
+pathway	gNMG7	Protein processing in endoplasmic reticulum	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Lysosome	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Various types of N-glycan biosynthesis	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Autophagy - animal	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Glycosaminoglycan degradation	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Sphingolipid metabolism	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Chagas disease	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Endocytosis	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Phagosome	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Rheumatoid arthritis	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Cytosolic DNA-sensing pathway	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Hepatitis C	0.0	0.00	290	#2E8B57
+pathway	gNMG7	RIG-I-like receptor signaling pathway	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Influenza A	0.0	1.30	290	#2E8B57
+pathway	gNMG7	NOD-like receptor signaling pathway	0.0	1.40	290	#2E8B57
+pathway	gNMG7	Ribosome	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Coronavirus disease - COVID-19	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Asthma	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Measles	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Epstein-Barr virus infection	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Ubiquitin mediated proteolysis	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Apoptosis	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Human T-cell leukemia virus 1 infection	0.0	0.00	290	#2E8B57
+pathway	gNMG7	NF-kappa B signaling pathway	0.0	0.00	290	#2E8B57
+pathway	gNMG7	TNF signaling pathway	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Toxoplasmosis	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Antigen processing and presentation	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Graft-versus-host disease	0.0	0.00	290	#2E8B57
+pathway	gNMG7	Intestinal immune network for IgA production	0.0	0.00	290	#2E8B57
+expression	gNMG3	cNMG9	-0.80	0.0	450	#90EE90
+expression	gNMG3	cNMG12	-0.50	0.0	450	#90EE90
+expression	gNMG3	cNMG5	0.60	0.0	450	#90EE90
+expression	gNMG3	cNMG2	2.40	0.0	450	#90EE90
+expression	gNMG3	cNMG11	-0.40	0.0	450	#90EE90
+expression	gNMG3	cNMG6	-0.60	0.0	450	#90EE90
+expression	gNMG3	cNMG10	-0.50	0.0	450	#90EE90
+expression	gNMG3	cNMG1	0.20	0.0	450	#90EE90
+expression	gNMG3	cNMG4	0.40	0.0	450	#90EE90
+expression	gNMG3	cNMG3	1.20	0.0	450	#90EE90
+expression	gNMG3	cNMG7	0.50	0.0	450	#90EE90
+expression	gNMG3	cNMG8	-2.00	0.0	450	#90EE90
+pathway	gNMG3	Spliceosome	0.0	0.00	450	#90EE90
+pathway	gNMG3	Pathways of neurodegeneration - multiple diseases	0.0	0.80	450	#90EE90
+pathway	gNMG3	Huntington disease	0.0	0.00	450	#90EE90
+pathway	gNMG3	Oxidative phosphorylation	0.0	0.80	450	#90EE90
+pathway	gNMG3	Amyotrophic lateral sclerosis	0.0	0.80	450	#90EE90
+pathway	gNMG3	Parkinson disease	0.0	0.00	450	#90EE90
+pathway	gNMG3	Alzheimer disease	0.0	0.80	450	#90EE90
+pathway	gNMG3	Prion disease	0.0	0.00	450	#90EE90
+pathway	gNMG3	Leishmaniasis	0.0	1.40	450	#90EE90
+pathway	gNMG3	Osteoclast differentiation	0.0	1.60	450	#90EE90
+pathway	gNMG3	Lipid and atherosclerosis	0.0	1.50	450	#90EE90
+pathway	gNMG3	Salmonella infection	0.0	1.90	450	#90EE90
+pathway	gNMG3	Tuberculosis	0.0	0.00	450	#90EE90
+pathway	gNMG3	Yersinia infection	0.0	0.00	450	#90EE90
+pathway	gNMG3	Chemokine signaling pathway	0.0	0.00	450	#90EE90
+pathway	gNMG3	Fc gamma R-mediated phagocytosis	0.0	0.00	450	#90EE90
+pathway	gNMG3	Protein processing in endoplasmic reticulum	0.0	2.10	450	#90EE90
+pathway	gNMG3	Lysosome	0.0	1.80	450	#90EE90
+pathway	gNMG3	Various types of N-glycan biosynthesis	0.0	0.00	450	#90EE90
+pathway	gNMG3	Autophagy - animal	0.0	0.00	450	#90EE90
+pathway	gNMG3	Glycosaminoglycan degradation	0.0	0.00	450	#90EE90
+pathway	gNMG3	Sphingolipid metabolism	0.0	0.00	450	#90EE90
+pathway	gNMG3	Chagas disease	0.0	0.00	450	#90EE90
+pathway	gNMG3	Endocytosis	0.0	2.30	450	#90EE90
+pathway	gNMG3	Phagosome	0.0	2.70	450	#90EE90
+pathway	gNMG3	Rheumatoid arthritis	0.0	2.80	450	#90EE90
+pathway	gNMG3	Cytosolic DNA-sensing pathway	0.0	2.90	450	#90EE90
+pathway	gNMG3	Hepatitis C	0.0	0.00	450	#90EE90
+pathway	gNMG3	RIG-I-like receptor signaling pathway	0.0	0.00	450	#90EE90
+pathway	gNMG3	Influenza A	0.0	0.00	450	#90EE90
+pathway	gNMG3	NOD-like receptor signaling pathway	0.0	0.00	450	#90EE90
+pathway	gNMG3	Ribosome	0.0	0.00	450	#90EE90
+pathway	gNMG3	Coronavirus disease - COVID-19	0.0	0.00	450	#90EE90
+pathway	gNMG3	Asthma	0.0	0.00	450	#90EE90
+pathway	gNMG3	Measles	0.0	0.00	450	#90EE90
+pathway	gNMG3	Epstein-Barr virus infection	0.0	0.00	450	#90EE90
+pathway	gNMG3	Ubiquitin mediated proteolysis	0.0	0.00	450	#90EE90
+pathway	gNMG3	Apoptosis	0.0	1.40	450	#90EE90
+pathway	gNMG3	Human T-cell leukemia virus 1 infection	0.0	0.00	450	#90EE90
+pathway	gNMG3	NF-kappa B signaling pathway	0.0	0.00	450	#90EE90
+pathway	gNMG3	TNF signaling pathway	0.0	0.00	450	#90EE90
+pathway	gNMG3	Toxoplasmosis	0.0	0.00	450	#90EE90
+pathway	gNMG3	Antigen processing and presentation	0.0	0.00	450	#90EE90
+pathway	gNMG3	Graft-versus-host disease	0.0	0.00	450	#90EE90
+pathway	gNMG3	Intestinal immune network for IgA production	0.0	0.00	450	#90EE90
+expression	gNMG11	cNMG9	-0.20	0.0	95	#DAA520
+expression	gNMG11	cNMG12	0.20	0.0	95	#DAA520
+expression	gNMG11	cNMG5	-3.50	0.0	95	#DAA520
+expression	gNMG11	cNMG2	1.20	0.0	95	#DAA520
+expression	gNMG11	cNMG11	0.40	0.0	95	#DAA520
+expression	gNMG11	cNMG6	0.20	0.0	95	#DAA520
+expression	gNMG11	cNMG10	0.10	0.0	95	#DAA520
+expression	gNMG11	cNMG1	0.20	0.0	95	#DAA520
+expression	gNMG11	cNMG4	0.10	0.0	95	#DAA520
+expression	gNMG11	cNMG3	0.20	0.0	95	#DAA520
+expression	gNMG11	cNMG7	0.60	0.0	95	#DAA520
+expression	gNMG11	cNMG8	0.80	0.0	95	#DAA520
+pathway	gNMG11	Spliceosome	0.0	1.00	95	#DAA520
+pathway	gNMG11	Pathways of neurodegeneration - multiple diseases	0.0	0.80	95	#DAA520
+pathway	gNMG11	Huntington disease	0.0	0.90	95	#DAA520
+pathway	gNMG11	Oxidative phosphorylation	0.0	0.00	95	#DAA520
+pathway	gNMG11	Amyotrophic lateral sclerosis	0.0	0.90	95	#DAA520
+pathway	gNMG11	Parkinson disease	0.0	0.80	95	#DAA520
+pathway	gNMG11	Alzheimer disease	0.0	0.90	95	#DAA520
+pathway	gNMG11	Prion disease	0.0	0.90	95	#DAA520
+pathway	gNMG11	Leishmaniasis	0.0	0.00	95	#DAA520
+pathway	gNMG11	Osteoclast differentiation	0.0	0.00	95	#DAA520
+pathway	gNMG11	Lipid and atherosclerosis	0.0	0.00	95	#DAA520
+pathway	gNMG11	Salmonella infection	0.0	0.00	95	#DAA520
+pathway	gNMG11	Tuberculosis	0.0	0.00	95	#DAA520
+pathway	gNMG11	Yersinia infection	0.0	0.00	95	#DAA520
+pathway	gNMG11	Chemokine signaling pathway	0.0	0.00	95	#DAA520
+pathway	gNMG11	Fc gamma R-mediated phagocytosis	0.0	0.00	95	#DAA520
+pathway	gNMG11	Protein processing in endoplasmic reticulum	0.0	1.40	95	#DAA520
+pathway	gNMG11	Lysosome	0.0	0.00	95	#DAA520
+pathway	gNMG11	Various types of N-glycan biosynthesis	0.0	0.00	95	#DAA520
+pathway	gNMG11	Autophagy - animal	0.0	0.00	95	#DAA520
+pathway	gNMG11	Glycosaminoglycan degradation	0.0	0.00	95	#DAA520
+pathway	gNMG11	Sphingolipid metabolism	0.0	0.00	95	#DAA520
+pathway	gNMG11	Chagas disease	0.0	0.00	95	#DAA520
+pathway	gNMG11	Endocytosis	0.0	0.00	95	#DAA520
+pathway	gNMG11	Phagosome	0.0	0.00	95	#DAA520
+pathway	gNMG11	Rheumatoid arthritis	0.0	0.00	95	#DAA520
+pathway	gNMG11	Cytosolic DNA-sensing pathway	0.0	0.00	95	#DAA520
+pathway	gNMG11	Hepatitis C	0.0	0.00	95	#DAA520
+pathway	gNMG11	RIG-I-like receptor signaling pathway	0.0	0.00	95	#DAA520
+pathway	gNMG11	Influenza A	0.0	0.00	95	#DAA520
+pathway	gNMG11	NOD-like receptor signaling pathway	0.0	0.00	95	#DAA520
+pathway	gNMG11	Ribosome	0.0	0.00	95	#DAA520
+pathway	gNMG11	Coronavirus disease - COVID-19	0.0	0.00	95	#DAA520
+pathway	gNMG11	Asthma	0.0	0.00	95	#DAA520
+pathway	gNMG11	Measles	0.0	0.00	95	#DAA520
+pathway	gNMG11	Epstein-Barr virus infection	0.0	0.00	95	#DAA520
+pathway	gNMG11	Ubiquitin mediated proteolysis	0.0	0.00	95	#DAA520
+pathway	gNMG11	Apoptosis	0.0	0.00	95	#DAA520
+pathway	gNMG11	Human T-cell leukemia virus 1 infection	0.0	0.00	95	#DAA520
+pathway	gNMG11	NF-kappa B signaling pathway	0.0	0.00	95	#DAA520
+pathway	gNMG11	TNF signaling pathway	0.0	0.00	95	#DAA520
+pathway	gNMG11	Toxoplasmosis	0.0	0.00	95	#DAA520
+pathway	gNMG11	Antigen processing and presentation	0.0	0.00	95	#DAA520
+pathway	gNMG11	Graft-versus-host disease	0.0	0.00	95	#DAA520
+pathway	gNMG11	Intestinal immune network for IgA production	0.0	0.00	95	#DAA520
+expression	gNMG4	cNMG9	-2.80	0.0	360	#4682B4
+expression	gNMG4	cNMG12	-2.60	0.0	360	#4682B4
+expression	gNMG4	cNMG5	-0.80	0.0	360	#4682B4
+expression	gNMG4	cNMG2	1.60	0.0	360	#4682B4
+expression	gNMG4	cNMG11	0.80	0.0	360	#4682B4
+expression	gNMG4	cNMG6	0.40	0.0	360	#4682B4
+expression	gNMG4	cNMG10	0.30	0.0	360	#4682B4
+expression	gNMG4	cNMG1	0.60	0.0	360	#4682B4
+expression	gNMG4	cNMG4	0.50	0.0	360	#4682B4
+expression	gNMG4	cNMG3	0.40	0.0	360	#4682B4
+expression	gNMG4	cNMG7	0.20	0.0	360	#4682B4
+expression	gNMG4	cNMG8	-0.80	0.0	360	#4682B4
+pathway	gNMG4	Spliceosome	0.0	2.70	360	#4682B4
+pathway	gNMG4	Pathways of neurodegeneration - multiple diseases	0.0	2.90	360	#4682B4
+pathway	gNMG4	Huntington disease	0.0	2.90	360	#4682B4
+pathway	gNMG4	Oxidative phosphorylation	0.0	2.90	360	#4682B4
+pathway	gNMG4	Amyotrophic lateral sclerosis	0.0	2.90	360	#4682B4
+pathway	gNMG4	Parkinson disease	0.0	2.90	360	#4682B4
+pathway	gNMG4	Alzheimer disease	0.0	2.90	360	#4682B4
+pathway	gNMG4	Prion disease	0.0	2.90	360	#4682B4
+pathway	gNMG4	Leishmaniasis	0.0	0.00	360	#4682B4
+pathway	gNMG4	Osteoclast differentiation	0.0	0.00	360	#4682B4
+pathway	gNMG4	Lipid and atherosclerosis	0.0	0.00	360	#4682B4
+pathway	gNMG4	Salmonella infection	0.0	0.00	360	#4682B4
+pathway	gNMG4	Tuberculosis	0.0	0.00	360	#4682B4
+pathway	gNMG4	Yersinia infection	0.0	1.30	360	#4682B4
+pathway	gNMG4	Chemokine signaling pathway	0.0	0.00	360	#4682B4
+pathway	gNMG4	Fc gamma R-mediated phagocytosis	0.0	0.00	360	#4682B4
+pathway	gNMG4	Protein processing in endoplasmic reticulum	0.0	2.10	360	#4682B4
+pathway	gNMG4	Lysosome	0.0	0.00	360	#4682B4
+pathway	gNMG4	Various types of N-glycan biosynthesis	0.0	0.00	360	#4682B4
+pathway	gNMG4	Autophagy - animal	0.0	0.00	360	#4682B4
+pathway	gNMG4	Glycosaminoglycan degradation	0.0	0.00	360	#4682B4
+pathway	gNMG4	Sphingolipid metabolism	0.0	0.00	360	#4682B4
+pathway	gNMG4	Chagas disease	0.0	0.00	360	#4682B4
+pathway	gNMG4	Endocytosis	0.0	0.00	360	#4682B4
+pathway	gNMG4	Phagosome	0.0	0.00	360	#4682B4
+pathway	gNMG4	Rheumatoid arthritis	0.0	0.00	360	#4682B4
+pathway	gNMG4	Cytosolic DNA-sensing pathway	0.0	0.00	360	#4682B4
+pathway	gNMG4	Hepatitis C	0.0	0.00	360	#4682B4
+pathway	gNMG4	RIG-I-like receptor signaling pathway	0.0	0.00	360	#4682B4
+pathway	gNMG4	Influenza A	0.0	0.00	360	#4682B4
+pathway	gNMG4	NOD-like receptor signaling pathway	0.0	0.00	360	#4682B4
+pathway	gNMG4	Ribosome	0.0	0.70	360	#4682B4
+pathway	gNMG4	Coronavirus disease - COVID-19	0.0	0.00	360	#4682B4
+pathway	gNMG4	Asthma	0.0	0.00	360	#4682B4
+pathway	gNMG4	Measles	0.0	0.00	360	#4682B4
+pathway	gNMG4	Epstein-Barr virus infection	0.0	1.30	360	#4682B4
+pathway	gNMG4	Ubiquitin mediated proteolysis	0.0	1.40	360	#4682B4
+pathway	gNMG4	Apoptosis	0.0	0.00	360	#4682B4
+pathway	gNMG4	Human T-cell leukemia virus 1 infection	0.0	0.00	360	#4682B4
+pathway	gNMG4	NF-kappa B signaling pathway	0.0	0.00	360	#4682B4
+pathway	gNMG4	TNF signaling pathway	0.0	0.00	360	#4682B4
+pathway	gNMG4	Toxoplasmosis	0.0	0.00	360	#4682B4
+pathway	gNMG4	Antigen processing and presentation	0.0	0.00	360	#4682B4
+pathway	gNMG4	Graft-versus-host disease	0.0	0.00	360	#4682B4
+pathway	gNMG4	Intestinal immune network for IgA production	0.0	0.00	360	#4682B4
+expression	gNMG6	cNMG9	-0.40	0.0	310	#66CDAA
+expression	gNMG6	cNMG12	-0.80	0.0	310	#66CDAA
+expression	gNMG6	cNMG5	-0.80	0.0	310	#66CDAA
+expression	gNMG6	cNMG2	-0.50	0.0	310	#66CDAA
+expression	gNMG6	cNMG11	3.20	0.0	310	#66CDAA
+expression	gNMG6	cNMG6	0.40	0.0	310	#66CDAA
+expression	gNMG6	cNMG10	0.20	0.0	310	#66CDAA
+expression	gNMG6	cNMG1	-0.20	0.0	310	#66CDAA
+expression	gNMG6	cNMG4	-0.40	0.0	310	#66CDAA
+expression	gNMG6	cNMG3	-0.50	0.0	310	#66CDAA
+expression	gNMG6	cNMG7	-0.40	0.0	310	#66CDAA
+expression	gNMG6	cNMG8	-0.80	0.0	310	#66CDAA
+pathway	gNMG6	Spliceosome	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Pathways of neurodegeneration - multiple diseases	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Huntington disease	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Oxidative phosphorylation	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Amyotrophic lateral sclerosis	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Parkinson disease	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Alzheimer disease	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Prion disease	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Leishmaniasis	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Osteoclast differentiation	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Lipid and atherosclerosis	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Salmonella infection	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Tuberculosis	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Yersinia infection	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Chemokine signaling pathway	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Fc gamma R-mediated phagocytosis	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Protein processing in endoplasmic reticulum	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Lysosome	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Various types of N-glycan biosynthesis	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Autophagy - animal	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Glycosaminoglycan degradation	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Sphingolipid metabolism	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Chagas disease	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Endocytosis	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Phagosome	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Rheumatoid arthritis	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Cytosolic DNA-sensing pathway	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Hepatitis C	0.0	0.00	310	#66CDAA
+pathway	gNMG6	RIG-I-like receptor signaling pathway	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Influenza A	0.0	0.00	310	#66CDAA
+pathway	gNMG6	NOD-like receptor signaling pathway	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Ribosome	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Coronavirus disease - COVID-19	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Asthma	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Measles	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Epstein-Barr virus infection	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Ubiquitin mediated proteolysis	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Apoptosis	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Human T-cell leukemia virus 1 infection	0.0	0.00	310	#66CDAA
+pathway	gNMG6	NF-kappa B signaling pathway	0.0	0.00	310	#66CDAA
+pathway	gNMG6	TNF signaling pathway	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Toxoplasmosis	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Antigen processing and presentation	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Graft-versus-host disease	0.0	0.00	310	#66CDAA
+pathway	gNMG6	Intestinal immune network for IgA production	0.0	0.00	310	#66CDAA
+expression	gNMG5	cNMG9	-2.40	0.0	320	#3CB371
+expression	gNMG5	cNMG12	-0.60	0.0	320	#3CB371
+expression	gNMG5	cNMG5	0.20	0.0	320	#3CB371
+expression	gNMG5	cNMG2	-0.80	0.0	320	#3CB371
+expression	gNMG5	cNMG11	1.40	0.0	320	#3CB371
+expression	gNMG5	cNMG6	0.40	0.0	320	#3CB371
+expression	gNMG5	cNMG10	1.60	0.0	320	#3CB371
+expression	gNMG5	cNMG1	1.40	0.0	320	#3CB371
+expression	gNMG5	cNMG4	0.20	0.0	320	#3CB371
+expression	gNMG5	cNMG3	-0.60	0.0	320	#3CB371
+expression	gNMG5	cNMG7	-0.40	0.0	320	#3CB371
+expression	gNMG5	cNMG8	-1.20	0.0	320	#3CB371
+pathway	gNMG5	Spliceosome	0.0	0.00	320	#3CB371
+pathway	gNMG5	Pathways of neurodegeneration - multiple diseases	0.0	0.00	320	#3CB371
+pathway	gNMG5	Huntington disease	0.0	0.00	320	#3CB371
+pathway	gNMG5	Oxidative phosphorylation	0.0	0.00	320	#3CB371
+pathway	gNMG5	Amyotrophic lateral sclerosis	0.0	0.00	320	#3CB371
+pathway	gNMG5	Parkinson disease	0.0	0.00	320	#3CB371
+pathway	gNMG5	Alzheimer disease	0.0	0.00	320	#3CB371
+pathway	gNMG5	Prion disease	0.0	0.00	320	#3CB371
+pathway	gNMG5	Leishmaniasis	0.0	1.50	320	#3CB371
+pathway	gNMG5	Osteoclast differentiation	0.0	0.00	320	#3CB371
+pathway	gNMG5	Lipid and atherosclerosis	0.0	0.00	320	#3CB371
+pathway	gNMG5	Salmonella infection	0.0	0.00	320	#3CB371
+pathway	gNMG5	Tuberculosis	0.0	0.00	320	#3CB371
+pathway	gNMG5	Yersinia infection	0.0	0.00	320	#3CB371
+pathway	gNMG5	Chemokine signaling pathway	0.0	0.00	320	#3CB371
+pathway	gNMG5	Fc gamma R-mediated phagocytosis	0.0	0.00	320	#3CB371
+pathway	gNMG5	Protein processing in endoplasmic reticulum	0.0	0.00	320	#3CB371
+pathway	gNMG5	Lysosome	0.0	0.00	320	#3CB371
+pathway	gNMG5	Various types of N-glycan biosynthesis	0.0	0.00	320	#3CB371
+pathway	gNMG5	Autophagy - animal	0.0	0.00	320	#3CB371
+pathway	gNMG5	Glycosaminoglycan degradation	0.0	0.00	320	#3CB371
+pathway	gNMG5	Sphingolipid metabolism	0.0	0.00	320	#3CB371
+pathway	gNMG5	Chagas disease	0.0	0.00	320	#3CB371
+pathway	gNMG5	Endocytosis	0.0	0.00	320	#3CB371
+pathway	gNMG5	Phagosome	0.0	0.00	320	#3CB371
+pathway	gNMG5	Rheumatoid arthritis	0.0	0.00	320	#3CB371
+pathway	gNMG5	Cytosolic DNA-sensing pathway	0.0	0.00	320	#3CB371
+pathway	gNMG5	Hepatitis C	0.0	0.00	320	#3CB371
+pathway	gNMG5	RIG-I-like receptor signaling pathway	0.0	0.00	320	#3CB371
+pathway	gNMG5	Influenza A	0.0	0.00	320	#3CB371
+pathway	gNMG5	NOD-like receptor signaling pathway	0.0	0.00	320	#3CB371
+pathway	gNMG5	Ribosome	0.0	2.90	320	#3CB371
+pathway	gNMG5	Coronavirus disease - COVID-19	0.0	2.90	320	#3CB371
+pathway	gNMG5	Asthma	0.0	2.90	320	#3CB371
+pathway	gNMG5	Measles	0.0	0.00	320	#3CB371
+pathway	gNMG5	Epstein-Barr virus infection	0.0	0.00	320	#3CB371
+pathway	gNMG5	Ubiquitin mediated proteolysis	0.0	0.00	320	#3CB371
+pathway	gNMG5	Apoptosis	0.0	0.00	320	#3CB371
+pathway	gNMG5	Human T-cell leukemia virus 1 infection	0.0	0.00	320	#3CB371
+pathway	gNMG5	NF-kappa B signaling pathway	0.0	0.00	320	#3CB371
+pathway	gNMG5	TNF signaling pathway	0.0	0.00	320	#3CB371
+pathway	gNMG5	Toxoplasmosis	0.0	1.90	320	#3CB371
+pathway	gNMG5	Antigen processing and presentation	0.0	2.20	320	#3CB371
+pathway	gNMG5	Graft-versus-host disease	0.0	2.40	320	#3CB371
+pathway	gNMG5	Intestinal immune network for IgA production	0.0	2.30	320	#3CB371
+expression	gNMG15	cNMG9	-1.60	0.0	25	#BA55D3
+expression	gNMG15	cNMG12	1.80	0.0	25	#BA55D3
+expression	gNMG15	cNMG5	2.20	0.0	25	#BA55D3
+expression	gNMG15	cNMG2	-1.20	0.0	25	#BA55D3
+expression	gNMG15	cNMG11	0.40	0.0	25	#BA55D3
+expression	gNMG15	cNMG6	0.20	0.0	25	#BA55D3
+expression	gNMG15	cNMG10	0.30	0.0	25	#BA55D3
+expression	gNMG15	cNMG1	-0.60	0.0	25	#BA55D3
+expression	gNMG15	cNMG4	0.20	0.0	25	#BA55D3
+expression	gNMG15	cNMG3	-0.40	0.0	25	#BA55D3
+expression	gNMG15	cNMG7	0.20	0.0	25	#BA55D3
+expression	gNMG15	cNMG8	-2.40	0.0	25	#BA55D3
+pathway	gNMG15	Spliceosome	0.0	1.80	25	#BA55D3
+pathway	gNMG15	Pathways of neurodegeneration - multiple diseases	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Huntington disease	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Oxidative phosphorylation	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Amyotrophic lateral sclerosis	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Parkinson disease	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Alzheimer disease	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Prion disease	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Leishmaniasis	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Osteoclast differentiation	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Lipid and atherosclerosis	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Salmonella infection	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Tuberculosis	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Yersinia infection	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Chemokine signaling pathway	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Fc gamma R-mediated phagocytosis	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Protein processing in endoplasmic reticulum	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Lysosome	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Various types of N-glycan biosynthesis	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Autophagy - animal	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Glycosaminoglycan degradation	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Sphingolipid metabolism	0.0	2.90	25	#BA55D3
+pathway	gNMG15	Chagas disease	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Endocytosis	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Phagosome	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Rheumatoid arthritis	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Cytosolic DNA-sensing pathway	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Hepatitis C	0.0	0.00	25	#BA55D3
+pathway	gNMG15	RIG-I-like receptor signaling pathway	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Influenza A	0.0	0.00	25	#BA55D3
+pathway	gNMG15	NOD-like receptor signaling pathway	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Ribosome	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Coronavirus disease - COVID-19	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Asthma	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Measles	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Epstein-Barr virus infection	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Ubiquitin mediated proteolysis	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Apoptosis	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Human T-cell leukemia virus 1 infection	0.0	0.00	25	#BA55D3
+pathway	gNMG15	NF-kappa B signaling pathway	0.0	0.00	25	#BA55D3
+pathway	gNMG15	TNF signaling pathway	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Toxoplasmosis	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Antigen processing and presentation	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Graft-versus-host disease	0.0	0.00	25	#BA55D3
+pathway	gNMG15	Intestinal immune network for IgA production	0.0	0.00	25	#BA55D3
+expression	gNMG13	cNMG9	0.60	0.0	35	#4169E1
+expression	gNMG13	cNMG12	0.80	0.0	35	#4169E1
+expression	gNMG13	cNMG5	0.60	0.0	35	#4169E1
+expression	gNMG13	cNMG2	-1.40	0.0	35	#4169E1
+expression	gNMG13	cNMG11	0.40	0.0	35	#4169E1
+expression	gNMG13	cNMG6	0.20	0.0	35	#4169E1
+expression	gNMG13	cNMG10	0.20	0.0	35	#4169E1
+expression	gNMG13	cNMG1	-0.40	0.0	35	#4169E1
+expression	gNMG13	cNMG4	0.40	0.0	35	#4169E1
+expression	gNMG13	cNMG3	-0.40	0.0	35	#4169E1
+expression	gNMG13	cNMG7	0.20	0.0	35	#4169E1
+expression	gNMG13	cNMG8	-3.40	0.0	35	#4169E1
+pathway	gNMG13	Spliceosome	0.0	0.00	35	#4169E1
+pathway	gNMG13	Pathways of neurodegeneration - multiple diseases	0.0	0.00	35	#4169E1
+pathway	gNMG13	Huntington disease	0.0	0.00	35	#4169E1
+pathway	gNMG13	Oxidative phosphorylation	0.0	0.00	35	#4169E1
+pathway	gNMG13	Amyotrophic lateral sclerosis	0.0	0.00	35	#4169E1
+pathway	gNMG13	Parkinson disease	0.0	0.00	35	#4169E1
+pathway	gNMG13	Alzheimer disease	0.0	0.00	35	#4169E1
+pathway	gNMG13	Prion disease	0.0	0.00	35	#4169E1
+pathway	gNMG13	Leishmaniasis	0.0	0.00	35	#4169E1
+pathway	gNMG13	Osteoclast differentiation	0.0	1.40	35	#4169E1
+pathway	gNMG13	Lipid and atherosclerosis	0.0	0.00	35	#4169E1
+pathway	gNMG13	Salmonella infection	0.0	0.00	35	#4169E1
+pathway	gNMG13	Tuberculosis	0.0	1.60	35	#4169E1
+pathway	gNMG13	Yersinia infection	0.0	0.00	35	#4169E1
+pathway	gNMG13	Chemokine signaling pathway	0.0	0.00	35	#4169E1
+pathway	gNMG13	Fc gamma R-mediated phagocytosis	0.0	0.00	35	#4169E1
+pathway	gNMG13	Protein processing in endoplasmic reticulum	0.0	0.00	35	#4169E1
+pathway	gNMG13	Lysosome	0.0	0.00	35	#4169E1
+pathway	gNMG13	Various types of N-glycan biosynthesis	0.0	0.00	35	#4169E1
+pathway	gNMG13	Autophagy - animal	0.0	0.00	35	#4169E1
+pathway	gNMG13	Glycosaminoglycan degradation	0.0	0.00	35	#4169E1
+pathway	gNMG13	Sphingolipid metabolism	0.0	0.00	35	#4169E1
+pathway	gNMG13	Chagas disease	0.0	0.00	35	#4169E1
+pathway	gNMG13	Endocytosis	0.0	2.30	35	#4169E1
+pathway	gNMG13	Phagosome	0.0	0.00	35	#4169E1
+pathway	gNMG13	Rheumatoid arthritis	0.0	0.00	35	#4169E1
+pathway	gNMG13	Cytosolic DNA-sensing pathway	0.0	0.00	35	#4169E1
+pathway	gNMG13	Hepatitis C	0.0	0.00	35	#4169E1
+pathway	gNMG13	RIG-I-like receptor signaling pathway	0.0	0.00	35	#4169E1
+pathway	gNMG13	Influenza A	0.0	0.00	35	#4169E1
+pathway	gNMG13	NOD-like receptor signaling pathway	0.0	0.00	35	#4169E1
+pathway	gNMG13	Ribosome	0.0	0.00	35	#4169E1
+pathway	gNMG13	Coronavirus disease - COVID-19	0.0	0.00	35	#4169E1
+pathway	gNMG13	Asthma	0.0	0.00	35	#4169E1
+pathway	gNMG13	Measles	0.0	0.00	35	#4169E1
+pathway	gNMG13	Epstein-Barr virus infection	0.0	0.00	35	#4169E1
+pathway	gNMG13	Ubiquitin mediated proteolysis	0.0	0.00	35	#4169E1
+pathway	gNMG13	Apoptosis	0.0	0.00	35	#4169E1
+pathway	gNMG13	Human T-cell leukemia virus 1 infection	0.0	0.00	35	#4169E1
+pathway	gNMG13	NF-kappa B signaling pathway	0.0	0.00	35	#4169E1
+pathway	gNMG13	TNF signaling pathway	0.0	0.00	35	#4169E1
+pathway	gNMG13	Toxoplasmosis	0.0	1.90	35	#4169E1
+pathway	gNMG13	Antigen processing and presentation	0.0	0.00	35	#4169E1
+pathway	gNMG13	Graft-versus-host disease	0.0	0.00	35	#4169E1
+pathway	gNMG13	Intestinal immune network for IgA production	0.0	0.00	35	#4169E1
+expression	gNMG8	cNMG9	-1.20	0.0	250	#20B2AA
+expression	gNMG8	cNMG12	-0.80	0.0	250	#20B2AA
+expression	gNMG8	cNMG5	3.20	0.0	250	#20B2AA
+expression	gNMG8	cNMG2	-0.80	0.0	250	#20B2AA
+expression	gNMG8	cNMG11	0.40	0.0	250	#20B2AA
+expression	gNMG8	cNMG6	-0.20	0.0	250	#20B2AA
+expression	gNMG8	cNMG10	-0.20	0.0	250	#20B2AA
+expression	gNMG8	cNMG1	0.20	0.0	250	#20B2AA
+expression	gNMG8	cNMG4	0.10	0.0	250	#20B2AA
+expression	gNMG8	cNMG3	-0.40	0.0	250	#20B2AA
+expression	gNMG8	cNMG7	0.20	0.0	250	#20B2AA
+expression	gNMG8	cNMG8	-1.60	0.0	250	#20B2AA
+pathway	gNMG8	Spliceosome	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Pathways of neurodegeneration - multiple diseases	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Huntington disease	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Oxidative phosphorylation	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Amyotrophic lateral sclerosis	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Parkinson disease	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Alzheimer disease	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Prion disease	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Leishmaniasis	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Osteoclast differentiation	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Lipid and atherosclerosis	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Salmonella infection	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Tuberculosis	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Yersinia infection	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Chemokine signaling pathway	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Fc gamma R-mediated phagocytosis	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Protein processing in endoplasmic reticulum	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Lysosome	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Various types of N-glycan biosynthesis	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Autophagy - animal	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Glycosaminoglycan degradation	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Sphingolipid metabolism	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Chagas disease	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Endocytosis	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Phagosome	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Rheumatoid arthritis	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Cytosolic DNA-sensing pathway	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Hepatitis C	0.0	0.00	250	#20B2AA
+pathway	gNMG8	RIG-I-like receptor signaling pathway	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Influenza A	0.0	0.00	250	#20B2AA
+pathway	gNMG8	NOD-like receptor signaling pathway	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Ribosome	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Coronavirus disease - COVID-19	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Asthma	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Measles	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Epstein-Barr virus infection	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Ubiquitin mediated proteolysis	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Apoptosis	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Human T-cell leukemia virus 1 infection	0.0	0.00	250	#20B2AA
+pathway	gNMG8	NF-kappa B signaling pathway	0.0	0.00	250	#20B2AA
+pathway	gNMG8	TNF signaling pathway	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Toxoplasmosis	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Antigen processing and presentation	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Graft-versus-host disease	0.0	0.00	250	#20B2AA
+pathway	gNMG8	Intestinal immune network for IgA production	0.0	0.00	250	#20B2AA
+expression	gNMG10	cNMG9	-0.60	0.0	120	#8FBC8F
+expression	gNMG10	cNMG12	2.80	0.0	120	#8FBC8F
+expression	gNMG10	cNMG5	-1.20	0.0	120	#8FBC8F
+expression	gNMG10	cNMG2	-0.40	0.0	120	#8FBC8F
+expression	gNMG10	cNMG11	0.20	0.0	120	#8FBC8F
+expression	gNMG10	cNMG6	0.20	0.0	120	#8FBC8F
+expression	gNMG10	cNMG10	0.10	0.0	120	#8FBC8F
+expression	gNMG10	cNMG1	-0.20	0.0	120	#8FBC8F
+expression	gNMG10	cNMG4	-0.20	0.0	120	#8FBC8F
+expression	gNMG10	cNMG3	-0.40	0.0	120	#8FBC8F
+expression	gNMG10	cNMG7	0.20	0.0	120	#8FBC8F
+expression	gNMG10	cNMG8	-1.80	0.0	120	#8FBC8F
+pathway	gNMG10	Spliceosome	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Pathways of neurodegeneration - multiple diseases	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Huntington disease	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Oxidative phosphorylation	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Amyotrophic lateral sclerosis	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Parkinson disease	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Alzheimer disease	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Prion disease	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Leishmaniasis	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Osteoclast differentiation	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Lipid and atherosclerosis	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Salmonella infection	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Tuberculosis	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Yersinia infection	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Chemokine signaling pathway	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Fc gamma R-mediated phagocytosis	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Protein processing in endoplasmic reticulum	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Lysosome	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Various types of N-glycan biosynthesis	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Autophagy - animal	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Glycosaminoglycan degradation	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Sphingolipid metabolism	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Chagas disease	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Endocytosis	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Phagosome	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Rheumatoid arthritis	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Cytosolic DNA-sensing pathway	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Hepatitis C	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	RIG-I-like receptor signaling pathway	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Influenza A	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	NOD-like receptor signaling pathway	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Ribosome	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Coronavirus disease - COVID-19	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Asthma	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Measles	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Epstein-Barr virus infection	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Ubiquitin mediated proteolysis	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Apoptosis	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Human T-cell leukemia virus 1 infection	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	NF-kappa B signaling pathway	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	TNF signaling pathway	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Toxoplasmosis	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Antigen processing and presentation	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Graft-versus-host disease	0.0	0.00	120	#8FBC8F
+pathway	gNMG10	Intestinal immune network for IgA production	0.0	0.00	120	#8FBC8F
+expression	gNMG1	cNMG9	2.60	0.0	610	#CD5C5C
+expression	gNMG1	cNMG12	0.60	0.0	610	#CD5C5C
+expression	gNMG1	cNMG5	-1.20	0.0	610	#CD5C5C
+expression	gNMG1	cNMG2	0.40	0.0	610	#CD5C5C
+expression	gNMG1	cNMG11	-0.80	0.0	610	#CD5C5C
+expression	gNMG1	cNMG6	0.40	0.0	610	#CD5C5C
+expression	gNMG1	cNMG10	-0.60	0.0	610	#CD5C5C
+expression	gNMG1	cNMG1	-0.60	0.0	610	#CD5C5C
+expression	gNMG1	cNMG4	-0.40	0.0	610	#CD5C5C
+expression	gNMG1	cNMG3	-0.40	0.0	610	#CD5C5C
+expression	gNMG1	cNMG7	-0.20	0.0	610	#CD5C5C
+expression	gNMG1	cNMG8	-1.60	0.0	610	#CD5C5C
+pathway	gNMG1	Spliceosome	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Pathways of neurodegeneration - multiple diseases	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Huntington disease	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Oxidative phosphorylation	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Amyotrophic lateral sclerosis	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Parkinson disease	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Alzheimer disease	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Prion disease	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Leishmaniasis	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Osteoclast differentiation	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Lipid and atherosclerosis	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Salmonella infection	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Tuberculosis	0.0	2.10	610	#CD5C5C
+pathway	gNMG1	Yersinia infection	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Chemokine signaling pathway	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Fc gamma R-mediated phagocytosis	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Protein processing in endoplasmic reticulum	0.0	2.10	610	#CD5C5C
+pathway	gNMG1	Lysosome	0.0	2.60	610	#CD5C5C
+pathway	gNMG1	Various types of N-glycan biosynthesis	0.0	2.90	610	#CD5C5C
+pathway	gNMG1	Autophagy - animal	0.0	2.90	610	#CD5C5C
+pathway	gNMG1	Glycosaminoglycan degradation	0.0	2.90	610	#CD5C5C
+pathway	gNMG1	Sphingolipid metabolism	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Chagas disease	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Endocytosis	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Phagosome	0.0	1.50	610	#CD5C5C
+pathway	gNMG1	Rheumatoid arthritis	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Cytosolic DNA-sensing pathway	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Hepatitis C	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	RIG-I-like receptor signaling pathway	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Influenza A	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	NOD-like receptor signaling pathway	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Ribosome	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Coronavirus disease - COVID-19	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Asthma	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Measles	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Epstein-Barr virus infection	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Ubiquitin mediated proteolysis	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Apoptosis	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Human T-cell leukemia virus 1 infection	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	NF-kappa B signaling pathway	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	TNF signaling pathway	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Toxoplasmosis	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Antigen processing and presentation	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Graft-versus-host disease	0.0	0.00	610	#CD5C5C
+pathway	gNMG1	Intestinal immune network for IgA production	0.0	0.00	610	#CD5C5C
+expression	gNMG12	cNMG9	2.40	0.0	35	#F4A460
+expression	gNMG12	cNMG12	0.80	0.0	35	#F4A460
+expression	gNMG12	cNMG5	1.60	0.0	35	#F4A460
+expression	gNMG12	cNMG2	-0.60	0.0	35	#F4A460
+expression	gNMG12	cNMG11	0.40	0.0	35	#F4A460
+expression	gNMG12	cNMG6	-0.40	0.0	35	#F4A460
+expression	gNMG12	cNMG10	-0.80	0.0	35	#F4A460
+expression	gNMG12	cNMG1	-0.40	0.0	35	#F4A460
+expression	gNMG12	cNMG4	-0.20	0.0	35	#F4A460
+expression	gNMG12	cNMG3	-0.20	0.0	35	#F4A460
+expression	gNMG12	cNMG7	0.20	0.0	35	#F4A460
+expression	gNMG12	cNMG8	-0.60	0.0	35	#F4A460
+pathway	gNMG12	Spliceosome	0.0	0.00	35	#F4A460
+pathway	gNMG12	Pathways of neurodegeneration - multiple diseases	0.0	0.00	35	#F4A460
+pathway	gNMG12	Huntington disease	0.0	0.00	35	#F4A460
+pathway	gNMG12	Oxidative phosphorylation	0.0	0.00	35	#F4A460
+pathway	gNMG12	Amyotrophic lateral sclerosis	0.0	0.00	35	#F4A460
+pathway	gNMG12	Parkinson disease	0.0	0.00	35	#F4A460
+pathway	gNMG12	Alzheimer disease	0.0	0.00	35	#F4A460
+pathway	gNMG12	Prion disease	0.0	0.00	35	#F4A460
+pathway	gNMG12	Leishmaniasis	0.0	0.00	35	#F4A460
+pathway	gNMG12	Osteoclast differentiation	0.0	0.00	35	#F4A460
+pathway	gNMG12	Lipid and atherosclerosis	0.0	0.00	35	#F4A460
+pathway	gNMG12	Salmonella infection	0.0	0.00	35	#F4A460
+pathway	gNMG12	Tuberculosis	0.0	0.00	35	#F4A460
+pathway	gNMG12	Yersinia infection	0.0	0.00	35	#F4A460
+pathway	gNMG12	Chemokine signaling pathway	0.0	0.00	35	#F4A460
+pathway	gNMG12	Fc gamma R-mediated phagocytosis	0.0	0.00	35	#F4A460
+pathway	gNMG12	Protein processing in endoplasmic reticulum	0.0	0.00	35	#F4A460
+pathway	gNMG12	Lysosome	0.0	0.00	35	#F4A460
+pathway	gNMG12	Various types of N-glycan biosynthesis	0.0	0.00	35	#F4A460
+pathway	gNMG12	Autophagy - animal	0.0	0.00	35	#F4A460
+pathway	gNMG12	Glycosaminoglycan degradation	0.0	0.00	35	#F4A460
+pathway	gNMG12	Sphingolipid metabolism	0.0	0.00	35	#F4A460
+pathway	gNMG12	Chagas disease	0.0	0.00	35	#F4A460
+pathway	gNMG12	Endocytosis	0.0	0.00	35	#F4A460
+pathway	gNMG12	Phagosome	0.0	0.00	35	#F4A460
+pathway	gNMG12	Rheumatoid arthritis	0.0	0.00	35	#F4A460
+pathway	gNMG12	Cytosolic DNA-sensing pathway	0.0	0.00	35	#F4A460
+pathway	gNMG12	Hepatitis C	0.0	0.00	35	#F4A460
+pathway	gNMG12	RIG-I-like receptor signaling pathway	0.0	0.00	35	#F4A460
+pathway	gNMG12	Influenza A	0.0	0.00	35	#F4A460
+pathway	gNMG12	NOD-like receptor signaling pathway	0.0	0.00	35	#F4A460
+pathway	gNMG12	Ribosome	0.0	0.00	35	#F4A460
+pathway	gNMG12	Coronavirus disease - COVID-19	0.0	0.00	35	#F4A460
+pathway	gNMG12	Asthma	0.0	0.00	35	#F4A460
+pathway	gNMG12	Measles	0.0	0.00	35	#F4A460
+pathway	gNMG12	Epstein-Barr virus infection	0.0	0.00	35	#F4A460
+pathway	gNMG12	Ubiquitin mediated proteolysis	0.0	0.00	35	#F4A460
+pathway	gNMG12	Apoptosis	0.0	0.00	35	#F4A460
+pathway	gNMG12	Human T-cell leukemia virus 1 infection	0.0	0.00	35	#F4A460
+pathway	gNMG12	NF-kappa B signaling pathway	0.0	0.00	35	#F4A460
+pathway	gNMG12	TNF signaling pathway	0.0	0.00	35	#F4A460
+pathway	gNMG12	Toxoplasmosis	0.0	0.00	35	#F4A460
+pathway	gNMG12	Antigen processing and presentation	0.0	0.00	35	#F4A460
+pathway	gNMG12	Graft-versus-host disease	0.0	0.00	35	#F4A460
+pathway	gNMG12	Intestinal immune network for IgA production	0.0	0.00	35	#F4A460
+expression	gNMG16	cNMG9	2.20	0.0	30	#FA8072
+expression	gNMG16	cNMG12	0.40	0.0	30	#FA8072
+expression	gNMG16	cNMG5	-1.20	0.0	30	#FA8072
+expression	gNMG16	cNMG2	2.60	0.0	30	#FA8072
+expression	gNMG16	cNMG11	-0.40	0.0	30	#FA8072
+expression	gNMG16	cNMG6	0.20	0.0	30	#FA8072
+expression	gNMG16	cNMG10	-0.40	0.0	30	#FA8072
+expression	gNMG16	cNMG1	-0.40	0.0	30	#FA8072
+expression	gNMG16	cNMG4	-1.20	0.0	30	#FA8072
+expression	gNMG16	cNMG3	-0.40	0.0	30	#FA8072
+expression	gNMG16	cNMG7	-0.60	0.0	30	#FA8072
+expression	gNMG16	cNMG8	0.40	0.0	30	#FA8072
+pathway	gNMG16	Spliceosome	0.0	0.00	30	#FA8072
+pathway	gNMG16	Pathways of neurodegeneration - multiple diseases	0.0	0.00	30	#FA8072
+pathway	gNMG16	Huntington disease	0.0	0.00	30	#FA8072
+pathway	gNMG16	Oxidative phosphorylation	0.0	0.00	30	#FA8072
+pathway	gNMG16	Amyotrophic lateral sclerosis	0.0	0.00	30	#FA8072
+pathway	gNMG16	Parkinson disease	0.0	0.00	30	#FA8072
+pathway	gNMG16	Alzheimer disease	0.0	0.00	30	#FA8072
+pathway	gNMG16	Prion disease	0.0	0.00	30	#FA8072
+pathway	gNMG16	Leishmaniasis	0.0	0.00	30	#FA8072
+pathway	gNMG16	Osteoclast differentiation	0.0	0.00	30	#FA8072
+pathway	gNMG16	Lipid and atherosclerosis	0.0	0.00	30	#FA8072
+pathway	gNMG16	Salmonella infection	0.0	0.00	30	#FA8072
+pathway	gNMG16	Tuberculosis	0.0	0.00	30	#FA8072
+pathway	gNMG16	Yersinia infection	0.0	0.00	30	#FA8072
+pathway	gNMG16	Chemokine signaling pathway	0.0	0.00	30	#FA8072
+pathway	gNMG16	Fc gamma R-mediated phagocytosis	0.0	0.00	30	#FA8072
+pathway	gNMG16	Protein processing in endoplasmic reticulum	0.0	0.00	30	#FA8072
+pathway	gNMG16	Lysosome	0.0	0.00	30	#FA8072
+pathway	gNMG16	Various types of N-glycan biosynthesis	0.0	0.00	30	#FA8072
+pathway	gNMG16	Autophagy - animal	0.0	0.00	30	#FA8072
+pathway	gNMG16	Glycosaminoglycan degradation	0.0	0.00	30	#FA8072
+pathway	gNMG16	Sphingolipid metabolism	0.0	0.00	30	#FA8072
+pathway	gNMG16	Chagas disease	0.0	0.00	30	#FA8072
+pathway	gNMG16	Endocytosis	0.0	0.00	30	#FA8072
+pathway	gNMG16	Phagosome	0.0	0.00	30	#FA8072
+pathway	gNMG16	Rheumatoid arthritis	0.0	0.00	30	#FA8072
+pathway	gNMG16	Cytosolic DNA-sensing pathway	0.0	0.00	30	#FA8072
+pathway	gNMG16	Hepatitis C	0.0	0.00	30	#FA8072
+pathway	gNMG16	RIG-I-like receptor signaling pathway	0.0	0.00	30	#FA8072
+pathway	gNMG16	Influenza A	0.0	0.00	30	#FA8072
+pathway	gNMG16	NOD-like receptor signaling pathway	0.0	0.00	30	#FA8072
+pathway	gNMG16	Ribosome	0.0	0.00	30	#FA8072
+pathway	gNMG16	Coronavirus disease - COVID-19	0.0	0.00	30	#FA8072
+pathway	gNMG16	Asthma	0.0	0.00	30	#FA8072
+pathway	gNMG16	Measles	0.0	0.00	30	#FA8072
+pathway	gNMG16	Epstein-Barr virus infection	0.0	0.00	30	#FA8072
+pathway	gNMG16	Ubiquitin mediated proteolysis	0.0	0.00	30	#FA8072
+pathway	gNMG16	Apoptosis	0.0	0.00	30	#FA8072
+pathway	gNMG16	Human T-cell leukemia virus 1 infection	0.0	0.00	30	#FA8072
+pathway	gNMG16	NF-kappa B signaling pathway	0.0	0.00	30	#FA8072
+pathway	gNMG16	TNF signaling pathway	0.0	0.00	30	#FA8072
+pathway	gNMG16	Toxoplasmosis	0.0	0.00	30	#FA8072
+pathway	gNMG16	Antigen processing and presentation	0.0	0.00	30	#FA8072
+pathway	gNMG16	Graft-versus-host disease	0.0	0.00	30	#FA8072
+pathway	gNMG16	Intestinal immune network for IgA production	0.0	0.00	30	#FA8072
+expression	gNMG14	cNMG9	2.40	0.0	30	#E9967A
+expression	gNMG14	cNMG12	0.60	0.0	30	#E9967A
+expression	gNMG14	cNMG5	-0.80	0.0	30	#E9967A
+expression	gNMG14	cNMG2	0.80	0.0	30	#E9967A
+expression	gNMG14	cNMG11	0.20	0.0	30	#E9967A
+expression	gNMG14	cNMG6	-0.40	0.0	30	#E9967A
+expression	gNMG14	cNMG10	-0.60	0.0	30	#E9967A
+expression	gNMG14	cNMG1	-0.20	0.0	30	#E9967A
+expression	gNMG14	cNMG4	-0.20	0.0	30	#E9967A
+expression	gNMG14	cNMG3	-0.40	0.0	30	#E9967A
+expression	gNMG14	cNMG7	-0.80	0.0	30	#E9967A
+expression	gNMG14	cNMG8	1.80	0.0	30	#E9967A
+pathway	gNMG14	Spliceosome	0.0	0.00	30	#E9967A
+pathway	gNMG14	Pathways of neurodegeneration - multiple diseases	0.0	0.00	30	#E9967A
+pathway	gNMG14	Huntington disease	0.0	0.00	30	#E9967A
+pathway	gNMG14	Oxidative phosphorylation	0.0	0.00	30	#E9967A
+pathway	gNMG14	Amyotrophic lateral sclerosis	0.0	0.00	30	#E9967A
+pathway	gNMG14	Parkinson disease	0.0	0.00	30	#E9967A
+pathway	gNMG14	Alzheimer disease	0.0	0.00	30	#E9967A
+pathway	gNMG14	Prion disease	0.0	0.00	30	#E9967A
+pathway	gNMG14	Leishmaniasis	0.0	0.00	30	#E9967A
+pathway	gNMG14	Osteoclast differentiation	0.0	0.00	30	#E9967A
+pathway	gNMG14	Lipid and atherosclerosis	0.0	0.00	30	#E9967A
+pathway	gNMG14	Salmonella infection	0.0	0.00	30	#E9967A
+pathway	gNMG14	Tuberculosis	0.0	0.00	30	#E9967A
+pathway	gNMG14	Yersinia infection	0.0	0.00	30	#E9967A
+pathway	gNMG14	Chemokine signaling pathway	0.0	0.00	30	#E9967A
+pathway	gNMG14	Fc gamma R-mediated phagocytosis	0.0	0.00	30	#E9967A
+pathway	gNMG14	Protein processing in endoplasmic reticulum	0.0	0.00	30	#E9967A
+pathway	gNMG14	Lysosome	0.0	0.00	30	#E9967A
+pathway	gNMG14	Various types of N-glycan biosynthesis	0.0	0.00	30	#E9967A
+pathway	gNMG14	Autophagy - animal	0.0	0.00	30	#E9967A
+pathway	gNMG14	Glycosaminoglycan degradation	0.0	0.00	30	#E9967A
+pathway	gNMG14	Sphingolipid metabolism	0.0	0.00	30	#E9967A
+pathway	gNMG14	Chagas disease	0.0	0.00	30	#E9967A
+pathway	gNMG14	Endocytosis	0.0	0.00	30	#E9967A
+pathway	gNMG14	Phagosome	0.0	0.00	30	#E9967A
+pathway	gNMG14	Rheumatoid arthritis	0.0	0.00	30	#E9967A
+pathway	gNMG14	Cytosolic DNA-sensing pathway	0.0	0.00	30	#E9967A
+pathway	gNMG14	Hepatitis C	0.0	0.00	30	#E9967A
+pathway	gNMG14	RIG-I-like receptor signaling pathway	0.0	0.00	30	#E9967A
+pathway	gNMG14	Influenza A	0.0	0.00	30	#E9967A
+pathway	gNMG14	NOD-like receptor signaling pathway	0.0	0.00	30	#E9967A
+pathway	gNMG14	Ribosome	0.0	0.00	30	#E9967A
+pathway	gNMG14	Coronavirus disease - COVID-19	0.0	0.00	30	#E9967A
+pathway	gNMG14	Asthma	0.0	0.00	30	#E9967A
+pathway	gNMG14	Measles	0.0	0.00	30	#E9967A
+pathway	gNMG14	Epstein-Barr virus infection	0.0	0.00	30	#E9967A
+pathway	gNMG14	Ubiquitin mediated proteolysis	0.0	0.00	30	#E9967A
+pathway	gNMG14	Apoptosis	0.0	0.00	30	#E9967A
+pathway	gNMG14	Human T-cell leukemia virus 1 infection	0.0	0.00	30	#E9967A
+pathway	gNMG14	NF-kappa B signaling pathway	0.0	0.00	30	#E9967A
+pathway	gNMG14	TNF signaling pathway	0.0	0.00	30	#E9967A
+pathway	gNMG14	Toxoplasmosis	0.0	0.00	30	#E9967A
+pathway	gNMG14	Antigen processing and presentation	0.0	0.00	30	#E9967A
+pathway	gNMG14	Graft-versus-host disease	0.0	0.00	30	#E9967A
+pathway	gNMG14	Intestinal immune network for IgA production	0.0	0.00	30	#E9967A
+expression	gNMG2	cNMG9	-0.60	0.0	520	#6A3D9A
+expression	gNMG2	cNMG12	-0.80	0.0	520	#6A3D9A
+expression	gNMG2	cNMG5	0.40	0.0	520	#6A3D9A
+expression	gNMG2	cNMG2	-0.60	0.0	520	#6A3D9A
+expression	gNMG2	cNMG11	-0.60	0.0	520	#6A3D9A
+expression	gNMG2	cNMG6	0.40	0.0	520	#6A3D9A
+expression	gNMG2	cNMG10	0.20	0.0	520	#6A3D9A
+expression	gNMG2	cNMG1	0.20	0.0	520	#6A3D9A
+expression	gNMG2	cNMG4	0.10	0.0	520	#6A3D9A
+expression	gNMG2	cNMG3	0.20	0.0	520	#6A3D9A
+expression	gNMG2	cNMG7	0.10	0.0	520	#6A3D9A
+expression	gNMG2	cNMG8	3.40	0.0	520	#6A3D9A
+pathway	gNMG2	Spliceosome	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Pathways of neurodegeneration - multiple diseases	0.0	0.80	520	#6A3D9A
+pathway	gNMG2	Huntington disease	0.0	0.80	520	#6A3D9A
+pathway	gNMG2	Oxidative phosphorylation	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Amyotrophic lateral sclerosis	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Parkinson disease	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Alzheimer disease	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Prion disease	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Leishmaniasis	0.0	2.20	520	#6A3D9A
+pathway	gNMG2	Osteoclast differentiation	0.0	1.60	520	#6A3D9A
+pathway	gNMG2	Lipid and atherosclerosis	0.0	1.90	520	#6A3D9A
+pathway	gNMG2	Salmonella infection	0.0	2.10	520	#6A3D9A
+pathway	gNMG2	Tuberculosis	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Yersinia infection	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Chemokine signaling pathway	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Fc gamma R-mediated phagocytosis	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Protein processing in endoplasmic reticulum	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Lysosome	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Various types of N-glycan biosynthesis	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Autophagy - animal	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Glycosaminoglycan degradation	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Sphingolipid metabolism	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Chagas disease	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Endocytosis	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Phagosome	0.0	1.50	520	#6A3D9A
+pathway	gNMG2	Rheumatoid arthritis	0.0	1.50	520	#6A3D9A
+pathway	gNMG2	Cytosolic DNA-sensing pathway	0.0	1.80	520	#6A3D9A
+pathway	gNMG2	Hepatitis C	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	RIG-I-like receptor signaling pathway	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Influenza A	0.0	1.40	520	#6A3D9A
+pathway	gNMG2	NOD-like receptor signaling pathway	0.0	1.50	520	#6A3D9A
+pathway	gNMG2	Ribosome	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Coronavirus disease - COVID-19	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Asthma	0.0	0.00	520	#6A3D9A
+pathway	gNMG2	Measles	0.0	2.60	520	#6A3D9A
+pathway	gNMG2	Epstein-Barr virus infection	0.0	2.70	520	#6A3D9A
+pathway	gNMG2	Ubiquitin mediated proteolysis	0.0	2.70	520	#6A3D9A
+pathway	gNMG2	Apoptosis	0.0	2.80	520	#6A3D9A
+pathway	gNMG2	Human T-cell leukemia virus 1 infection	0.0	2.90	520	#6A3D9A
+pathway	gNMG2	NF-kappa B signaling pathway	0.0	2.90	520	#6A3D9A
+pathway	gNMG2	TNF signaling pathway	0.0	2.90	520	#6A3D9A
+pathway	gNMG2	Toxoplasmosis	0.0	2.30	520	#6A3D9A
+pathway	gNMG2	Antigen processing and presentation	0.0	2.20	520	#6A3D9A
+pathway	gNMG2	Graft-versus-host disease	0.0	2.40	520	#6A3D9A
+pathway	gNMG2	Intestinal immune network for IgA production	0.0	2.40	520	#6A3D9A
