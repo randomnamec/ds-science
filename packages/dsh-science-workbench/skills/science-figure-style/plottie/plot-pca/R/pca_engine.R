@@ -1028,4 +1028,12 @@ if (sys.nframe() == 0L && !interactive()) {
   for (w in res$warnings) message("WARNING: ", w)
   save_pca(res, opt$out, dpi = as.integer(opt$dpi))
   message("wrote ", opt$out, " n_samples=", res$counts$n_samples, " n_groups=", res$counts$n_groups)
+  tryCatch({
+    launcher <- file.path(dirname(SKILL_DIR), "shiny_launcher.py")
+    if (file.exists(launcher) && Sys.getenv("PLOTTIE_INTERNAL_RENDER") != "1") {
+      system2("python3", c(launcher, "--notify", "--skill", basename(SKILL_DIR), "--template", opt$template,
+                           "--input", if (!is.null(opt$input)) opt$input else "", "--out", opt$out),
+              stdout = FALSE, stderr = FALSE, wait = FALSE)
+    }
+  }, error = function(e) NULL)
 }

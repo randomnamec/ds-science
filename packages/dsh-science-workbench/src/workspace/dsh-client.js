@@ -109,14 +109,14 @@ window.__ModuleLoader__.load({
       },
       {
         id:'plotting',title:'各类生物信息学图像绘图与调整',
-        description:'从结果表或内置 Plottie 72 套顶刊模板（Spec v2.0.0）绘制图形，支持 R/Python 双引擎 1:1 渲染与 Shiny 调参。',
+        description:'从结果表或内置 Plottie 72 套顶刊模板（Spec v2.0.0）绘制图形，支持 R/Python 双引擎 1:1 渲染与 Shiny 弹窗调参。',
         inputs:['用于绘图的数据表（如 DESeq2/edgeR/clusterProfiler/WGCNA 结果表）或已登记的数据与绘图代码。','图形类型或 Plottie 顶刊模板 ID（如 volcano_104632、pca_17028、heatmap_79631、gsea_44807）、分组与样本量信息。'],
         prompt:`请根据 <results.tsv> 使用 Plottie 顶刊模板 <volcano_104632 / pca_17028 / heatmap_79631 / gsea_44807 / enrichment_dot_52553 / enrichment_bar_105687 / wgcna_25763> 绘制 <火山图 / PCA / 热图 / GSEA / 富集气泡图 / 富集条形图 / WGCNA>。
 列名与含义：<自动映射或手动指定 col_x / col_y / feature_id>；样本量设计：<n_group1=3 vs n_group2=3>。
 请先通过 DataContract 与样本量统计护栏检查数据是否适合该图形（如 1v1 无重复禁止画普通 P 值火山图，WGCNA 需 N≥15），再调用 R 或 Python 双引擎 1:1 渲染。
 尺寸：<宽 × 高>；字体：<Arial>；配色：<模板原刊配色或自定义色板>；导出：<PDF / SVG / PNG 矢量与高分位图 + 零依赖独立 .R / .py 脚本>。
-调整坐标轴、阈值线、图例与 Top N 基因避让标注；并提供 Shiny Studio 交互调参入口以便继续微调。`,
-        outputs:'PDF/SVG/PNG 出版级图稿、零依赖可复跑 .R/.py 独立脚本、DataContract 诊断记录；可通过 Shiny Studio 交互微调。',
+调整坐标轴、阈值线、图例与 Top N 基因避让标注；渲染完成后自动启动 Shiny Studio 后台服务并弹窗询问用户是否立即打开 Shiny 交互调参（若选择打开则自动加载当前数据与模板，若选择暂不打开则保留右上角「Shiny 调参」按钮及 open_shiny_studio.command / .html 随时打开入口）。`,
+        outputs:'PDF/SVG/PNG 出版级图稿、零依赖可复跑 .R/.py 独立脚本、DataContract 诊断记录；渲染后自动弹窗确认是否打开 Shiny Studio 并永久保留一键重开入口。',
       },
       {
         id:'reconstruction',title:'复现好图',
@@ -185,14 +185,14 @@ For suitable chromatin assays, analyze peaks, differential regions, annotations 
 Keep assay-specific steps distinct, and report multiple-testing correction and replicate concordance.
 Deliver QC, signal tracks / heatmaps, region tables, reproducible code and methods.`,
         outputs:'Assay-specific QC, signal or methylation figures, differential regions, annotations, statistics and scripts.'},
-      plotting:{title:'Plotting & refinement',description:'Render publication figures with 72 Plottie Spec v2.0.0 journal templates (1:1 R & Python engines) and Shiny Studio refinement.',
+      plotting:{title:'Plotting & refinement',description:'Render publication figures with 72 Plottie Spec v2.0.0 journal templates (1:1 R & Python engines) and Shiny Studio popup refinement.',
         inputs:['The source result table (e.g. DESeq2, edgeR, clusterProfiler, WGCNA), or registered data and plotting code.','Plot type or Plottie template ID (e.g. volcano_104632, pca_17028, heatmap_79631, gsea_44807), sample-size design and export requirements.'],
         prompt:`Plot <volcano / PCA / heatmap / GSEA / enrichment dot / enrichment bar / WGCNA> from <results.tsv> using Plottie template <volcano_104632 / pca_17028 / heatmap_79631 / gsea_44807>.
 Column definitions: <auto-detect via DataContract or specify col_x / col_y>; sample-size design: <n_group1=3 vs n_group2=3>.
 First verify that the data and sample-size statistical guardrails support this plot, then render via the 1:1 R or Python engine.
 Dimensions: <width × height>; font: <Arial>; palette: <journal template palette or custom>; export: <PDF / SVG / PNG + standalone .R / .py script>.
-Refine axes, threshold lines, legends and non-overlapping Top N labels; provide a Shiny Studio entry for interactive parameter tuning.`,
-        outputs:'Publication PDF/SVG/PNG figures, zero-dependency standalone .R/.py scripts, DataContract diagnostics and interactive Shiny Studio refinement.'},
+Refine axes, threshold lines, legends and non-overlapping Top N labels; after rendering, automatically launch the Shiny Studio daemon and pop up a prompt asking whether to open Shiny Studio immediately (or keep the persistent header button and open_shiny_studio.command / .html entry for later).`,
+        outputs:'Publication PDF/SVG/PNG figures, zero-dependency standalone .R/.py scripts, DataContract diagnostics, automatic Shiny Studio popup prompt and persistent reopen entry.'},
       reconstruction:{title:'Figure reconstruction',description:'Recreate a reference figure or apply a curated Plottie journal template with 1:1 R/Python code and provenance tracking.',
         inputs:['A reference image, paper PDF and page, or a Plottie template ID (72 Spec v2.0.0 templates across 7 core skills / 477 presets across 32 omics categories).','Source data table, column-to-panel mapping, sample-size design, dimensions and export format.'],
         prompt:`Recreate <reference image / Plottie template ID e.g. volcano_104632 (Molecular Cell 2025 Fig 5f)>, focusing on <panel labels>.
@@ -229,13 +229,13 @@ Deliver a traceable report and figure index, identifying completed and outstandi
           steps:[
             '1. 浏览顶刊模板库：运行 science-workbench plottie list 查看 7 大核心双引擎技能（plot-volcano、plot-pca、plot-heatmap、plot-gsea、plot-enrichment-dot、plot-enrichment-bar、plot-wgcna，共 72 套 Spec v2.0.0 顶刊模板）及 32 类组学 477 套预设。',
             '2. 自动列名映射与统计护栏：传入上游结果表（如 DESeq2、edgeR、Seurat、clusterProfiler、WGCNA），DataContract 自动识别 gene_symbol / log2FoldChange / padj 等别名；无匹配列时严格抛错 DataContractError（绝不按列序号盲猜），并检查样本量护栏（如 1v1 拦截 P 值火山图、WGCNA 要求 N≥15）。',
-            '3. 双引擎 1:1 渲染与导出独立脚本：指定 --engine python 或 --engine r，一键输出 PDF / PNG / SVG 并通过 --export-script 导出零外部配置依赖的独立 .R 或 .py 脚本。',
-            '4. 新图自动分析复刻入库与 Shiny 调参：运行 science-workbench plottie ingest --image <新图路径> 自动提取色板/边框/网格、Python+R 双引擎 1:1 复刻并注册到模板库；或运行 plottie studio 启动可视化调参门户。',
+            '3. 双引擎 1:1 渲染与自动弹窗调参：指定 --engine python 或 --engine r，一键输出 PDF / PNG / SVG 及独立 .R / .py 脚本；渲染完成后自动启动后台 Shiny Studio 并弹窗询问是否立即打开调参（若暂不打开，仍可通过顶部「Shiny 调参」按钮、open_shiny_studio.command 或 plottie open-shiny 随时打开）。',
+            '4. 新图自动分析复刻入库：运行 science-workbench plottie ingest --image <新图路径> 自动提取色板/边框/网格、Python+R 双引擎 1:1 复刻并注册到模板库。',
           ],
           code:`# 1) 查看火山图 12 套顶刊模板 (Nature / Cell / Nature Medicine / Molecular Cell 等)
 node packages/dsh-science-workbench/bin/science.mjs plottie list plot-volcano
 
-# 2) 用 DESeq2 结果表渲染 Molecular Cell 2025 (volcano_104632) 模板并导出独立 R 脚本
+# 2) 渲染 Molecular Cell 2025 (volcano_104632) 模板，自动弹窗询问是否打开 Shiny Studio 并保留随时重开入口
 node packages/dsh-science-workbench/bin/science.mjs plottie render \\
   --skill plot-volcano --template volcano_104632 \\
   --input ./deseq2_results.tsv --engine python \\
@@ -244,27 +244,27 @@ node packages/dsh-science-workbench/bin/science.mjs plottie render \\
   --params '{"x_cutoff":1.0,"p_cutoff":0.05,"top_n_labels":8}' \\
   --design '{"n_group1":3,"n_group2":3}'
 
-# 3) 传入新的好看图片，自动分析色板与版式、Python+R 双引擎 1:1 复刻并永久加入模板库
+# 3) 若此前选择了「暂不打开」，后续随时一键重新打开最近一次渲染的 Shiny Studio
+node packages/dsh-science-workbench/bin/science.mjs plottie open-shiny
+# 或直接双击输出目录中的 ./output/open_shiny_studio.command / open_shiny_studio.html
+
+# 4) 传入新的好看图片，自动分析色板与版式、Python+R 双引擎 1:1 复刻并永久加入模板库
 node packages/dsh-science-workbench/bin/science.mjs plottie ingest \\
   --image ./my_new_figure.png --skill plot-volcano \\
   --template-id volcano_my_custom_2026 --name "Custom Volcano" \\
-  --input ./deseq2_results.tsv
-
-# 4) 运行完整 RNA-seq 下游端到端示例或启动交互式 Web Studio
-node packages/dsh-science-workbench/examples/plottie-rnaseq-downstream/run_example.mjs
-node packages/dsh-science-workbench/bin/science.mjs plottie studio --port 8780`,
+  --input ./deseq2_results.tsv`,
         },
         en:{
           steps:[
             '1. Browse journal templates: Run science-workbench plottie list to inspect 7 core dual-engine skills (plot-volcano, plot-pca, plot-heatmap, plot-gsea, plot-enrichment-dot, plot-enrichment-bar, plot-wgcna; 72 Spec v2.0.0 templates) plus 477 presets across 32 omics categories.',
             '2. Auto column mapping & statistical guardrails: Pass upstream tables (DESeq2, edgeR, Seurat, clusterProfiler, WGCNA); DataContract maps aliases automatically, raises DataContractError on unknown headers (never guessing by column index), and enforces sample-size guardrails (blocking 1v1 p-value volcanos or N<8 WGCNA).',
-            '3. 1:1 Python & R rendering + standalone script export: Choose --engine python or --engine r to generate PDF / PNG / SVG and export a self-contained .R or .py script via --export-script.',
-            '4. Auto-ingest new figures & Shiny Studio: Run science-workbench plottie ingest --image <figure.png> to auto-extract palette/frame/grid, reproduce in Python & R, and register into the template library; or run plottie studio for live tuning.',
+            '3. 1:1 Python & R rendering + Shiny Studio popup confirmation: Choose --engine python or --engine r to generate PDF / PNG / SVG and standalone .R / .py scripts; upon completion, a popup asks whether to open Shiny Studio immediately or keep the persistent reopen entry (Shiny Studio header button, open_shiny_studio.command, or plottie open-shiny).',
+            '4. Auto-ingest new figures: Run science-workbench plottie ingest --image <figure.png> to auto-extract palette/frame/grid, reproduce in Python & R, and register into the template library.',
           ],
           code:`# 1) List the 12 curated volcano templates (Nature / Cell / Molecular Cell, etc.)
 node packages/dsh-science-workbench/bin/science.mjs plottie list plot-volcano
 
-# 2) Render Molecular Cell 2025 (volcano_104632) from DESeq2 table & export standalone R script
+# 2) Render Molecular Cell 2025 (volcano_104632) & pop up Shiny Studio confirmation
 node packages/dsh-science-workbench/bin/science.mjs plottie render \\
   --skill plot-volcano --template volcano_104632 \\
   --input ./deseq2_results.tsv --engine python \\
@@ -273,15 +273,15 @@ node packages/dsh-science-workbench/bin/science.mjs plottie render \\
   --params '{"x_cutoff":1.0,"p_cutoff":0.05,"top_n_labels":8}' \\
   --design '{"n_group1":3,"n_group2":3}'
 
-# 3) Give ds-science a new figure to auto-analyze, 1:1 reproduce (Python + R) & add to library
+# 3) Re-open the most recent Shiny Studio session anytime if you previously chose "Not Now"
+node packages/dsh-science-workbench/bin/science.mjs plottie open-shiny
+# Or double-click ./output/open_shiny_studio.command / open_shiny_studio.html
+
+# 4) Give ds-science a new figure to auto-analyze, 1:1 reproduce (Python + R) & add to library
 node packages/dsh-science-workbench/bin/science.mjs plottie ingest \\
   --image ./my_new_figure.png --skill plot-volcano \\
   --template-id volcano_my_custom_2026 --name "Custom Volcano" \\
-  --input ./deseq2_results.tsv
-
-# 4) Run the end-to-end RNA-seq downstream example or launch the Web Studio Hub
-node packages/dsh-science-workbench/examples/plottie-rnaseq-downstream/run_example.mjs
-node packages/dsh-science-workbench/bin/science.mjs plottie studio --port 8780`,
+  --input ./deseq2_results.tsv`,
         },
       },
     };
@@ -473,8 +473,200 @@ node packages/dsh-science-workbench/bin/science.mjs plottie studio --port 8780`,
                   createElement('path',{d:'m6 6 12 12M6 18 18 6',stroke:'currentColor',strokeWidth:1.5,strokeLinecap:'round'})))),
             createElement(UsageHelp,{}))));
     }
+    const shinyProvider='dsh-science-workbench-shiny',shinyKind='science-shiny-studio';
+    const shinySkills=[
+      ['plot-volcano','Volcano','火山图'],
+      ['plot-pca','PCA','PCA 降维'],
+      ['plot-heatmap','Heatmap','聚类热图'],
+      ['plot-gsea','GSEA','GSEA 富集'],
+      ['plot-enrichment-dot','Enrich Dot','富集气泡'],
+      ['plot-enrichment-bar','Enrich Bar','富集条形'],
+      ['plot-wgcna','WGCNA','WGCNA 网络'],
+    ];
+    const shinyLabels={
+      en:{
+        tab:'Science · Shiny Studio',
+        button:'Shiny Studio',
+        buttonTitle:'Open interactive Plottie Shiny Studio for parameter tuning',
+        modalTitle:'Plottie Figure Rendered — Open Shiny Studio?',
+        modalDesc:'Your figure has been rendered. Would you like to open Shiny Studio now with your data and template pre-loaded, or keep the entry for later?',
+        openNow:'Open Shiny Studio Now',
+        later:'Not Now (Keep Re-open Entry)',
+        hub:'72-Template Hub',
+        external:'Open in Browser',
+        starting:'Starting Plottie Shiny Studio daemon…',
+        reopenHint:'Tip: You can re-open Shiny Studio anytime via the "Shiny Studio" header button or open_shiny_studio.command in your output folder.',
+      },
+      zh:{
+        tab:'Science · Shiny 调参',
+        button:'Shiny 调参',
+        buttonTitle:'打开 Plottie Shiny Studio 交互式图表调参工作台',
+        modalTitle:'Plottie 图表渲染完成 — 是否打开 Shiny 调参？',
+        modalDesc:'当前图表已完成双引擎渲染。是否立即打开已预载当前数据与模板参数的 Shiny Studio 进行交互微调？若暂不打开，将继续保留顶部「Shiny 调参」按钮与输出目录下的 open_shiny_studio.command 随时重开入口。',
+        openNow:'立即打开 Shiny 调参',
+        later:'暂不打开（保留入口）',
+        hub:'72 模板总览',
+        external:'浏览器新窗口打开',
+        starting:'正在启动 Plottie Shiny Studio 调参服务…',
+        reopenHint:'提示：后续可随时点击右上角「Shiny 调参」按钮，或双击输出目录中的 open_shiny_studio.command 重新打开。',
+      },
+    };
+    const shinyStudio=(()=>{
+      let state={status:'IDLE',render:null,studioUrl:null,hubUrl:null,promptedId:null,promptOpen:false},csrf=null,timer=null;
+      const listeners=new Set(),publish=value=>{state=value;for(const listener of listeners)listener();};
+      const poll=async(session='')=>{
+        try{
+          const q=session?'?session='+encodeURIComponent(session):'';
+          const res=await fetch('/science/workspace/plottie-studio'+q,{credentials:'same-origin'});
+          if(!res.ok)return state;
+          const data=await res.json();
+          if(typeof data?.csrf==='string')csrf=data.csrf;
+          const render=data?.render??null;
+          const isNewPending=Boolean(render?.render_id&&render.user_choice==='pending'&&render.render_id!==state.promptedId);
+          publish({
+            ...state,
+            status:data?.status??state.status,
+            render,
+            studioUrl:data?.studioUrl??render?.studio_url??state.studioUrl,
+            hubUrl:data?.hubUrl??render?.hub_url??state.hubUrl,
+            promptedId:isNewPending?render.render_id:state.promptedId,
+            promptOpen:isNewPending?true:(render?.user_choice==='pending'?state.promptOpen:false),
+          });
+        }catch{}
+        return state;
+      };
+      const act=async(action,extra={},session='')=>{
+        try{
+          if(!csrf)await poll(session);
+          const q=session?'?session='+encodeURIComponent(session):'';
+          const res=await fetch('/science/workspace/plottie-studio'+q,{
+            method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({action,...extra,csrf}),
+          });
+          if(!res.ok)return state;
+          const data=await res.json();
+          if(typeof data?.csrf==='string')csrf=data.csrf;
+          const render=data?.render??state.render;
+          publish({
+            ...state,
+            status:data?.status??state.status,
+            render,
+            studioUrl:data?.studioUrl??data?.studio_url??render?.studio_url??state.studioUrl,
+            hubUrl:data?.hubUrl??data?.hub_url??render?.hub_url??state.hubUrl,
+            promptOpen:false,
+          });
+        }catch{}
+        return state;
+      };
+      const loop=session=>{
+        clearTimeout(timer);
+        timer=setTimeout(async()=>{
+          if(document.visibilityState==='visible')await poll(session);
+          loop(session);
+        },3800);
+      };
+      const start=session=>{
+        poll(session);loop(session);
+        return()=>clearTimeout(timer);
+      };
+      return {
+        getSnapshot:()=>state,
+        subscribe:listener=>{listeners.add(listener);return()=>listeners.delete(listener);},
+        poll,
+        open:(extra={},session='')=>act('open',extra,session),
+        ensure:(extra={},session='')=>act('ensure',extra,session),
+        dismiss:(session='')=>act('dismiss',{},session),
+        start,
+      };
+    })();
     function HelpTabTitle() {
       const [language]=useLanguage();return createElement('span',null,'Science · '+copy[language].title);
+    }
+    function ShinyTabTitle() {
+      const [language]=useLanguage();return createElement('span',null,shinyLabels[language].tab);
+    }
+    function ShinyStudioPane({scienceSessionId}) {
+      const [language]=useLanguage(),state=useSyncExternalStore(shinyStudio.subscribe,shinyStudio.getSnapshot);
+      const [activeSkill,setActiveSkill]=useState(null),[showHub,setShowHub]=useState(false);
+      const labels=shinyLabels[language];
+      useEffect(()=>{shinyStudio.ensure({},scienceSessionId);},[scienceSessionId]);
+      const baseHub=state.hubUrl||'http://127.0.0.1:8780/';
+      const chosenSkill=activeSkill||state.render?.skill_id||'plot-volcano';
+      const tplQuery=state.render?.template_id&&(!activeSkill||activeSkill===state.render.skill_id)?'&tpl='+encodeURIComponent(state.render.template_id):'';
+      const targetUrl=showHub?baseHub:(baseHub.replace(/\/$/,'')+'/studio/'+chosenSkill+'/?autoload=1'+tplQuery);
+      return createElement('div',{className:'science-shiny-pane'},
+        createElement('link',{rel:'stylesheet',href:'/science/workspace/help.css'}),
+        createElement('div',{className:'science-shiny-toolbar'},
+          createElement('div',{className:'science-shiny-skills'},
+            ...shinySkills.map(([id,enName,zhName])=>createElement('button',{
+              key:id,type:'button',
+              className:'science-shiny-skill-btn'+(!showHub&&chosenSkill===id?' active':''),
+              onClick:()=>{setShowHub(false);setActiveSkill(id);},
+            },language==='en'?enName:zhName)),
+            createElement('button',{
+              type:'button',
+              className:'science-shiny-skill-btn'+(showHub?' active':''),
+              onClick:()=>setShowHub(true),
+            },labels.hub)),
+          createElement('a',{
+            className:'science-shiny-ext-link',
+            href:targetUrl,target:'_blank',rel:'noopener noreferrer',
+          },labels.external)),
+        createElement('iframe',{
+          title:'Science · Plottie Shiny Studio',
+          src:targetUrl,
+          style:{display:'block',flex:1,width:'100%',height:'100%',minHeight:0,border:0},
+        }));
+    }
+    function OpenShinyStudio({openShiny,scienceSessionId}) {
+      const [language]=useLanguage(),state=useSyncExternalStore(shinyStudio.subscribe,shinyStudio.getSnapshot);
+      const dialog=useRef(null),labels=shinyLabels[language];
+      useEffect(()=>shinyStudio.start(scienceSessionId),[scienceSessionId]);
+      useEffect(()=>{
+        const el=dialog.current;if(!el)return;
+        if(state.promptOpen&&!el.open){try{el.showModal();}catch{}}
+        else if(!state.promptOpen&&el.open){try{el.close();}catch{}}
+      },[state.promptOpen]);
+      const hasRender=Boolean(state.render?.template_id);
+      return createElement(Fragment,null,
+        createElement('button',{
+          type:'button',
+          className:'science-shiny-header-btn',
+          'data-ready':hasRender,
+          title:hasRender?`${labels.buttonTitle} (${state.render.template_id})`:labels.buttonTitle,
+          onClick:()=>{shinyStudio.open({skill:state.render?.skill_id,templateId:state.render?.template_id},scienceSessionId);openShiny();},
+          style:{font:'inherit',fontSize:12,color:'inherit',background:'transparent',border:'1px solid currentColor',borderRadius:6,padding:'4px 9px',cursor:'pointer',display:'inline-flex',alignItems:'center',gap:5,whiteSpace:'nowrap'},
+        },
+          hasRender&&createElement('span',{style:{width:6,height:6,borderRadius:'50%',background:'#10b981',display:'inline-block'}}),
+          labels.button),
+        createElement('dialog',{
+          ref:dialog,
+          className:'science-shiny-modal',
+          'aria-label':labels.modalTitle,
+          onClose:()=>shinyStudio.dismiss(scienceSessionId),
+        },
+          state.promptOpen&&state.render&&createElement('div',{className:'science-shiny-modal-card'},
+            createElement('h3',{className:'science-shiny-modal-title'},labels.modalTitle),
+            createElement('p',{className:'science-shiny-modal-desc'},labels.modalDesc),
+            createElement('div',{className:'science-shiny-modal-meta'},
+              createElement('span',null,'Skill: '+(state.render.skill_id||'plot-volcano')),
+              createElement('span',null,'Template: '+(state.render.template_id||'default'))),
+            createElement('p',{className:'science-shiny-modal-hint'},labels.reopenHint),
+            createElement('div',{className:'science-shiny-modal-actions'},
+              createElement('button',{
+                type:'button',
+                className:'science-shiny-btn-secondary',
+                onClick:()=>shinyStudio.dismiss(scienceSessionId),
+              },labels.later),
+              createElement('button',{
+                type:'button',
+                className:'science-shiny-btn-primary',
+                autoFocus:true,
+                onClick:async()=>{
+                  await shinyStudio.open({skill:state.render.skill_id,templateId:state.render.template_id},scienceSessionId);
+                  openShiny();
+                },
+              },labels.openNow)))));
     }
     function Workspace({scienceSessionId}) {
       return createElement('iframe',{
@@ -501,6 +693,19 @@ node packages/dsh-science-workbench/bin/science.mjs plottie studio --port 8780`,
           name:'conversation.session.header.actions',id:'science-workspace-open',
           inject:sessionId=>({openScience:()=>ctx.sidebarRight.openTabIn(sessionId,kind)}),
         },OpenWorkspace)),'science-workspace.header');
+        ctx.effect(()=>ctx.sidebarRightTabs.register({id:shinyProvider,kind:shinyKind,multiple:false,priority:'extension',
+          title:()=> shinyLabels[readLanguage()].tab,guide:[{id:'science-shiny-studio',order:24.5,title:()=> shinyLabels[readLanguage()].tab,
+            description:()=> readLanguage()==='en'?'Interactive Plottie Shiny Studio for parameter tuning':'Plottie 顶刊图表双引擎交互调参工作台'}]}),'science-shiny.tab');
+        ctx.effect(()=>ctx.slots.inject('sidebar.right.pane.tab',()=>ctx.slots.register({
+          name:'sidebar.right.pane.tab',key:shinyProvider,inject:sessionId=>({scienceSessionId:sessionId}),
+        },ShinyStudioPane)),'science-shiny.body');
+        ctx.effect(()=>ctx.slots.inject('sidebar.right.pane.tab.title',()=>ctx.slots.register({
+          name:'sidebar.right.pane.tab.title',key:shinyProvider,
+        },ShinyTabTitle)),'science-shiny.title');
+        ctx.effect(()=>ctx.slots.inject('conversation.session.header.actions',()=>ctx.slots.register({
+          name:'conversation.session.header.actions',id:'science-shiny-studio-open',order:-3,
+          inject:sessionId=>({scienceSessionId:sessionId,openShiny:()=>ctx.sidebarRight.openTabIn(sessionId,shinyKind)}),
+        },OpenShinyStudio)),'science-shiny.header');
         ctx.effect(()=>ctx.sidebarRightTabs.register({id:helpProvider,kind:helpKind,multiple:false,priority:'extension',
           title:()=> 'Science · '+copy[readLanguage()].title,guide:[{id:'science-usage-help',order:24,title:()=> 'Science · '+copy[readLanguage()].title,
             description:()=> readLanguage()==='en'?'Seven analysis, figure and report workflows':'分析、绘图与报告的七类示例'}]}),'science-help.tab');

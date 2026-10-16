@@ -3,6 +3,7 @@ import { timingSafeEqual,randomBytes } from 'node:crypto';
 import { fail } from '../store.mjs';
 import { lessonById } from '../classroom/catalog.mjs';
 import { classroomPage } from '../classroom/view.mjs';
+import { getPlottieStudioState, ensurePlottieShinyStudio, recordPlottieStudioChoice } from '../plottie-templates.mjs';
 
 const assets={
   'client.js':['./client.js','text/javascript; charset=utf-8'],
@@ -76,6 +77,7 @@ export function colabNotebook() {
 }
 
 export function workspaceHandler(ctx,service,workspace,tokens,classroom,updater) {
+  let plottieCsrf=null;
   return async(req,res)=>{
     try {
       if(!ctx.connection.authorizeIndex(req,res))return;
@@ -97,6 +99,37 @@ export function workspaceHandler(ctx,service,workspace,tokens,classroom,updater)
           try {const state=updater.start(args.revision);res.writeHead(202).end(JSON.stringify(state));}
           catch(error){res.writeHead(409).end(JSON.stringify({error:error.message}));}
           return;
+        }
+        res.writeHead(405).end();return;
+      }
+      if(path==='plottie-studio') {
+        res.setHeader('Content-Type','application/json; charset=utf-8');
+        let cwd=process.cwd();
+        const sessionParam=url.searchParams.get('session');
+        if(sessionParam){try{if(!ctx.sessions.get(sessionParam))await ctx.sessionController.resolveAgent(sessionParam);cwd=service.scope(sessionParam).root;}catch{}}
+        if(!plottieCsrf||Date.now()-plottieCsrf.created>=3600000)plottieCsrf={value:randomBytes(24).toString('hex'),created:Date.now()};
+        if(req.method==='GET') {
+          const state=getPlottieStudioState({cwd});
+          res.end(JSON.stringify({...state,csrf:plottieCsrf.value}));return;
+        }
+        if(req.method==='POST') {
+          const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>16384)fail('SCIENCE_FORM_TOO_LARGE');chunks.push(chunk);}
+          const args=JSON.parse(Buffer.concat(chunks).toString('utf8'));validateCSRF(req,args.csrf,plottieCsrf,ctx.connection);
+          if(args.action==='open') {
+            const launched=ensurePlottieShinyStudio({cwd,skill:args.skill,templateId:args.templateId,inputPath:args.inputPath,openBrowser:Boolean(args.openBrowser),port:args.port});
+            const state=recordPlottieStudioChoice('opened',{cwd});
+            res.end(JSON.stringify({...launched,status:'OPENED',render:state.render,csrf:plottieCsrf.value}));return;
+          }
+          if(args.action==='ensure') {
+            const launched=ensurePlottieShinyStudio({cwd,skill:args.skill,templateId:args.templateId,inputPath:args.inputPath,openBrowser:false,port:args.port});
+            const state=getPlottieStudioState({cwd});
+            res.end(JSON.stringify({...launched,status:'READY',render:state.render,csrf:plottieCsrf.value}));return;
+          }
+          if(args.action==='dismiss') {
+            const state=recordPlottieStudioChoice('deferred',{cwd});
+            res.end(JSON.stringify({...state,status:'DEFERRED',csrf:plottieCsrf.value}));return;
+          }
+          fail('PLOTTIE_STUDIO_ACTION_UNKNOWN');
         }
         res.writeHead(405).end();return;
       }

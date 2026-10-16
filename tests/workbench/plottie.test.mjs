@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { Readable } from 'node:stream';
 import {
   listPlottieSkills,
   listPlottieTemplates,
@@ -13,7 +14,11 @@ import {
   analyzePlottieFigure,
   ingestPlottieFigure,
   removePlottieTemplate,
+  getPlottieStudioState,
+  ensurePlottieShinyStudio,
+  recordPlottieStudioChoice,
 } from '../../packages/dsh-science-workbench/src/plottie-templates.mjs';
+import { workspaceHandler } from '../../packages/dsh-science-workbench/src/workspace/http.mjs';
 
 test('Plottie Spec v2.0.0 suite exposes all 7 skills (72 templates) and 32-category archive catalog', () => {
   const skills = listPlottieSkills();
@@ -104,4 +109,92 @@ test('Plottie verify suite passes and renderPlottieTemplate renders PDF/PNG/SVG 
     assert.equal(removed.catalog_total_templates, 72);
   }
 });
+
+test('Plottie Shiny Studio launcher creates persistent reopen artifacts, serves /studio/<skill>/, and supports /science/workspace/plottie-studio popup flow', async () => {
+  const workOutDir = resolve(process.cwd(), '.test_plottie_shiny_out');
+  try {
+    const out = renderPlottieTemplate({
+      skill: 'plot-volcano',
+      template: 'volcano_104632',
+      outputPrefix: join(workOutDir, 'volcano_104632'),
+      engine: 'python',
+      askShiny: false,
+    });
+    assert.equal(out.status, 'COMPLETED');
+    assert.ok(out.shinyStudio, 'shinyStudio metadata should be returned for non-tmp workspace renders');
+    assert.match(out.shinyStudio.studio_url, /\/studio\/plot-volcano\/\?tpl=volcano_104632/);
+    assert.ok(existsSync(join(workOutDir, 'open_shiny_studio.command')));
+    assert.ok(existsSync(join(workOutDir, 'open_shiny_studio.html')));
+    assert.ok(existsSync(join(workOutDir, 'shiny_studio_entry.json')));
+
+    const ensured = ensurePlottieShinyStudio({
+      skill: 'plot-volcano',
+      templateId: 'volcano_104632',
+      openBrowser: false,
+    });
+    assert.match(ensured.studio_url, /http:\/\/127\.0\.0\.1:\d+\/studio\/plot-volcano\//);
+
+    // Verify Unified Studio Hub serves both the 72-template Hub and interactive Shiny Studio
+    const studioRes = await fetch(ensured.studio_url);
+    assert.equal(studioRes.status, 200);
+    const studioHtml = await studioRes.text();
+    assert.match(studioHtml, /Plottie Shiny Studio/);
+
+    // Verify /science/workspace/plottie-studio GET & POST (dismiss / open)
+    const handler = workspaceHandler(
+      { connection: { authorizeIndex: () => true }, sessions: new Map() },
+      { scope: () => ({ root: process.cwd() }) },
+      null,
+      new Map(),
+      null,
+      null,
+    );
+    const callWorkspace = async (method, body) => {
+      const req = Readable.from(body ? [Buffer.from(JSON.stringify(body))] : []);
+      Object.assign(req, {
+        url: '/science/workspace/plottie-studio',
+        method,
+        headers: { host: 'localhost:8000', origin: 'http://localhost:8000' },
+      });
+      const res = {
+        status: 200,
+        setHeader() {},
+        writeHead(s) {
+          this.status = s;
+          return this;
+        },
+        end(b) {
+          this.body = b;
+        },
+      };
+      await handler(req, res);
+      return { status: res.status, data: JSON.parse(res.body) };
+    };
+
+    const getRes = await callWorkspace('GET');
+    assert.equal(getRes.status, 200);
+    assert.ok(getRes.data.csrf);
+    assert.equal(getRes.data.render?.template_id, 'volcano_104632');
+
+    const dismissRes = await callWorkspace('POST', { action: 'dismiss', csrf: getRes.data.csrf });
+    assert.equal(dismissRes.status, 200);
+    assert.equal(dismissRes.data.status, 'DEFERRED');
+    assert.equal(dismissRes.data.render?.user_choice, 'deferred');
+
+    const reopenRes = await callWorkspace('POST', {
+      action: 'open',
+      skill: 'plot-volcano',
+      templateId: 'volcano_104632',
+      openBrowser: false,
+      csrf: getRes.data.csrf,
+    });
+    assert.equal(reopenRes.status, 200);
+    assert.equal(reopenRes.data.status, 'OPENED');
+    assert.equal(reopenRes.data.render?.user_choice, 'opened');
+  } finally {
+    rmSync(workOutDir, { recursive: true, force: true });
+    rmSync(resolve(process.cwd(), '.plottie_studio_state.json'), { force: true });
+  }
+});
+
 

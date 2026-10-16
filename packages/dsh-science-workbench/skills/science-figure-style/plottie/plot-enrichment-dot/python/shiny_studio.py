@@ -22,6 +22,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+os.environ["PLOTTIE_INTERNAL_RENDER"] = "1"
+if str(HERE.parent.parent) not in sys.path:
+    sys.path.insert(0, str(HERE.parent.parent))
 sys.path.insert(0, str(HERE))
 PYLIB = HERE.parent.parent.parent / "_pylib"
 if PYLIB.exists():
@@ -212,8 +215,20 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         path, _, qs = self.path.partition("?")
         q = dict(kv.split("=", 1) for kv in qs.split("&") if "=" in kv)
-        if path == "/":
-            return self._send(200, PAGE.encode("utf-8"), "text/html; charset=utf-8")
+        if path in ("/", "/index.html"):
+            try:
+                import shiny_launcher
+                html = shiny_launcher.enhance_studio_page(PAGE, skill_id=SKILL_DIR.name, api_prefix="/api")
+            except Exception:
+                html = PAGE
+            return self._send(200, html.encode("utf-8"), "text/html; charset=utf-8")
+        if path == "/api/studio-state":
+            try:
+                import shiny_launcher
+                st = shiny_launcher.read_studio_state(include_data=(q.get("include_data") == "1"), skill_filter=q.get("skill"))
+                return self._json({"hub_version": "2.0.0", "render": st})
+            except Exception:
+                return self._json({"hub_version": "2.0.0", "render": None})
         if path == "/api/templates":
             return self._json({"templates": ede.list_templates(), "spec_version": ede.load_spec()["spec_version"], "r_available": bool(RSCRIPT)})
         if path == "/api/params":

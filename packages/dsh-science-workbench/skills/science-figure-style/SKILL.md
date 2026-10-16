@@ -43,6 +43,8 @@ science-workbench plottie list
 science-workbench plottie verify
 
 # 3. 使用指定顶刊模板与 Python 或 R 引擎绘图（同时导出 PDF/PNG/SVG 及独立 .R/.py 脚本）
+#    渲染完成后会自动启动后台 Shiny Studio 服务并弹出窗口询问用户是否立即打开交互调参；
+#    若选择「暂不打开」，会在输出目录保留 open_shiny_studio.command / open_shiny_studio.html 随时重开入口
 science-workbench plottie render \
   --skill plot-volcano \
   --template volcano_104632 \
@@ -51,12 +53,29 @@ science-workbench plottie render \
   --output-prefix out_volcano \
   --export-script out_volcano.R
 
-# 4. 启动统一 Web 模板画廊或单技能双引擎交互调参工作台 (Shiny / Web Studio)
+# 4. 若此前选择了「暂不打开」，可随时重新打开预载了最近一次渲染数据与模板的 Shiny Studio
+science-workbench plottie open-shiny
+
+# 5. 启动统一 Web 模板画廊或 7 大技能双引擎交互调参工作台 (Shiny / Web Studio)
 science-workbench plottie studio --port 8780
 ```
 
+### 渲染后自动弹窗确认与永久保留重开入口机制 (`plottie/shiny_launcher.py`)
+
+当通过 `plottie render`、`studio_hub.py render` 或任意 Python/R 绘图引擎完成图表渲染后，系统会自动执行以下三步：
+
+1. **后台守护进程常驻**：自动确保 Unified Plottie Shiny Studio Hub 在后台运行（默认 `http://127.0.0.1:8780`，同时挂载 72 套模板总览与 `/studio/<skill_id>/` 下全部 7 大技能的实时双引擎交互调参工作台）。
+2. **自动弹窗询问用户**：弹出确认窗口（桌面原生对话框与 DSH 工作台弹窗），询问用户是否需要立即打开 Shiny Studio：
+   - 若用户点击 **「立即打开 Shiny 调参」**：自动打开浏览器或右侧 `Science · Shiny 调参` 面板，并**自动预加载刚才渲染所用的模板 ID、输入数据表 `<results.tsv>`、阈值参数与样本量设计**，无需手工重复上传。
+   - 若用户点击 **「暂不打开（保留入口）」**：关闭弹窗，不打断当前工作流，同时继续保留后台服务与全部重开接口。
+3. **永久保留随时重开接口**：即使当时选择不打开，用户后续仍可通过以下任一方式随时一键呼出该图表的 Shiny 调参界面：
+   - **DSH 界面右上角按钮**：点击对话顶栏常驻的 **`Shiny 调参`** 按钮；
+   - **输出目录快捷入口**：双击输出目录自动生成的 `open_shiny_studio.command`（终端一键启动脚本）或 `open_shiny_studio.html`（网页一键跳转入口）；
+   - **命令行一键重开**：执行 `science-workbench plottie open-shiny`。
+
 ## Deliverable and interpretation
 
-Reusable style settings, editable plot source (`.py` and `.R`), data table and rendered preview (`.pdf`, `.png`, `.svg`). Styling must not hide outliers or alter the underlying analysis.
+Reusable style settings, editable plot source (`.py` and `.R`), data table, rendered preview (`.pdf`, `.png`, `.svg`), and persistent Shiny Studio reopen artifacts (`open_shiny_studio.command`, `open_shiny_studio.html`, `shiny_studio_entry.json`). Styling must not hide outliers or alter the underlying analysis.
 
 Read the [upstream documentation](https://matplotlib.org/stable/users/explain/customizing.html) for the installed version before using a changing model/CLI interface. Capture the actual version and command in the run record; never present this guide as evidence that inference has run.
+

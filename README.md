@@ -16,7 +16,7 @@ Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作
 
 ## 快速导航
 
-- 源码版 **0.10.0-dev.15**：集成 **Plottie Spec v2.0.0 顶刊双引擎可复现绘图系统**（7 大核心技能 · 72 套顶刊 1:1 模板 + 32 类组学 477 套预设）、**新图自动视觉解析与 1:1 复刻入库接口 (`plottie analyze/ingest`)**、交互式 Shiny Studio 门户及完整教程示例；保留 dev.14 自动更新修复与 AI 生物信息学课堂（pipeline-v2，共 78 步）。首次使用及私有仓库访问见[插件更新](packages/dsh-science-workbench/docs/PLUGIN_UPDATES.zh-CN.md)。下列 dev.8 审计与历史安装包记录保持原样。
+- 源码版 **0.10.0-dev.16**：集成 **Plottie Spec v2.0.0 顶刊双引擎可复现绘图系统**（7 大核心技能 · 72 套顶刊 1:1 模板 + 32 类组学 477 套预设）、**新图自动视觉解析与 1:1 复刻入库接口 (`plottie analyze/ingest`)**、**渲染后自动弹窗确认打开 Shiny Studio 与永久保留一键重开入口 (`plottie open-shiny` / `open_shiny_studio.command`)** 及完整教程示例；保留 dev.14 自动更新修复与 AI 生物信息学课堂（pipeline-v2，共 78 步）。首次使用及私有仓库访问见[插件更新](packages/dsh-science-workbench/docs/PLUGIN_UPDATES.zh-CN.md)。下列 dev.8 审计与历史安装包记录保持原样。
 
 - 新增：左侧导航常驻 **User guide / 使用指南** 书本入口，打开右侧七格使用画廊；对话框上方的 **How to use** 也可进入。每类分析配有简笔画封面、提示词、数据材料和工具方法；默认英文，左上角可切换中文。详见 [使用帮助](packages/dsh-science-workbench/docs/USAGE_HELP.zh-CN.md)，入口随当前源码安装提供。
 
@@ -165,6 +165,8 @@ node packages/dsh-science-workbench/bin/science.mjs plottie list plot-volcano
 node packages/dsh-science-workbench/bin/science.mjs plottie verify
 
 # 3) 传入上游 nf-core/rnaseq (DESeq2) 结果表，使用 Molecular Cell 2025 模板渲染 PDF/PNG/SVG 并导出独立 R 脚本
+#    渲染完成后会自动启动后台 Shiny Studio 守护进程并弹出确认框询问是否立即打开 Shiny 调参；
+#    若选择「暂不打开」，会在输出目录保留 open_shiny_studio.command / open_shiny_studio.html 随时重开入口
 node packages/dsh-science-workbench/bin/science.mjs plottie render \
   --skill plot-volcano \
   --template volcano_104632 \
@@ -175,7 +177,11 @@ node packages/dsh-science-workbench/bin/science.mjs plottie render \
   --params '{"title":"Treatment vs Control (DESeq2)","x_cutoff":1.0,"p_cutoff":0.05,"top_n_labels":8}' \
   --design '{"n_group1":3,"n_group2":3}'
 
-# 4) 给你喜欢的新图片（.png/.jpg/.webp），自动分析色板与版式、Python+R 1:1 复刻并注册到模板库
+# 4) 若此前在弹窗中选择了「暂不打开」，可随时一键重新打开预载了上次渲染数据与模板的 Shiny Studio
+node packages/dsh-science-workbench/bin/science.mjs plottie open-shiny
+# 或直接双击 ./output/open_shiny_studio.command / open_shiny_studio.html，或点击 DSH 界面顶栏「Shiny 调参」按钮
+
+# 5) 给你喜欢的新图片（.png/.jpg/.webp），自动分析色板与版式、Python+R 1:1 复刻并注册到模板库
 node packages/dsh-science-workbench/bin/science.mjs plottie analyze --image ./my_new_figure.png
 node packages/dsh-science-workbench/bin/science.mjs plottie ingest \
   --image ./my_new_figure.png \
@@ -184,7 +190,7 @@ node packages/dsh-science-workbench/bin/science.mjs plottie ingest \
   --name "Custom High-Impact Volcano" \
   --input ./deseq2_results.tsv
 
-# 5) 启动交互式 Web Studio 门户（在线切换模板、导入新图入库、微调参数并导出零依赖 .R/.py 脚本）
+# 6) 启动交互式 Web Studio 门户（在线切换模板、导入新图入库、微调参数并导出零依赖 .R/.py 脚本）
 node packages/dsh-science-workbench/bin/science.mjs plottie studio --port 8780
 ```
 

@@ -255,6 +255,31 @@ def run_all_tests() -> bool:
     return all_ok
 
 
+_STUDIO_CACHE: dict[str, object] = {}
+
+
+def _load_studio_module(skill_id: str):
+    item = next((x for x in SKILL_REGISTRY if x["skill_id"] == skill_id or x["category"] == skill_id), None)
+    if not item:
+        return None, None
+    sid = item["skill_id"]
+    if sid in _STUDIO_CACHE:
+        return item, _STUDIO_CACHE[sid]
+    sdir = SKILLS_ROOT / sid
+    py_dir = sdir / "python"
+    if str(py_dir) not in sys.path:
+        sys.path.insert(0, str(py_dir))
+    os.environ["PLOTTIE_INTERNAL_RENDER"] = "1"
+    studio_path = py_dir / "shiny_studio.py"
+    mod_name = f"plottie_studio_{item['prefix']}"
+    spec = importlib.util.spec_from_file_location(mod_name, studio_path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = mod
+    spec.loader.exec_module(mod)
+    _STUDIO_CACHE[sid] = mod
+    return item, mod
+
+
 HUB_HTML = """<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -262,11 +287,14 @@ HUB_HTML = """<!doctype html>
 <style>
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 body{margin:0;background:#0f172a;color:#e2e8f0;display:flex;flex-direction:column;height:100vh;overflow:hidden}
-header{background:#1e293b;border-bottom:1px solid #334155;padding:10px 18px;display:flex;align-items:center;justify-content:space-between}
+header{background:#1e293b;border-bottom:1px solid #334155;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header h1{font-size:15px;margin:0;color:#38bdf8;font-weight:700}
+.recent-banner{display:none;background:linear-gradient(90deg,#064e3b,#0f172a);border-bottom:1px solid #10b981;padding:8px 18px;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px}
+.recent-banner.show{display:flex}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tab{padding:6px 12px;border-radius:6px;background:#0f172a;border:1px solid #334155;color:#cbd5e1;font-size:12px;cursor:pointer;font-weight:600}
+.tab{padding:6px 12px;border-radius:6px;background:#0f172a;border:1px solid #334155;color:#cbd5e1;font-size:12px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
 .tab.active{background:#0284c7;border-color:#38bdf8;color:#fff}
+.tab.shiny-btn{background:#16a34a;border-color:#4ade80;color:#fff}
 .main{display:grid;grid-template-columns:330px 1fr;flex:1;overflow:hidden}
 .side{background:#1e293b;border-right:1px solid #334155;padding:14px;overflow-y:auto}
 .content{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
@@ -276,7 +304,7 @@ header h1{font-size:15px;margin:0;color:#38bdf8;font-weight:700}
 .tpl-meta{font-size:11px;color:#94a3b8;margin-top:2px}
 .tpl-name{font-size:11.5px;color:#e2e8f0;margin-top:4px}
 .card{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:14px}
-.card h3{margin:0 0 8px;font-size:13px;color:#38bdf8}
+.card h3{margin:0 0 8px;font-size:13px;color:#38bdf8;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .img-wrap{background:#fff;border-radius:6px;padding:8px;text-align:center;overflow-x:auto}
 .img-wrap img{max-width:100%;height:auto}
 .badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;background:#0284c7;color:#fff;margin-right:6px}
@@ -285,9 +313,15 @@ pre{background:#0f172a;padding:10px;border-radius:6px;font-size:11.5px;overflow-
 </head>
 <body>
 <header>
-  <h1>DS-Science Plottie Template Gallery & Dual-Engine Hub (Spec v2.0.0 · 7 Skills · 72 Templates)</h1>
+  <h1>DS-Science Plottie Template Gallery & Dual-Engine Shiny Hub (Spec v2.0.0 · 7 Skills · 72 Templates)</h1>
   <div class="tabs" id="skillTabs"></div>
 </header>
+<div class="recent-banner" id="recentBanner">
+  <div id="recentText"></div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <a class="tab shiny-btn" id="recentOpenBtn" href="#">🎨 立即打开该图表 Shiny 交互调参</a>
+  </div>
+</div>
 <div class="main">
   <div class="side" id="tplList"></div>
   <div class="content">
@@ -318,7 +352,29 @@ async function init(){
   const r=await fetch('/api/catalog');
   CATALOG=await r.json();
   renderTabs();
-  selectSkill(0);
+  const qs=new URLSearchParams(window.location.search);
+  const reqSkill=qs.get('skill')||'';
+  const reqTpl=qs.get('tpl')||'';
+  let sIdx=0;
+  if(reqSkill){
+    const found=CATALOG.skills.findIndex(s=>s.skill_id===reqSkill||s.category===reqSkill);
+    if(found>=0)sIdx=found;
+  }
+  selectSkill(sIdx, reqTpl);
+  try{
+    const sr=await fetch('/api/studio-state');
+    if(sr.ok){
+      const sj=await sr.json();
+      if(sj&&sj.render&&sj.render.template_id){
+        const rb=document.getElementById('recentBanner');
+        const rt=document.getElementById('recentText');
+        const ro=document.getElementById('recentOpenBtn');
+        rt.innerHTML=`🎯 <b>最近渲染图表已就绪：</b><code>${sj.render.template_id}</code>（${sj.render.skill_label||sj.render.skill_id} · 数据：<code>${sj.render.input_name||'demo'}</code>）`;
+        ro.href=`/studio/${encodeURIComponent(sj.render.skill_id)}/?tpl=${encodeURIComponent(sj.render.template_id)}&autoload=1`;
+        rb.classList.add('show');
+      }
+    }
+  }catch(e){}
 }
 async function ingestNewFigure(){
   const img=document.getElementById('ingImg').value.trim();
@@ -347,13 +403,14 @@ function renderTabs(){
     el.appendChild(b);
   });
 }
-function selectSkill(idx){
+function selectSkill(idx, preferTplId){
   curSkillIdx=idx; curTplIdx=0;
   renderTabs();
   const s=CATALOG.skills[idx];
   const list=document.getElementById('tplList');
   list.innerHTML=`<div style="font-size:11px;color:#94a3b8;margin-bottom:10px"><b>筛选与审计规则：</b>${s.selection_rule}</div>`;
   s.templates.forEach((t,ti)=>{
+    if(preferTplId && t.id===preferTplId) curTplIdx=ti;
     const d=document.createElement('div');
     d.className='tpl-card'+(ti===curTplIdx?' active':'');
     d.innerHTML=`<div class="tpl-id">#${t.rank} · ${t.id}</div>
@@ -362,15 +419,19 @@ function selectSkill(idx){
     d.onclick=()=>selectTpl(ti);
     list.appendChild(d);
   });
-  selectTpl(0);
+  selectTpl(curTplIdx);
 }
 function selectTpl(ti){
   curTplIdx=ti;
   const s=CATALOG.skills[curSkillIdx];
   const t=s.templates[ti];
   Array.from(document.querySelectorAll('.tpl-card')).forEach((c,i)=>c.classList.toggle('active',i===ti));
+  const studioHref=`/studio/${encodeURIComponent(s.skill_id)}/?tpl=${encodeURIComponent(t.id)}&autoload=1`;
   document.getElementById('tplDetail').innerHTML=`
-    <h3><span class="badge">${s.skill_id}</span><span class="badge">${t.layout}</span>${t.id} — ${t.name}</h3>
+    <h3>
+      <span><span class="badge">${s.skill_id}</span><span class="badge">${t.layout}</span>${t.id} — ${t.name}</span>
+      <a class="tab shiny-btn" href="${studioHref}">🎨 打开当前模板 Shiny Studio 交互调参</a>
+    </h3>
     <div style="font-size:12px;color:#cbd5e1">
       <b>来源期刊：</b><i>${t.journal}</i> (${t.year}) ${t.figure_panel} · <b>DOI：</b>${t.doi || 'N/A'} ·
       <b>数据溯源：</b><code>data=${t.provenance.data}</code> / <code>style=${t.provenance.style}</code> ·
@@ -378,7 +439,7 @@ function selectTpl(ti){
     </div>`;
   document.getElementById('cmpImg').src=`/api/preview?skill=${encodeURIComponent(s.skill_id)}&tpl=${encodeURIComponent(t.id)}`;
   document.getElementById('cliCmd').textContent=
-`# 1. 使用 science-workbench CLI 调用 Python 引擎出图 (PDF + PNG + SVG + 导出独立 R 脚本)
+`# 1. 使用 science-workbench CLI 调用 Python 引擎出图 (自动弹出是否打开 Shiny 调参询问窗口 + 保留随时打开入口)
 science-workbench plottie render --skill ${s.skill_id} --template ${t.id} --engine python --output-prefix out_${t.id} --export-script out_${t.id}.R
 
 # 2. 使用 science-workbench CLI 调用 R (ggplot2 + ragg) 引擎 1:1 出图
@@ -387,8 +448,8 @@ science-workbench plottie render --skill ${s.skill_id} --template ${t.id} --engi
 # 3. 导入新图片自动分析、1:1 双引擎复刻并加入当前模板库
 science-workbench plottie ingest --image /path/to/new_figure.png --skill ${s.skill_id}
 
-# 4. 启动该图类的交互式双引擎调参工作台 (Web Studio)
-science-workbench plottie studio --skill ${s.skill_id} --port 8765`;
+# 4. 随时打开该模板的交互式双引擎调参工作台 (Web Studio)
+open "http://127.0.0.1:${window.location.port||8780}${studioHref}"`;
 }
 init();
 </script>
@@ -401,47 +462,101 @@ class HubHandler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         return
 
-    def _send_json(self, payload: dict, status: int = 200):
-        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
+    def _send(self, code: int, body: bytes, ctype: str):
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
 
+    def _json(self, obj, code: int = 200):
+        self._send(code, json.dumps(obj, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
+
+    def _send_json(self, payload: dict, status: int = 200):
+        self._json(payload, status)
+
+    def _dispatch_studio(self, is_post: bool = False) -> bool:
+        if not self.path.startswith("/studio/"):
+            return False
+        import urllib.parse
+        import shiny_launcher
+
+        parsed = urllib.parse.urlparse(self.path)
+        rest = parsed.path[len("/studio/"):]
+        skill_part, sep, sub_path = rest.partition("/")
+        item, mod = _load_studio_module(skill_part)
+        if not item or not mod:
+            self.send_error(404, f"Unknown Plottie skill studio: {skill_part}")
+            return True
+        if not is_post and (not sep or sub_path in ("", "index.html")):
+            html = shiny_launcher.enhance_studio_page(
+                mod.PAGE,
+                skill_id=item["skill_id"],
+                api_prefix=f"/studio/{item['skill_id']}/api",
+            )
+            self._send(200, html.encode("utf-8"), "text/html; charset=utf-8")
+            return True
+
+        orig_path = self.path
+        try:
+            qs = f"?{parsed.query}" if parsed.query else ""
+            self.path = "/" + sub_path + qs
+            if is_post:
+                mod.H.do_POST(self)
+            else:
+                mod.H.do_GET(self)
+        finally:
+            self.path = orig_path
+        return True
+
     def do_GET(self):
-        if self.path in ("/", "/index.html"):
+        if self._dispatch_studio(is_post=False):
+            return
+        import urllib.parse
+
+        parsed = urllib.parse.urlparse(self.path)
+        if parsed.path in ("/", "/index.html"):
             body = HUB_HTML.encode("utf-8")
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-        elif self.path == "/api/catalog":
+            self._send(200, body, "text/html; charset=utf-8")
+        elif parsed.path == "/api/catalog":
             self._send_json(build_catalog(save=False))
-        elif self.path.startswith("/api/preview?"):
-            import urllib.parse
-            qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+        elif parsed.path == "/api/studio-state":
+            import shiny_launcher
+
+            qs = urllib.parse.parse_qs(parsed.query)
+            inc = qs.get("include_data", ["0"])[0] == "1"
+            sk = qs.get("skill", [None])[0]
+            st = shiny_launcher.read_studio_state(include_data=inc, skill_filter=sk)
+            self._send_json({"hub_version": "2.0.0", "render": st})
+        elif parsed.path == "/api/preview":
+            qs = urllib.parse.parse_qs(parsed.query)
             skill_id = qs.get("skill", [""])[0]
             tpl_id = qs.get("tpl", [""])[0]
             item = next((x for x in SKILL_REGISTRY if x["skill_id"] == skill_id), None)
             target = _resolve_preview_path(skill_id, item["prefix"] if item else "", tpl_id) if item else None
             if target and target.exists():
-                data = target.read_bytes()
-                self.send_response(200)
-                self.send_header("Content-Type", "image/png")
-                self.send_header("Content-Length", str(len(data)))
-                self.end_headers()
-                self.wfile.write(data)
+                self._send(200, target.read_bytes(), "image/png")
             else:
                 self.send_error(404, "Preview not found")
         else:
             self.send_error(404)
 
     def do_POST(self):
+        if self._dispatch_studio(is_post=True):
+            return
         try:
             length = int(self.headers.get("Content-Length", "0"))
             payload = json.loads(self.rfile.read(length).decode("utf-8")) if length > 0 else {}
+            if self.path == "/api/studio-choice":
+                import shiny_launcher
+
+                choice = payload.get("choice", "deferred")
+                st = shiny_launcher.update_user_choice(choice, payload.get("render_id"))
+                if choice == "opened" and payload.get("open_browser") and st and st.get("studio_url"):
+                    shiny_launcher.open_studio_in_browser(st["studio_url"], port=int(st.get("studio_port", 8780)))
+                self._send_json({"ok": True, "render": st}, 200)
+                return
+
             from figure_ingestor import analyze_figure, ingest_figure, remove_template
 
             if self.path == "/api/analyze":
@@ -476,9 +591,9 @@ class HubHandler(BaseHTTPRequestHandler):
 def main():
     raw_argv = sys.argv[1:]
     subcmd = None
-    if raw_argv and raw_argv[0] in ("list", "verify", "test", "render", "analyze", "ingest", "remove", "studio", "catalog"):
+    if raw_argv and raw_argv[0] in ("list", "verify", "test", "render", "analyze", "ingest", "remove", "studio", "catalog", "open-shiny"):
         subcmd = raw_argv.pop(0)
-        if subcmd in ("list", "studio") and raw_argv and not raw_argv[0].startswith("-"):
+        if subcmd in ("list", "studio", "open-shiny") and raw_argv and not raw_argv[0].startswith("-"):
             raw_argv = ["--skill", raw_argv[0]] + raw_argv[1:]
         elif subcmd in ("analyze", "ingest") and raw_argv and not raw_argv[0].startswith("-"):
             raw_argv = ["--image", raw_argv[0]] + raw_argv[1:]
@@ -509,7 +624,22 @@ def main():
     ap.add_argument("--params", help="Optional JSON string of style/parameter overrides")
     ap.add_argument("--design", help="Optional JSON string of sample-size design metadata (e.g. '{\"n_group1\":3,\"n_group2\":3}')")
     ap.add_argument("--port", type=int, default=8780, help="Port for Web Studio / Hub")
+    ap.add_argument("--no-ask-shiny", action="store_true", help="Keep background Shiny Studio entry without showing popup confirmation")
+    ap.add_argument("--open-shiny", action="store_true", help="Immediately open Shiny Studio in browser after render")
     args = ap.parse_args(raw_argv)
+
+    if subcmd == "open-shiny":
+        import shiny_launcher
+        port = shiny_launcher.ensure_studio_server(args.port)
+        st = shiny_launcher.read_studio_state(include_data=False)
+        skill = args.skill or (st.get("skill_id") if st else "plot-volcano")
+        tpl = args.template or (st.get("template_id") if st else "")
+        qs = f"?tpl={tpl}&autoload=1" if tpl else ""
+        url = f"http://127.0.0.1:{port}/studio/{skill}/{qs}"
+        shiny_launcher.update_user_choice("opened")
+        shiny_launcher.open_studio_in_browser(url, port=port)
+        print(json.dumps({"status": "OPENED", "studio_url": url, "port": port}, ensure_ascii=False))
+        return
 
     if subcmd == "analyze":
         if not args.image:
@@ -622,6 +752,7 @@ def main():
         pylibs = [str(p) for p in (SKILLS_ROOT.parent / "_pylib", DEV_PYLIB) if p.exists()]
         if pylibs:
             env["PYTHONPATH"] = ":".join(pylibs + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
+        env["PLOTTIE_SUPPRESS_CHILD_POPUP"] = "1"
 
         if args.engine == "python":
             for ext in ("pdf", "png", "svg"):
@@ -674,6 +805,26 @@ def main():
             code = fn(tpl["id"], params_dict, str(inp), None, design_dict)
             exp_path.write_text(code, encoding="utf-8")
             print(f"exported standalone script -> {exp_path}")
+
+        try:
+            import shiny_launcher
+
+            st = shiny_launcher.on_render_complete(
+                skill_id=item["skill_id"],
+                template_id=tpl["id"],
+                input_path=str(inp),
+                out_path=str(out_prefix.resolve()) + ".png",
+                params=params_dict,
+                design=design_dict,
+                engine=args.engine,
+                demo=not bool(args.input),
+                ask_shiny=(not args.no_ask_shiny and not args.open_shiny),
+            )
+            if args.open_shiny and st and st.get("studio_url"):
+                shiny_launcher.update_user_choice("opened", st.get("render_id"))
+                shiny_launcher.open_studio_in_browser(st["studio_url"], port=int(st.get("studio_port", 8780)))
+        except Exception:
+            pass
         return
 
     if subcmd == "studio" and args.skill:
@@ -687,6 +838,7 @@ def main():
             env["PYTHONPATH"] = ":".join(pylibs + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
         sys.exit(subprocess.call([sys.executable, str(sdir / "python" / "shiny_studio.py"), "--port", str(args.port)], env=env))
 
+    os.environ["PLOTTIE_INTERNAL_RENDER"] = "1"
     srv = ThreadingHTTPServer(("127.0.0.1", args.port), HubHandler)
     print(f"DS-Science Plottie Studio Hub v2.0 running at http://127.0.0.1:{args.port}")
     srv.serve_forever()
@@ -694,3 +846,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -378,6 +378,10 @@ def load_and_validate_data(source, col_feature: str | None = None, col_x: str | 
         "warnings": warnings,
         "guardrail": guard["level"],
     }
+    globals()["_LAST_LOAD_CONTEXT"] = {
+        "source": str(source) if isinstance(source, (str, Path)) and len(str(source)) < 1024 and "\n" not in str(source) else None,
+        "design": design,
+    }
     return records, diag
 
 
@@ -1225,6 +1229,9 @@ def render_volcano(records: list[dict], template_id: str, params: dict | None = 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_bytes(data)
     meta["out_path"] = str(out_path)
+    _cb = globals().get("_on_engine_render_complete")
+    if _cb:
+        _cb(template_id, params, out_path, demo)
     return meta
 
 
@@ -1238,6 +1245,27 @@ def load_demo(template_id: str):
 # 8. Reproducible script export (standalone: engine + spec are embedded)
 # ---------------------------------------------------------------------------
 ENGINE_END_MARKER = "# ==== END OF " + "ENGINE ===="
+
+
+def _on_engine_render_complete(template_id: str, params: dict | None, out_path: Path, demo: bool = False):
+    try:
+        _hub_dir = SKILL_DIR.parent
+        if str(_hub_dir) not in sys.path:
+            sys.path.insert(0, str(_hub_dir))
+        import shiny_launcher
+        ctx = globals().get("_LAST_LOAD_CONTEXT") or {}
+        shiny_launcher.on_render_complete(
+            skill_id=SKILL_DIR.name,
+            template_id=template_id,
+            input_path=ctx.get("source"),
+            out_path=str(out_path),
+            params=params,
+            design=ctx.get("design"),
+            engine="python",
+            demo=demo,
+        )
+    except Exception:
+        pass
 
 
 def _engine_source() -> str:
