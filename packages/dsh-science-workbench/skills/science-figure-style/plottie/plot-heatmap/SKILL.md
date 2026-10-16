@@ -7,13 +7,13 @@ description: Publication-grade 1:1 Heatmap & Dot-Heatmap dual-engine (Python mat
 
 ## 1. 架构概览与单一事实来源 (`spec/`)
 
-- **共享规范与模板定义**：[templates.json](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-heatmap/spec/templates.json)（定义全部 10 套顶刊热图/点阵热图模板的物理尺寸、配色色板、版式、分组注释框、色标及数据来源标注）。
-- **跨流程列名同义词注册表**：[column_aliases.json](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-heatmap/spec/column_aliases.json) 与 [heatmap_data_contract.json](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-heatmap/schemas/heatmap_data_contract.json)（Python 与 R 共享同一套宽表/长表识别规则，绝不按列位置盲猜）。
-- **Python 引擎**：[heatmap_engine.py](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-heatmap/python/heatmap_engine.py)（基于纯 `matplotlib` + `numpy` + 标准库，内置纯 NumPy 欧氏距离 UPGMA 层次聚类、行/列 Z-score 零方差保护及完整 PDF/PNG/SVG 矢量导出）。
-- **R 引擎**：[heatmap_engine.R](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-heatmap/R/heatmap_engine.R)（基于 `ggplot2` + `ggtext` + `patchwork` + `ragg` + `scales` + `stats::hclust`，无需 `ComplexHeatmap` 或 `pheatmap` 即可 1:1 渲染全部 10 套版式）。
+- **共享规范与模板定义**：`templates.json`（定义全部 10 套顶刊热图/点阵热图模板的物理尺寸、配色色板、版式、分组注释框、色标及数据来源标注）。
+- **跨流程列名同义词注册表**：`column_aliases.json` 与 `heatmap_data_contract.json`（Python 与 R 共享同一套宽表/长表识别规则，绝不按列位置盲猜）。
+- **Python 引擎**：`heatmap_engine.py`（基于纯 `matplotlib` + `numpy` + 标准库，内置纯 NumPy 欧氏距离 UPGMA 层次聚类、行/列 Z-score 零方差保护及完整 PDF/PNG/SVG 矢量导出）。
+- **R 引擎**：`heatmap_engine.R`（基于 `ggplot2` + `ggtext` + `patchwork` + `ragg` + `scales` + `stats::hclust`，无需 `ComplexHeatmap` 或 `pheatmap` 即可 1:1 渲染全部 10 套版式）。
 - **交互调参工作台**：
-  - Python 浏览器工作台（支持切换 Python / R 实时渲染引擎）：[shiny_studio.py](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-heatmap/python/shiny_studio.py)
-  - 原生 R Shiny 应用：[app.R](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-heatmap/R/app.R)
+  - Python 浏览器工作台（支持切换 Python / R 实时渲染引擎）：`shiny_studio.py`
+  - 原生 R Shiny 应用：`app.R`
 
 ---
 

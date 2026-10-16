@@ -7,13 +7,13 @@ description: Publication-grade 1:1 Volcano Plot dual-engine (Python matplotlib +
 
 ## 1. 架构概览与单一事实来源 (`spec/`)
 
-- **共享规范与模板定义**：[templates.json](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-volcano/spec/templates.json)（定义全部 12 套顶刊火山图模板的物理尺寸、配色、字体、阈值、动态计数占位符及数据/代码来源标注）。
-- **跨流程列名同义词注册表**：[column_aliases.json](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-volcano/spec/column_aliases.json) 与 [volcano_data_contract.json](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-volcano/schemas/volcano_data_contract.json)（Python 与 R 共享同一套列名识别规则，绝不按列位置盲猜）。
-- **Python 引擎**：[volcano_engine.py](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-volcano/python/volcano_engine.py)（基于 `matplotlib` + `numpy`，内置像素级标签防重叠力导向排布器与完整 SVG/PDF/PNG 矢量导出）。
-- **R 引擎**：[volcano_engine.R](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-volcano/R/volcano_engine.R)（基于 `ggplot2` + `ggrepel` + `ggtext` + `patchwork` + `ragg`，与 Python 引擎 1:1 共享 `spec/templates.json` 参数）。
+- **共享规范与模板定义**：`templates.json`（定义全部 12 套顶刊火山图模板的物理尺寸、配色、字体、阈值、动态计数占位符及数据/代码来源标注）。
+- **跨流程列名同义词注册表**：`column_aliases.json` 与 `volcano_data_contract.json`（Python 与 R 共享同一套列名识别规则，绝不按列位置盲猜）。
+- **Python 引擎**：`volcano_engine.py`（基于 `matplotlib` + `numpy`，内置像素级标签防重叠力导向排布器与完整 SVG/PDF/PNG 矢量导出）。
+- **R 引擎**：`volcano_engine.R`（基于 `ggplot2` + `ggrepel` + `ggtext` + `patchwork` + `ragg`，与 Python 引擎 1:1 共享 `spec/templates.json` 参数）。
 - **交互调参工作台**：
-  - Python 浏览器工作台（支持切换 Python / R 实时渲染引擎）：[shiny_studio.py](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-volcano/python/shiny_studio.py)
-  - 原生 R Shiny 应用：[app.R](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-volcano/R/app.R)
+  - Python 浏览器工作台（支持切换 Python / R 实时渲染引擎）：`shiny_studio.py`
+  - 原生 R Shiny 应用：`app.R`
 
 ---
 

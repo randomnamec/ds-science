@@ -7,13 +7,13 @@ description: Publication-grade 1:1 PCA / PCoA / MDS / Harmony Ordination dual-en
 
 ## 1. 架构概览与单一事实来源 (`spec/`)
 
-- **共享规范与模板定义**：[templates.json](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-pca/spec/templates.json)（定义全部 10 套顶刊 PCA/MDS 排序图模板的物理尺寸、配色、字体、置信椭圆参数、连续色标、双序图载荷向量、轨迹曲线、动态方差占比占位符 `{pc1_var}`/`{pc2_var}` 及数据/代码来源标注）。
-- **跨流程列名同义词注册表**：[column_aliases.json](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-pca/spec/column_aliases.json) 与 [pca_data_contract.json](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-pca/schemas/pca_data_contract.json)（Python 与 R 共享同一套列名识别规则与表达矩阵自动 SVD 降维规则，绝不按列位置盲猜）。
-- **Python 引擎**：[pca_engine.py](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-pca/python/pca_engine.py)（基于 `matplotlib` + `numpy`，内置二维协方差矩阵特征分解 95% 置信椭圆计算、1D 高斯核密度边际分布、双序图载荷向量与完整 SVG/PDF/PNG 矢量导出）。
-- **R 引擎**：[pca_engine.R](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-pca/R/pca_engine.R)（基于 `ggplot2` + `ggrepel` + `ggtext` + `patchwork` + `ragg` + `stats::prcomp`，与 Python 引擎 1:1 共享 `spec/templates.json` 参数与 SVD 主轴符号对齐规则）。
+- **共享规范与模板定义**：`templates.json`（定义全部 10 套顶刊 PCA/MDS 排序图模板的物理尺寸、配色、字体、置信椭圆参数、连续色标、双序图载荷向量、轨迹曲线、动态方差占比占位符 `{pc1_var}`/`{pc2_var}` 及数据/代码来源标注）。
+- **跨流程列名同义词注册表**：`column_aliases.json` 与 `pca_data_contract.json`（Python 与 R 共享同一套列名识别规则与表达矩阵自动 SVD 降维规则，绝不按列位置盲猜）。
+- **Python 引擎**：`pca_engine.py`（基于 `matplotlib` + `numpy`，内置二维协方差矩阵特征分解 95% 置信椭圆计算、1D 高斯核密度边际分布、双序图载荷向量与完整 SVG/PDF/PNG 矢量导出）。
+- **R 引擎**：`pca_engine.R`（基于 `ggplot2` + `ggrepel` + `ggtext` + `patchwork` + `ragg` + `stats::prcomp`，与 Python 引擎 1:1 共享 `spec/templates.json` 参数与 SVD 主轴符号对齐规则）。
 - **交互调参工作台**：
-  - Python 浏览器工作台（支持切换 Python / R 实时渲染引擎）：[shiny_studio.py](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-pca/python/shiny_studio.py)
-  - 原生 R Shiny 应用：[app.R](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-pca/R/app.R)
+  - Python 浏览器工作台（支持切换 Python / R 实时渲染引擎）：`shiny_studio.py`
+  - 原生 R Shiny 应用：`app.R`
 
 ---
 

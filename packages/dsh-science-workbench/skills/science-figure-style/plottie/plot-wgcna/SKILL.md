@@ -7,13 +7,13 @@ description: Publication-grade 1:1 WGCNA (Weighted Gene Co-expression Network An
 
 ## 1. 架构概览与单一事实来源 (`spec/`)
 
-- **共享规范与模板定义**：[templates.json](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-wgcna/spec/templates.json)（定义全部 10 套顶刊 WGCNA 模板的物理尺寸、配色、字体、阈值、动态统计占位符及数据/代码来源标注）。
-- **跨流程列名同义词注册表**：[column_aliases.json](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-wgcna/spec/column_aliases.json) 与 [wgcna_data_contract.json](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-wgcna/schemas/wgcna_data_contract.json)（Python 与 R 共享同一套列名识别规则，绝不按列位置盲猜）。
-- **Python 引擎**：[wgcna_engine.py](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-wgcna/python/wgcna_engine.py)（基于 `matplotlib` + `numpy`，内置 WGCNA 颜色名自动映射器、树状图/网络排布器与完整 SVG/PDF/PNG 矢量导出）。
-- **R 引擎**：[wgcna_engine.R](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-wgcna/R/wgcna_engine.R)（基于 `ggplot2` + `ggrepel` + `ggtext` + `patchwork` + `ragg`，与 Python 引擎 1:1 共享 `spec/templates.json` 参数）。
+- **共享规范与模板定义**：`templates.json`（定义全部 10 套顶刊 WGCNA 模板的物理尺寸、配色、字体、阈值、动态统计占位符及数据/代码来源标注）。
+- **跨流程列名同义词注册表**：`column_aliases.json` 与 `wgcna_data_contract.json`（Python 与 R 共享同一套列名识别规则，绝不按列位置盲猜）。
+- **Python 引擎**：`wgcna_engine.py`（基于 `matplotlib` + `numpy`，内置 WGCNA 颜色名自动映射器、树状图/网络排布器与完整 SVG/PDF/PNG 矢量导出）。
+- **R 引擎**：`wgcna_engine.R`（基于 `ggplot2` + `ggrepel` + `ggtext` + `patchwork` + `ragg`，与 Python 引擎 1:1 共享 `spec/templates.json` 参数）。
 - **交互调参工作台**：
-  - Python 浏览器工作台（支持切换 Python / R 实时渲染引擎）：[shiny_studio.py](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-wgcna/python/shiny_studio.py)
-  - 原生 R Shiny 应用：[app.R](file:///Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills/plot-wgcna/R/app.R)
+  - Python 浏览器工作台（支持切换 Python / R 实时渲染引擎）：`shiny_studio.py`
+  - 原生 R Shiny 应用：`app.R`
 
 ---
 

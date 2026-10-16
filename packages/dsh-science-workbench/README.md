@@ -6,7 +6,7 @@
 
 ## 安装
 
-当前源码版为 **0.10.0-dev.14**，修复 DSH 插件自动更新中包名前缀缺失导致的 `ambiguous-install` 缺陷，重构 AI 生物信息学课堂全部七门课程为真实生信分析流程（pipeline-v2，共 78 步），支持本地/远程算力切换与可见 Prompt。首次安装源码版后重启 DSH，后续可在界面检查更新。详见[插件更新指南](docs/PLUGIN_UPDATES.zh-CN.md)。下面的 dev.8 包属于保留的历史发行记录。
+当前源码版为 **0.10.0-dev.15**，集成 Plottie Spec v2.0.0 顶刊双引擎可复现绘图系统（7 大核心技能 · 72 套 1:1 模板 + 32 类组学 477 套预设）与新图自动视觉分析复刻入库接口（`plottie analyze/ingest`），并包含 AI 生物信息学课堂（pipeline-v2，共 78 步）。首次安装源码版后重启 DSH，后续可在界面检查更新。详见[插件更新指南](docs/PLUGIN_UPDATES.zh-CN.md)。下面的 dev.8 包属于保留的历史发行记录。
 
 0.10.0-dev.8 候选需要 Node.js ≥24 和 DeepSeek Harness **0.2.0-rc.2**。在自己的 DSH profile 安装发布包：
 
