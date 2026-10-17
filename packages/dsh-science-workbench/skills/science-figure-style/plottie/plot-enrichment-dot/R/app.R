@@ -23,7 +23,7 @@ txt <- function(id, label, ...) textInput(id, label, ...)
 
 ui <- page_sidebar(
   title = "美图复现 · 富集气泡图交互调参",
-  theme = bs_theme(version = 5, bg = "#fafaf8", fg = "#25332c", primary = "#55745d", secondary = "#f5f6f7", base_font = "system-ui"),
+  theme = bs_theme(version = 5, bg = "#ffffff", fg = "#0f1115", primary = "#55745d", secondary = "#f5f6f7", base_font = "system-ui"),
   tags$head(tags$style(HTML(studio_css)), tags$script(HTML(paste(readLines(file.path(studio_assets, "theme.js"), warn = FALSE), collapse = "\n")))),
   sidebar = sidebar(width = 390,
     accordion(open = c("模板与数据"),
@@ -218,7 +218,7 @@ server <- function(input, output, session) {
     t <- get_template(input$tpl)
     rel <- t$original_relpath %||% file.path("enrichment_dot", paste0("plot_", t$plot_id), "figure.webp")
     f <- file.path(SKILL_DIR, "..", "..", rel)
-    list(src = f, contentType = "image/webp", style = "max-width:100%; height:auto;")
+    if (file.exists(f)) list(src = f, contentType = "image/webp", style = "max-width:100%; height:auto;") else list(src = file.path(SKILL_DIR, "..", "reference-unavailable.svg"), contentType = "image/svg+xml", alt = "此安装包未附此预览，请按论文来源查看原图", style = "max-width:100%; height:auto;")
   }, deleteFile = FALSE)
 
   output$diag <- renderText({

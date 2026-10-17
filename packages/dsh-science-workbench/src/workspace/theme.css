@@ -1,17 +1,17 @@
 /* Shared styles from the original seven-card user guide.
    Native DSH colors and fonts take precedence; standalone pages use the guide defaults. */
 :root,body,.science-help,.science-guide-preview,.science-shiny-pane,.science-shiny-modal,.science-sidebar-tools{
-  --science-paper:var(--dsw-alias-bg-layer-1,#fafaf8);
-  --science-surface:var(--dsw-alias-bg-layer-1,#fafaf8);
-  --science-ink:var(--dsw-alias-label-primary,#25332c);
-  --science-muted:var(--dsw-alias-label-secondary,#727970);
-  --science-line:var(--dsw-alias-border-l3,#dedfdb);
+  --science-paper:var(--dsw-alias-bg-layer-1,#ffffff);
+  --science-surface:var(--dsw-alias-bg-layer-1,#ffffff);
+  --science-ink:var(--dsw-alias-label-primary,#0f1115);
+  --science-muted:var(--dsw-alias-label-secondary,#6b6d73);
+  --science-line:var(--dsw-alias-border-l3,#dedee0);
   --science-accent:#55745d;
   --science-selection:var(--dsw-alias-interactive-bg-hover,rgba(38,49,72,.06));
   --science-tint:var(--dsw-alias-bg-module-platform,#f5f6f7);
   --science-warning:var(--dsw-alias-state-warning-primary,#8a642b);
   --science-danger:var(--dsw-alias-state-danger-primary,#b64c43);
-  --science-font:var(--dsw-font-family,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif);
+  --science-font:var(--dsw-font-family,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Helvetica,Arial,sans-serif);
   --science-heading:var(--science-font);
   --science-radius:2px;
 }

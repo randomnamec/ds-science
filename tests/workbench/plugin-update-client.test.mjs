@@ -32,6 +32,7 @@ async function fixture(t,{language='zh',transport,install}={}) {
   };
   runInNewContext(source,{
     window:{__ModuleLoader__:{load(bundle){plugin=bundle.factory(()=>react);}},localStorage:{getItem:()=>language},addEventListener(){},removeEventListener(){}},
+    MutationObserver:class{observe(){}disconnect(){}},
     document:{visibilityState:'visible',addEventListener(){},removeEventListener(){}},AbortController,AbortSignal,
     setTimeout(fn,ms){const id=++timerId;timers.set(id,{fn,ms});return id;},clearTimeout:id=>timers.delete(id),
     async fetch(path,options){requests.push({path,method:options.method??'GET',body:options.body&&JSON.parse(options.body)});return transport?transport(path,options,send):send(path,options);},

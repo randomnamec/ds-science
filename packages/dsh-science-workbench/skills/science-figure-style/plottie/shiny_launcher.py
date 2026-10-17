@@ -238,14 +238,14 @@ python3 "{launcher_py}" --open-now --skill "{skill_id}" --template "{tpl_id}" --
 <meta http-equiv="refresh" content="0; url={studio_url}">
 <style>
 body{{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--science-paper);color:var(--science-ink);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}}
-.card{{max-width:560px;width:100%;background:var(--science-tint);border:1px solid var(--science-line);border-radius:12px;padding:24px;box-shadow:none}}
+.card{{max-width:560px;width:100%;background:var(--science-tint);border:1px solid var(--science-line);border-radius:var(--science-radius);padding:24px;box-shadow:none}}
 h1{{margin:0 0 10px;font-size:18px;color:var(--science-accent)}}
 p{{margin:6px 0;font-size:13.5px;color:var(--science-muted);line-height:1.55}}
 .btns{{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}}
-a.btn{{display:inline-block;padding:9px 16px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none}}
+a.btn{{display:inline-block;padding:9px 16px;border:1px solid var(--science-line);border-radius:var(--science-radius);font-size:13px;font-weight:600;text-decoration:none}}
 a.primary{{background:var(--science-selection);color:var(--science-ink)}}
 a.secondary{{background:var(--science-paper);color:var(--science-muted);border:1px solid var(--science-line)}}
-code{{background:var(--science-paper);padding:2px 6px;border-radius:4px;color:var(--science-accent);font-size:12px}}
+code{{background:var(--science-paper);padding:2px 6px;border-radius:var(--science-radius);color:var(--science-accent);font-size:12px}}
 </style>
 </head>
 <body>
@@ -544,17 +544,17 @@ def enhance_studio_page(page_html: str, skill_id: str, api_prefix: str = "/api")
     const active = sid === SKILL_ID;
     const bg = active ? "var(--science-selection)" : "var(--science-paper)";
     const bd = active ? "var(--science-accent)" : "var(--science-line)";
-    return `<a href="/studio/${{sid}}/" style="color:var(--science-ink);text-decoration:none;padding:3px 8px;border-radius:5px;background:${{bg}};border:1px solid ${{bd}};font-weight:${{active ? 700 : 500}}">${{label}}</a>`;
+    return `<a href="/studio/${{sid}}/" style="color:var(--science-ink);text-decoration:none;padding:3px 8px;border-radius:var(--science-radius);background:${{bg}};border:1px solid ${{bd}};font-weight:${{active ? 700 : 500}}">${{label}}</a>`;
   }}).join("");
   nav.innerHTML = `
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-      <span style="background:var(--science-selection);color:var(--science-ink);padding:2px 8px;border-radius:99px;font-weight:700">Shiny Studio 交互调参</span>
+      <span style="background:var(--science-selection);color:var(--science-ink);padding:2px 8px;border-radius:var(--science-radius);font-weight:700">Shiny Studio 交互调参</span>
       <span id="plottie_loaded_badge" style="color:var(--science-accent);font-weight:600">正在同步最新渲染参数与数据...</span>
     </div>
     <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
       <span style="color:var(--science-muted)">切换图类：</span>
       ${{linksHtml}}
-      <a href="/" style="color:var(--science-accent);text-decoration:none;padding:3px 9px;border-radius:5px;background:var(--science-tint);border:1px solid var(--science-accent);font-weight:700">📚 72 模板总览 Hub</a>
+      <a href="/" style="color:var(--science-accent);text-decoration:none;padding:3px 9px;border-radius:var(--science-radius);background:var(--science-tint);border:1px solid var(--science-accent);font-weight:700">📚 72 模板总览 Hub</a>
     </div>`;
   const hdr = document.querySelector("header");
   if (hdr && hdr.parentNode) {{

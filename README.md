@@ -16,7 +16,7 @@ Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作
 
 ## 快速导航
 
-- 源码版 **0.10.0-dev.18**：集成 **美图复现与双引擎绘图**（7 大核心技能 · 72 套顶刊 1:1 模板 + 32 类组学 477 套预设）、**新图自动视觉解析与 1:1 复刻入库接口 (`figure analyze/ingest`)**、**渲染后自动弹窗确认打开 Shiny Studio 与永久保留一键重开入口 (`figure open-shiny` / `open_shiny_studio.command`)** 及完整教程示例；保留 dev.14 自动更新修复与分析教程（pipeline-v2，共 78 步）。首次使用及私有仓库访问见[插件更新](packages/dsh-science-workbench/docs/PLUGIN_UPDATES.zh-CN.md)。下列 dev.8 审计与历史安装包记录保持原样。
+- 源码版 **0.10.0-dev.19**：集成 **美图复现与双引擎绘图**（7 大核心技能 · 72 套顶刊 1:1 模板 + 32 类组学 477 套预设）、**新图自动视觉解析与 1:1 复刻入库接口 (`figure analyze/ingest`)**、**渲染后自动弹窗确认打开 Shiny Studio 与永久保留一键重开入口 (`figure open-shiny` / `open_shiny_studio.command`)** 及完整教程示例；保留 dev.14 自动更新修复与分析教程（pipeline-v2，共 78 步）。首次使用及私有仓库访问见[插件更新](packages/dsh-science-workbench/docs/PLUGIN_UPDATES.zh-CN.md)。下列 dev.8 审计与历史安装包记录保持原样。
 
 - 新增：左侧导航常驻 **User guide / 使用指南** 书本入口，打开右侧七格使用画廊；对话框上方的 **How to use** 也可进入。每类分析配有简笔画封面、提示词、数据材料和工具方法；默认英文，左上角可切换中文。详见 [使用帮助](packages/dsh-science-workbench/docs/USAGE_HELP.zh-CN.md)，入口随当前源码安装提供。
 
@@ -37,12 +37,12 @@ Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作
 
 - Linux 或 macOS
 - Node.js 24 或更高版本
-- DeepSeek Harness `0.2.1-rc.2`（当前源码版 0.10.0-dev.18）
+- DeepSeek Harness `0.2.1-rc.2`（当前源码版 0.10.0-dev.19）
 - Python：默认使用 `python3`
 - R：默认使用 `Rscript`，并需要 `jsonlite`
 - nf-core Docker 分析还需要 Docker；参考数据、磁盘、内存和 CPU 需按流程配置
 
-版本配套关系：当前源码版 0.10.0-dev.18 对应 DSH `0.2.1-rc.2`；0.10.0-dev.16 及更早源码版对应 `0.2.0-rc.2`。历史 0.9.6 对应 DSH `0.2.0-rc.2`；不可变的 0.9.3 对应 DSH `0.1.7-rc.2`。遇到兼容性拒绝时应换用配套版本，不要用 `allow-version` 绕过预检。
+版本配套关系：当前源码版 0.10.0-dev.19 对应 DSH `0.2.1-rc.2`；0.10.0-dev.16 及更早源码版对应 `0.2.0-rc.2`。历史 0.9.6 对应 DSH `0.2.0-rc.2`；不可变的 0.9.3 对应 DSH `0.1.7-rc.2`。遇到兼容性拒绝时应换用配套版本，不要用 `allow-version` 绕过预检。
 
 克隆私有仓库并进入项目：
 

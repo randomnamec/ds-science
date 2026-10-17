@@ -12,7 +12,7 @@ header h1{font-size:21px}
 .tpl-card.active,.tab.active,.seg button.on{background:var(--science-selection);color:var(--science-ink);border-color:var(--science-line)}
 .tpl-name,label{color:var(--science-ink)}
 .tpl-meta,.hint,.param-count{color:var(--science-muted)!important}
-input:not([type=color]),select,textarea,.selectize-input,.form-control{background:var(--science-surface)!important;color:var(--science-ink)!important;border-color:var(--science-line)!important;border-radius:5px}
+input:not([type=color]),select,textarea,.selectize-input,.form-control{background:var(--science-surface)!important;color:var(--science-ink)!important;border-color:var(--science-line)!important;border-radius:var(--science-radius)!important}
 input[type=checkbox],input[type=radio]{accent-color:var(--science-accent)}
 button,.btn,.tab,.badge{background:transparent;color:var(--science-ink);border:1px solid var(--science-line);border-radius:var(--science-radius);box-shadow:none;font-weight:500}
 button.alt,button.ok,.tab.shiny-btn,.btn-primary{background:transparent;border-color:var(--science-accent);color:var(--science-accent)}
@@ -23,3 +23,12 @@ pre{background:var(--science-tint);color:var(--science-ink);border-color:var(--s
 .err,.warn,.good{background:var(--science-tint);color:var(--science-ink);border-color:var(--science-line);border-left-width:3px}
 .err{border-left-color:var(--science-danger)}.warn{border-left-color:var(--science-warning)}.good{border-left-color:var(--science-accent)}
 @media(max-width:760px){.wrap,.main{grid-template-columns:minmax(0,1fr)}.wrap{padding:12px}.side{max-height:42vh}.main{overflow:visible}.card,.content{min-width:0}header{align-items:flex-start}header h1{font-size:18px}body{height:auto;min-height:100vh;overflow:auto}}
+
+/* Bootstrap widgets and studio panels follow the same quiet guide controls. */
+.img-wrap,.bslib-sidebar-layout,.bslib-sidebar-layout>.sidebar,.bslib-sidebar-layout>.main,.accordion-item,.accordion-button{background:var(--science-surface);color:var(--science-ink);border-color:var(--science-line);border-radius:var(--science-radius);box-shadow:none}
+.accordion-button:not(.collapsed){background:var(--science-selection);color:var(--science-ink);box-shadow:none}
+.btn-success,.btn-primary,.btn-default{--bs-btn-bg:transparent;--bs-btn-color:var(--science-ink);--bs-btn-border-color:var(--science-line);--bs-btn-hover-bg:var(--science-selection);--bs-btn-hover-color:var(--science-ink);--bs-btn-active-bg:var(--science-selection);--bs-btn-active-color:var(--science-ink)}
+.btn.btn-success,.btn.btn-primary{background:transparent!important;color:var(--science-accent)!important;border-color:var(--science-line)!important}
+.alert{background:var(--science-tint);color:var(--science-ink);border:1px solid var(--science-line);border-left-width:3px;border-radius:var(--science-radius)}
+.alert-success{border-left-color:var(--science-accent)}.alert-warning{border-left-color:var(--science-warning)}.alert-danger{border-left-color:var(--science-danger)}
+.nav-tabs>li>a,.nav-tabs>li.active>a,.nav-tabs>li.active>a:focus,.nav-tabs>li.active>a:hover{color:var(--science-ink);background:var(--science-surface);border-color:var(--science-line);border-radius:var(--science-radius)}

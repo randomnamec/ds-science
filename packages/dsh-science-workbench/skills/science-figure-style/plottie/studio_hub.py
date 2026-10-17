@@ -110,8 +110,8 @@ SKILL_REGISTRY = [
 
 
 def _resolve_preview_path(skill_id: str, prefix: str, tpl_id: str) -> Path | None:
-    """Resolve 3-way compare preview across local skills dir or fallback archive dir."""
-    for base in (SKILLS_ROOT, DEV_ARCHIVE_SKILLS):
+    """Resolve previews created by the current package; legacy archive images may contain obsolete captions."""
+    for base in (SKILLS_ROOT,):
         if not base.exists():
             continue
         for name in (f"{tpl_id}_compare.png", f"{prefix}_{tpl_id}_compare.png"):
@@ -308,7 +308,7 @@ header h1{font-size:15px;margin:0;color:#38bdf8;font-weight:700}
 .card{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:14px}
 .card h3{margin:0 0 8px;font-size:13px;color:#38bdf8;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .img-wrap{background:#fff;border-radius:6px;padding:8px;text-align:center;overflow-x:auto}
-.img-wrap img{max-width:100%;height:auto}
+.img-wrap img{max-width:100%;height:auto}.preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.preview-grid>div{min-width:0}.preview-grid h4{font-size:12px;font-weight:500;margin:0 0 12px}.preview-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}@media(max-width:760px){.preview-grid{grid-template-columns:minmax(0,1fr)}}
 .badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;background:#0284c7;color:#fff;margin-right:6px}
 pre{background:#0f172a;padding:10px;border-radius:6px;font-size:11.5px;overflow-x:auto;border:1px solid #334155;color:#a5f3fc}
 </style>
@@ -329,15 +329,16 @@ pre{background:#0f172a;padding:10px;border-radius:6px;font-size:11.5px;overflow-
   <div class="content">
     <div class="card" id="tplDetail"></div>
     <div class="card">
-      <h3>三向视觉对照审计 (Original Paper Figure | Python Engine | R ggplot2 Engine)</h3>
-      <div class="img-wrap"><img id="cmpImg" src="" alt="Comparison preview"></div>
+      <h3>参考图与绘图结果</h3>
+      <div class="preview-actions"><button type="button" onclick="setPreviewEngine('python')">Python</button><button type="button" onclick="setPreviewEngine('r')">R</button><span id="previewStatus" class="hint" role="status"></span></div>
+      <div class="preview-grid"><div><h4>参考原图</h4><div class="img-wrap"><img id="referenceImg" alt="参考原图"></div></div><div><h4 id="previewHeading">Python 绘图示例</h4><div class="img-wrap"><img id="cmpImg" alt="绘图示例"></div></div></div>
     </div>
     <div class="card">
-      <h3>DS-Science CLI 一键复现与独立 Studio 启动命令</h3>
+      <h3>绘图示例与调参命令</h3>
       <pre id="cliCmd"></pre>
     </div>
     <div class="card">
-      <h3>➕ 导入新图自动分析复刻入库 (Automated Figure Ingestion & 1:1 Reproduction)</h3>
+      <h3>添加参考图</h3>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
         <input id="ingImg" placeholder="/absolute/path/to/new_figure.png" style="flex:2;min-width:220px;padding:6px 8px;border-radius:5px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;font-size:12px">
         <input id="ingId" placeholder="自定义模板ID (可选，如 volcano_my01)" style="flex:1;min-width:150px;padding:6px 8px;border-radius:5px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;font-size:12px">
@@ -410,7 +411,7 @@ function selectSkill(idx, preferTplId){
   renderTabs();
   const s=CATALOG.skills[idx];
   const list=document.getElementById('tplList');
-  list.innerHTML=`<div style="font-size:11px;color:#94a3b8;margin-bottom:10px"><b>筛选与审计规则：</b>${s.selection_rule}</div>`;
+  list.innerHTML=`<div style="font-size:11px;color:#94a3b8;margin-bottom:10px">选择参考图，查看论文来源和对应的绘图示例。</div>`;
   s.templates.forEach((t,ti)=>{
     if(preferTplId && t.id===preferTplId) curTplIdx=ti;
     const d=document.createElement('div');
@@ -422,6 +423,24 @@ function selectSkill(idx, preferTplId){
     list.appendChild(d);
   });
   selectTpl(curTplIdx);
+}
+let previewEngine='python',previewGeneration=0;
+function setPreviewEngine(engine){previewEngine=engine;renderPreview();}
+async function renderPreview(){
+  const generation=++previewGeneration,s=CATALOG.skills[curSkillIdx],t=s.templates[curTplIdx];
+  const status=document.getElementById('previewStatus'),image=document.getElementById('cmpImg');
+  image.hidden=true;status.textContent='正在绘制示例…';
+  document.getElementById('previewHeading').textContent=(previewEngine==='r'?'R':'Python')+' 绘图示例';
+  try{
+    const response=await fetch(`/studio/${encodeURIComponent(s.skill_id)}/api/render`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tpl:t.id,engine:previewEngine})});
+    const result=await response.json();
+    if(generation!==previewGeneration)return;
+    if(!response.ok||result.error||!result.png)throw Error('PREVIEW_UNAVAILABLE');
+    image.src='data:image/png;base64,'+result.png;image.hidden=false;
+    status.textContent='模板示例数据 · '+(previewEngine==='r'?'R':'Python');
+  }catch{
+    if(generation===previewGeneration)status.textContent='暂时无法绘制此示例，请打开交互调参检查数据与运行环境。';
+  }
 }
 function selectTpl(ti){
   curTplIdx=ti;
@@ -439,7 +458,8 @@ function selectTpl(ti){
       <b>数据溯源：</b><code>data=${t.provenance.data}</code> / <code>style=${t.provenance.style}</code> ·
       <b>示例数据：</b><code>${t.demo_dataset}</code>
     </div>`;
-  document.getElementById('cmpImg').src=`/api/preview?skill=${encodeURIComponent(s.skill_id)}&tpl=${encodeURIComponent(t.id)}`;
+  document.getElementById('referenceImg').src=`/studio/${encodeURIComponent(s.skill_id)}/api/original?tpl=${encodeURIComponent(t.id)}`;
+  renderPreview();
   document.getElementById('cliCmd').textContent=
 `# 1. 使用 science-workbench CLI 调用 Python 引擎出图 (自动弹出是否打开 Shiny 调参询问窗口 + 保留随时打开入口)
 science-workbench figure render --skill ${s.skill_id} --template ${t.id} --engine python --output-prefix out_${t.id} --export-script out_${t.id}.R
@@ -541,7 +561,7 @@ class HubHandler(BaseHTTPRequestHandler):
             if target and target.exists():
                 self._send(200, target.read_bytes(), "image/png")
             else:
-                self.send_error(404, "Preview not found")
+                self._send(200, (SKILLS_ROOT / "reference-unavailable.svg").read_bytes(), "image/svg+xml; charset=utf-8")
         else:
             self.send_error(404)
 

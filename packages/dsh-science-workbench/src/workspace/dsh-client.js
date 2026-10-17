@@ -635,9 +635,9 @@ node packages/dsh-science-workbench/bin/science.mjs figure ingest \\
           'data-ready':hasRender,
           title:hasRender?`${labels.buttonTitle} (${state.render.template_id})`:labels.buttonTitle,
           onClick:()=>{shinyStudio.open({skill:state.render?.skill_id,templateId:state.render?.template_id},scienceSessionId);openShiny();},
-          style:{font:'inherit',fontSize:12,color:'inherit',background:'transparent',border:'1px solid currentColor',borderRadius:6,padding:'4px 9px',cursor:'pointer',display:'inline-flex',alignItems:'center',gap:5,whiteSpace:'nowrap'},
+          style:{font:'inherit',fontSize:12,color:'inherit',background:'transparent',border:'1px solid currentColor',borderRadius:2,padding:'4px 9px',cursor:'pointer',display:'inline-flex',alignItems:'center',gap:5,whiteSpace:'nowrap'},
         },
-          hasRender&&createElement('span',{style:{width:6,height:6,borderRadius:'50%',background:'#10b981',display:'inline-block'}}),
+          hasRender&&createElement('span',{style:{width:6,height:6,borderRadius:'50%',background:'var(--science-accent,#55745d)',display:'inline-block'}}),
           labels.button),
         createElement('dialog',{
           ref:dialog,
@@ -677,11 +677,28 @@ node packages/dsh-science-workbench/bin/science.mjs figure ingest \\
     }
     function OpenWorkspace({openScience}) {
       return createElement('button',{type:'button',onClick:openScience,title:'打开服务器目录、文件预览与终端',
-        style:{font:'inherit',fontSize:12,color:'inherit',background:'transparent',border:'1px solid currentColor',borderRadius:6,padding:'4px 9px',cursor:'pointer'}},'服务器');
+        style:{font:'inherit',fontSize:12,color:'inherit',background:'transparent',border:'1px solid currentColor',borderRadius:2,padding:'4px 9px',cursor:'pointer'}},'服务器');
     }
     return {
       inject:['slots','sidebarRight','sidebarRightTabs'],
       apply(ctx) {
+        ctx.effect(()=>{
+          const names=['--dsw-alias-bg-layer-1','--dsw-alias-label-primary','--dsw-alias-label-secondary','--dsw-alias-border-l3','--dsw-alias-interactive-bg-hover','--dsw-alias-bg-module-platform','--dsw-font-family'];
+          const peers=new Map();
+          const send=(source,origin)=>{const styles=getComputedStyle(document.body);source.postMessage({type:'science-guide-theme',dark:document.body.hasAttribute('data-ds-dark-theme'),values:Object.fromEntries(names.map(name=>[name,styles.getPropertyValue(name).trim()]))},origin);};
+          const receive=event=>{
+            if(event.data?.type!=='science-guide-theme-request')return;
+            const frame=[...document.querySelectorAll('.science-shiny-pane iframe')].find(el=>el.contentWindow===event.source);
+            if(!frame)return;
+            const url=new URL(frame.src,location.href);
+            if(!['127.0.0.1','localhost'].includes(url.hostname)||event.origin!==url.origin)return;
+            peers.set(frame,event.origin);send(event.source,event.origin);
+          };
+          window.addEventListener('message',receive);
+          const observer=new MutationObserver(()=>{for(const [frame,origin] of peers){if(frame.isConnected)send(frame.contentWindow,origin);else peers.delete(frame);}});
+          observer.observe(document.body,{attributes:true,attributeFilter:['style','class','data-ds-dark-theme']});
+          return()=>{observer.disconnect();window.removeEventListener('message',receive);peers.clear();};
+        },'science-guide.theme');
         ctx.effect(()=>{updates.start();return()=>updates.close();},'science-updates.poll');
         ctx.effect(()=>ctx.sidebarRightTabs.register({id:provider,kind,multiple:false,priority:'extension',
           title:()=> 'Science · 文件与终端',guide:[{id:'science-server',order:25,title:()=> 'Science · 服务器',

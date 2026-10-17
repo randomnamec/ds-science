@@ -149,8 +149,18 @@
   $('files-collapse').onclick=()=>{document.body.classList.add('workspace-files-hidden');$('files-expand').hidden=false;};
   $('files-expand').onclick=()=>{document.body.classList.remove('workspace-files-hidden');$('files-expand').hidden=true;};
 
+  function terminalTheme(){
+    const styles=getComputedStyle(document.body);
+    const color=name=>styles.getPropertyValue(name).trim();
+    // Resolve custom properties through a temporary element (values may contain var()).
+    const probe=document.createElement('span');document.body.append(probe);
+    const resolve=name=>{probe.style.color=color(name);return getComputedStyle(probe).color;};
+    const theme={background:resolve('--science-paper'),foreground:resolve('--science-ink'),cursor:resolve('--science-ink')};
+    probe.remove();return theme;
+  }
   const terminal=new Terminal({fontSize:13,fontFamily:'ui-monospace, SFMono-Regular, Menlo, monospace',cursorBlink:true,scrollback:3000,
-    theme:{background:'#212123',foreground:'#f9fafb',cursor:'#cfd3d6'},allowProposedApi:false});
+    theme:terminalTheme(),allowProposedApi:false});
+  new MutationObserver(()=>{terminal.options.theme=terminalTheme();}).observe(document.body,{attributes:true,attributeFilter:['style','data-ds-dark-theme','class']});
   const fit=new FitAddon.FitAddon();terminal.loadAddon(fit);terminal.open($('terminal-screen'));fit.fit();
   terminal.writeln('Science Terminal · 选择服务器后点击连接。');
   function renderTerminals() {

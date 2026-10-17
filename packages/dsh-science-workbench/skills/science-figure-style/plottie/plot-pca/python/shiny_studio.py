@@ -39,7 +39,7 @@ RSCRIPT = shutil.which("Rscript") or (
     "/Users/aya/miniconda3/bin/Rscript" if Path("/Users/aya/miniconda3/bin/Rscript").exists() else None
 )
 
-from ui_theme import themed_page
+from ui_theme import themed_page, reference_preview
 
 PAGE = r"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <title>美图复现 · PCA</title>
@@ -244,7 +244,7 @@ class H(BaseHTTPRequestHandler):
         if path == "/api/original":
             t = pe.get_template(q.get("tpl"))
             f = ARCHIVE / f"plot_{t['plot_id']}" / "figure.webp"
-            return self._send(200, f.read_bytes(), "image/webp") if f.exists() else self._send(404, b"", "text/plain")
+            return self._send(200, *reference_preview(f))
         self._send(404, b"not found", "text/plain")
 
     def do_POST(self):

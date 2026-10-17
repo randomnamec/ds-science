@@ -23,3 +23,11 @@ def themed_page(page: str) -> str:
         page = page.replace("</head>", '<meta name="viewport" content="width=device-width,initial-scale=1"></head>', 1)
     script = (assets / "theme.js").read_text(encoding="utf-8")
     return page.replace("</head>", "<style>" + css + "</style><script>" + script + "</script></head>", 1)
+
+
+def reference_preview(path: Path) -> tuple[bytes, str]:
+    """Keep optional archived images optional without rendering a broken image."""
+    if path.is_file():
+        return path.read_bytes(), "image/webp"
+    return (Path(__file__).with_name("reference-unavailable.svg").read_bytes(),
+            "image/svg+xml; charset=utf-8")

@@ -77,11 +77,11 @@ body[data-ds-dark-theme] .science-help{--help-accent:var(--science-accent)}
 .science-guide-preview[open]{display:flex;flex-direction:column}
 .science-guide-preview::backdrop{background:rgb(0 0 0 / 20%)}
 .science-guide-preview-header{display:flex;align-items:center;justify-content:space-between;flex:none;padding:10px 20px;border-bottom:1px solid var(--science-line)}
-.science-guide-preview-header button{display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+.science-guide-preview-header button{display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:var(--science-radius);background:transparent;color:inherit;cursor:pointer}
 .science-guide-preview>.science-help{flex:1;height:auto;min-height:0}
 .science-help-learn:disabled{opacity:.55;cursor:default;margin-bottom:8px}
 .science-sidebar-tools{display:flex;flex-direction:column;min-width:0;width:100%}
-.science-update-navigation{box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;padding:10px;border:1px solid var(--science-line);border-radius:8px;background:var(--science-paper);color:var(--science-ink);font:inherit;font-size:12px;line-height:1.5;text-align:left;cursor:pointer}
+.science-update-navigation{box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;padding:10px;border:1px solid var(--science-line);border-radius:var(--science-radius);background:var(--science-paper);color:var(--science-ink);font:inherit;font-size:12px;line-height:1.5;text-align:left;cursor:pointer}
 .science-update-navigation>svg{flex:none;color:var(--dsw-alias-state-business-primary,var(--science-accent))}
 .science-update-navigation>span{min-width:0;overflow-wrap:anywhere}
 .science-update-navigation small{display:block;font-size:10px;color:var(--science-muted)}
@@ -92,22 +92,22 @@ body[data-ds-dark-theme] .science-help{--help-accent:var(--science-accent)}
 .science-update-panel{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:12px 28px;border-bottom:1px solid var(--help-line);color:var(--help-muted);font-size:11px}
 .science-update-panel>small{font-size:10px}
 .science-update-panel>.science-update-error{flex-basis:100%;margin:0;overflow-wrap:anywhere}
-.science-update-panel>button{flex:none;margin-left:auto;padding:5px 8px;border:1px solid var(--help-line);border-radius:4px;background:transparent;color:var(--help-ink)}
+.science-update-panel>button{flex:none;margin-left:auto;padding:5px 8px;border:1px solid var(--help-line);border-radius:var(--science-radius);background:transparent;color:var(--help-ink)}
 .science-update-panel>button:disabled{opacity:.55;cursor:default}
 .science-shiny-pane{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;background:var(--science-paper);color:var(--science-ink);font:12px/1.5 var(--science-font)}
 .science-shiny-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--science-line);background:var(--science-paper);flex-wrap:wrap}
 .science-shiny-skills{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.science-shiny-skill-btn{padding:3px 8px;border:1px solid var(--science-line);border-radius:5px;background:transparent;color:inherit;font:inherit;font-size:11px;cursor:pointer}
+.science-shiny-skill-btn{padding:3px 8px;border:1px solid var(--science-line);border-radius:var(--science-radius);background:transparent;color:inherit;font:inherit;font-size:11px;cursor:pointer}
 .science-shiny-skill-btn.active,.science-shiny-skill-btn:hover{border-color:var(--science-accent);color:var(--science-accent);font-weight:600}
-.science-shiny-ext-link{font-size:11px;color:var(--science-accent);text-decoration:none;padding:3px 8px;border:1px solid var(--science-accent);border-radius:5px;white-space:nowrap}
-.science-shiny-modal{padding:0;border:1px solid var(--science-line);border-radius:12px;background:var(--science-paper);color:var(--science-ink);max-width:460px;width:calc(100vw - 32px);font:13px/1.6 var(--science-font)}
+.science-shiny-ext-link{font-size:11px;color:var(--science-accent);text-decoration:none;padding:3px 8px;border:1px solid var(--science-accent);border-radius:var(--science-radius);white-space:nowrap}
+.science-shiny-modal{padding:0;border:1px solid var(--science-line);border-radius:var(--science-radius);background:var(--science-paper);color:var(--science-ink);max-width:460px;width:calc(100vw - 32px);font:13px/1.6 var(--science-font)}
 .science-shiny-modal::backdrop{background:rgb(0 0 0 / 35%)}
 .science-shiny-modal-card{padding:22px 24px}
 .science-shiny-modal-title{margin:0 0 10px;font-size:16px;font-weight:600}
 .science-shiny-modal-desc{margin:0 0 12px;font-size:12.5px;color:var(--science-muted)}
-.science-shiny-modal-meta{display:flex;gap:12px;flex-wrap:wrap;padding:8px 12px;margin-bottom:12px;border-radius:6px;background:var(--science-tint);font-size:11.5px;font-family:monospace}
+.science-shiny-modal-meta{display:flex;gap:12px;flex-wrap:wrap;padding:8px 12px;margin-bottom:12px;border-radius:var(--science-radius);background:var(--science-tint);font-size:11.5px;font-family:monospace}
 .science-shiny-modal-hint{margin:0 0 16px;font-size:11px;color:var(--science-muted)}
 .science-shiny-modal-actions{display:flex;justify-content:flex-end;gap:10px}
-.science-shiny-btn-secondary{padding:7px 13px;border:1px solid var(--science-line);border-radius:6px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer}
-.science-shiny-btn-primary{padding:7px 15px;border:1px solid var(--science-accent);border-radius:6px;background:transparent;color:var(--science-accent);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.science-shiny-btn-secondary{padding:7px 13px;border:1px solid var(--science-line);border-radius:var(--science-radius);background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer}
+.science-shiny-btn-primary{padding:7px 15px;border:1px solid var(--science-accent);border-radius:var(--science-radius);background:transparent;color:var(--science-accent);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 
