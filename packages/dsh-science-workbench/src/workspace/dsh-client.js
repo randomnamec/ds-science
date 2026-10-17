@@ -311,8 +311,8 @@ node packages/dsh-science-workbench/bin/science.mjs plottie ingest \\
     }
     const localize=(example,language)=>language==='zh'?example:englishExamples[example.id];
     const coverURL=id=>'/science/workspace/help-covers/'+id+'.png';
-    const lessonLabels={en:{start:'Learn with AI · real-data lesson',back:'Back to example',frame:'AI bioinformatics classroom'},zh:{start:'AI 教学 · 真实数据课程',back:'返回使用示例',frame:'AI 生物信息学课堂'}};
-    const guideLabels={en:{title:'User guide',close:'Close user guide',conversation:'Open a conversation to start this AI lesson.'},zh:{title:'使用指南',close:'关闭使用指南',conversation:'打开一个对话后，即可开始这门 AI 教学课程。'}};
+    const lessonLabels={en:{back:'Back to example',frame:'Analysis tutorial'},zh:{back:'返回使用示例',frame:'分析教程'}};
+    const guideLabels={en:{title:'User guide',close:'Close user guide',conversation:'Open a conversation to start this tutorial.'},zh:{title:'使用指南',close:'关闭使用指南',conversation:'打开一个对话后即可开始教程。'}};
     const updateLabels={
       en:{title:'Science Workbench updates',check:'Check for updates',checking:'Checking for updates…',available:'New version available',update:'Update now',updating:'Downloading and installing…',restart:'Update installed. Restart DSH to use the new version.',updated:'Update installed. Reload this page.',reload:'Reload page',current:'You are up to date.',ahead:'You are using a newer version.',failed:'Could not check for updates. Check network access to the repository and try again.',installFailed:'Update failed. Check again to retry.',unknown:'Update status unavailable. Check status before retrying.',status:'Check update status',unavailable:'Updates require a managed DSH profile.',installed:'Running',latest:'Latest',action:'Update Science Workbench'},
       zh:{title:'Science Workbench 更新',check:'检查更新',checking:'正在检查更新…',available:'发现新版本',update:'立即更新',updating:'正在下载并安装…',restart:'更新已安装，重启 DSH 后启用新版本。',updated:'更新已安装，请刷新页面。',reload:'刷新页面',current:'已是最新版本。',ahead:'当前使用的版本较新。',failed:'暂时无法检查更新，请检查仓库网络访问后重试。',installFailed:'更新失败，请检查更新后重试。',unknown:'更新状态暂不可用，请先查询状态再重试。',status:'查询更新状态',unavailable:'自动更新需要 DSH 的受管配置。',installed:'当前运行',latest:'最新',action:'更新 Science Workbench'},
@@ -356,7 +356,7 @@ node packages/dsh-science-workbench/bin/science.mjs plottie ingest \\
           createElement('div',null,createElement('span',{className:'science-help-eyebrow'},'SCIENCE WORKBENCH'),
             createElement('h2',{ref:headingRef,tabIndex:-1},text.title),createElement('p',{className:'science-help-muted'},text.description)),
           createElement('img',{src:coverURL(example.id),alt:text.title+' '+labels.cover,className:'science-help-detail-cover'})),
-        createElement('button',{type:'button',className:'science-help-learn',onClick:onLearn,disabled:!canLearn},lessonLabels[language].start,createElement(Arrow,{})),
+        createElement('button',{type:'button',className:'science-help-learn',onClick:onLearn,disabled:!canLearn},(language==='zh'?text.title+' · 进入教程':text.title+' · Open tutorial'),createElement(Arrow,{})),
         !canLearn&&createElement('p',{className:'science-help-note'},guideLabels[language].conversation),
         createElement('div',{className:'science-help-prompt-heading'},createElement('h3',null,labels.prompt),
           createElement('button',{type:'button',className:'science-help-copy',onClick:copyPrompt},labels.copy,createElement(Arrow,{}))),
@@ -423,7 +423,7 @@ node packages/dsh-science-workbench/bin/science.mjs plottie ingest \\
         createElement(UpdateNotice,{}),
         example?(classroom?createElement('div',{className:'science-help-classroom'},
           createElement('button',{type:'button',className:'science-help-back',onClick:()=>setClassroom(false)},createElement(Arrow,{back:true}),lessonLabels[language].back),
-          createElement('iframe',{title:lessonLabels[language].frame,src:'/science/workspace/classroom?session='+encodeURIComponent(scienceSessionId)+'&lesson='+encodeURIComponent(example.id)+'&language='+language})):
+          createElement('iframe',{title:localize(example,language).title+' · '+lessonLabels[language].frame,src:'/science/workspace/classroom?session='+encodeURIComponent(scienceSessionId)+'&lesson='+encodeURIComponent(example.id)+'&language='+language})):
           createElement(HelpExample,{key:example.id+language,example,language,onBack:()=>setSelected(null),onLearn:()=>setClassroom(true),headingRef:heading,canLearn:!!scienceSessionId})):
           createElement('div',null,
             createElement('header',{className:'science-help-heading'},createElement('h2',null,labels.title),createElement('p',null,labels.intro)),

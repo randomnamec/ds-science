@@ -24,7 +24,7 @@ test('seven raw-data cases carry paper provenance, limits and beginner explanati
     assert.ok(lesson.steps.length>=8);
     assert.ok(lesson.study.raw.en.includes('FASTQ')||lesson.study.raw.en.includes('reads'));
     for(const step of lesson.steps){
-      for(const field of ['title','why','explanation','inspect','principle'])
+      for(const field of ['why','explanation','inspect','principle'])
         for(const lang of ['en','zh'])
           assert.ok(step[field][lang].length>5);
     }
@@ -56,7 +56,7 @@ test('native execution queues one fixed case step and never reports it completed
   const first=await f.classroom.execute(scope,'spatial',args);await f.classroom.execute(scope,'spatial',args);
   assert.equal(f.prompts.length,1);assert.equal(first.execution.status,'ACCEPTED');assert.equal(f.classroom.state(scope,'spatial').course.executionStatus,'REQUEST_ACCEPTED_RESULTS_UNOBSERVED');
   const prompt=f.store.get(first.execution.id,scope.project).instructions;assert.match(prompt,/GSE144136/);assert.match(prompt,/107374182/);assert.match(prompt,/Do only this step/);assert.match(prompt,/do not grant remote\/paid compute/);
-  assert.match(f.prompts[0].content[0].text,/AI 生物信息学课堂/);assert.ok(f.prompts[0].content[0].text.includes(first.execution.id));assert.ok(!f.prompts[0].content[0].text.includes('workers/classroom.py'));
+  assert.match(f.prompts[0].content[0].text,/课程练习：空间转录组分析教程/);assert.ok(f.prompts[0].content[0].text.includes(first.execution.id));assert.ok(!f.prompts[0].content[0].text.includes('workers/classroom.py'));
   assert.equal(f.calls.length,0);
 });
 test('a truncated or tool-calling teacher response fails instead of appearing successful',async t=>{

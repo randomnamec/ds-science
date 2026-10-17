@@ -1,0 +1,25 @@
+/* Shared interface styling for the standalone Python and R plotting studios.
+   Figure images, SVG content and chart palettes are controlled by the engines. */
+:root{--b:var(--science-line);--p:var(--science-accent);--bs-body-bg:var(--science-paper);--bs-body-color:var(--science-ink);--bs-border-color:var(--science-line)}
+body{background:var(--science-paper);color:var(--science-ink);font-family:var(--science-font);line-height:1.6}
+header,.navbar{background:var(--science-paper);color:var(--science-ink);border-color:var(--science-line)}
+header h1,.navbar-brand,h2{font-family:var(--science-heading);font-weight:500;color:var(--science-ink)}
+header h1{font-size:21px}
+.side,.sidebar,.well,.card,.bslib-card,.bslib-sidebar-layout>.main{background:var(--science-surface);color:var(--science-ink);border-color:var(--science-line);box-shadow:none}
+.side,.well,.card,.tpl-card{border-radius:var(--science-radius)}
+.card h3,.tpl-id,summary{color:var(--science-ink)}a{color:var(--science-accent)}
+.tpl-card{background:var(--science-surface);border-color:var(--science-line)}
+.tpl-card.active,.tab.active,.seg button.on{background:var(--science-selection);color:var(--science-ink);border-color:var(--science-line)}
+.tpl-name,label{color:var(--science-ink)}
+.tpl-meta,.hint,.param-count{color:var(--science-muted)!important}
+input:not([type=color]),select,textarea,.selectize-input,.form-control{background:var(--science-surface)!important;color:var(--science-ink)!important;border-color:var(--science-line)!important;border-radius:5px}
+input[type=checkbox],input[type=radio]{accent-color:var(--science-accent)}
+button,.btn,.tab,.badge{background:transparent;color:var(--science-ink);border:1px solid var(--science-line);border-radius:var(--science-radius);box-shadow:none;font-weight:500}
+button.alt,button.ok,.tab.shiny-btn,.btn-primary{background:transparent;border-color:var(--science-accent);color:var(--science-accent)}
+button:hover,.btn:hover,.tab:hover{background:var(--science-selection);color:var(--science-ink);border-color:var(--science-line)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--science-accent);outline-offset:2px}
+.recent-banner{background:var(--science-tint);color:var(--science-ink);border-color:var(--science-line)}
+pre{background:var(--science-tint);color:var(--science-ink);border-color:var(--science-line);font-family:ui-monospace,monospace}
+.err,.warn,.good{background:var(--science-tint);color:var(--science-ink);border-color:var(--science-line);border-left-width:3px}
+.err{border-left-color:var(--science-danger)}.warn{border-left-color:var(--science-warning)}.good{border-left-color:var(--science-accent)}
+@media(max-width:760px){.wrap,.main{grid-template-columns:minmax(0,1fr)}.wrap{padding:12px}.side{max-height:42vh}.main{overflow:visible}.card,.content{min-width:0}header{align-items:flex-start}header h1{font-size:18px}body{height:auto;min-height:100vh;overflow:auto}}

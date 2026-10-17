@@ -6,7 +6,7 @@
 
 ## 安装
 
-当前源码版为 **0.10.0-dev.16**，集成 Plottie Spec v2.0.0 顶刊双引擎可复现绘图系统（7 大核心技能 · 72 套 1:1 模板 + 32 类组学 477 套预设）、新图自动视觉分析复刻入库接口（`plottie analyze/ingest`）、以及**渲染后自动弹窗确认打开 Shiny Studio 与永久保留一键重开入口 (`plottie open-shiny` / `open_shiny_studio.command`)**，并包含 AI 生物信息学课堂（pipeline-v2，共 78 步）。首次安装源码版后重启 DSH，后续可在界面检查更新。详见[插件更新指南](docs/PLUGIN_UPDATES.zh-CN.md)。下面的 dev.8 包属于保留的历史发行记录。
+当前源码版为 **0.10.0-dev.16**，集成 Plottie Spec v2.0.0 顶刊双引擎可复现绘图系统（7 大核心技能 · 72 套 1:1 模板 + 32 类组学 477 套预设）、新图自动视觉分析复刻入库接口（`plottie analyze/ingest`）、以及**渲染后自动弹窗确认打开 Shiny Studio 与永久保留一键重开入口 (`plottie open-shiny` / `open_shiny_studio.command`)**，并包含 分析教程（pipeline-v2，共 78 步）。首次安装源码版后重启 DSH，后续可在界面检查更新。详见[插件更新指南](docs/PLUGIN_UPDATES.zh-CN.md)。下面的 dev.8 包属于保留的历史发行记录。
 
 0.10.0-dev.8 候选需要 Node.js ≥24 和 DeepSeek Harness **0.2.0-rc.2**。在自己的 DSH profile 安装发布包：
 
@@ -32,7 +32,7 @@ dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.8.t
 
 源码新增 **服务器文件与终端**：在 DSH 会话标题旁点击 **服务器**，在原生右侧栏浏览本地/SSH/Colab 目录与文件，下方使用交互终端。独立 Science 工作区也提供右侧文件预览和底部终端。支持图片、PDF、文本、CSV/TSV、JSON、Notebook；Colab 配套连接 Notebook 可从面板下载。使用与验证边界见[文件与终端指南](docs/WORKSPACE_TERMINAL.zh-CN.md)。此改动未写入历史安装包。
 
-帮助卡片中的 **Learn with AI · real-data lesson / AI 教学 · 真实数据课程** 提供面向初学者的七步课堂：逐步解释原理、理解题、保存进度及使用当前会话模型的 AI 问答。课程关联公开论文与原始 FASTQ；用户点击后才检查、下载或请求运行，并在原生对话核对实际输出。四项研究的全量计算本轮未运行，案例与使用方法见 [AI 生物信息学课堂](docs/CLASSROOM.zh-CN.md)。
+帮助卡片中的 **Open tutorial / 进入教程** 提供面向初学者的分步教程：逐步解释原理、理解题、保存进度及使用当前会话模型的 AI 问答。课程关联公开论文与原始 FASTQ；用户点击后才检查、下载或请求运行，并在原生对话核对实际输出。四项研究的全量计算本轮未运行，案例与使用方法见 [分析教程](docs/CLASSROOM.zh-CN.md)。
 
 1. 提出具体交付，例如“检索某靶点的干预证据，输出带来源的证据表”或“分析工作区的 CSV，输出图表、脚本和方法说明”。
 2. 助手发现并加载有关技能。小任务直接完成，多阶段工作登记计划；远程或付费操作使用绑定对象和次数的范围授权。

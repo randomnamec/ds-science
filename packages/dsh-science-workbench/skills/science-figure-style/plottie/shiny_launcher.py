@@ -28,6 +28,7 @@ import urllib.parse
 import urllib.request
 import webbrowser
 from pathlib import Path
+from ui_theme import themed_page
 
 PLOTTIE_ROOT = Path(__file__).resolve().parent
 DEV_PYLIB = Path("/Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/_pylib")
@@ -236,15 +237,15 @@ python3 "{launcher_py}" --open-now --skill "{skill_id}" --template "{tpl_id}" --
 <title>打开 Shiny Studio 交互调参 · {tpl_id}</title>
 <meta http-equiv="refresh" content="0; url={studio_url}">
 <style>
-body{{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#0f172a;color:#e2e8f0;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}}
-.card{{max-width:560px;width:100%;background:#1e293b;border:1px solid #334155;border-radius:12px;padding:24px;box-shadow:0 20px 45px rgba(0,0,0,.4)}}
-h1{{margin:0 0 10px;font-size:18px;color:#38bdf8}}
-p{{margin:6px 0;font-size:13.5px;color:#cbd5e1;line-height:1.55}}
+body{{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--science-paper);color:var(--science-ink);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}}
+.card{{max-width:560px;width:100%;background:var(--science-tint);border:1px solid var(--science-line);border-radius:12px;padding:24px;box-shadow:none}}
+h1{{margin:0 0 10px;font-size:18px;color:var(--science-accent)}}
+p{{margin:6px 0;font-size:13.5px;color:var(--science-muted);line-height:1.55}}
 .btns{{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}}
 a.btn{{display:inline-block;padding:9px 16px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none}}
-a.primary{{background:#0284c7;color:#fff}}
-a.secondary{{background:#0f172a;color:#cbd5e1;border:1px solid #475569}}
-code{{background:#0f172a;padding:2px 6px;border-radius:4px;color:#7dd3fc;font-size:12px}}
+a.primary{{background:var(--science-selection);color:var(--science-ink)}}
+a.secondary{{background:var(--science-paper);color:var(--science-muted);border:1px solid var(--science-line)}}
+code{{background:var(--science-paper);padding:2px 6px;border-radius:4px;color:var(--science-accent);font-size:12px}}
 </style>
 </head>
 <body>
@@ -261,7 +262,7 @@ code{{background:#0f172a;padding:2px 6px;border-radius:4px;color:#7dd3fc;font-si
 </html>
 """
     try:
-        html_file.write_text(html_content, encoding="utf-8")
+        html_file.write_text(themed_page(html_content), encoding="utf-8")
     except Exception:
         pass
 
@@ -529,7 +530,7 @@ def enhance_studio_page(page_html: str, skill_id: str, api_prefix: str = "/api")
   const SKILL_ID = {json.dumps(skill_id)};
   const API_PREFIX = {json.dumps(api_prefix)};
   const nav = document.createElement("div");
-  nav.style.cssText = "background:#1e293b;border-bottom:1px solid #334155;padding:7px 20px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#cbd5e1;gap:12px;flex-wrap:wrap";
+  nav.style.cssText = "background:var(--science-tint);border-bottom:1px solid var(--science-line);padding:7px 20px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--science-muted);gap:12px;flex-wrap:wrap";
   const skills = [
     ["plot-volcano", "火山图"],
     ["plot-pca", "PCA"],
@@ -541,19 +542,19 @@ def enhance_studio_page(page_html: str, skill_id: str, api_prefix: str = "/api")
   ];
   const linksHtml = skills.map(([sid, label]) => {{
     const active = sid === SKILL_ID;
-    const bg = active ? "#0284c7" : "#0f172a";
-    const bd = active ? "#38bdf8" : "#334155";
-    return `<a href="/studio/${{sid}}/" style="color:#fff;text-decoration:none;padding:3px 8px;border-radius:5px;background:${{bg}};border:1px solid ${{bd}};font-weight:${{active ? 700 : 500}}">${{label}}</a>`;
+    const bg = active ? "var(--science-selection)" : "var(--science-paper)";
+    const bd = active ? "var(--science-accent)" : "var(--science-line)";
+    return `<a href="/studio/${{sid}}/" style="color:var(--science-ink);text-decoration:none;padding:3px 8px;border-radius:5px;background:${{bg}};border:1px solid ${{bd}};font-weight:${{active ? 700 : 500}}">${{label}}</a>`;
   }}).join("");
   nav.innerHTML = `
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-      <span style="background:#16a34a;color:#fff;padding:2px 8px;border-radius:99px;font-weight:700">Shiny Studio 交互调参</span>
-      <span id="plottie_loaded_badge" style="color:#38bdf8;font-weight:600">正在同步最新渲染参数与数据...</span>
+      <span style="background:var(--science-selection);color:var(--science-ink);padding:2px 8px;border-radius:99px;font-weight:700">Shiny Studio 交互调参</span>
+      <span id="plottie_loaded_badge" style="color:var(--science-accent);font-weight:600">正在同步最新渲染参数与数据...</span>
     </div>
     <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
-      <span style="color:#94a3b8">切换图类：</span>
+      <span style="color:var(--science-muted)">切换图类：</span>
       ${{linksHtml}}
-      <a href="/" style="color:#38bdf8;text-decoration:none;padding:3px 9px;border-radius:5px;background:#172554;border:1px solid #38bdf8;font-weight:700">📚 72 模板总览 Hub</a>
+      <a href="/" style="color:var(--science-accent);text-decoration:none;padding:3px 9px;border-radius:5px;background:var(--science-tint);border:1px solid var(--science-accent);font-weight:700">📚 72 模板总览 Hub</a>
     </div>`;
   const hdr = document.querySelector("header");
   if (hdr && hdr.parentNode) {{

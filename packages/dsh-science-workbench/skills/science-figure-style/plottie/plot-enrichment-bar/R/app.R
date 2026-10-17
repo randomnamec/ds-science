@@ -15,6 +15,8 @@ suppressWarnings(suppressPackageStartupMessages({
 }))
 
 SKILL_DIR <- getOption("enrichment_bar.skill_dir")
+studio_assets <- file.path(SKILL_DIR, "..", "..", "..", "..", "src", "workspace")
+studio_css <- paste(vapply(c("theme.css", "studio-theme.css"), function(name) paste(readLines(file.path(studio_assets, name), warn = FALSE), collapse = "\n"), character(1)), collapse = "\n")
 TPL <- enrichment_bar_templates()
 choices <- setNames(TPL$id, sprintf("#%02d  %s %d · %s (♥%d)", TPL$rank, TPL$journal, TPL$year, TPL$name, TPL$likes))
 
@@ -22,7 +24,8 @@ txt <- function(id, label, ...) textInput(id, label, ...)
 
 ui <- page_sidebar(
   title = "ds-science Enrichment Bar Studio · 10 Plottie publication templates (R / ggplot2)",
-  theme = bs_theme(version = 5, bootswatch = "flatly", base_font = "Arial"),
+  theme = bs_theme(version = 5, bg = "#fafaf8", fg = "#25332c", primary = "#55745d", secondary = "#f5f6f7", base_font = "system-ui"),
+  tags$head(tags$style(HTML(studio_css)), tags$script(HTML(paste(readLines(file.path(studio_assets, "theme.js"), warn = FALSE), collapse = "\n")))),
   sidebar = sidebar(width = 380,
     accordion(open = c("模板与数据"),
       accordion_panel("模板与数据",

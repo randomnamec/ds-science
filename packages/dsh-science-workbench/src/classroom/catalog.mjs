@@ -7,46 +7,118 @@ import {plottingSteps} from './plotting-curriculum.mjs';
 import {reconstructionSteps} from './reconstruction-curriculum.mjs';
 import {reportSteps} from './report-curriculum.mjs';
 import {referenceFor} from './reference-results.mjs';
+import {lessonContent} from './lesson-content.mjs';
 const t=(en,zh)=>({en,zh});
 const studies={
-  airway:{id:'airway',pmid:'24926665',doi:'10.1371/journal.pone.0099625',geo:'GSE52778',sra:'SRP033351',
-    title:'RNA-Seq transcriptome profiling identifies CRISPLD2 as a glucocorticoid responsive gene that modulates cytokine function in airway smooth muscle cells',
-    author:'Himes et al., 2014',assay:'bulk RNA-seq',organism:'Homo sapiens',
-    summary:t('Glucocorticoids are primary anti-inflammatory therapeutics for asthma, yet their cellular mechanisms in airway smooth muscle (ASM) cells—the major effectors of airway hyperresponsiveness—remain incompletely understood. Himes et al. performed transcriptome sequencing (RNA-seq) on primary human ASM cells derived from 4 independent post-mortem white donors across four conditions: untreated control, dexamethasone (1 μM for 18 h), albuterol (1 μM for 18 h), and their combination. They discovered CRISPLD2 as a novel glucocorticoid-responsive gene that modulates anti-inflammatory cytokine secretion.',
-      '糖皮质激素是治疗支气管哮喘等慢性气道炎症的一线药物，但其在气道平滑肌细胞（ASM，引起气道痉挛和狭窄的关键效应细胞）中的靶基因网络与调控机制尚未完全阐明。Himes 等人（2014）采集了 4 位独立人类供体的原代气道平滑肌细胞，分别实施了 4 种处理：未处理对照、地塞米松处理（1 μM 培养 18 小时）、沙丁胺醇处理以及两者联合处理，并完成了转录组测序（RNA-seq）。研究发现 CRISPLD2 是一个由糖皮质激素直接诱导的新型靶基因，在抑制前炎症细胞因子分泌中发挥关键保护作用。'),
-    learningFocus:t('In this course, we isolate the core therapeutic contrast: dexamethasone treatment versus untreated control across all 4 donors (a balanced 8-sample paired cohort). We follow the complete bulk RNA-seq analytical trajectory: formulating the paired linear model formula (~ donor + treatment) to control for donor-to-donor baseline heterogeneity, downloading raw FASTQ reads with byte-level MD5 verification, performing read QC (FastQC/MultiQC), adapter trimming, splice-aware alignment (STAR/Salmon/HISAT2), stranded count matrix generation, negative binomial GLM testing with DESeq2/edgeR, volcano plotting, and mapping to the automated nf-core/rnaseq production pipeline.',
-      '本课程专注于学习该论文中最重要的核心药物效应对比：“地塞米松处理 vs 未处理对照”（来自 4 位供体的 8 个样本配对队列）。我们将完整演练标准 bulk RNA-seq 差异表达分析的全流程：建立配对设计模型（~ donor + treatment）消除供体间基线异质性、原始 FASTQ 双端读段的 MD5 字节级完整性校验、读段质控（FastQC/MultiQC）、接头修剪、剪接跨越比对与定量（STAR/Salmon/HISAT2）、链特异性核对、基因计数矩阵构建、基于负二项广义线性模型的差异表达检验（DESeq2/edgeR）、火山图与热图可视化，以及映射至生产级 nf-core/rnaseq 流程。'),
-    design:t('Four donors, with treated and untreated cells from each donor. The lesson selects the dexamethasone versus untreated comparison; other treatments are excluded explicitly.','四位供体，每位都有处理与未处理细胞。本课只选择地塞米松与未处理的比较，明确排除其他处理。'),
-    raw:t('Paired-end FASTQ reads and the original sample metadata.','双端 FASTQ 原始读段和原始样本信息。'),
-    limits:t('This is a paired cell-culture study, not a clinical drug-effect estimate. A teaching subset cannot reproduce the full paper.','这是配对的细胞培养研究，不能直接估计临床药效。教学子集不等于完整论文复现。')},
-  pbmc:{id:'pbmc',pmid:'28091601',doi:'10.1038/ncomms14049',geo:null,sra:'SRP073767',
-    title:'Massively parallel digital transcriptional profiling of single cells',author:'Zheng et al., 2017',assay:'single-cell RNA-seq',organism:'Homo sapiens',
-    summary:t('Zheng et al. (2017) introduced high-throughput droplet microfluidics for single-cell RNA sequencing (10x Genomics Chromium), demonstrating scalable digital profiling of thousands of single cells without physical sorting. By profiling 68,000 human peripheral blood mononuclear cells (PBMC), the study demonstrated that cell-type heterogeneity, cell-cycle states, and subtle immune lineages (such as distinct T cell subpopulations, B cells, natural killer cells, monocytes, and dendritic cells) can be resolved de novo based entirely on single-cell transcriptome clustering and digital UMI counting.',
-      'Zheng 等人（2017）开发了基于微流控油包水微滴的超高通量单细胞 RNA 测序技术（10x Genomics Chromium 平台），实现了无需繁琐物理分选即可对成千上万单个细胞进行数字化转录本检测。作者对 6.8 万个人外周血单个核细胞（PBMC）进行了转录谱分析，证明了仅凭单细胞表达谱的非监督聚类和数字分子标签（UMI）计数，就能精准解析人体免疫细胞的亚群异质性（包括 T 细胞亚群、B 细胞、NK 细胞、单核细胞及树突状细胞等）。'),
-    learningFocus:t('In this course, we focus on the authoritative benchmark 10k human PBMC single-cell RNA-seq dataset to learn modern single-cell data science: understanding droplet cell barcode and UMI architectures, running assay-compatible digital quantification (Cell Ranger / STARsolo), cell-level QC (filtering low-complexity empty droplets, dead cells with high mitochondrial fractions, and doublet estimation with Scrublet), log-normalization and highly variable gene (HVG) selection, PCA, neighbor graph and UMAP visualization, unsupervised Leiden clustering, and canonical immune marker annotation.',
-      '本课程专注于单细胞转录组的核心计算与生物学分析流程，以论文中经典的 10k PBMC 基准数据为学习切入点。主要学习：微滴单细胞条码（Cell Barcode）与分子标签（UMI）的测序结构、单细胞匹配定量工具（Cell Ranger / STARsolo）、单细胞质控（过滤空液滴、根据线粒体占比过滤死细胞、Scrublet 双细胞预测）、标准化与高变基因（HVG）筛选、PCA 降维、邻近图构建与 UMAP 流形投影、Leiden 无监督聚类，以及利用经典免疫标志物（CD3D、CD4、CD8A、MS4A1、GNLY 等）进行细胞类型鉴定。'),
-    design:t('Select the human PBMC library from the original archive metadata. A cell is a measurement unit; it is not an independent donor.','从原始归档信息选择人外周血单个核细胞（PBMC）文库。一个细胞是测量单位，不等于一位独立供体。'),
-    raw:t('Original FASTQ reads, chemistry, barcode/UMI layout and reference information.','原始 FASTQ、建库版本、细胞条码/UMI 结构和参考信息。'),
-    limits:t('The archive contains multiple experiments. Verify the PBMC library and chemistry before selecting reads. A single library does not support a treatment comparison between people.','归档中包含多种实验。选择读段前核对 PBMC 文库与建库版本；单文库不能用于人与人之间的治疗差异检验。')},
+  "airway": {
+    "id": "airway",
+    "pmid": "24926665",
+    "doi": "10.1371/journal.pone.0099625",
+    "geo": "GSE52778",
+    "sra": "SRP033351",
+    "title": "RNA-Seq transcriptome profiling identifies CRISPLD2 as a glucocorticoid responsive gene that modulates cytokine function in airway smooth muscle cells",
+    "author": "Himes et al., 2014",
+    "assay": "bulk RNA-seq",
+    "organism": "Homo sapiens",
+    "summary": {
+      "en": "Himes et al. sequenced airway smooth muscle cells from four human donors under untreated, dexamethasone, albuterol and combined conditions. The study examined glucocorticoid-responsive genes including CRISPLD2.",
+      "zh": "Himes 等对 4 位供体的气道平滑肌细胞进行 RNA-seq，比较未处理、地塞米松、沙丁胺醇和联合处理条件，研究包括 CRISPLD2 在内的糖皮质激素响应基因。"
+    },
+    "design": {
+      "en": "Four donors, each with treated and untreated cells. This course uses the dexamethasone comparison.",
+      "zh": "4 位供体，每位均有处理与未处理细胞。本课选择地塞米松与未处理的比较。"
+    },
+    "raw": {
+      "en": "Paired-end FASTQ reads and the original sample metadata.",
+      "zh": "双端 FASTQ 原始读段和原始样本信息。"
+    },
+    "limits": {
+      "en": "Cell-culture expression changes do not measure clinical drug efficacy.",
+      "zh": "细胞培养中的表达变化不直接代表临床药效。"
+    }
+  },
+  "pbmc": {
+    "id": "pbmc",
+    "pmid": "28091601",
+    "doi": "10.1038/ncomms14049",
+    "geo": null,
+    "sra": "SRP073767",
+    "title": "Massively parallel digital transcriptional profiling of single cells",
+    "author": "Zheng et al., 2017",
+    "assay": "single-cell RNA-seq",
+    "organism": "Homo sapiens",
+    "summary": {
+      "en": "Zheng et al. used droplet-based single-cell RNA sequencing to profile human cells, including PBMCs. They grouped cells by expression and used marker genes to identify immune-cell types.",
+      "zh": "Zheng 等使用液滴单细胞 RNA 测序分析人类细胞，其中包括 PBMC。研究按表达谱对细胞分群，再用标记基因识别免疫细胞类型。"
+    },
+    "design": {
+      "en": "Select a human PBMC library and its chemistry from the archive metadata.",
+      "zh": "从归档样本信息中选择人 PBMC 文库，并核对建库版本。"
+    },
+    "raw": {
+      "en": "Original FASTQ reads, chemistry, barcode/UMI layout and reference information.",
+      "zh": "原始 FASTQ、建库版本、细胞条码与 UMI 结构和参考信息。"
+    },
+    "limits": {
+      "en": "A cell is a measurement unit, not an independent donor. A single library describes its own cell composition.",
+      "zh": "一个细胞不等于一位独立供体。单文库用于描述其细胞组成。"
+    }
+  },
+  "dlpfc": {
+    "id": "dlpfc",
+    "pmid": "33558695",
+    "doi": "10.1038/s41593-020-00787-0",
+    "geo": "GSE144136",
+    "sra": null,
+    "title": "Transcriptome-scale spatial gene expression in the human dorsolateral prefrontal cortex",
+    "author": "Maynard et al., 2021",
+    "assay": "Visium spatial RNA-seq",
+    "organism": "Homo sapiens",
+    "summary": {
+      "en": "Maynard et al. measured spatial gene expression in human dorsolateral prefrontal cortex sections with Visium. They compared expression patterns with cortical layers and white matter annotated in tissue images.",
+      "zh": "Maynard 等使用 Visium 测量人背外侧前额叶皮层切片的空间基因表达，对照组织图像中的皮层分层与白质，研究不同区域的表达特征。"
+    },
+    "design": {
+      "en": "Start with one named section and recover its donor and section identifiers.",
+      "zh": "从一张有编号的切片开始，记录供体及切片信息。"
+    },
+    "raw": {
+      "en": "Original FASTQ reads, tissue image, spatial coordinates and image scales.",
+      "zh": "原始 FASTQ、组织图像、空间坐标和图像比例。"
+    },
+    "limits": {
+      "en": "Keep the expression matrix, coordinates and image matched to the same section.",
+      "zh": "表达矩阵、坐标和组织图像须来自同一张切片。"
+    }
+  },
+  "atac": {
+    "id": "atac",
+    "pmid": "24097267",
+    "doi": "10.1038/nmeth.2688",
+    "geo": "GSE47753",
+    "sra": null,
+    "title": "Transposition of native chromatin for fast and sensitive epigenomic profiling of open chromatin, DNA-binding proteins and nucleosome position",
+    "author": "Buenrostro et al., 2013",
+    "assay": "ATAC-seq",
+    "organism": "Homo sapiens",
+    "summary": {
+      "en": "Buenrostro et al. introduced ATAC-seq, using Tn5 to tag accessible DNA. The GM12878 data demonstrate open-chromatin signals and fragment-length patterns associated with nucleosomes.",
+      "zh": "Buenrostro 等提出 ATAC-seq，利用 Tn5 标记容易接触到的 DNA。GM12878 数据展示了开放染色质信号，以及与核小体有关的片段长度分布。"
+    },
+    "design": {
+      "en": "Select a named GM12878 ATAC-seq library from the original study.",
+      "zh": "从原研究选择有明确编号的 GM12878 ATAC-seq 文库。"
+    },
+    "raw": {
+      "en": "Original paired-end FASTQ reads, sample metadata, genome and annotation.",
+      "zh": "原始双端 FASTQ、样本信息、基因组与注释。"
+    },
+    "limits": {
+      "en": "A detected peak locates enriched signal; differential accessibility requires replicated groups.",
+      "zh": "峰表示信号富集的位置；比较组间可及性还需要重复样本。"
+    }
+  }
 };
-studies.dlpfc={id:'dlpfc',pmid:'33558695',doi:'10.1038/s41593-020-00787-0',geo:'GSE144136',sra:null,
-  title:'Transcriptome-scale spatial gene expression in the human dorsolateral prefrontal cortex',author:'Maynard et al., 2021',assay:'Visium spatial RNA-seq',organism:'Homo sapiens',
-  summary:t('Maynard et al. (2021) utilized the 10x Genomics Visium platform to map transcriptome-scale spatial gene expression across the six histological cortical layers and white matter of the human dorsolateral prefrontal cortex (DLPFC) in adult post-mortem brain tissues. The authors revealed layer-enriched gene expression profiles, linked spatial laminar signatures to neuropsychiatric risk loci (schizophrenia, autism spectrum disorder), and established a gold-standard spatial transcriptomics reference by benchmarking unsupervised computational clustering against expert histological manual annotation.',
-    'Maynard 等人（2021）利用 10x Genomics Visium 空间转录组平台，对人背外侧前额叶皮层（DLPFC）的 6 层大脑皮层结构及相邻白质进行了全转录组尺度的空间原位表达测绘。该研究绘制了精细的皮层分层标志基因图谱，将精神分裂症和孤独症谱系障碍等神经精神疾病的易感基因定位到了特定的皮层微结构层，并通过专家病理切片组织学标注建立了空间转录组计算聚类与细胞构筑学金标准基准。'),
-  learningFocus:t('In this course, we select one authoritative, verified DLPFC tissue section (sample 151673) to master the spatial transcriptomics computational workflow: integrating spatial spot barcodes, high-resolution histology (H&E) imaging, and tissue coordinates; performing spot-level QC (filtering spots outside tissue, abnormal library size or mitochondrial ratio); spatial normalization and spatially variable gene (SVG) detection; spatial domain clustering; and projecting laminar markers (e.g. PCP4 for Layer 5, MBP for white matter) directly onto histological tissue structures.',
-    '本课程精选论文中经过病理学金标准验证的一张代表性皮层切片（样本 151673），系统学习空间转录组的核心处理技术：多模态数据整合（空间捕获点条码、高分辨率 H&E 染色组织切片图像与坐标配准）、空间点质控（过滤未覆盖组织的杂质点、异常文库深度及线粒体比例）、空间表达标准化、空间变异基因（SVG）检测、融合空间邻近图的组织结构域聚类，以及将皮层特征基因（如 Layer 5 标志物 PCP4、白质标志物 MBP）空间投影映射回组织切片形态学图像。'),
-  design:t('Choose one named cortex section for the first map; recover donor and section identity from the study metadata. Sections and spots are not independent people.','先选择一张有明确编号的皮层切片练习绘图，并从研究信息恢复供体与切片关系。切片和测量点都不等于独立的人。'),
-  raw:t('Original FASTQ reads, tissue image, spatial barcode coordinates and image scale information.','原始 FASTQ、组织图像、空间条码坐标与图像比例信息。'),
-  limits:t('Raw reads alone cannot restore the tissue map. Image/coordinate correspondence and the assay-specific counting software must be verified. A single section is exploratory.','仅有原始读段无法恢复组织地图，必须核对图像与坐标对应关系以及实验匹配的计数软件。单张切片仅用于探索。')};
-studies.atac={id:'atac',pmid:'24097267',doi:'10.1038/nmeth.2688',geo:'GSE47753',sra:null,
-  title:'Transposition of native chromatin for fast and sensitive epigenomic profiling of open chromatin, DNA-binding proteins and nucleosome position',author:'Buenrostro et al., 2013',assay:'ATAC-seq',organism:'Homo sapiens',
-  summary:t('Buenrostro et al. (2013) developed ATAC-seq (Assay for Transposase-Accessible Chromatin with high-throughput sequencing), utilizing hyperactive Tn5 transposase to simultaneously fragment open genomic DNA and ligate sequencing adapters in native chromatin. Benchmarked on human lymphoblastoid GM12878 cells, the authors demonstrated that ATAC-seq profiles open chromatin regions, nucleosome positioning, and transcription factor footprints with high fidelity and dramatically lower cell input requirements (500 to 50,000 cells) compared to traditional DNase-seq or FAIRE-seq.',
-    'Buenrostro 等人（2013）开发了染色质可及性测序技术（ATAC-seq），利用高活性突变体 Tn5 转座酶在天然染色质状态下一步完成开放 DNA 的剪切与测序接头连接。以经典人淋巴母细胞系 GM12878 为基准，作者证明了仅需 500 到 50,000 个细胞，ATAC-seq 就能以极高的灵敏度和分辨率同时捕获全基因组开放染色质调节区、核小体定位（nucleosome positioning）以及转录因子结合足迹（footprinting），大幅降低了表观遗传学实验样本门槛。'),
-  learningFocus:t('In this course, we focus on the benchmark GM12878 ATAC-seq library to learn epigenetic data analysis and rigorous quality control: understanding Tn5 steric transposition dynamics, raw FASTQ QC, Nextera adapter trimming, paired-end alignment (Bowtie2), optical and PCR deduplication (Picard), fragment length distribution analysis (sub-nucleosomal periodicity: <100bp nucleosome-free, ~200bp mono-nucleosome, ~400bp di-nucleosome), Transcription Start Site (TSS) enrichment scoring, and peak calling with MACS2.',
-    '本课程专注于学习 ATAC-seq 表观基因组学的数据分析与质控核心规范，以论文中 GM12878 权威文库为实战对象。主要学习：Tn5 转座酶立体位阻机制与双端测序原理、FASTQ 质控与 Nextera 接头修剪、双端比对（Bowtie2）、PCR 重复片段标记与去重、片段长度分布周期性分析（解析 <100 bp 的无核小体开放区、~200 bp 的单核小体区与 ~400 bp 双核小体峰）、转录起始位点（TSS）富集评分计算，以及利用 MACS2 进行开放染色质峰（Peaks）检测。'),
-  design:t('Use a named GM12878 ATAC library from the original study. First learn accessibility QC and fragment lengths; differential accessibility requires a separate replicated design.','从原研究选择有明确编号的 GM12878 ATAC 文库。先学习可及性质控和片段长度；差异可及性需要另行满足重复与分组设计。'),
-  raw:t('Original paired-end FASTQ reads, sample metadata, genome and annotation.','原始双端 FASTQ、样本信息、基因组与注释。'),
-  limits:t('This lesson teaches ATAC-seq. ChIP-seq, CUT&Tag and methylation need their own controls and methods; a detected peak is not a proven regulatory effect.','本课讲 ATAC-seq。ChIP-seq、CUT&Tag 与甲基化需要各自的对照与方法；检测到峰不等于证实调控作用。')};
 
 const stages=[
   {id:'question',title:t('What question are we asking?','我们想回答什么问题？'),
@@ -87,19 +159,19 @@ const stages=[
 ];
 
 const definitions=[
- ['rnaseq','airway',t('From RNA reads to a paired drug-response comparison','从 RNA 读段到配对药物响应比较'),['nf-core/rnaseq','PyDESeq2 / DESeq2'],t('Does dexamethasone change RNA abundance within the same donor?','同一供体内，地塞米松是否改变 RNA 丰度？'),
+ ['rnaseq','airway',['nf-core/rnaseq','PyDESeq2 / DESeq2'],
   'Resolve and select the eight dexamethasone/untreated samples from four donors; exclude albuterol combinations. Use a paired design such as ~ donor + treatment after validating metadata. Process original FASTQ with a pinned nf-core/rnaseq workflow and compatible references. Check gene-count representation before differential expression.'],
- ['single-cell','pbmc',t('From barcoded reads to blood-cell groups','从带条码的读段认识血细胞群'),['Assay-compatible counting','Scanpy'],t('Which cell groups are present in a verified PBMC library?','已核实的 PBMC 文库中有哪些细胞群？'),
+ ['single-cell','pbmc',['Assay-compatible counting','Scanpy'],
   'Resolve the PBMC library and verify the original 10x chemistry/read structure. Use a compatible counter (for example STARsolo or a licensed Cell Ranger installation) with explicit barcode/UMI layout. Do not generically trim barcode reads. Preserve sparse raw counts; inspect cell QC distributions and doublets, then PCA/neighbors/UMAP and evidence-based marker annotation. Do not infer treatment effects from a single library.'],
- ['spatial','dlpfc',t('From reads and tissue to a brain-expression map','从读段与组织建立脑切片表达地图'),['Assay-compatible spatial counting','Scanpy / R'],t('Where do gene-expression patterns lie within a named cortex section?','一张有明确编号的皮层切片中，基因表达模式位于哪里？'),
+ ['spatial','dlpfc',['Assay-compatible spatial counting','Scanpy / R'],
   'Resolve the GEO-linked original SRA study and select one named section. Obtain its raw FASTQ, tissue image, spatial barcodes, coordinates and scales from the authoritative study resources. Verify a compatible Visium counting installation and reference; do not silently substitute a published matrix. Match expression, coordinates and image before spatial QC/maps. A single section is exploratory, not an independent-donor group comparison.'],
- ['epigenetics','atac',t('From ATAC reads to accessible chromatin','从 ATAC 读段认识开放染色质'),['nf-core/atacseq','deepTools'],t('Which regions show accessibility, and are the measurements credible?','哪些区域呈现可及性，这些测量可靠吗？'),
+ ['epigenetics','atac',['nf-core/atacseq','deepTools'],
   'Resolve the GEO-linked SRA study; select a named GM12878 ATAC library and retain original sample labels. Use pinned nf-core/atacseq with compatible genome/annotation/blacklist. Examine mitochondrial fraction, duplicates, fragment lengths, TSS enrichment and FRiP where available. Distinguish exploratory peaks from replicated differential accessibility; this is not a universal ChIP/CUT&Tag/methylation pipeline.'],
- ['plotting','airway',t('Make and refine a volcano plot from real RNA-seq','用真实 RNA-seq 结果绘制和调整火山图'),['RNA-seq prerequisite','ggplot2 / matplotlib'],t('How do we show change size and statistical uncertainty clearly?','怎样清楚地展示变化幅度与统计不确定性？'),
+ ['plotting','airway',['RNA-seq prerequisite','ggplot2 / matplotlib'],
   'Start from the same original airway FASTQ and paired analysis, or reuse provenanced outputs from the rnaseq lesson. Do not download a normalized matrix and label it raw. Build a volcano plot from complete validated differential results: log2 fold change and adjusted significance, handling missing/zero p values explicitly. Show actual thresholds, labels, source code and an before/after style comparison without changing statistics.'],
- ['reconstruction','atac',t('Rebuild a paper’s fragment-length figure','复现论文中的片段长度图'),['ATAC prerequisite','FigureRecipe / R / Python'],t('Can the original ATAC reads recover the fragment-length pattern in Figure 2a?','原始 ATAC 读段能否恢复图 2a 中的片段长度模式？'),
+ ['reconstruction','atac',['ATAC prerequisite','FigureRecipe / R / Python'],
   'Use Buenrostro 2013 Figure 2a as the reference. Start with original matching GM12878 ATAC FASTQ and alignment, or reuse verified outputs of the epigenetics lesson. Recover paired fragment lengths using the actual alignment/filtering decisions. Rebuild a histogram/distribution from those measurements; record binning, normalization, sample selection and differences from the original. Do not use synthetic points or claim pixel similarity proves the whole paper.'],
- ['report','airway',t('Write an evidence-linked RNA-seq interpretation','撰写有证据关联的 RNA-seq 解读'),['RNA-seq prerequisite','science_synthesis_register'],t('What can this paired experiment support, and what remains uncertain?','这个配对实验支持什么，哪些问题仍不确定？'),
+ ['report','airway',['RNA-seq prerequisite','science_synthesis_register'],
   'Start with original airway FASTQ and paired-analysis outputs, or reuse verified rnaseq lesson outputs with provenance. Produce a beginner-readable report connecting actual QC, model, contrasts, effect sizes, corrected tests and figures. Explain donor pairing and cell-culture limits. Register actual evidence sources and findings; fix the report using synthesis tools. Mark independent/visual reviews NOT_RUN unless they actually occurred.'],
 ];
 const caseExplanations={
@@ -118,7 +190,7 @@ const curricula={rnaseq:rnaseqSteps,'single-cell':singleCellSteps,spatial:spatia
 const nfcorePipelines={rnaseq:'nf-core/rnaseq','single-cell':'nf-core/scrnaseq',spatial:'nf-core/spatialvi',epigenetics:'nf-core/atacseq',plotting:'nf-core/differentialabundance',reconstruction:'nf-core/atacseq',report:'nf-core/differentialabundance'};
 export const computeTargets=['local','remote'];
 export const dataScopes=['subset','full'];
-export const lessons=definitions.map(([id,studyId,title,methods,question,recipe])=>({id,title,question,methods,recipe,study:studies[studyId],
+export const lessons=definitions.map(([id,studyId,methods,recipe])=>({id,...lessonContent[id],methods,recipe,study:studies[studyId],
   curriculum:curricula[id]?.length?'pipeline-v2':'generic-v1',nfcore:nfcorePipelines[id],
   steps:curricula[id]?.length?curricula[id]:stages.map(step=>({...step,explanation:caseExplanations[id]?.[step.id]??step.explanation})),
   reference:referenceFor(id),

@@ -7,16 +7,17 @@ import {Store} from '../../packages/dsh-science-workbench/src/store.mjs';
 import {lessons,lessonById,chosenMethod} from '../../packages/dsh-science-workbench/src/classroom/catalog.mjs';
 import {ClassroomService,executionPrompt,stepPrompt} from '../../packages/dsh-science-workbench/src/classroom/service.mjs';
 import {validateSteps} from '../../packages/dsh-science-workbench/src/classroom/curriculum-schema.mjs';
+import {teachingPlan} from '../../packages/dsh-science-workbench/src/classroom/lesson-content.mjs';
 
 const scope={project:'pipeline-v2-test',session:'session-1',root:'/workspace'};
 function fixture(t){
   const dir=realpathSync(mkdtempSync(join(tmpdir(),'science-pipeline-v2-'))),store=new Store(dir);
-  const prompts=[];
+  const prompts=[],calls=[];
   const ctx={sessionController:{projections:async()=>({values:{modelSelection:{next:{provider:'test-p',model:'test-m'}}}}),modelCatalog:async()=>({default:{provider:'def-p',model:'def-m'}}),prompt:async v=>{prompts.push(v);return {accepted:true};}},
-    llm:{async *stream(){yield {type:'text-delta',text:'A read is a sequence.'};yield {type:'finish',reason:{kind:'stop'}};}}};
+    llm:{async *stream(value){calls.push(value);yield {type:'text-delta',text:'A read is a sequence.'};yield {type:'finish',reason:{kind:'stop'}};}}};
   const classroom=new ClassroomService(ctx,{store});
   t.after(async()=>{await classroom.close();store.close();rmSync(dir,{recursive:true,force:true});});
-  return {classroom,store,ctx,prompts};
+  return {classroom,store,ctx,prompts,calls};
 }
 
 test('all seven lessons strictly validate against curriculum schema', ()=>{
@@ -137,4 +138,51 @@ test('learner customized prompt overrides default prompt while keeping guardrail
   assert.ok(prompt.includes(custom));
   assert.match(prompt, /Do only this step/);
   assert.match(prompt, /Never claim download, analysis or scientific validation completed/);
+});
+
+test('each analysis module has its own introduction and practice focus',()=>{
+  for(const lesson of lessons){
+    for(const lang of ['en','zh']){
+      assert.ok(lesson.title[lang].includes(lang==='zh'?'教程':'tutorial'));
+      assert.ok(lesson.caseTitle[lang]);
+      assert.ok(lesson.inputs[lang]);
+      assert.ok(lesson.learningFocus.length>=4);
+      assert.ok(lesson.learningFocus.every(item=>item[lang]));
+      assert.notEqual(teachingPlan(lesson,{dataScope:'subset'},lang),teachingPlan(lesson,{dataScope:'full'},lang));
+    }
+  }
+  // These modules share a study, but must not inherit the RNA-seq introduction.
+  assert.notDeepEqual(lessonById('plotting').learningFocus,lessonById('rnaseq').learningFocus);
+  assert.match(lessonById('plotting').inputs.zh,/结果表/);
+  assert.match(lessonById('report').inputs.zh,/报告/);
+  assert.match(lessonById('reconstruction').learningFocus[0].zh,/参考图/);
+});
+
+test('practice settings guide both the tutor and execution without resetting progress or method choices',async t=>{
+  const f=fixture(t);
+  for(const lesson of lessons){
+    f.classroom.start(scope,lesson.id);
+    const stepIndex=lesson.steps.findIndex(step=>step.methods?.length);
+    const step=lesson.steps[stepIndex],method=step.methods.at(-1);
+    f.classroom.navigate(scope,lesson.id,stepIndex);
+    f.classroom.choose(scope,lesson.id,step.id,method.id);
+    f.classroom.quiz(scope,lesson.id,step.quiz.answer);
+    for(const compute of ['local','remote'])for(const dataScope of ['subset','full']){
+      const {course}=f.classroom.settings(scope,lesson.id,{compute,dataScope});
+      assert.equal(course.step,stepIndex);
+      assert.equal(course.choices[step.id],method.id);
+      assert.ok(course.reviewedSteps.includes(step.id));
+      const plan=teachingPlan(lesson,{compute,dataScope},'zh');
+      await f.classroom.teach(scope,lesson.id,{question:'这一设置下怎样练习？',language:'zh',requestId:`settings-${lesson.id}-${compute}-${dataScope}`});
+      assert.ok(f.calls.at(-1).system.includes(plan));
+      assert.ok(f.calls.at(-1).system.includes(method.name));
+      const result=await f.classroom.execute(scope,lesson.id,{language:'zh',requestId:`execute-${lesson.id}-${compute}-${dataScope}`});
+      const record=f.store.get(result.execution.id,scope.project);
+      assert.ok(record.instructions.includes(plan));
+      assert.equal(record.method,method.id);
+      assert.equal(record.compute,compute);
+      assert.equal(record.dataScope,dataScope);
+      if(dataScope==='subset')assert.match(record.instructions,/does not subsample reads/);
+    }
+  }
 });

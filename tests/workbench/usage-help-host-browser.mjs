@@ -45,8 +45,8 @@ try {
   const preview=page.getByRole('dialog',{name:'User guide',exact:true});await preview.waitFor();
   assert.equal(await preview.locator('.science-help-card').count(),7,'guide is available before selecting a conversation');
   await preview.locator('[data-workflow="rnaseq"]').click();
-  assert.equal(await preview.getByRole('button',{name:'Learn with AI · real-data lesson',exact:true}).isDisabled(),true);
-  await preview.getByText('Open a conversation to start this AI lesson.',{exact:true}).waitFor();
+  assert.equal(await preview.locator('.science-help-learn').isDisabled(),true);
+  await preview.getByText('Open a conversation to start this tutorial.',{exact:true}).waitFor();
   assert.equal(await preview.locator('iframe').count(),0);
   await page.screenshot({path:screenshot.replace(/\.png$/,'-welcome.png'),fullPage:true});
   await page.keyboard.press('Escape');await preview.waitFor({state:'hidden'});

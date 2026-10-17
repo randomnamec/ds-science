@@ -35,6 +35,8 @@ import enrichment_dot_engine as ede  # noqa: E402
 SKILL_DIR = ede.SKILL_DIR
 RSCRIPT = shutil.which("Rscript") or ("/Users/aya/miniconda3/bin/Rscript" if Path("/Users/aya/miniconda3/bin/Rscript").exists() else None)
 
+from ui_theme import themed_page
+
 PAGE = r"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <title>ds-science Enrichment Dot Studio</title>
 <style>
@@ -197,6 +199,8 @@ def _render_r(src: str, tid: str, params: dict, mapping: dict, design: dict | No
             raise RuntimeError("R 引擎报错：\n" + proc.stderr[-2000:])
         return Path(out).read_bytes()
 
+
+PAGE = themed_page(PAGE)
 
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a):

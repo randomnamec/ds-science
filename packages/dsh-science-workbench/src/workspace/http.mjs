@@ -8,7 +8,10 @@ import { getPlottieStudioState, ensurePlottieShinyStudio, recordPlottieStudioCho
 const assets={
   'client.js':['./client.js','text/javascript; charset=utf-8'],
   'workspace.css':['./workspace.css','text/css; charset=utf-8'],
+  'workspace-page.css':['./workspace-page.css','text/css; charset=utf-8'],
   'help.css':['./help.css','text/css; charset=utf-8'],
+  'theme.css':['./theme.css','text/css; charset=utf-8'],
+  'theme.js':['./theme.js','text/javascript; charset=utf-8'],
   'classroom.css':['../classroom/classroom.css','text/css; charset=utf-8'],
   'classroom.js':['../classroom/classroom.js','text/javascript; charset=utf-8'],
   'xterm.js':['./vendor/xterm.js','text/javascript; charset=utf-8'],

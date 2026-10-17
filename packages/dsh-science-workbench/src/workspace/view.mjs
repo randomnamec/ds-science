@@ -23,5 +23,5 @@ export function workspaceMarkup(scope,csrf) {
 }
 
 export function workspaceAssets(nonce) {
-  return `<link rel="stylesheet" href="/science/workspace/xterm.css"><link rel="stylesheet" href="/science/workspace/workspace.css"><script nonce="${nonce}" src="/science/workspace/xterm.js"></script><script nonce="${nonce}" src="/science/workspace/addon-fit.js"></script><script nonce="${nonce}" src="/science/workspace/pdf-loader.js"></script><script nonce="${nonce}" src="/science/workspace/client.js" defer></script>`;
+  return `<link rel="stylesheet" href="/science/workspace/xterm.css"><link rel="stylesheet" href="/science/workspace/workspace.css"><script nonce="${nonce}" src="/science/workspace/xterm.js"></script><script nonce="${nonce}" src="/science/workspace/addon-fit.js"></script><script nonce="${nonce}" src="/science/workspace/pdf-loader.js"></script><script nonce="${nonce}" src="/science/workspace/theme.js" defer></script><script nonce="${nonce}" src="/science/workspace/client.js" defer></script>`;
 }

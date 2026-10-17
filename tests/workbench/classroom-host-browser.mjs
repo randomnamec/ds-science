@@ -20,18 +20,18 @@ try{
   await page.getByText(seedText,{exact:true}).first().click();await page.getByText(/已完成，用时/).waitFor();
   const callsBefore=(await request({op:'calls'})).length;
   await page.getByRole('button',{name:'User guide',exact:true}).click();const help=page.locator('.science-help');
-  const classroom=page.frameLocator('iframe[title="AI bioinformatics classroom"]');
+  const classroom=page.frameLocator('iframe[title$=" · Analysis tutorial"]');
   for(const id of ids){
-    await help.locator('[data-workflow="'+id+'"]').click();await help.getByRole('button',{name:'Learn with AI · real-data lesson',exact:true}).click();
+    await help.locator('[data-workflow="'+id+'"]').click();await help.locator('.science-help-learn').click();
     await classroom.getByRole('button',{name:'Start lesson',exact:true}).waitFor();
-    assert.equal(await classroom.getByRole('link').count(),2);
+    assert.equal(await classroom.getByRole('link',{includeHidden:true}).count(),2);
     const record=await classroom.locator('#classroom-data').textContent();assert.equal(JSON.parse(record).session,sessionId);
     assert.equal((await request({op:'calls'})).length,callsBefore,'opening a case must not call AI or download data');
     if(id==='rnaseq'){
       const expired=route=>route.fulfill({status:403,contentType:'application/json',body:JSON.stringify({error:'SCIENCE_CSRF_DENIED'})});
       await page.route('**/science/workspace/classroom-api**',expired);
       await classroom.getByRole('button',{name:'Start lesson',exact:true}).click();
-      await classroom.getByRole('alert').getByText(/This classroom page has expired/).waitFor({timeout:3000});
+      await classroom.getByRole('alert').getByText(/This classroom session has expired/).waitFor({timeout:3000});
       assert.equal(await classroom.locator('.intro').isVisible(),true,'a failed start keeps the introduction and shows its error');
       assert.equal((await request({op:'snapshot',session:sessionId})).filter(item=>item.session===sessionId&&item.kind==='classroom-course').length,0);
       await page.unroute('**/science/workspace/classroom-api**',expired);
@@ -49,7 +49,7 @@ try{
       const stalled=async route=>{await new Promise(resolve=>setTimeout(resolve,15500));await route.abort().catch(()=>{});};
       await page.route('**/science/workspace/classroom-api**',stalled);
       await classroom.getByRole('button',{name:'Start lesson',exact:true}).click();
-      await classroom.getByRole('alert').getByText(/The request took too long/).waitFor({timeout:18000});
+      await classroom.getByRole('alert').getByText(/The request timed out/).waitFor({timeout:18000});
       assert.equal(await classroom.getByRole('button',{name:'Start lesson',exact:true}).isEnabled(),true);
       await page.unroute('**/science/workspace/classroom-api**',stalled);
       let release,reached;const pending=new Promise(resolve=>{release=resolve;}),received=new Promise(resolve=>{reached=resolve;});let startRequests=0;
@@ -59,27 +59,27 @@ try{
       await received;
       const starting=classroom.getByRole('button',{name:'Starting lesson…',exact:true});await starting.waitFor();assert.equal(await starting.isDisabled(),true);
       await starting.evaluate(element=>element.click());assert.equal(startRequests,1,'a second click while starting cannot create another request');
-      release();await classroom.getByRole('navigation',{name:'Steps you have reviewed'}).waitFor();
+      release();await classroom.getByRole('navigation',{name:'Course steps'}).waitFor();
       await page.unroute('**/science/workspace/classroom-api**',delayed);
       await classroom.getByRole('status').getByText(/Lesson started/).waitFor();
       assert.equal(await classroom.locator('.lesson-step h2').evaluate(element=>document.activeElement===element),true);
     }else{
     await classroom.getByRole('button',{name:'Start lesson',exact:true}).click();
     }
-    await classroom.getByRole('navigation',{name:'Steps you have reviewed'}).waitFor();
-    for(const name of ['Research objective & scientific context','Statistical & methodological rationale','Key checkpoints & deliverables'])assert.equal(await classroom.getByRole('heading',{name,exact:true}).count(),1);
+    await classroom.getByRole('navigation',{name:'Course steps'}).waitFor();
+    for(const name of ['What to do','Why this method','What to check'])assert.equal(await classroom.getByRole('heading',{name,exact:true}).count(),1);
     assert.ok((await classroom.getByRole('navigation').getByRole('button').count())>=8);
     await help.getByRole('button',{name:'Back to example',exact:true}).click();await help.getByRole('button',{name:'All workflows',exact:true}).click();
   }
   assert.equal((await request({op:'calls'})).length,callsBefore);
-  await help.locator('[data-workflow="rnaseq"]').click();await help.getByRole('button',{name:'Learn with AI · real-data lesson',exact:true}).click();await classroom.getByRole('navigation').waitFor();
+  await help.locator('[data-workflow="rnaseq"]').click();await help.locator('.science-help-learn').click();await classroom.getByRole('navigation').waitFor();
   await classroom.getByRole('button',{name:'4, one per donor',exact:true}).click();await classroom.getByText(/^Correct\./).waitFor();
-  await classroom.getByRole('textbox',{name:'Ask your AI teacher',exact:true}).fill('What is a read?');await classroom.getByRole('button',{name:'Ask teacher',exact:true}).click();await classroom.locator('.message:not(.user)').getByText(/A read is a short/).waitFor();
+  await classroom.getByRole('textbox',{name:'Ask your AI tutor',exact:true}).fill('What is a read?');await classroom.getByRole('button',{name:'Ask tutor',exact:true}).click();await classroom.locator('.message:not(.user)').getByText(/A read is a short/).waitFor();
   let calls=await request({op:'calls'});assert.equal(calls.length,callsBefore+1);assert.ok(calls.at(-1).system.startsWith('SCIENCE_CLASSROOM_TEACHER'));assert.deepEqual(calls.at(-1).tools,[]);assert.equal(calls.at(-1).provider,'science-fixture');
-  const preview=await context.newPage();await preview.setViewportSize({width:1160,height:1000});await preview.goto(base+'/science/workspace/classroom?session='+encodeURIComponent(sessionId)+'&lesson=rnaseq&language=en');await preview.getByRole('heading',{name:'Ask your AI teacher',exact:true}).waitFor();await preview.screenshot({path:output,fullPage:true});await preview.close();
+  const preview=await context.newPage();await preview.setViewportSize({width:1160,height:1000});await preview.goto(base+'/science/workspace/classroom?session='+encodeURIComponent(sessionId)+'&lesson=rnaseq&language=en');await preview.getByRole('heading',{name:'Ask your AI tutor',exact:true}).waitFor();await preview.screenshot({path:output,fullPage:true});await preview.close();
   await classroom.getByRole('button',{name:/Download data and check integrity/}).click();await classroom.getByRole('button',{name:'Inspect data & environment',exact:true}).click();await classroom.getByText('Sent to the conversation.',{exact:false}).first().waitFor();
   await help.locator('.science-help-language').getByRole('button',{name:'中文',exact:true}).click();
-  const zh=page.frameLocator('iframe[title="AI 生物信息学课堂"]');await zh.getByRole('heading',{name:/获取数据与完整性检查/,exact:false}).waitFor();
+  const zh=page.frameLocator('iframe[title$=" · 分析教程"]');await zh.getByRole('heading',{name:/获取数据与完整性检查/,exact:false}).waitFor();
   const expiredChinese=route=>route.fulfill({status:403,contentType:'application/json',body:JSON.stringify({error:'SCIENCE_CSRF_DENIED'})});
   await page.route('**/science/workspace/classroom-api**',expiredChinese);await zh.getByRole('button',{name:'下一步',exact:true}).click();
   await zh.getByRole('alert').getByText(/课程页面已过期/).waitFor();await page.unroute('**/science/workspace/classroom-api**',expiredChinese);

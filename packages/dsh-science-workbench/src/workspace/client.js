@@ -150,7 +150,7 @@
   $('files-expand').onclick=()=>{document.body.classList.remove('workspace-files-hidden');$('files-expand').hidden=true;};
 
   const terminal=new Terminal({fontSize:13,fontFamily:'ui-monospace, SFMono-Regular, Menlo, monospace',cursorBlink:true,scrollback:3000,
-    theme:{background:'#10251f',foreground:'#dbe8df',cursor:'#9fcca9'},allowProposedApi:false});
+    theme:{background:'#212123',foreground:'#f9fafb',cursor:'#cfd3d6'},allowProposedApi:false});
   const fit=new FitAddon.FitAddon();terminal.loadAddon(fit);terminal.open($('terminal-screen'));fit.fit();
   terminal.writeln('Science Terminal · 选择服务器后点击连接。');
   function renderTerminals() {

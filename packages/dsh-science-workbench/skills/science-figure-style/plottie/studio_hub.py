@@ -26,6 +26,8 @@ import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from ui_theme import themed_page
+
 SKILLS_ROOT = Path(__file__).resolve().parent
 DEV_ARCHIVE_SKILLS = Path("/Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills")
 DEV_PYLIB = Path("/Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/_pylib")
@@ -457,6 +459,8 @@ init();
 </html>
 """
 
+
+HUB_HTML = themed_page(HUB_HTML)
 
 class HubHandler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
