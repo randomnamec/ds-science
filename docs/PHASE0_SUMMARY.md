@@ -13,17 +13,16 @@ NEXT_PHASE: 用户另行授权后，按明确范围执行 Phase 1；当前停止
 
 关键结果：本机 DSH 0.1.1-rc.2；官方审计固定源码为 0.1.7-rc.2。OpenAI 科研插件仍标 Proprietary。Anthropic marketplace 与完整 Claude Science 不同。dsh-science 的复现工具返回步骤、评审工具只归档。OpenScience 有明确第三方来源风险。DMG 只读挂载被拒，内部保持 UNKNOWN，未绕过访问限制。
 
-## 要求的九项交付
+## 历史交付记录
 
 1. [ENVIRONMENT_AUDIT.md](../audit/ENVIRONMENT_AUDIT.md)
 2. [SOURCE_ACCESS_MATRIX.md](../audit/SOURCE_ACCESS_MATRIX.md)
 3. [LICENSE_REUSE_MATRIX.md](../audit/LICENSE_REUSE_MATRIX.md)
-4. [REFERENCE_DESIGN_MAP.md](REFERENCE_DESIGN_MAP.md)
-5. [DSH_EXTENSION_VERIFICATION.md](DSH_EXTENSION_VERIFICATION.md)
-6. [GAP_ANALYSIS.md](GAP_ANALYSIS.md)
-7. [IMPLEMENTATION_BACKLOG.md](IMPLEMENTATION_BACKLOG.md)
-8. [DECISION_LOG.md](DECISION_LOG.md)
-9. [EVIDENCE_MANIFEST.json](../audit/EVIDENCE_MANIFEST.json)
+4. [DSH_EXTENSION_VERIFICATION.md](DSH_EXTENSION_VERIFICATION.md)
+5. [GAP_ANALYSIS.md](GAP_ANALYSIS.md)
+6. [IMPLEMENTATION_BACKLOG.md](IMPLEMENTATION_BACKLOG.md)
+7. [DECISION_LOG.md](DECISION_LOG.md)
+8. [EVIDENCE_MANIFEST.json](../audit/EVIDENCE_MANIFEST.json)
 
 [PROJECT_STATE.json](../PROJECT_STATE.json) 已更新；原文保留在 audit/PROJECT_STATE.before.json。设计状态及 ACCEPTANCE_POLICY 仍为 PROPOSED。
 

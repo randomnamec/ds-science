@@ -9,7 +9,6 @@
 - [源码与快速入门](../packages/dsh-science-workbench/README.md)
 - [环境、权限、MCP 与模型设置](../packages/dsh-science-workbench/docs/CONFIGURATION.md)
 - [完整设计对应与能力边界](../packages/dsh-science-workbench/docs/COVERAGE.md)
-- [原始逆向分析](CLAUDE_SCIENCE_0.1.53_DESIGN_STUDY.zh-CN.md)
 
 ## 研究者现在可以做什么
 
