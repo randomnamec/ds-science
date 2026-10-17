@@ -6,18 +6,20 @@
 
 ## 安装
 
-当前源码版为 **0.10.0-dev.16**，集成 Plottie Spec v2.0.0 顶刊双引擎可复现绘图系统（7 大核心技能 · 72 套 1:1 模板 + 32 类组学 477 套预设）、新图自动视觉分析复刻入库接口（`plottie analyze/ingest`）、以及**渲染后自动弹窗确认打开 Shiny Studio 与永久保留一键重开入口 (`plottie open-shiny` / `open_shiny_studio.command`)**，并包含 分析教程（pipeline-v2，共 78 步）。首次安装源码版后重启 DSH，后续可在界面检查更新。详见[插件更新指南](docs/PLUGIN_UPDATES.zh-CN.md)。下面的 dev.8 包属于保留的历史发行记录。
+当前源码版为 **0.10.0-dev.17**，集成 Plottie Spec v2.0.0 顶刊双引擎可复现绘图系统（7 大核心技能 · 72 套 1:1 模板 + 32 类组学 477 套预设）、新图自动视觉分析复刻入库接口（`plottie analyze/ingest`）、以及**渲染后自动弹窗确认打开 Shiny Studio 与永久保留一键重开入口 (`plottie open-shiny` / `open_shiny_studio.command`)**，并包含 分析教程（pipeline-v2，共 78 步）。首次安装源码版后重启 DSH，后续可在界面检查更新。详见[插件更新指南](docs/PLUGIN_UPDATES.zh-CN.md)。下面的 dev.8 包属于保留的历史发行记录。
 
-0.10.0-dev.8 候选需要 Node.js ≥24 和 DeepSeek Harness **0.2.0-rc.2**。在自己的 DSH profile 安装发布包：
+当前源码版需要 Node.js ≥24 和 DeepSeek Harness **0.2.1-rc.2**，包含七门教程与使用指南风格统一的页面。构建安装包后，在自己的 DSH profile 安装：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.8.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.17.tgz
 ```
 
 版本必须与宿主配套；不要使用风险豁免绕过 DSH 的兼容性预检：
 
 | Workbench | DSH | 状态 |
 |---|---|---|
+| 0.10.0-dev.17 | 0.2.1-rc.2 | 当前源码版与安装包 |
+| 0.10.0-dev.16 | 0.2.0-rc.2 | 旧宿主版本 |
 | 0.10.0-dev.8 | 0.2.0-rc.2 | 独立 AI 复核候选，计算基准不等于生物学验证 |
 | 0.9.6 | 0.2.0-rc.2 | 不可变历史安装包与审计保留 |
 | 0.9.3 | 0.1.7-rc.2 | 不可变历史版本 |

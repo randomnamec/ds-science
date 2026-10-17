@@ -10,7 +10,7 @@ const repository = readJson('package.json');
 const product = readJson('packages/dsh-science-workbench/package.json');
 const driver = readJson('tests/workbench/driver/package.json');
 
-const hostVersion = '0.2.0-rc.2';
+const hostVersion = '0.2.1-rc.2';
 const dshPeers = [
   '@deepseek-ai/dsh-agent-preset',
   '@deepseek-ai/dsh-persona',
@@ -18,9 +18,9 @@ const dshPeers = [
   '@deepseek-ai/dsh-mcp-client',
 ];
 
-test('current candidate targets DSH 0.2.0-rc.2 without a compatibility exemption', () => {
+test('current candidate targets DSH 0.2.1-rc.2 without a compatibility exemption', () => {
   assert.equal(product.version, repository.version);
-  assert.equal(product.version, '0.10.0-dev.16');
+  assert.equal(product.version, '0.10.0-dev.17');
   assert.equal(product.engines?.dsh, hostVersion);
   assert.equal(repository.engines?.dsh, hostVersion);
   for (const name of dshPeers) {
