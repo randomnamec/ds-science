@@ -20,7 +20,7 @@ import {
 } from '../../packages/dsh-science-workbench/src/plottie-templates.mjs';
 import { workspaceHandler } from '../../packages/dsh-science-workbench/src/workspace/http.mjs';
 
-test('Plottie Spec v2.0.0 suite exposes all 7 skills (72 templates) and 32-category archive catalog', () => {
+test('Figure template suite exposes all 7 skills (72 templates) and 32-category archive catalog', () => {
   const skills = listPlottieSkills();
   assert.equal(skills.length, 7);
   const allTemplates = listPlottieTemplates();
@@ -33,7 +33,7 @@ test('Plottie Spec v2.0.0 suite exposes all 7 skills (72 templates) and 32-categ
   assert.equal(presets32.total_templates, 477);
 });
 
-test('Plottie verify suite passes and renderPlottieTemplate renders PDF/PNG/SVG and enforces DataContractError', () => {
+test('Figure verification suite passes and renderPlottieTemplate renders PDF/PNG/SVG and enforces DataContractError', () => {
   const report = verifyPlottieSuite();
   assert.equal(report.status, 'PASS');
   assert.equal(report.total_skills, 7);
@@ -110,7 +110,7 @@ test('Plottie verify suite passes and renderPlottieTemplate renders PDF/PNG/SVG 
   }
 });
 
-test('Plottie Shiny Studio launcher creates persistent reopen artifacts, serves /studio/<skill>/, and supports /science/workspace/plottie-studio popup flow', async () => {
+test('Figure studio launcher creates persistent reopen artifacts, serves /studio/<skill>/, and supports /science/workspace/plottie-studio popup flow', async () => {
   const workOutDir = resolve(process.cwd(), '.test_plottie_shiny_out');
   try {
     const out = renderPlottieTemplate({
@@ -138,7 +138,7 @@ test('Plottie Shiny Studio launcher creates persistent reopen artifacts, serves 
     const studioRes = await fetch(ensured.studio_url);
     assert.equal(studioRes.status, 200);
     const studioHtml = await studioRes.text();
-    assert.match(studioHtml, /Plottie Shiny Studio/);
+    assert.match(studioHtml, /美图复现.*交互调参/);
 
     // Verify /science/workspace/plottie-studio GET & POST (dismiss / open)
     const handler = workspaceHandler(

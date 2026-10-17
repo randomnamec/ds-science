@@ -1,6 +1,6 @@
 ---
 name: plot-heatmap
-description: Publication-grade 1:1 Heatmap & Dot-Heatmap dual-engine (Python matplotlib/numpy + R ggplot2/ggtext/patchwork/ragg) and Shiny interactive adjustment studio powered by 10 genuine top-liked Plottie.art biological heatmap templates (Nature Genetics, Microbiome, Cell, BMC Bioinformatics, Science Advances, Nature Communications). Supports both Wide Matrix (genes x samples) and Tidy Long Table (Seurat DotPlot, Scanpy, correlation matrices, ggplot2 melt) inputs with statistical scaling guardrails, hierarchical clustering, and standalone reproducible script export.
+description: Publication-grade 1:1 Heatmap & Dot-Heatmap dual-engine (Python matplotlib/numpy + R ggplot2/ggtext/patchwork/ragg) and Shiny interactive adjustment studio powered by 10 genuine top-liked reference figure biological heatmap templates (Nature Genetics, Microbiome, Cell, BMC Bioinformatics, Science Advances, Nature Communications). Supports both Wide Matrix (genes x samples) and Tidy Long Table (Seurat DotPlot, Scanpy, correlation matrices, ggplot2 melt) inputs with statistical scaling guardrails, hierarchical clustering, and standalone reproducible script export.
 ---
 
 # `plot-heatmap`: 顶刊热图与点阵热图 1:1 双引擎复刻与 Shiny 交互调参技能 (Spec v2.0.0)
@@ -52,7 +52,7 @@ description: Publication-grade 1:1 Heatmap & Dot-Heatmap dual-engine (Python mat
 >
 > 保留全部 **10 张真正的生物医学矩阵热图与点阵热图**，按 `like_count` 降序（同赞按 `views` 降序）排列如下：
 
-| 排名 | 模板 ID (`id`) | 兼容别名 | Plottie ID & 期刊出处 | 版式 (`layout`) | 核心视觉特征 |
+| 排名 | 模板 ID (`id`) | 兼容别名 | 参考图编号与期刊出处 | 版式 (`layout`) | 核心视觉特征 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **#01** | `heatmap_105832` | `rank01_plot105832` | `#105832` (*Nature Genetics* 2025 Fig. 2c, ♥18, 1025 views) | `dot_matrix` | 31×31 单细胞谱系标志基因点阵热图 + 蓝白暗红渐变 + CM/EC/FB 虚线框与底部亚群括号 |
 | **#02** | `heatmap_102348` | `rank02_plot102348` | `#102348` (*Nature Genetics* 2023 Fig. 2d, ♥5, 276 views) | `faceted_time_profile` | 四分组时序表达谱（上方均值折线+峰值箭头，下方 5 阶离散红色热图） |

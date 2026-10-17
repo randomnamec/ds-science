@@ -12,11 +12,11 @@
 | 单细胞测序分析 | Single-cell sequencing | 单个细胞与聚类 |
 | 空间转录组 | Spatial transcriptomics | 组织、空间测量点与细胞 |
 | 各类表观遗传分析 | Epigenetic analysis | 染色质、核小体与信号轨迹 |
-| 各类生物信息学图像绘图与调整 | Plotting & refinement | 图形面板与编辑铅笔（含 Plottie 72 套顶刊模板、R/Python 双引擎与 Shiny 调参） |
-| 复现好图 | Figure reconstruction | 参考图与复现布局（含 Plottie 顶刊归档 1:1 复刻与三联对比） |
+| 各类生物信息学图像绘图与调整 | Plotting & refinement | 图形面板与编辑铅笔（含 72 套参考图模板、R/Python 双引擎与 Shiny 调参） |
+| 美图复现 | Figure reconstruction | 参考图与复现布局（含参考图版式复现与三联对比） |
 | 生成解读报告 | Interpretation reports | 报告、图表与证据检查 |
 
-点击卡片后可查看中英文示例提示词、所需数据与材料、可用工具与方法、预期产物，以及底部的 **Plottie 顶刊模板教程与实战例子**。点击 **Copy prompt / 复制提示词** 后，粘贴到对话框，替换 `<…>` 中的数据路径、模板编号、实验设计和目标，再发送。剪贴板访问失败时，文本框会自动选中全文，可按 Ctrl+C 或 ⌘C 复制。**All workflows / 全部分析场景** 返回画廊并恢复浏览位置。
+点击卡片后可查看中英文示例提示词、所需数据与材料、可用工具与方法、预期产物，以及底部的 **绘图教程与实战例子**。点击 **Copy prompt / 复制提示词** 后，粘贴到对话框，替换 `<…>` 中的数据路径、模板编号、实验设计和目标，再发送。剪贴板访问失败时，文本框会自动选中全文，可按 Ctrl+C 或 ⌘C 复制。**All workflows / 全部分析场景** 返回画廊并恢复浏览位置。
 
 每张卡片新增 **Open tutorial / 进入教程**。课程提供原始数据案例、基础解释、理解题和 AI 问答；用户操作后才检查、下载或请求运行，详见 [分析教程](CLASSROOM.zh-CN.md)。
 
@@ -24,9 +24,9 @@
 
 ---
 
-## Plottie 顶刊可复现绘图系统（Spec v2.0.0）教程与例子
+## 绘图教程与实战例子
 
-在 **「如何使用 / How to use」** 画廊中，点击 **「各类生物信息学图像绘图与调整」** 或 **「复现好图」**，即可直接调用内置的 **Plottie Spec v2.0.0 顶刊可复现模板系统**（涵盖 7 大核心双引擎技能、72 套 1:1 顶刊模板，以及 32 类组学 477 套扩展预设）。
+在 **「如何使用 / How to use」** 画廊中，点击 **「各类生物信息学图像绘图与调整」** 或 **「美图复现」**，即可直接调用内置的 **美图复现模板库**（涵盖 7 大核心双引擎技能、72 套 1:1 顶刊模板，以及 32 类组学 477 套扩展预设）。
 
 ### 1. 内置 7 大核心双引擎技能与代表顶刊模板速查表
 
@@ -48,24 +48,24 @@
 打开 **「如何使用 / How to use」** $\rightarrow$ 点击 **「各类生物信息学图像绘图与调整」** $\rightarrow$ 点击 **「复制提示词」**，将 `<…>` 替换为你的真实数据路径与模板编号，例如：
 
 ```text
-请根据 ./deseq2_dex_vs_untreated.tsv 使用 Plottie 顶刊模板 volcano_104632 绘制火山图。
+请根据 ./deseq2_dex_vs_untreated.tsv 使用参考图模板 volcano_104632 绘制火山图。
 列名与含义：自动识别 gene_symbol、log2FoldChange、padj；样本量设计：n_group1=4 vs n_group2=4。
 请先通过 DataContract 与样本量统计护栏检查数据是否适合该图形，再调用 R 与 Python 双引擎 1:1 渲染。
 尺寸：3.6 × 3.4 inch；字体：Arial；配色：模板原刊配色；导出：PDF / SVG / PNG + 零依赖独立 .R 脚本。
 ```
 
 #### 第二步：通过 CLI 命令行查询模板与一键渲染
-在终端中可使用 `science-workbench plottie`（或 `node packages/dsh-science-workbench/bin/science.mjs plottie`）完成模板浏览、完整性校验、双引擎渲染与独立脚本导出：
+在终端中可使用 `science-workbench figure`（或 `node packages/dsh-science-workbench/bin/science.mjs figure`）完成模板浏览、完整性校验、双引擎渲染与独立脚本导出：
 
 ```sh
 # 1) 列出火山图技能下的 12 套顶刊模板（或省略参数列出全部 7 大技能 72 套模板）
-node packages/dsh-science-workbench/bin/science.mjs plottie list plot-volcano
+node packages/dsh-science-workbench/bin/science.mjs figure list plot-volcano
 
 # 2) 校验 7 大核心技能与 72 套顶刊模板完整性
-node packages/dsh-science-workbench/bin/science.mjs plottie verify
+node packages/dsh-science-workbench/bin/science.mjs figure verify
 
 # 3) 使用上游 DESeq2 结果表渲染顶刊火山图（支持 --engine python 或 --engine r）并导出独立 R 脚本
-node packages/dsh-science-workbench/bin/science.mjs plottie render \
+node packages/dsh-science-workbench/bin/science.mjs figure render \
   --skill plot-volcano \
   --template volcano_104632 \
   --input ./deseq2_results.tsv \
@@ -77,25 +77,25 @@ node packages/dsh-science-workbench/bin/science.mjs plottie render \
 ```
 
 #### 第三步：在 Node.js / ESM 中编程调用（完整可运行例子）
-仓库内置了开箱即用的 `nf-core/rnaseq` 下游全套绘图示例脚本 [run_example.mjs](../examples/plottie-rnaseq-downstream/run_example.mjs)，可直接运行：
+仓库内置了开箱即用的 `nf-core/rnaseq` 下游全套绘图示例脚本 [run_example.mjs](../examples/figure-rnaseq-downstream/run_example.mjs)，可直接运行：
 
 ```sh
-node packages/dsh-science-workbench/examples/plottie-rnaseq-downstream/run_example.mjs
+node packages/dsh-science-workbench/examples/figure-rnaseq-downstream/run_example.mjs
 ```
 
-你也可以在自己的脚本中直接导入 `dsh-science-workbench/plottie`：
+你也可以在自己的脚本中直接导入 `dsh-science-workbench/figure`：
 
 ```js
 import {
-  listPlottieSkills,
-  renderPlottieTemplate,
-} from 'dsh-science-workbench/plottie';
+  listFigureSkills,
+  renderFigureTemplate,
+} from 'dsh-science-workbench/figure';
 
 // 1. 查看 7 大核心双引擎技能
-console.log(listPlottieSkills());
+console.log(listFigureSkills());
 
 // 2. 传入上游 DESeq2 差异表达表，分别用 Python 与 R 引擎 1:1 渲染 PDF/PNG/SVG 并导出独立 R 脚本
-const pyRes = renderPlottieTemplate({
+const pyRes = renderFigureTemplate({
   skill: 'plot-volcano',
   template: 'volcano_104632',
   inputPath: './custom_deseq2_results.tsv',
@@ -118,10 +118,10 @@ console.log('生成文件:', pyRes.files);
 
 ```sh
 # 启动 7 大技能统一 Web Studio 门户（浏览 72 套三联对比图、在线切换 Python/R 引擎并导出代码）
-node packages/dsh-science-workbench/bin/science.mjs plottie studio --port 8780
+node packages/dsh-science-workbench/bin/science.mjs figure studio --port 8780
 
 # 或直接启动单个技能的交互式 Studio（如火山图 Studio）
-node packages/dsh-science-workbench/bin/science.mjs plottie studio plot-volcano --port 8781
+node packages/dsh-science-workbench/bin/science.mjs figure studio plot-volcano --port 8781
 ```
 
 #### 第五步：将新的好看图片交给 `ds-science` 自动分析、1:1 双引擎复刻并注册入库
@@ -132,11 +132,11 @@ node packages/dsh-science-workbench/bin/science.mjs plottie studio plot-volcano 
 **方式 A：命令行（CLI）一键分析与入库**
 ```sh
 # 1) 仅分析新图的视觉特征与推荐色板（JSON 输出）
-node packages/dsh-science-workbench/bin/science.mjs plottie analyze \
+node packages/dsh-science-workbench/bin/science.mjs figure analyze \
   --image ./my_favorite_figure.png
 
 # 2) 自动分析 + Python/R 双引擎 1:1 复刻 + 注册加入模板库
-node packages/dsh-science-workbench/bin/science.mjs plottie ingest \
+node packages/dsh-science-workbench/bin/science.mjs figure ingest \
   --image ./my_favorite_figure.png \
   --skill plot-volcano \
   --template-id volcano_my_cell_2026 \
@@ -145,7 +145,7 @@ node packages/dsh-science-workbench/bin/science.mjs plottie ingest \
   --input ./custom_deseq2_results.tsv
 
 # 3) 入库后，直接使用新模板 ID 渲染任意新数据
-node packages/dsh-science-workbench/bin/science.mjs plottie render \
+node packages/dsh-science-workbench/bin/science.mjs figure render \
   --skill plot-volcano \
   --template volcano_my_cell_2026 \
   --input ./another_cohort_deseq2.tsv \
@@ -153,29 +153,29 @@ node packages/dsh-science-workbench/bin/science.mjs plottie render \
   --output-prefix ./output/new_cohort_volcano
 
 # 4) 如需从模板库移除自定义入库模板
-node packages/dsh-science-workbench/bin/science.mjs plottie remove \
+node packages/dsh-science-workbench/bin/science.mjs figure remove \
   --skill plot-volcano \
   --template-id volcano_my_cell_2026
 ```
 
-**方式 B：在 Node.js / ESM 中编程调用 (`analyzePlottieFigure` / `ingestPlottieFigure`)**
+**方式 B：在 Node.js / ESM 中编程调用 (`analyzeReferenceFigure` / `ingestReferenceFigure`)**
 ```js
 import {
-  analyzePlottieFigure,
-  ingestPlottieFigure,
-  renderPlottieTemplate,
-  removePlottieTemplate,
-} from 'dsh-science-workbench/plottie';
+  analyzeReferenceFigure,
+  ingestReferenceFigure,
+  renderFigureTemplate,
+  removeFigureTemplate,
+} from 'dsh-science-workbench/figure';
 
 // 1. 分析新图色板、边框、网格与推荐模板
-const analysis = analyzePlottieFigure({
+const analysis = analyzeReferenceFigure({
   imagePath: './my_favorite_figure.png',
   skill: 'plot-volcano', // 可选，省略时自动推断图类
 });
 console.log('提取主色板:', analysis.palette_hex, '边框:', analysis.frame);
 
 // 2. 自动 1:1 双引擎复刻并注册到 ds-science 模板库
-const ingested = ingestPlottieFigure({
+const ingested = ingestReferenceFigure({
   imagePath: './my_favorite_figure.png',
   skill: 'plot-volcano',
   templateId: 'volcano_my_cell_2026',
@@ -187,7 +187,7 @@ const ingested = ingestPlottieFigure({
 console.log('三联对比审计图:', ingested.compare_preview);
 
 // 3. 立即使用新入库的模板渲染数据
-renderPlottieTemplate({
+renderFigureTemplate({
   skill: 'plot-volcano',
   template: 'volcano_my_cell_2026',
   inputPath: './custom_deseq2_results.tsv',
@@ -197,7 +197,7 @@ renderPlottieTemplate({
 ```
 
 **方式 C：在 Web Studio 门户可视化一键入库**
-启动 `science-workbench plottie studio --port 8780` 后，在左侧面板顶部「**➕ 导入新图自动分析复刻入库**」卡片中填入图片路径、自定义模板 ID 与名称，点击「**🔍 仅分析视觉参数**」或「**✨ 一键复刻并加入模板库**」，即可实时生成并预览三联对比图。
+启动 `science-workbench figure studio --port 8780` 后，在左侧面板顶部「**➕ 导入新图自动分析复刻入库**」卡片中填入图片路径、自定义模板 ID 与名称，点击「**🔍 仅分析视觉参数**」或「**✨ 一键复刻并加入模板库**」，即可实时生成并预览三联对比图。
 
 ---
 

@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for the 10 Plottie WGCNA publication templates (spec v2.0.0). Read by BOTH python/wgcna_engine.py AND R/wgcna_engine.R. Text supports shared markup _{sub} ^{sup} *italic* and dynamic placeholders {r} {p} {n_modules} {n_genes} {n_samples} {n_sig}.",
+  "_comment": "Single source of truth for the 10 参考图 WGCNA publication templates (spec v2.0.0). Read by BOTH python/wgcna_engine.py AND R/wgcna_engine.R. Text supports shared markup _{sub} ^{sup} *italic* and dynamic placeholders {r} {p} {n_modules} {n_genes} {n_samples} {n_sig}.",
   "spec_version": "2.0.0",
   "selection_rule": "Category 'wgcna' on plottie.art, sorted by like_count DESC, views DESC. Excluded as non-data conceptual/workflow diagrams: #40969 (multi-omics conceptual text grid), #105161 (carotid artery workflow schematic), #21994 (pipeline flowchart), #21985 (evolutionary schematic). Excluded as duplicate/generic panels: #79930 (duplicate single-band dendrogram), #25751 (duplicate panel from same Cell Reports 2024 article as #25763), #105162 (generic monochrome bar chart) in favor of canonical WGCNA module-trait (#72180) and module-eigengene (#92584) templates.",
   "defaults": {

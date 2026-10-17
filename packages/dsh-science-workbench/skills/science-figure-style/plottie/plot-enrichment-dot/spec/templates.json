@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for the 10 Plottie enrichment_dot templates (Spec v2.0.0). Read by BOTH python/enrichment_dot_engine.py AND R/enrichment_dot_engine.R. Sizes: width/height in inches; fonts in pt; size_min/size_max = dot DIAMETER in pt. Text supports _{sub}, ^{sup}, *italic*, and placeholders {n_terms} {n_clusters} {n_dots} {n_sig} {p_cutoff}.",
+  "_comment": "Single source of truth for the 10 参考图 enrichment_dot templates (Spec v2.0.0). Read by BOTH python/enrichment_dot_engine.py AND R/enrichment_dot_engine.R. Sizes: width/height in inches; fonts in pt; size_min/size_max = dot DIAMETER in pt. Text supports _{sub}, ^{sup}, *italic*, and placeholders {n_terms} {n_clusters} {n_dots} {n_sig} {p_cutoff}.",
   "spec_version": "2.0.0",
   "selection_rule": "Category 'enrichment_dot' on plottie.art (plus #52553 GO enrichment dot plot mis-filed under volcano), sorted by like_count DESC, views DESC after excluding non-dot/bubble plots (#79631 lower-triangle correlation matrix, #103482 nanophotonics error-bar scatter, #76511 2D primary-vs-metastatic scatter, #7350/#7362 clonal rank waterfall plots, #23492 schematic diagram, #14586 joint marginal scatter, #60739 WNN UMAP, #63532 world map) and duplicate-paper panels (#6379 UMAP composite, #102882 cropped-legend twin of #102883, #62687 2x3 twin of #62683).",
   "defaults": {

@@ -522,7 +522,7 @@ load_heatmap_data <- function(source, col_row = NULL, col_col = NULL, col_value 
 }
 
 # -----------------------------------------------------------------------------
-# Renderers for the 10 Plottie Templates
+# Renderers for the 10 reference figure Templates
 # -----------------------------------------------------------------------------
 .hm_tile <- function(prep, p) {
   d <- prep$df; ro <- prep$row_order; co <- prep$col_order

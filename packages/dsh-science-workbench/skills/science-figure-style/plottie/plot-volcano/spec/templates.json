@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for the 12 Plottie volcano templates. Read by python/volcano_engine.py AND R/volcano_engine.R. Text supports a tiny markup understood by both engines: _{sub}  ^{sup}  *italic*  and placeholders {n_up} {n_down} {n_ns} {n_total} {n_sig} {x_cutoff} {p_cutoff}. Sizes: width/height in inches; fonts in pt; point_size = point DIAMETER in pt. Colour values may be hex or one of the keys up/down/ns/highlight.",
+  "_comment": "Single source of truth for the 12 参考图 volcano templates. Read by python/volcano_engine.py AND R/volcano_engine.R. Text supports a tiny markup understood by both engines: _{sub}  ^{sup}  *italic*  and placeholders {n_up} {n_down} {n_ns} {n_total} {n_sig} {x_cutoff} {p_cutoff}. Sizes: width/height in inches; fonts in pt; point_size = point DIAMETER in pt. Colour values may be hex or one of the keys up/down/ns/highlight.",
   "spec_version": "2.0.0",
   "selection_rule": "Category 'volcano' on plottie.art, sorted by likes DESC; ties at 0 likes broken by verified public code repository first, then views DESC. Excluded as mis-categorised (not volcano plots): #105798 (MA plot), #52553 (enrichment dot plot), #28968 (MA plot, Nature Methods 2024 Fig 2g).",
   "defaults": {

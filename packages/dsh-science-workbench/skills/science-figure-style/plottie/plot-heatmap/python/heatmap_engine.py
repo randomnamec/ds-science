@@ -11,7 +11,7 @@ Supports:
   - Format B (Tidy Long Table CSV/TSV): row_id, col_id, value (+ optional size, sig_label, row_group, col_group, right_label, cell_geom)
   - Pure-numpy row/col Z-score scaling (with <3-column caution guardrail & zero-variance row protection)
   - Pure-numpy hierarchical clustering (Euclidean distance, average linkage, within-group ordering)
-  - All 10 Plottie top-liked heatmap templates (tile, annotated_tile, split_blocks, dot_matrix, dot_grouped,
+  - All 10 reference figure top-liked heatmap templates (tile, annotated_tile, split_blocks, dot_matrix, dot_grouped,
     faceted_time_profile, composite_cor, cor_stars, circular_pathway, cnv_chrom)
 """
 from __future__ import annotations
@@ -786,7 +786,7 @@ def _layout_ok(records: list[dict], p: dict) -> tuple[bool, str]:
 
 
 # ---------------------------------------------------------------------------
-# 5. Layout Renderers (10 Plottie Templates)
+# 5. Layout Renderers (10 reference figure Templates)
 # ---------------------------------------------------------------------------
 def _draw_colorbar(fig, rect: list[float], cmap, norm, title: str = "", horizontal: bool = False,
                    fs: float = 7.5, ticks: list[float] | None = None, tick_labels: list[str] | None = None,
@@ -1852,7 +1852,7 @@ def generate_python_script(template_id: str, params: dict | None, data_path: str
     header = f'''#!/usr/bin/env python3
 # ============================================================================
 # Reproducible heatmap — ds-science plot-heatmap (spec {load_spec()["spec_version"]})
-# Template : {tid}  (rank {tpl["rank"]}, Plottie #{tpl["plot_id"]})
+# Template : {tid}  (rank {tpl["rank"]}, Source figure #{tpl["plot_id"]})
 # Source   : {tpl["journal"]} {tpl["year"]} {tpl["figure_panel"]}  https://doi.org/{tpl["doi"]}
 # Requires : python>=3.9, matplotlib, numpy        Run: python this_script.py
 # This file is standalone: the plotting engine and template spec are embedded below.
@@ -1901,7 +1901,7 @@ def generate_r_script(template_id: str, params: dict | None, data_path: str, map
     return f'''#!/usr/bin/env Rscript
 # ============================================================================
 # Reproducible heatmap — ds-science plot-heatmap (spec {load_spec()["spec_version"]})
-# Template : {tid}  (rank {tpl["rank"]}, Plottie #{tpl["plot_id"]})
+# Template : {tid}  (rank {tpl["rank"]}, Source figure #{tpl["plot_id"]})
 # Source   : {tpl["journal"]} {tpl["year"]} {tpl["figure_panel"]}  https://doi.org/{tpl["doi"]}
 # Requires : R>=4.1, ggplot2, ggtext, jsonlite, patchwork
 # This file is standalone: the plotting engine and template spec are embedded below.
@@ -1967,7 +1967,7 @@ def verify_all(with_r: bool = False, only: list[str] | None = None) -> list[dict
         py_png = out_dir / f"{tid}_python.png"
         meta = render_heatmap(records, tid, None, out_path=py_png, dpi=220, demo=True)
         render_heatmap(records, tid, None, out_path=out_dir / f"{tid}_python.pdf", demo=True)
-        paths, titles = [archive / f"plot_{tpl['plot_id']}" / "figure.webp"], [f"Original (Plottie #{tpl['plot_id']})"]
+        paths, titles = [archive / f"plot_{tpl['plot_id']}" / "figure.webp"], [f"Original (Source figure #{tpl['plot_id']})"]
         paths.append(py_png)
         titles.append("Python engine")
         if with_r and rscript:

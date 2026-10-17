@@ -846,7 +846,7 @@ def _style_axes(ax, p: dict):
 
 
 # ---------------------------------------------------------------------------
-# 5. Layout Renderers (10 Plottie Templates across 8 Layout Archetypes)
+# 5. Layout Renderers (10 reference figure Templates across 8 Layout Archetypes)
 # ---------------------------------------------------------------------------
 def _render_classic_running(records: list[dict], p: dict, ctx: dict):
     """Template #08: gsea_44807 (Nature Communications 2025 Fig 4d) — Classic 3-panel GSEA running curve + barcode + gradient strip."""
@@ -1773,7 +1773,7 @@ def generate_python_script(
     header = f'''#!/usr/bin/env python3
 # ============================================================================
 # Reproducible GSEA plot — ds-science plot-gsea (spec {load_spec()["spec_version"]})
-# Template : {tid}  (rank {tpl["rank"]}, Plottie #{tpl["plot_id"]})
+# Template : {tid}  (rank {tpl["rank"]}, Source figure #{tpl["plot_id"]})
 # Source   : {tpl["journal"]} {tpl["year"]} {tpl["figure_panel"]}  https://doi.org/{tpl["doi"]}
 # Requires : python>=3.9, matplotlib, numpy        Run: python this_script.py
 # This file is standalone: the plotting engine and template spec are embedded below.
@@ -1827,7 +1827,7 @@ def generate_r_script(
     return f'''#!/usr/bin/env Rscript
 # ============================================================================
 # Reproducible GSEA plot — ds-science plot-gsea (spec {load_spec()["spec_version"]})
-# Template : {tid}  (rank {tpl["rank"]}, Plottie #{tpl["plot_id"]})
+# Template : {tid}  (rank {tpl["rank"]}, Source figure #{tpl["plot_id"]})
 # Source   : {tpl["journal"]} {tpl["year"]} {tpl["figure_panel"]}  https://doi.org/{tpl["doi"]}
 # Requires : R>=4.1, ggplot2, ggrepel, ggtext, jsonlite, patchwork
 # This file is standalone: the plotting engine and template spec are embedded below.
@@ -1897,7 +1897,7 @@ def verify_all(with_r: bool = False, only: list[str] | None = None) -> list[dict
         meta = render_gsea(records, tid, None, out_path=py_png, dpi=220, demo=True)
         render_gsea(records, tid, None, out_path=out_dir / f"{tid}_python.pdf", demo=True)
         paths = [archive / f"plot_{tpl['plot_id']}" / "figure.webp", py_png]
-        titles = [f"Original (Plottie #{tpl['plot_id']})", "Python engine"]
+        titles = [f"Original (Source figure #{tpl['plot_id']})", "Python engine"]
         if with_r and rscript:
             r_png = out_dir / f"{tid}_R.png"
             cmd = [

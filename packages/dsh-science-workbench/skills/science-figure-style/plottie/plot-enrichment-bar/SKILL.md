@@ -41,9 +41,9 @@ plot-enrichment-bar/
 
 ## 2. The 10 Audited Journal Templates (`spec/templates.json`)
 
-> **Visual Audit Rule**: All Plottie `enrichment_bar` entries were visually inspected. Non-bar figures (`#10956` LC-MS pipeline schematic, `#5632` circular Nightingale plot, `#90033` & `#45367` GSEA running curves, `#80131` 6-panel conceptual schematic, `#25763` WGCNA heatmap, `#57326` UpSet matrix) were excluded and documented in `spec/templates.json -> selection_rule`.
+> **Visual Audit Rule**: All reference figure `enrichment_bar` entries were visually inspected. Non-bar figures (`#10956` LC-MS pipeline schematic, `#5632` circular Nightingale plot, `#90033` & `#45367` GSEA running curves, `#80131` 6-panel conceptual schematic, `#25763` WGCNA heatmap, `#57326` UpSet matrix) were excluded and documented in `spec/templates.json -> selection_rule`.
 
-| Template ID | Rank | Plottie ID | Journal & Source Panel | Layout Mode | Visual Signature |
+| Template ID | Rank | 参考图编号 | Journal & Source Panel | Layout Mode | Visual Signature |
 | :--- | :---: | :---: | :--- | :---: | :--- |
 | `enrichment_bar_105687` | 1 | #105687 (2❤ / 61👁) | *Nature Genetics* (2025) Fig 5g | `cluster_bands` | 3-cluster GO bars with full-width pastel background bands & vertical *Klf4* dose strips |
 | `enrichment_bar_324` | 2 | #324 (1❤ / 24👁) | *Nature Communications* (2025) Fig 6a | `gradient_bar` | GO (BP) gene-count bars with continuous pink–purple–blue significance gradient & inset colorbar |

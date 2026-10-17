@@ -1,6 +1,6 @@
 # 插件更新
 
-当前版本 **0.10.0-dev.17** 对应 **DSH 0.2.1-rc.2**。旧版 dev.16 的 `engines.dsh` 精确要求 0.2.0-rc.2，因此升级宿主后会被拒绝加载；这是版本声明不匹配。安装 dev.17 后重启 DSH，保留原 profile 和科研记录。若旧插件已停用，可直接在宿主插件管理页安装 `git+https://github.com/randomnamec/ds-science.git#main`，或安装下面构建的新 tgz；无需先删除数据目录。
+当前版本 **0.10.0-dev.18** 对应 **DSH 0.2.1-rc.2**。旧版 dev.16 的 `engines.dsh` 精确要求 0.2.0-rc.2，因此升级宿主后会被拒绝加载；这是版本声明不匹配。安装 dev.18 后重启 DSH，保留原 profile 和科研记录。若旧插件已停用，可直接在宿主插件管理页安装 `git+https://github.com/randomnamec/ds-science.git#main`，或安装下面构建的新 tgz；无需先删除数据目录。
 
 从 0.10.0-dev.9 源码版开始，DSH 左侧导航会在检查到更新后显示 **New version available / 发现新版本** 和 **Update now / 立即更新**。侧栏收起时保留下载图标。使用指南中始终可以检查更新，并查看运行中的版本与仓库中的版本。
 
@@ -26,11 +26,11 @@ dsh plugin --profile web add "git+https://github.com/randomnamec/ds-science.git#
 
 请将 `web` 换成自己使用的 profile。后续更新可通过界面完成下载和安装；若仓库访问凭据或 Git 不可用，先修复本机访问，再在指南中检查更新。
 
-也可先构建并安装 `dist/dsh-science-workbench-0.10.0-dev.17.tgz` 并重启 DSH。保留的历史安装包不会被改写。旧版本的更新按钮无法自行修复旧代码；遇到此问题时先手动安装一次修复版。
+也可先构建并安装 `dist/dsh-science-workbench-0.10.0-dev.18.tgz` 并重启 DSH。保留的历史安装包不会被改写。旧版本的更新按钮无法自行修复旧代码；遇到此问题时先手动安装一次修复版。
 
 ```bash
 python3 scripts/workbench/package.py
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.17.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.18.tgz
 ```
 
 验证包括固定提交、版本比较、防降级、并发/过期目标、认证/同源/CSRF、失败与重试，以及隔离原生 DSH 的本地包升级与重启加载。原生浏览器验收使用离线版本发现夹具和受控本地更新包；真实私有仓库的只读版本检查单独实测。此验证不代表科学案例计算或真实私有 Git 下载到安装的全流程已经实跑。

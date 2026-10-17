@@ -718,7 +718,7 @@ format_cell_text <- function(cor_val, p_val, label, fmt_mode, p_cutoff = 0.05) {
 }
 
 # -----------------------------------------------------------------------------
-# Layout Renderers (10 Plottie Templates + 4 Core WGCNA Layouts)
+# Layout Renderers (10 reference figure Templates + 4 Core WGCNA Layouts)
 # -----------------------------------------------------------------------------
 
 # Rank #1 wgcna_49027: Module-pathway enrichment bubble plot (Nat Commun 2025 Fig 2b)

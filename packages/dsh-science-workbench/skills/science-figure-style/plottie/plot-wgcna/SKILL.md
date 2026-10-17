@@ -1,6 +1,6 @@
 ---
 name: plot-wgcna
-description: Publication-grade 1:1 WGCNA (Weighted Gene Co-expression Network Analysis) dual-engine (Python matplotlib + R ggplot2/ggrepel/ggtext/patchwork) and Shiny interactive adjustment studio powered by 10 curated Plottie.art journal templates (Nature Communications, Cell, Nature Genetics, Neuron, Cell Reports, Genome Medicine, Cell Reports Medicine, Cell Metabolism). Supports WGCNA moduleTraitCor/moduleTraitPvalue matrices, hdWGCNA/CEMiTool module-trait tables, GS vs MM (kME) hub gene scatter tables, module eigengene bar/boxplot profiles, cluster dendrograms, and pickSoftThreshold scale-free topology diagnostic tables with sample-size guardrails.
+description: Publication-grade 1:1 WGCNA (Weighted Gene Co-expression Network Analysis) dual-engine (Python matplotlib + R ggplot2/ggrepel/ggtext/patchwork) and Shiny interactive adjustment studio powered by 10 curated reference figure journal templates (Nature Communications, Cell, Nature Genetics, Neuron, Cell Reports, Genome Medicine, Cell Reports Medicine, Cell Metabolism). Supports WGCNA moduleTraitCor/moduleTraitPvalue matrices, hdWGCNA/CEMiTool module-trait tables, GS vs MM (kME) hub gene scatter tables, module eigengene bar/boxplot profiles, cluster dendrograms, and pickSoftThreshold scale-free topology diagnostic tables with sample-size guardrails.
 ---
 
 # `plot-wgcna`: 顶刊 WGCNA 共表达网络 1:1 双引擎复刻与 Shiny 交互调参技能 (Spec v2.0.0)
@@ -37,7 +37,7 @@ description: Publication-grade 1:1 WGCNA (Weighted Gene Co-expression Network An
 
 ---
 
-## 3. 10 套 Plottie 顶刊 WGCNA 模板（按 Likes 与浏览量降序）
+## 3. 10 套 WGCNA 参考模板（按 Likes 与浏览量降序）
 
 > **关于原归档 18 张图的审计清理与诚实来源标注**：
 > 原归档 `/wgcna/` 共包含 18 个条目，经逐一视觉核验原图 (`figure.webp`) 与 `metadata.json`：
@@ -45,7 +45,7 @@ description: Publication-grade 1:1 WGCNA (Weighted Gene Co-expression Network An
 > - **剔除 3 张重复或非 WGCNA 通用图**：`#79930`（与 `#78510` 同属多队列树状图且浏览量更低）、`#25751`（常规聚类热图，同论文 `#25763` 已收录真正 WGCNA 模块-通路热图）、`#105162`（通用气泡图）。
 > - **保留 10 套真正顶刊 WGCNA 数据可视化模板**（全部模板在 `code_availability_audit.json` 中均无公开真实数据仓库，故在 `spec/templates.json` 中诚实标注 `provenance.data="synthetic"` 与 `provenance.style="reconstructed_from_figure"`）。
 
-| 排名 | 模板 ID (`id`) | 兼容旧 ID | Plottie ID & 期刊出处 | 布局 (`layout`) | 演示数据来源 (`provenance.data`) | 核心视觉特征 |
+| 排名 | 模板 ID (`id`) | 兼容旧 ID | 参考图编号与期刊出处 | 布局 (`layout`) | 演示数据来源 (`provenance.data`) | 核心视觉特征 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **#01** | `wgcna_49027` | `rank01_plot49027` | `#49027` (*Nature Communications* 2025 Fig. 2b, ★1, 11 views) | `module_enrichment_dot` | `synthetic` | 10 个 WGCNA 颜色模块 × 21 条通路富集气泡图 + 左下角 $-\log_{10}(q\text{-value})$ 三级面积图例 |
 | **#02** | `wgcna_2759` | `rank02_plot2759` | `#2759` (*Cell* 2024 Fig. 1a, ★0, 612 views) | `dendrogram` | `synthetic` | 高密度基因共表达层次聚类树状图 (`Dissimilarity`) + 19 色 WGCNA 模块色带 + 左下角 `100 genes` 比例尺 |

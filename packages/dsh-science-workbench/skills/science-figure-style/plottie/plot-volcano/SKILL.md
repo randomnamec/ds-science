@@ -1,6 +1,6 @@
 ---
 name: plot-volcano
-description: Publication-grade 1:1 Volcano Plot dual-engine (Python matplotlib + R ggplot2/ggrepel/ggtext) and Shiny interactive adjustment studio powered by 12 top-liked Plottie.art journal templates (Immunity, Nature Medicine, Cell Metabolism, Molecular Cell, Nature, Microbiome, Cancer Cell, Cell Reports, Nature Genetics, Nature Communications, BMC Medicine). Supports DESeq2, nf-core/differentialabundance, edgeR, limma, Seurat, TOBIAS, Perseus/DEP, and Cox HR tables with experimental design guardrails.
+description: Publication-grade 1:1 Volcano Plot dual-engine (Python matplotlib + R ggplot2/ggrepel/ggtext) and Shiny interactive adjustment studio powered by 12 top-liked reference figure journal templates (Immunity, Nature Medicine, Cell Metabolism, Molecular Cell, Nature, Microbiome, Cancer Cell, Cell Reports, Nature Genetics, Nature Communications, BMC Medicine). Supports DESeq2, nf-core/differentialabundance, edgeR, limma, Seurat, TOBIAS, Perseus/DEP, and Cox HR tables with experimental design guardrails.
 ---
 
 # `plot-volcano`: 顶刊火山图 1:1 双引擎复刻与 Shiny 交互调参技能 (Spec v2.0.0)
@@ -47,12 +47,12 @@ description: Publication-grade 1:1 Volcano Plot dual-engine (Python matplotlib +
 
 ---
 
-## 3. 12 套 Plottie 顶刊高赞火山图模板（按 Likes 降序）
+## 3. 12 套火山图参考模板（按 Likes 降序）
 
 > **关于原图分类清理与诚实来源标注**：
 > 原归档中 `#105798`（ChIP-seq MA 图）、`#52553`（GO 富集气泡图）与 `#28968`（*Nature Methods* 2024 Fig. 2g PRO-seq MA 图）经核实不属于火山图，已从火山图模板列表中剔除（原 `#28968` 移至 `_legacy/`），并替补纳入真正的火山图 `#65487`（*BMC Medicine* 2023 Fig. 5a，360 浏览）。每套模板在 `spec/templates.json` 中均诚实标注 `provenance.data`（`author` 原作者真实数据 vs `synthetic` 合成演示数据）与 `provenance.style`（`reconstructed_from_figure`）。
 
-| 排名 | 模板 ID (`id`) | 兼容旧 ID | Plottie ID & 期刊出处 | 布局 (`layout`) | 演示数据来源 (`provenance.data`) | 核心视觉特征 |
+| 排名 | 模板 ID (`id`) | 兼容旧 ID | 参考图编号与期刊出处 | 布局 (`layout`) | 演示数据来源 (`provenance.data`) | 核心视觉特征 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **#01** | `volcano_37292` | `rank01_plot37292` | `#37292` (*Immunity* 2024 Fig. 1I, ★5) | `grid` | `synthetic` | 2×2 多组织对比网格 + 左右两侧纵向单组特异检出条带 + 橙色高亮标注 |
 | **#02** | `volcano_102499` | `rank02_plot102499` | `#102499` (*Nature Medicine* 2023 Fig. 4a, ★2) | `clinical` | `synthetic` | 临床 MFS $\log_{10}(\text{Cox HR})$ + 圆点/三角形双检验编码 (`Cox+logR` 洋红 vs `logR` 橙色) |

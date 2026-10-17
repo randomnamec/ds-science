@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unified Multi-Skill Plottie Studio Hub & CLI Dispatcher (Spec v2.0.0).
+"""Unified figure recreation studio & CLI Dispatcher (Spec v2.0.0).
 
 Unifies all 7 production-grade RNA-seq / omics plotting skills (72 journal templates):
   1. plot-volcano        (12 templates)
@@ -10,7 +10,7 @@ Unifies all 7 production-grade RNA-seq / omics plotting skills (72 journal templ
   6. plot-enrichment-bar (10 templates)
   7. plot-wgcna          (10 templates)
 
-Supports both subcommand style (`science-workbench plottie <list|verify|test|render|studio>`)
+Supports both subcommand style (`science-workbench figure <list|verify|test|render|studio>`)
 and flag style (`python3 studio_hub.py --list | --verify-all | --test-all`).
 """
 
@@ -285,7 +285,7 @@ def _load_studio_module(skill_id: str):
 HUB_HTML = """<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><title>DS-Science Plottie Studio Hub v2.0</title>
+<meta charset="utf-8"><title>美图复现 · 绘图工作台</title>
 <style>
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 body{margin:0;background:#0f172a;color:#e2e8f0;display:flex;flex-direction:column;height:100vh;overflow:hidden}
@@ -315,7 +315,7 @@ pre{background:#0f172a;padding:10px;border-radius:6px;font-size:11.5px;overflow-
 </head>
 <body>
 <header>
-  <h1>DS-Science Plottie Template Gallery & Dual-Engine Shiny Hub (Spec v2.0.0 · 7 Skills · 72 Templates)</h1>
+  <h1>绘图教程与实战例子</h1>
   <div class="tabs" id="skillTabs"></div>
 </header>
 <div class="recent-banner" id="recentBanner">
@@ -442,13 +442,13 @@ function selectTpl(ti){
   document.getElementById('cmpImg').src=`/api/preview?skill=${encodeURIComponent(s.skill_id)}&tpl=${encodeURIComponent(t.id)}`;
   document.getElementById('cliCmd').textContent=
 `# 1. 使用 science-workbench CLI 调用 Python 引擎出图 (自动弹出是否打开 Shiny 调参询问窗口 + 保留随时打开入口)
-science-workbench plottie render --skill ${s.skill_id} --template ${t.id} --engine python --output-prefix out_${t.id} --export-script out_${t.id}.R
+science-workbench figure render --skill ${s.skill_id} --template ${t.id} --engine python --output-prefix out_${t.id} --export-script out_${t.id}.R
 
 # 2. 使用 science-workbench CLI 调用 R (ggplot2 + ragg) 引擎 1:1 出图
-science-workbench plottie render --skill ${s.skill_id} --template ${t.id} --engine r --output-prefix out_${t.id}_r
+science-workbench figure render --skill ${s.skill_id} --template ${t.id} --engine r --output-prefix out_${t.id}_r
 
 # 3. 导入新图片自动分析、1:1 双引擎复刻并加入当前模板库
-science-workbench plottie ingest --image /path/to/new_figure.png --skill ${s.skill_id}
+science-workbench figure ingest --image /path/to/new_figure.png --skill ${s.skill_id}
 
 # 4. 随时打开该模板的交互式双引擎调参工作台 (Web Studio)
 open "http://127.0.0.1:${window.location.port||8780}${studioHref}"`;
@@ -490,7 +490,7 @@ class HubHandler(BaseHTTPRequestHandler):
         skill_part, sep, sub_path = rest.partition("/")
         item, mod = _load_studio_module(skill_part)
         if not item or not mod:
-            self.send_error(404, f"Unknown Plottie skill studio: {skill_part}")
+            self.send_error(404, f"Unknown reference figure skill studio: {skill_part}")
             return True
         if not is_post and (not sep or sub_path in ("", "index.html")):
             html = shiny_launcher.enhance_studio_page(
@@ -602,7 +602,7 @@ def main():
         elif subcmd in ("analyze", "ingest") and raw_argv and not raw_argv[0].startswith("-"):
             raw_argv = ["--image", raw_argv[0]] + raw_argv[1:]
 
-    ap = argparse.ArgumentParser(description="DS-Science Plottie Studio Hub & CLI Dispatcher (v2.0.0)")
+    ap = argparse.ArgumentParser(description="Figure recreation studio & CLI (v2.0.0)")
     ap.add_argument("--list", action="store_true", help="List all 7 skills and templates")
     ap.add_argument("--verify-all", action="store_true", help="Verify all 7 skills")
     ap.add_argument("--test-all", action="store_true", help="Run all 7 automated v2 test suites")
@@ -717,7 +717,7 @@ def main():
             print(json.dumps(rep, indent=2, ensure_ascii=False))
         else:
             print("=" * 84)
-            print("DS-SCIENCE PLOTTIE SKILLS v2.0.0 — FULL ARCHITECTURE AUDIT")
+            print("DS-SCIENCE FIGURE RECREATION SKILLS v2.0.0 — FULL ARCHITECTURE AUDIT")
             print("=" * 84)
             for r in rep["skills"]:
                 print(
@@ -844,7 +844,7 @@ def main():
 
     os.environ["PLOTTIE_INTERNAL_RENDER"] = "1"
     srv = ThreadingHTTPServer(("127.0.0.1", args.port), HubHandler)
-    print(f"DS-Science Plottie Studio Hub v2.0 running at http://127.0.0.1:{args.port}")
+    print(f"美图复现 · 绘图工作台 running at http://127.0.0.1:{args.port}")
     srv.serve_forever()
 
 

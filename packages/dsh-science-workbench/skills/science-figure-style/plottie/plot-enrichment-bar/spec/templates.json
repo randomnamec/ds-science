@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for the 10 Plottie enrichment_bar templates. Read by python/enrichment_bar_engine.py AND R/enrichment_bar_engine.R. Text supports markup _{sub} ^{sup} *italic* and placeholders {n_up} {n_down} {n_ns} {n_total} {n_sig} {x_cutoff}.",
+  "_comment": "Single source of truth for the 10 参考图 enrichment_bar templates. Read by python/enrichment_bar_engine.py AND R/enrichment_bar_engine.R. Text supports markup _{sub} ^{sup} *italic* and placeholders {n_up} {n_down} {n_ns} {n_total} {n_sig} {x_cutoff}.",
   "spec_version": "2.0.0",
   "selection_rule": "Category 'enrichment_bar' on plottie.art, sorted by like_count DESC, views DESC. Excluded as mis-categorised (not rectangular enrichment bar plots): #10956 (Cell 2023 metabolomics LC-MS pipeline schematic), #5632 (Cell Metabolism 2024 circular/radial Nightingale plot), #90033 (Microbiome 2023 GSEA running enrichment score curve), #80131 (BMC Bioinformatics 2023 6-panel conceptual overview), #25763 (Cell Reports 2024 WGCNA clustered heatmap), #57326 (Cell Reports 2025 UpSet intersection matrix), #45367 (Nature Medicine 2025 GSEA running enrichment score curve).",
   "defaults": {

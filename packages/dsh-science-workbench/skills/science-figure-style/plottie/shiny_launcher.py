@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Plottie Shiny Studio Auto-Launcher, Popup Confirmation & Persistent Entry Manager (Spec v2.0.0).
+"""美图复现 · Shiny Studio Auto-Launcher, Popup Confirmation & Persistent Entry Manager (Spec v2.0.0).
 
-After any Plottie figure is rendered:
+After any figure is rendered:
 1. Automatically starts (or reuses) the background Shiny Studio server (`studio_hub.py`)
    hosting all 7 interactive dual-engine Shiny Studios under `/studio/<skill_id>/`.
 2. Saves the rendered state (`skill_id`, `template_id`, `input_path`, `params`, `design`)
@@ -96,7 +96,7 @@ def find_or_pick_port(preferred: int = DEFAULT_STUDIO_PORT) -> int:
 
 
 def ensure_studio_server(preferred_port: int = DEFAULT_STUDIO_PORT) -> int:
-    """Ensure the background Unified Plottie Shiny Studio Hub is running and return its port."""
+    """Ensure the background Unified 美图复现 · Shiny Studio Hub is running and return its port."""
     port = find_or_pick_port(preferred_port)
     if is_server_alive(port):
         return port
@@ -122,7 +122,7 @@ def ensure_studio_server(preferred_port: int = DEFAULT_STUDIO_PORT) -> int:
 
 
 def read_studio_state(include_data: bool = False, skill_filter: str | None = None) -> dict | None:
-    """Read the latest Plottie render state from /tmp or workspace."""
+    """Read the latest reference figure render state from /tmp or workspace."""
     candidates = [GLOBAL_STATE_FILE, Path.cwd() / ".plottie_studio_state.json"]
     best: dict | None = None
     for c in candidates:
@@ -219,7 +219,7 @@ def write_reopen_artifacts(out_dir: Path, state: dict) -> dict[str, str]:
     launcher_py = str(PLOTTIE_ROOT / "shiny_launcher.py")
 
     cmd_content = f"""#!/usr/bin/env bash
-# DS-Science Plottie Shiny Studio — Persistent Re-open Launcher
+# DS-Science 美图复现 · Shiny Studio — Persistent Re-open Launcher
 # Double-click this file in Finder or run `bash "{cmd_file.name}"` to open Shiny Studio anytime.
 set -e
 python3 "{launcher_py}" --open-now --skill "{skill_id}" --template "{tpl_id}" --port {port}
@@ -250,7 +250,7 @@ code{{background:var(--science-paper);padding:2px 6px;border-radius:4px;color:va
 </head>
 <body>
 <div class="card">
-  <h1>🎨 DS-Science Plottie · Shiny Studio 交互调参入口</h1>
+  <h1>🎨 美图复现 · 交互调参</h1>
   <p>正在为您跳转至实时交互调参工作台（模板：<code>{tpl_id}</code> · 技能：<code>{skill_id}</code> · 数据：<code>{state.get("input_name", "demo")}</code>）。</p>
   <p>如果浏览器未自动跳转，请点击下方按钮随时进入：</p>
   <div class="btns">
@@ -288,7 +288,7 @@ def on_render_complete(
     ask_shiny: bool = True,
     **_extra,
 ) -> dict | None:
-    """Hook called after a Plottie figure is rendered to disk."""
+    """Hook called after a figure is rendered to disk."""
     target_out = out_path or output_prefix
     if _should_ignore_render(target_out):
         return None
@@ -446,16 +446,16 @@ def _run_popup_worker(state_file: Path, force_native: bool = False):
     if state.get("user_choice") in ("opened", "deferred") and not force_native:
         return
 
-    skill_label = state.get("skill_label") or state.get("skill_id") or "Plottie 图表"
+    skill_label = state.get("skill_label") or state.get("skill_id") or "复现图表"
     tpl_id = state.get("template_id") or ""
     inp_name = state.get("input_name") or "默认数据"
     studio_url = state.get("studio_url") or f"http://127.0.0.1:{DEFAULT_STUDIO_PORT}/"
     port = int(state.get("studio_port") or DEFAULT_STUDIO_PORT)
     launcher_cmd = state.get("launcher_command") or "open_shiny_studio.command"
 
-    title = "DS-Science Plottie · Shiny Studio 交互调参"
+    title = "美图复现 · 交互调参"
     msg = (
-        f"🎨 Plottie 顶刊图表已渲染完成！\n\n"
+        f"🎨 图表已生成。\n\n"
         f"• 图表类型：{skill_label}\n"
         f"• 顶刊模板：{tpl_id}\n"
         f"• 输入数据：{inp_name}\n\n"
@@ -525,7 +525,7 @@ def enhance_studio_page(page_html: str, skill_id: str, api_prefix: str = "/api")
         html = html.replace('"/api/', f'"{api_prefix}/').replace("'/api/", f"'{api_prefix}/")
 
     autoload_js = f"""
-// --- DS-Science Plottie Shiny Studio Auto-Loader & Skill Switcher ---
+// --- DS-Science 美图复现 · Shiny Studio Auto-Loader & Skill Switcher ---
 (function() {{
   const SKILL_ID = {json.dumps(skill_id)};
   const API_PREFIX = {json.dumps(api_prefix)};
@@ -658,7 +658,7 @@ init();
 
 
 def main():
-    ap = argparse.ArgumentParser(description="DS-Science Plottie Shiny Studio Launcher & Popup Manager")
+    ap = argparse.ArgumentParser(description="DS-Science 美图复现 · Shiny Studio Launcher & Popup Manager")
     ap.add_argument("--popup-worker", action="store_true", help="Internal worker to show confirmation dialog")
     ap.add_argument("--state-file", default=str(GLOBAL_STATE_FILE), help="Path to studio state JSON")
     ap.add_argument("--ensure-server", action="store_true", help="Ensure background Studio Hub is running and print JSON")

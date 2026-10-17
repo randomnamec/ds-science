@@ -73,7 +73,7 @@ node --test tests/workbench/classroom.test.mjs \
 
 - `npm run test:workbench` 未全通过：部分测试固定使用 `/usr/bin/python3` 或 `/home/crafy/miniforge3/bin/python3`，与当前 macOS 环境不符。这些测试的运行时路径应改为可配置或由夹具提供。
 - 本轮没有重跑完整原生 DSH 浏览器测试，也没有启动受管工作台 Shiny 服务；已更新其选择器，课程使用实际页面、服务和 CSP 在离线预览中验证，R 侧验证到 UI 生成。
-- Plottie 火山图页面的参考原图接口返回 404：原有代码依赖本机 `plottie_archive` 中的 `figure.webp`。图形预览可正常生成，但参考图资产还应随包提供或在缺失时显示明确提示。
+- 美图复现 火山图页面的参考原图接口返回 404：原有代码依赖本机 `plottie_archive` 中的 `figure.webp`。图形预览可正常生成，但参考图资产还应随包提供或在缺失时显示明确提示。
 - 未下载四项研究的完整 FASTQ，未运行全量科学分析，也未调用外部付费模型。科学执行验证继续保持 `NOT_RUN`。
 
 状态：**DONE_WITH_CONCERNS**。本次课程、文案、样式及设置联动已完成并验证；完整跨平台回归、原生宿主复测和参考图资产问题如上。

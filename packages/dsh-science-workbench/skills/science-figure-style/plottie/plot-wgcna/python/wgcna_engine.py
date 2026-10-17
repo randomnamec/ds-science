@@ -797,7 +797,7 @@ def _order_unique(seq):
 
 
 # ---------------------------------------------------------------------------
-# 4. Layout Renderers (10 Plottie Templates + 4 Core WGCNA Layouts)
+# 4. Layout Renderers (10 reference figure Templates + 4 Core WGCNA Layouts)
 # ---------------------------------------------------------------------------
 def _render_module_enrichment_dot(records: list[dict], p: dict, ctx: dict):
     """Rank #1 wgcna_49027: Module-pathway enrichment bubble plot (Nature Communications 2025 Fig 2b)."""
@@ -1935,7 +1935,7 @@ def generate_python_script(template_id: str, params: dict | None, data_path: str
     header = f'''#!/usr/bin/env python3
 # ============================================================================
 # Reproducible WGCNA plot — ds-science plot-wgcna (spec {load_spec()["spec_version"]})
-# Template : {tid}  (rank {tpl["rank"]}, Plottie #{tpl["plot_id"]})
+# Template : {tid}  (rank {tpl["rank"]}, Source figure #{tpl["plot_id"]})
 # Source   : {tpl["journal"]} {tpl["year"]} {tpl["figure_panel"]}  https://doi.org/{tpl["doi"]}
 # Requires : python>=3.9, matplotlib, numpy        Run: python this_script.py
 # This file is standalone: the plotting engine and template spec are embedded below.
@@ -1984,7 +1984,7 @@ def generate_r_script(template_id: str, params: dict | None, data_path: str, map
     return f'''#!/usr/bin/env Rscript
 # ============================================================================
 # Reproducible WGCNA plot — ds-science plot-wgcna (spec {load_spec()["spec_version"]})
-# Template : {tid}  (rank {tpl["rank"]}, Plottie #{tpl["plot_id"]})
+# Template : {tid}  (rank {tpl["rank"]}, Source figure #{tpl["plot_id"]})
 # Source   : {tpl["journal"]} {tpl["year"]} {tpl["figure_panel"]}  https://doi.org/{tpl["doi"]}
 # Requires : R>=4.1, ggplot2, ggrepel, ggtext, jsonlite, patchwork, ragg
 # This file is standalone: the plotting engine and template spec are embedded below.
@@ -2051,7 +2051,7 @@ def verify_all(with_r: bool = False, only: list[str] | None = None) -> list[dict
         py_png = out_dir / f"{tid}_python.png"
         meta = render_wgcna(records, tid, None, out_path=py_png, dpi=220, demo=True)
         render_wgcna(records, tid, None, out_path=out_dir / f"{tid}_python.pdf", demo=True)
-        paths, titles = [archive / f"plot_{tpl['plot_id']}" / "figure.webp"], [f"Original (Plottie #{tpl['plot_id']})"]
+        paths, titles = [archive / f"plot_{tpl['plot_id']}" / "figure.webp"], [f"Original (Source figure #{tpl['plot_id']})"]
         paths.append(py_png)
         titles.append("Python engine")
         if with_r and rscript:

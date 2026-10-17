@@ -109,9 +109,9 @@ window.__ModuleLoader__.load({
       },
       {
         id:'plotting',title:'各类生物信息学图像绘图与调整',
-        description:'从结果表或内置 Plottie 72 套顶刊模板（Spec v2.0.0）绘制图形，支持 R/Python 双引擎 1:1 渲染与 Shiny 弹窗调参。',
-        inputs:['用于绘图的数据表（如 DESeq2/edgeR/clusterProfiler/WGCNA 结果表）或已登记的数据与绘图代码。','图形类型或 Plottie 顶刊模板 ID（如 volcano_104632、pca_17028、heatmap_79631、gsea_44807）、分组与样本量信息。'],
-        prompt:`请根据 <results.tsv> 使用 Plottie 顶刊模板 <volcano_104632 / pca_17028 / heatmap_79631 / gsea_44807 / enrichment_dot_52553 / enrichment_bar_105687 / wgcna_25763> 绘制 <火山图 / PCA / 热图 / GSEA / 富集气泡图 / 富集条形图 / WGCNA>。
+        description:'从结果表绘图，或使用 72 套参考图模板复现版式与配色，支持 R/Python 绘图和 Shiny 交互调参。',
+        inputs:['用于绘图的数据表（如 DESeq2/edgeR/clusterProfiler/WGCNA 结果表）或已登记的数据与绘图代码。','图形类型或参考图模板 ID（如 volcano_104632、pca_17028、heatmap_79631、gsea_44807）、分组与样本量信息。'],
+        prompt:`请根据 <results.tsv> 使用参考图模板 <volcano_104632 / pca_17028 / heatmap_79631 / gsea_44807 / enrichment_dot_52553 / enrichment_bar_105687 / wgcna_25763> 绘制 <火山图 / PCA / 热图 / GSEA / 富集气泡图 / 富集条形图 / WGCNA>。
 列名与含义：<自动映射或手动指定 col_x / col_y / feature_id>；样本量设计：<n_group1=3 vs n_group2=3>。
 请先通过 DataContract 与样本量统计护栏检查数据是否适合该图形（如 1v1 无重复禁止画普通 P 值火山图，WGCNA 需 N≥15），再调用 R 或 Python 双引擎 1:1 渲染。
 尺寸：<宽 × 高>；字体：<Arial>；配色：<模板原刊配色或自定义色板>；导出：<PDF / SVG / PNG 矢量与高分位图 + 零依赖独立 .R / .py 脚本>。
@@ -119,10 +119,10 @@ window.__ModuleLoader__.load({
         outputs:'PDF/SVG/PNG 出版级图稿、零依赖可复跑 .R/.py 独立脚本、DataContract 诊断记录；渲染后自动弹窗确认是否打开 Shiny Studio 并永久保留一键重开入口。',
       },
       {
-        id:'reconstruction',title:'复现好图',
-        description:'参考论文图片或直接选用 Plottie 顶刊归档模板，1:1 复刻版式、配色与字体，生成 R/Python 双引擎可调复现图。',
-        inputs:['参考图路径、论文 PDF 与页码，或 Plottie 模板编号（7 大核心技能 72 套 Spec v2.0.0 模板 / 32 类组学 477 套预设）。','对应真实数据表、列名映射关系、样本量实验设计、尺寸与输出格式要求。'],
-        prompt:`请复现参考图：<参考图片路径 / Plottie 模板 ID 如 volcano_104632 (Molecular Cell 2025 Fig 5f)>，重点是 <面板编号>。
+        id:'reconstruction',title:'美图复现',
+        description:'根据论文图片或内置模板复现版式、配色与字体，生成可用 R/Python 调整的图稿。',
+        inputs:['参考图路径、论文 PDF 与页码，或参考图模板编号（7 大核心技能 72 套 Spec v2.0.0 模板 / 32 类组学 477 套预设）。','对应真实数据表、列名映射关系、样本量实验设计、尺寸与输出格式要求。'],
+        prompt:`请复现参考图：<参考图片路径 / 参考图模板 ID 如 volcano_104632 (Molecular Cell 2025 Fig 5f)>，重点是 <面板编号>。
 对应数据：<data.tsv>；列名与面板对应关系：<自动别名识别或指定对应关系>。
 先拆解图形类型、布局、坐标轴、配色、标签和统计标注，核对 DataContract 列名映射与样本量统计护栏，列出缺失数据与歧义。
 根据真实数据调用 Python 与 R 双引擎 1:1 建立可调整的复现图稿，导出零依赖独立脚本并逐项对照参考图检查。
@@ -185,17 +185,17 @@ For suitable chromatin assays, analyze peaks, differential regions, annotations 
 Keep assay-specific steps distinct, and report multiple-testing correction and replicate concordance.
 Deliver QC, signal tracks / heatmaps, region tables, reproducible code and methods.`,
         outputs:'Assay-specific QC, signal or methylation figures, differential regions, annotations, statistics and scripts.'},
-      plotting:{title:'Plotting & refinement',description:'Render publication figures with 72 Plottie Spec v2.0.0 journal templates (1:1 R & Python engines) and Shiny Studio popup refinement.',
-        inputs:['The source result table (e.g. DESeq2, edgeR, clusterProfiler, WGCNA), or registered data and plotting code.','Plot type or Plottie template ID (e.g. volcano_104632, pca_17028, heatmap_79631, gsea_44807), sample-size design and export requirements.'],
-        prompt:`Plot <volcano / PCA / heatmap / GSEA / enrichment dot / enrichment bar / WGCNA> from <results.tsv> using Plottie template <volcano_104632 / pca_17028 / heatmap_79631 / gsea_44807>.
+      plotting:{title:'Plotting & refinement',description:'Plot result tables or recreate reference figures with 72 templates, R/Python rendering and interactive Shiny controls.',
+        inputs:['The source result table (e.g. DESeq2, edgeR, clusterProfiler, WGCNA), or registered data and plotting code.','Plot type or reference template ID (e.g. volcano_104632, pca_17028, heatmap_79631, gsea_44807), sample-size design and export requirements.'],
+        prompt:`Plot <volcano / PCA / heatmap / GSEA / enrichment dot / enrichment bar / WGCNA> from <results.tsv> using reference template <volcano_104632 / pca_17028 / heatmap_79631 / gsea_44807>.
 Column definitions: <auto-detect via DataContract or specify col_x / col_y>; sample-size design: <n_group1=3 vs n_group2=3>.
 First verify that the data and sample-size statistical guardrails support this plot, then render via the 1:1 R or Python engine.
 Dimensions: <width × height>; font: <Arial>; palette: <journal template palette or custom>; export: <PDF / SVG / PNG + standalone .R / .py script>.
 Refine axes, threshold lines, legends and non-overlapping Top N labels; after rendering, automatically launch the Shiny Studio daemon and pop up a prompt asking whether to open Shiny Studio immediately (or keep the persistent header button and open_shiny_studio.command / .html entry for later).`,
         outputs:'Publication PDF/SVG/PNG figures, zero-dependency standalone .R/.py scripts, DataContract diagnostics, automatic Shiny Studio popup prompt and persistent reopen entry.'},
-      reconstruction:{title:'Figure reconstruction',description:'Recreate a reference figure or apply a curated Plottie journal template with 1:1 R/Python code and provenance tracking.',
-        inputs:['A reference image, paper PDF and page, or a Plottie template ID (72 Spec v2.0.0 templates across 7 core skills / 477 presets across 32 omics categories).','Source data table, column-to-panel mapping, sample-size design, dimensions and export format.'],
-        prompt:`Recreate <reference image / Plottie template ID e.g. volcano_104632 (Molecular Cell 2025 Fig 5f)>, focusing on <panel labels>.
+      reconstruction:{title:'Figure reconstruction',description:'Recreate the layout, colors and typography of a reference figure with editable R/Python code and recorded sources.',
+        inputs:['A reference image, paper PDF and page, or a reference template ID (72 Spec v2.0.0 templates across 7 core skills / 477 presets across 32 omics categories).','Source data table, column-to-panel mapping, sample-size design, dimensions and export format.'],
+        prompt:`Recreate <reference image / reference template ID e.g. volcano_104632 (Molecular Cell 2025 Fig 5f)>, focusing on <panel labels>.
 Source data: <data.tsv>; column-to-panel mapping: <auto-mapped or explicit mapping>.
 First identify plot types, layout, axes, colors, labels and statistical annotations; check DataContract mapping and sample-size guardrails.
 Build an editable 1:1 R / Python figure from real data, export a standalone script, and check it against the reference.
@@ -219,24 +219,24 @@ Deliver a traceable report and figure index, identifying completed and outstandi
       'single-cell':[['Scanpy','QC, clustering and annotation','质控、聚类与注释'],['scvi-tools','Integration models','数据整合模型'],['AnnData','Single-cell data objects','单细胞数据对象']],
       spatial:[['Scanpy','Expression analysis','表达分析'],['AnnData','Expression and spatial metadata','表达与空间信息'],['R / Python','Spatial statistics and maps','空间统计与绘图']],
       epigenetics:[['nf-core/atacseq','Chromatin accessibility','染色质可及性'],['nf-core/chipseq','Binding and enrichment','结合位点与富集'],['deepTools','Signal tracks and heatmaps','信号轨迹与热图']],
-      plotting:[['ggplot2','R figures & Plottie 1:1 engine','R 科研绘图与 Plottie 1:1 引擎'],['matplotlib','Python figures & Plottie 1:1 engine','Python 科研绘图与 Plottie 1:1 引擎'],['Shiny','Interactive Studio & script export','交互调参门户与独立脚本导出']],
-      reconstruction:[['FigureRecipe','Plottie 72 journal templates & recipe','Plottie 72 套顶刊模板与配方'],['DataContract','Auto column mapping & guardrails','自动列名识别与统计护栏'],['Shiny','3-way comparison & live refinement','原图/Python/R 三联对照与调参']],
+      plotting:[['ggplot2','R plotting & figure recreation','R 科研绘图与美图复现'],['matplotlib','Python plotting & figure recreation','Python 科研绘图与美图复现'],['Shiny','Interactive Studio & script export','交互调参门户与独立脚本导出']],
+      reconstruction:[['FigureRecipe','72 reference templates & figure recipes','72 套参考图模板与绘图配方'],['DataContract','Auto column mapping & guardrails','自动列名识别与统计护栏'],['Shiny','3-way comparison & live refinement','原图/Python/R 三联对照与调参']],
       report:[['science_synthesis_register','Fixed report and evidence links','固定报告与证据关联'],['science_synthesis_finalize','Local delivery checks','本地交付检查'],['science_review','Configured independent review','已配置的独立复核']],
     };
-    const plottieTutorials={
+    const figureTutorials={
       default:{
         zh:{
           steps:[
-            '1. 浏览顶刊模板库：运行 science-workbench plottie list 查看 7 大核心双引擎技能（plot-volcano、plot-pca、plot-heatmap、plot-gsea、plot-enrichment-dot、plot-enrichment-bar、plot-wgcna，共 72 套 Spec v2.0.0 顶刊模板）及 32 类组学 477 套预设。',
+            '1. 浏览顶刊模板库：运行 science-workbench figure list 查看 7 大核心双引擎技能（plot-volcano、plot-pca、plot-heatmap、plot-gsea、plot-enrichment-dot、plot-enrichment-bar、plot-wgcna，共 72 套 Spec v2.0.0 顶刊模板）及 32 类组学 477 套预设。',
             '2. 自动列名映射与统计护栏：传入上游结果表（如 DESeq2、edgeR、Seurat、clusterProfiler、WGCNA），DataContract 自动识别 gene_symbol / log2FoldChange / padj 等别名；无匹配列时严格抛错 DataContractError（绝不按列序号盲猜），并检查样本量护栏（如 1v1 拦截 P 值火山图、WGCNA 要求 N≥15）。',
-            '3. 双引擎 1:1 渲染与自动弹窗调参：指定 --engine python 或 --engine r，一键输出 PDF / PNG / SVG 及独立 .R / .py 脚本；渲染完成后自动启动后台 Shiny Studio 并弹窗询问是否立即打开调参（若暂不打开，仍可通过顶部「Shiny 调参」按钮、open_shiny_studio.command 或 plottie open-shiny 随时打开）。',
-            '4. 新图自动分析复刻入库：运行 science-workbench plottie ingest --image <新图路径> 自动提取色板/边框/网格、Python+R 双引擎 1:1 复刻并注册到模板库。',
+            '3. 双引擎 1:1 渲染与自动弹窗调参：指定 --engine python 或 --engine r，一键输出 PDF / PNG / SVG 及独立 .R / .py 脚本；渲染完成后自动启动后台 Shiny Studio 并弹窗询问是否立即打开调参（若暂不打开，仍可通过顶部「Shiny 调参」按钮、open_shiny_studio.command 或 figure open-shiny 随时打开）。',
+            '4. 新图自动分析复刻入库：运行 science-workbench figure ingest --image <新图路径> 自动提取色板/边框/网格、Python+R 双引擎 1:1 复刻并注册到模板库。',
           ],
           code:`# 1) 查看火山图 12 套顶刊模板 (Nature / Cell / Nature Medicine / Molecular Cell 等)
-node packages/dsh-science-workbench/bin/science.mjs plottie list plot-volcano
+node packages/dsh-science-workbench/bin/science.mjs figure list plot-volcano
 
 # 2) 渲染 Molecular Cell 2025 (volcano_104632) 模板，自动弹窗询问是否打开 Shiny Studio 并保留随时重开入口
-node packages/dsh-science-workbench/bin/science.mjs plottie render \\
+node packages/dsh-science-workbench/bin/science.mjs figure render \\
   --skill plot-volcano --template volcano_104632 \\
   --input ./deseq2_results.tsv --engine python \\
   --output-prefix ./output/volcano_104632 \\
@@ -245,27 +245,27 @@ node packages/dsh-science-workbench/bin/science.mjs plottie render \\
   --design '{"n_group1":3,"n_group2":3}'
 
 # 3) 若此前选择了「暂不打开」，后续随时一键重新打开最近一次渲染的 Shiny Studio
-node packages/dsh-science-workbench/bin/science.mjs plottie open-shiny
+node packages/dsh-science-workbench/bin/science.mjs figure open-shiny
 # 或直接双击输出目录中的 ./output/open_shiny_studio.command / open_shiny_studio.html
 
 # 4) 传入新的好看图片，自动分析色板与版式、Python+R 双引擎 1:1 复刻并永久加入模板库
-node packages/dsh-science-workbench/bin/science.mjs plottie ingest \\
+node packages/dsh-science-workbench/bin/science.mjs figure ingest \\
   --image ./my_new_figure.png --skill plot-volcano \\
   --template-id volcano_my_custom_2026 --name "Custom Volcano" \\
   --input ./deseq2_results.tsv`,
         },
         en:{
           steps:[
-            '1. Browse journal templates: Run science-workbench plottie list to inspect 7 core dual-engine skills (plot-volcano, plot-pca, plot-heatmap, plot-gsea, plot-enrichment-dot, plot-enrichment-bar, plot-wgcna; 72 Spec v2.0.0 templates) plus 477 presets across 32 omics categories.',
+            '1. Browse journal templates: Run science-workbench figure list to inspect 7 core dual-engine skills (plot-volcano, plot-pca, plot-heatmap, plot-gsea, plot-enrichment-dot, plot-enrichment-bar, plot-wgcna; 72 Spec v2.0.0 templates) plus 477 presets across 32 omics categories.',
             '2. Auto column mapping & statistical guardrails: Pass upstream tables (DESeq2, edgeR, Seurat, clusterProfiler, WGCNA); DataContract maps aliases automatically, raises DataContractError on unknown headers (never guessing by column index), and enforces sample-size guardrails (blocking 1v1 p-value volcanos or N<8 WGCNA).',
-            '3. 1:1 Python & R rendering + Shiny Studio popup confirmation: Choose --engine python or --engine r to generate PDF / PNG / SVG and standalone .R / .py scripts; upon completion, a popup asks whether to open Shiny Studio immediately or keep the persistent reopen entry (Shiny Studio header button, open_shiny_studio.command, or plottie open-shiny).',
-            '4. Auto-ingest new figures: Run science-workbench plottie ingest --image <figure.png> to auto-extract palette/frame/grid, reproduce in Python & R, and register into the template library.',
+            '3. 1:1 Python & R rendering + Shiny Studio popup confirmation: Choose --engine python or --engine r to generate PDF / PNG / SVG and standalone .R / .py scripts; upon completion, a popup asks whether to open Shiny Studio immediately or keep the persistent reopen entry (Shiny Studio header button, open_shiny_studio.command, or figure open-shiny).',
+            '4. Auto-ingest new figures: Run science-workbench figure ingest --image <figure.png> to auto-extract palette/frame/grid, reproduce in Python & R, and register into the template library.',
           ],
           code:`# 1) List the 12 curated volcano templates (Nature / Cell / Molecular Cell, etc.)
-node packages/dsh-science-workbench/bin/science.mjs plottie list plot-volcano
+node packages/dsh-science-workbench/bin/science.mjs figure list plot-volcano
 
 # 2) Render Molecular Cell 2025 (volcano_104632) & pop up Shiny Studio confirmation
-node packages/dsh-science-workbench/bin/science.mjs plottie render \\
+node packages/dsh-science-workbench/bin/science.mjs figure render \\
   --skill plot-volcano --template volcano_104632 \\
   --input ./deseq2_results.tsv --engine python \\
   --output-prefix ./output/volcano_104632 \\
@@ -274,11 +274,11 @@ node packages/dsh-science-workbench/bin/science.mjs plottie render \\
   --design '{"n_group1":3,"n_group2":3}'
 
 # 3) Re-open the most recent Shiny Studio session anytime if you previously chose "Not Now"
-node packages/dsh-science-workbench/bin/science.mjs plottie open-shiny
+node packages/dsh-science-workbench/bin/science.mjs figure open-shiny
 # Or double-click ./output/open_shiny_studio.command / open_shiny_studio.html
 
 # 4) Give ds-science a new figure to auto-analyze, 1:1 reproduce (Python + R) & add to library
-node packages/dsh-science-workbench/bin/science.mjs plottie ingest \\
+node packages/dsh-science-workbench/bin/science.mjs figure ingest \\
   --image ./my_new_figure.png --skill plot-volcano \\
   --template-id volcano_my_custom_2026 --name "Custom Volcano" \\
   --input ./deseq2_results.tsv`,
@@ -286,8 +286,8 @@ node packages/dsh-science-workbench/bin/science.mjs plottie ingest \\
       },
     };
     const copy={
-      en:{title:'How to use',intro:'Choose a workflow. Bring your data. Start with a clear question.',workflows:'Analysis workflows',open:'Open example',back:'All workflows',prompt:'Prompt',inputs:'Data & inputs',tools:'Tools & methods',outputs:'Deliverables',tutorial:'Plottie journal template tutorial & example',copy:'Copy prompt',copied:'Copied. Paste into the conversation and replace the <…> placeholders.',manual:'Select the prompt and press Ctrl+C / ⌘C to copy it.',toolNote:'Bundled methods and workflow helpers; software dependencies are checked for the chosen analysis.',headerTitle:'Browse analysis, plotting and reporting examples',cover:'illustration',language:'Help language'},
-      zh:{title:'如何使用',intro:'选择分析场景，准备数据，从一个清晰的问题开始。',workflows:'分析场景',open:'打开示例',back:'全部分析场景',prompt:'提示词',inputs:'数据与材料',tools:'可用工具与方法',outputs:'预期产物',tutorial:'Plottie 顶刊模板教程与实战例子',copy:'复制提示词',copied:'已复制，请粘贴到对话框并替换 <…> 中的内容。',manual:'请选中提示词，按 Ctrl+C / ⌘C 复制。',toolNote:'工作台技能与流程工具；具体分析使用前需核对软件依赖。',headerTitle:'查看分析、绘图和报告的使用示例',cover:'简笔画封面',language:'帮助页语言'},
+      en:{title:'How to use',intro:'Choose a workflow. Bring your data. Start with a clear question.',workflows:'Analysis workflows',open:'Open example',back:'All workflows',prompt:'Prompt',inputs:'Data & inputs',tools:'Tools & methods',outputs:'Deliverables',tutorial:'Plotting tutorials & practical examples',copy:'Copy prompt',copied:'Copied. Paste into the conversation and replace the <…> placeholders.',manual:'Select the prompt and press Ctrl+C / ⌘C to copy it.',toolNote:'Bundled methods and workflow helpers; software dependencies are checked for the chosen analysis.',headerTitle:'Browse analysis, plotting and reporting examples',cover:'illustration',language:'Help language'},
+      zh:{title:'如何使用',intro:'选择分析场景，准备数据，从一个清晰的问题开始。',workflows:'分析场景',open:'打开示例',back:'全部分析场景',prompt:'提示词',inputs:'数据与材料',tools:'可用工具与方法',outputs:'预期产物',tutorial:'绘图教程与实战例子',copy:'复制提示词',copied:'已复制，请粘贴到对话框并替换 <…> 中的内容。',manual:'请选中提示词，按 Ctrl+C / ⌘C 复制。',toolNote:'工作台技能与流程工具；具体分析使用前需核对软件依赖。',headerTitle:'查看分析、绘图和报告的使用示例',cover:'简笔画封面',language:'帮助页语言'},
     };
     const languageKey='science-workbench:help-language',languageEvent='science-help-language';
     let memoryLanguage=null;
@@ -345,7 +345,7 @@ node packages/dsh-science-workbench/bin/science.mjs plottie ingest \\
     }
     function HelpExample({example,language,onBack,onLearn,headingRef,canLearn}) {
       const text=localize(example,language),labels=copy[language],prompt=useRef(null),[status,setStatus]=useState('');
-      const tut=(plottieTutorials[example.id]||plottieTutorials.default)[language];
+      const tut=(figureTutorials[example.id]||figureTutorials.default)[language];
       async function copyPrompt() {
         try {await navigator.clipboard.writeText(text.prompt);setStatus(labels.copied);}
         catch {prompt.current?.focus();prompt.current?.select();setStatus(labels.manual);}
@@ -487,27 +487,27 @@ node packages/dsh-science-workbench/bin/science.mjs plottie ingest \\
       en:{
         tab:'Science · Shiny Studio',
         button:'Shiny Studio',
-        buttonTitle:'Open interactive Plottie Shiny Studio for parameter tuning',
-        modalTitle:'Plottie Figure Rendered — Open Shiny Studio?',
+        buttonTitle:'Open figure recreation and interactive plotting controls',
+        modalTitle:'Figure Rendered — Open Shiny Studio?',
         modalDesc:'Your figure has been rendered. Would you like to open Shiny Studio now with your data and template pre-loaded, or keep the entry for later?',
         openNow:'Open Shiny Studio Now',
         later:'Not Now (Keep Re-open Entry)',
         hub:'72-Template Hub',
         external:'Open in Browser',
-        starting:'Starting Plottie Shiny Studio daemon…',
+        starting:'Starting the interactive plotting studio…',
         reopenHint:'Tip: You can re-open Shiny Studio anytime via the "Shiny Studio" header button or open_shiny_studio.command in your output folder.',
       },
       zh:{
         tab:'Science · Shiny 调参',
         button:'Shiny 调参',
-        buttonTitle:'打开 Plottie Shiny Studio 交互式图表调参工作台',
-        modalTitle:'Plottie 图表渲染完成 — 是否打开 Shiny 调参？',
+        buttonTitle:'打开美图复现与交互调参工作台',
+        modalTitle:'图表已生成，打开交互调参？',
         modalDesc:'当前图表已完成双引擎渲染。是否立即打开已预载当前数据与模板参数的 Shiny Studio 进行交互微调？若暂不打开，将继续保留顶部「Shiny 调参」按钮与输出目录下的 open_shiny_studio.command 随时重开入口。',
         openNow:'立即打开 Shiny 调参',
         later:'暂不打开（保留入口）',
         hub:'72 模板总览',
         external:'浏览器新窗口打开',
-        starting:'正在启动 Plottie Shiny Studio 调参服务…',
+        starting:'正在启动交互调参工作台…',
         reopenHint:'提示：后续可随时点击右上角「Shiny 调参」按钮，或双击输出目录中的 open_shiny_studio.command 重新打开。',
       },
     };
@@ -517,7 +517,7 @@ node packages/dsh-science-workbench/bin/science.mjs plottie ingest \\
       const poll=async(session='')=>{
         try{
           const q=session?'?session='+encodeURIComponent(session):'';
-          const res=await fetch('/science/workspace/plottie-studio'+q,{credentials:'same-origin'});
+          const res=await fetch('/science/workspace/figure-studio'+q,{credentials:'same-origin'});
           if(!res.ok)return state;
           const data=await res.json();
           if(typeof data?.csrf==='string')csrf=data.csrf;
@@ -539,7 +539,7 @@ node packages/dsh-science-workbench/bin/science.mjs plottie ingest \\
         try{
           if(!csrf)await poll(session);
           const q=session?'?session='+encodeURIComponent(session):'';
-          const res=await fetch('/science/workspace/plottie-studio'+q,{
+          const res=await fetch('/science/workspace/figure-studio'+q,{
             method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
             body:JSON.stringify({action,...extra,csrf}),
           });
@@ -613,7 +613,7 @@ node packages/dsh-science-workbench/bin/science.mjs plottie ingest \\
             href:targetUrl,target:'_blank',rel:'noopener noreferrer',
           },labels.external)),
         createElement('iframe',{
-          title:'Science · Plottie Shiny Studio',
+          title:readLanguage()==='en'?'Science · Figure recreation':'Science · 美图复现',
           src:targetUrl,
           style:{display:'block',flex:1,width:'100%',height:'100%',minHeight:0,border:0},
         }));
@@ -695,7 +695,7 @@ node packages/dsh-science-workbench/bin/science.mjs plottie ingest \\
         },OpenWorkspace)),'science-workspace.header');
         ctx.effect(()=>ctx.sidebarRightTabs.register({id:shinyProvider,kind:shinyKind,multiple:false,priority:'extension',
           title:()=> shinyLabels[readLanguage()].tab,guide:[{id:'science-shiny-studio',order:24.5,title:()=> shinyLabels[readLanguage()].tab,
-            description:()=> readLanguage()==='en'?'Interactive Plottie Shiny Studio for parameter tuning':'Plottie 顶刊图表双引擎交互调参工作台'}]}),'science-shiny.tab');
+            description:()=> readLanguage()==='en'?'Figure recreation and interactive plotting controls':'美图复现与交互调参工作台'}]}),'science-shiny.tab');
         ctx.effect(()=>ctx.slots.inject('sidebar.right.pane.tab',()=>ctx.slots.register({
           name:'sidebar.right.pane.tab',key:shinyProvider,inject:sessionId=>({scienceSessionId:sessionId}),
         },ShinyStudioPane)),'science-shiny.body');

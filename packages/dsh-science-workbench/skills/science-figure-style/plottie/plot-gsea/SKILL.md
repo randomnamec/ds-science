@@ -40,9 +40,9 @@ plot-gsea/
 
 ## 2. The 10 Audited Journal Templates (`spec/templates.json`)
 
-> **Visual Audit Rule**: All Plottie `gsea` entries were visually inspected. Mis-categorized / cross-category duplicates (`#103235` Cytoscape EnrichmentMap network, `#55261` 5-panel radar chart, `#101767` grouped bar plot already in `plot-enrichment-bar`, and `#22160` EnhancedVolcano + Cox forest composite) were excluded and documented in `spec/templates.json -> selection_rule`.
+> **Visual Audit Rule**: All reference figure `gsea` entries were visually inspected. Mis-categorized / cross-category duplicates (`#103235` Cytoscape EnrichmentMap network, `#55261` 5-panel radar chart, `#101767` grouped bar plot already in `plot-enrichment-bar`, and `#22160` EnhancedVolcano + Cox forest composite) were excluded and documented in `spec/templates.json -> selection_rule`.
 
-| Template ID | Rank | Plottie ID | Journal & Source Panel | Layout Mode | Visual Signature |
+| Template ID | Rank | 参考图编号 | Journal & Source Panel | Layout Mode | Visual Signature |
 | :--- | :---: | :---: | :--- | :---: | :--- |
 | `gsea_2381` | 1 | #2381 (1❤ / 63👁) | *Nature Medicine* (2024) Fig 4b | `lollipop` | GSEA NES lollipop plot with continuous NES color scale & $P_{\text{adj}}$ dot size |
 | `gsea_14000` | 2 | #14000 (1❤ / 38👁) | *Nature Genetics* (2024) Fig 2h | `dot_matrix` | Pre-ranked GSEA Hallmark dotplot matrix across pairwise comparisons |

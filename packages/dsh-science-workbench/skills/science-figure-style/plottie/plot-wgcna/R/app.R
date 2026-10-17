@@ -1,5 +1,5 @@
 # =============================================================================
-# ds-science WGCNA Studio (R Shiny) — interactive adjustment of the 10 Plottie templates
+# ds-science WGCNA Studio (R Shiny) — interactive adjustment of the 10 reference figure templates
 # Run:  shiny::runApp("<skill>/R")      (or Rscript -e 'shiny::runApp("R", launch.browser=TRUE)')
 # Uses the same engine/spec as the Python side: R/wgcna_engine.R + spec/*.json
 # =============================================================================
@@ -22,13 +22,13 @@ choices <- setNames(TPL$id, sprintf("#%02d  %s %d · %s (♥%d)", TPL$rank, TPL$
 txt <- function(id, label, ...) textInput(id, label, ...)
 
 ui <- page_sidebar(
-  title = "ds-science WGCNA Studio · 10 Plottie publication templates (R / ggplot2 + patchwork)",
+  title = "美图复现 · WGCNA交互调参",
   theme = bs_theme(version = 5, bg = "#fafaf8", fg = "#25332c", primary = "#55745d", secondary = "#f5f6f7", base_font = "system-ui"),
   tags$head(tags$style(HTML(studio_css)), tags$script(HTML(paste(readLines(file.path(studio_assets, "theme.js"), warn = FALSE), collapse = "\n")))),
   sidebar = sidebar(width = 380,
     accordion(open = c("模板与数据"),
       accordion_panel("模板与数据",
-        selectInput("tpl", "顶刊模板（按 Plottie 喜爱数排序）", choices = choices),
+        selectInput("tpl", "参考图模板（按归档收藏数排序）", choices = choices),
         fileInput("file", "上传 WGCNA 结果表（CSV / TSV；留空 = 模板示例数据）", accept = c(".csv", ".tsv", ".txt")),
         uiOutput("mapping_ui"),
         fluidRow(
@@ -107,7 +107,7 @@ ui <- page_sidebar(
                              downloadButton("dl_svg", "SVG", class = "btn-sm"),
                              downloadButton("dl_r", "R 脚本", class = "btn-sm btn-success")))),
          uiOutput("guard_banner"), imageOutput("preview", height = "auto")),
-    card(card_header("原图（Plottie）与诊断"), imageOutput("original", height = "auto"), verbatimTextOutput("diag"))
+    card(card_header("参考原图与诊断"), imageOutput("original", height = "auto"), verbatimTextOutput("diag"))
   )
 )
 
@@ -246,7 +246,7 @@ generate_r_script_from_shiny <- function(tid, params, data_path, mapping, design
   map_args <- if (length(mapping)) paste0(", ", paste(sprintf("%s = %s", names(mapping), vapply(mapping, q, "")), collapse = ", ")) else ""
   paste0(
     "#!/usr/bin/env Rscript\n# Reproducible WGCNA plot — ds-science plot-wgcna (spec ", wgcna_spec()$spec_version, ")\n",
-    "# Template : ", tid, " (rank ", t$rank, ", Plottie #", t$plot_id, ")\n# Source   : ", t$journal, " ", t$year, " ", t$figure_panel, "  https://doi.org/", t$doi, "\n",
+    "# Template : ", tid, " (rank ", t$rank, ", Source figure #", t$plot_id, ")\n# Source   : ", t$journal, " ", t$year, " ", t$figure_panel, "  https://doi.org/", t$doi, "\n",
     "# Requires : R>=4.1, ggplot2, ggrepel, ggtext, jsonlite, patchwork, scales. Standalone: engine + spec embedded.\n\n",
     eng,
     "\n.WGCNA_SPEC <- jsonlite::fromJSON(", js(spec), ", simplifyVector = FALSE)\n",

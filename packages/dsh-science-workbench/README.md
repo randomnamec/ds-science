@@ -6,19 +6,19 @@
 
 ## 安装
 
-当前源码版为 **0.10.0-dev.17**，集成 Plottie Spec v2.0.0 顶刊双引擎可复现绘图系统（7 大核心技能 · 72 套 1:1 模板 + 32 类组学 477 套预设）、新图自动视觉分析复刻入库接口（`plottie analyze/ingest`）、以及**渲染后自动弹窗确认打开 Shiny Studio 与永久保留一键重开入口 (`plottie open-shiny` / `open_shiny_studio.command`)**，并包含 分析教程（pipeline-v2，共 78 步）。首次安装源码版后重启 DSH，后续可在界面检查更新。详见[插件更新指南](docs/PLUGIN_UPDATES.zh-CN.md)。下面的 dev.8 包属于保留的历史发行记录。
+当前源码版为 **0.10.0-dev.18**，集成美图复现与双引擎绘图（7 大核心技能 · 72 套 1:1 模板 + 32 类组学 477 套预设）、新图自动视觉分析复刻入库接口（`figure analyze/ingest`）、以及**渲染后自动弹窗确认打开 Shiny Studio 与永久保留一键重开入口 (`figure open-shiny` / `open_shiny_studio.command`)**，并包含分析教程（pipeline-v2，共 78 步）。首次安装源码版后重启 DSH，后续可在界面检查更新。详见[插件更新指南](docs/PLUGIN_UPDATES.zh-CN.md)。下面的 dev.8 包属于保留的历史发行记录。
 
 当前源码版需要 Node.js ≥24 和 DeepSeek Harness **0.2.1-rc.2**，包含七门教程与使用指南风格统一的页面。构建安装包后，在自己的 DSH profile 安装：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.17.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.18.tgz
 ```
 
 版本必须与宿主配套；不要使用风险豁免绕过 DSH 的兼容性预检：
 
 | Workbench | DSH | 状态 |
 |---|---|---|
-| 0.10.0-dev.17 | 0.2.1-rc.2 | 当前源码版与安装包 |
+| 0.10.0-dev.18 | 0.2.1-rc.2 | 当前源码版与安装包 |
 | 0.10.0-dev.16 | 0.2.0-rc.2 | 旧宿主版本 |
 | 0.10.0-dev.8 | 0.2.0-rc.2 | 独立 AI 复核候选，计算基准不等于生物学验证 |
 | 0.9.6 | 0.2.0-rc.2 | 不可变历史安装包与审计保留 |
@@ -81,17 +81,17 @@ science-workbench nfcore list
 
 0.8.0 提供 [Docker 简化运行方式](docs/NFCORE_DOCKER.zh-CN.md)：一次构建把 Java、Nextflow 和 nf-core/tools 封装到运行镜像，宿主机使用 Docker 与 Python 3.9+。`science-workbench nfcore docker build --execute` 构建后，可用 `docker smoke` 检查真实容器任务与缓存，再用 `docker run --project PROJECT -- prepare/launch/resume ...` 处理研究。这里的 `docker ...` 子命令均接在 `science-workbench nfcore` 后面。项目、缓存和日志留在磁盘；流程各步骤使用自己的镜像。
 
-## Plottie 顶刊可复现绘图与 Shiny 调参（Spec v2.0.0）
+## 绘图教程与实战例子
 
 工作台内置 7 大核心双引擎绘图技能（`plot-volcano`、`plot-pca`、`plot-heatmap`、`plot-gsea`、`plot-enrichment-dot`、`plot-enrichment-bar`、`plot-wgcna`，共 **72 套顶刊 1:1 模板** + **32 类组学 477 套预设**），每个技能均具备语义化列名映射（`DataContract`）、样本量统计护栏（`design_guardrail`）、Python (`matplotlib`) 与 R (`ggplot2`) 1:1 双引擎渲染、零外部依赖独立脚本导出及**渲染后自动弹窗确认打开 Shiny Studio + 永久保留一键重开入口**。
 
 ```sh
 # 1) 浏览模板与完整性校验
-science-workbench plottie list plot-volcano
-science-workbench plottie verify
+science-workbench figure list plot-volcano
+science-workbench figure verify
 
 # 2) 使用上游结果表一键渲染 PDF/PNG/SVG 并导出独立 R 脚本（渲染后自动弹窗确认是否打开 Shiny 调参）
-science-workbench plottie render \
+science-workbench figure render \
   --skill plot-volcano --template volcano_104632 \
   --input ./deseq2_results.tsv --engine python \
   --output-prefix ./output/volcano_104632 \
@@ -100,22 +100,22 @@ science-workbench plottie render \
   --design '{"n_group1":3,"n_group2":3}'
 
 # 3) 若此前选择「暂不打开」，后续随时一键重新打开预载了上次渲染数据与模板的 Shiny Studio
-science-workbench plottie open-shiny
+science-workbench figure open-shiny
 # 或双击 ./output/open_shiny_studio.command / open_shiny_studio.html，或点击 DSH 顶栏「Shiny 调参」按钮
 
 # 4) 传入新图片，自动分析色板与版式、Python+R 双引擎 1:1 复刻并加入模板库
-science-workbench plottie analyze --image ./my_new_figure.png
-science-workbench plottie ingest \
+science-workbench figure analyze --image ./my_new_figure.png
+science-workbench figure ingest \
   --image ./my_new_figure.png --skill plot-volcano \
   --template-id volcano_my_custom_2026 --name "Custom Volcano" \
   --input ./deseq2_results.tsv
 
 # 5) 运行完整 RNA-seq 下游端到端示例或启动 Web Studio 门户
-node examples/plottie-rnaseq-downstream/run_example.mjs
-science-workbench plottie studio --port 8780
+node examples/figure-rnaseq-downstream/run_example.mjs
+science-workbench figure studio --port 8780
 ```
 
-详细教程与代码示例见 [使用帮助画廊](docs/USAGE_HELP.zh-CN.md#plottie-顶刊可复现绘图系统spec-v200教程与例子) 与 [RNA-seq 下游示例](examples/plottie-rnaseq-downstream/README.md)。
+详细教程与代码示例见 [使用帮助画廊](docs/USAGE_HELP.zh-CN.md#绘图教程与实战例子) 与 [RNA-seq 下游示例](examples/figure-rnaseq-downstream/README.md)。
 
 ## 独立复核与外部模型
 

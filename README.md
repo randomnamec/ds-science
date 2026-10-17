@@ -16,7 +16,7 @@ Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作
 
 ## 快速导航
 
-- 源码版 **0.10.0-dev.17**：集成 **Plottie Spec v2.0.0 顶刊双引擎可复现绘图系统**（7 大核心技能 · 72 套顶刊 1:1 模板 + 32 类组学 477 套预设）、**新图自动视觉解析与 1:1 复刻入库接口 (`plottie analyze/ingest`)**、**渲染后自动弹窗确认打开 Shiny Studio 与永久保留一键重开入口 (`plottie open-shiny` / `open_shiny_studio.command`)** 及完整教程示例；保留 dev.14 自动更新修复与 分析教程（pipeline-v2，共 78 步）。首次使用及私有仓库访问见[插件更新](packages/dsh-science-workbench/docs/PLUGIN_UPDATES.zh-CN.md)。下列 dev.8 审计与历史安装包记录保持原样。
+- 源码版 **0.10.0-dev.18**：集成 **美图复现与双引擎绘图**（7 大核心技能 · 72 套顶刊 1:1 模板 + 32 类组学 477 套预设）、**新图自动视觉解析与 1:1 复刻入库接口 (`figure analyze/ingest`)**、**渲染后自动弹窗确认打开 Shiny Studio 与永久保留一键重开入口 (`figure open-shiny` / `open_shiny_studio.command`)** 及完整教程示例；保留 dev.14 自动更新修复与分析教程（pipeline-v2，共 78 步）。首次使用及私有仓库访问见[插件更新](packages/dsh-science-workbench/docs/PLUGIN_UPDATES.zh-CN.md)。下列 dev.8 审计与历史安装包记录保持原样。
 
 - 新增：左侧导航常驻 **User guide / 使用指南** 书本入口，打开右侧七格使用画廊；对话框上方的 **How to use** 也可进入。每类分析配有简笔画封面、提示词、数据材料和工具方法；默认英文，左上角可切换中文。详见 [使用帮助](packages/dsh-science-workbench/docs/USAGE_HELP.zh-CN.md)，入口随当前源码安装提供。
 
@@ -37,12 +37,12 @@ Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作
 
 - Linux 或 macOS
 - Node.js 24 或更高版本
-- DeepSeek Harness `0.2.1-rc.2`（当前源码版 0.10.0-dev.17）
+- DeepSeek Harness `0.2.1-rc.2`（当前源码版 0.10.0-dev.18）
 - Python：默认使用 `python3`
 - R：默认使用 `Rscript`，并需要 `jsonlite`
 - nf-core Docker 分析还需要 Docker；参考数据、磁盘、内存和 CPU 需按流程配置
 
-版本配套关系：当前源码版 0.10.0-dev.17 对应 DSH `0.2.1-rc.2`；0.10.0-dev.16 及更早源码版对应 `0.2.0-rc.2`。历史 0.9.6 对应 DSH `0.2.0-rc.2`；不可变的 0.9.3 对应 DSH `0.1.7-rc.2`。遇到兼容性拒绝时应换用配套版本，不要用 `allow-version` 绕过预检。
+版本配套关系：当前源码版 0.10.0-dev.18 对应 DSH `0.2.1-rc.2`；0.10.0-dev.16 及更早源码版对应 `0.2.0-rc.2`。历史 0.9.6 对应 DSH `0.2.0-rc.2`；不可变的 0.9.3 对应 DSH `0.1.7-rc.2`。遇到兼容性拒绝时应换用配套版本，不要用 `allow-version` 绕过预检。
 
 克隆私有仓库并进入项目：
 
@@ -151,23 +151,23 @@ science-workbench nfcore docker smoke --project /absolute/project --execute
 
 正式运行前必须明确物种、测序类型、单/双端、样本关系、分组、批次、参考资源、流程 release、计算资源和输出验收项。完整准备、执行、恢复及结果解读流程见 [nf-core 指南](packages/dsh-science-workbench/docs/NFCORE.zh-CN.md)。
 
-### Plottie 顶刊可复现绘图与 Shiny 调参（Spec v2.0.0）
+### 绘图教程与实战例子
 
-工作台在 `science-figure-style` 下内置了 **Plottie Spec v2.0.0 顶刊可复现模板系统**（涵盖 `plot-volcano`、`plot-pca`、`plot-heatmap`、`plot-gsea`、`plot-enrichment-dot`、`plot-enrichment-bar`、`plot-wgcna` 7 大核心双引擎技能 · **72 套顶刊 1:1 模板** + **32 类组学 477 套预设**）。你既可以在界面左上/左侧的 **「如何使用 / How to use」** 画廊中选择「各类生物信息学图像绘图与调整」或「复现好图」复制提示词，也可以通过 CLI 或 ESM 编程接口直接调用：
+工作台在 `science-figure-style` 下内置了 **美图复现模板库**（涵盖 `plot-volcano`、`plot-pca`、`plot-heatmap`、`plot-gsea`、`plot-enrichment-dot`、`plot-enrichment-bar`、`plot-wgcna` 7 大核心双引擎技能 · **72 套顶刊 1:1 模板** + **32 类组学 477 套预设**）。你既可以在界面左上/左侧的 **「如何使用 / How to use」** 画廊中选择「各类生物信息学图像绘图与调整」或「美图复现」复制提示词，也可以通过 CLI 或 ESM 编程接口直接调用：
 
 #### 1. CLI 命令行教程与例子
 
 ```sh
 # 1) 查看所有 7 大核心技能与 72 套顶刊模板（或按技能过滤，如 plot-volcano）
-node packages/dsh-science-workbench/bin/science.mjs plottie list plot-volcano
+node packages/dsh-science-workbench/bin/science.mjs figure list plot-volcano
 
 # 2) 校验 7 大核心技能与 72 套模板架构、数据集完整性
-node packages/dsh-science-workbench/bin/science.mjs plottie verify
+node packages/dsh-science-workbench/bin/science.mjs figure verify
 
 # 3) 传入上游 nf-core/rnaseq (DESeq2) 结果表，使用 Molecular Cell 2025 模板渲染 PDF/PNG/SVG 并导出独立 R 脚本
 #    渲染完成后会自动启动后台 Shiny Studio 守护进程并弹出确认框询问是否立即打开 Shiny 调参；
 #    若选择「暂不打开」，会在输出目录保留 open_shiny_studio.command / open_shiny_studio.html 随时重开入口
-node packages/dsh-science-workbench/bin/science.mjs plottie render \
+node packages/dsh-science-workbench/bin/science.mjs figure render \
   --skill plot-volcano \
   --template volcano_104632 \
   --input ./deseq2_results.tsv \
@@ -178,12 +178,12 @@ node packages/dsh-science-workbench/bin/science.mjs plottie render \
   --design '{"n_group1":3,"n_group2":3}'
 
 # 4) 若此前在弹窗中选择了「暂不打开」，可随时一键重新打开预载了上次渲染数据与模板的 Shiny Studio
-node packages/dsh-science-workbench/bin/science.mjs plottie open-shiny
+node packages/dsh-science-workbench/bin/science.mjs figure open-shiny
 # 或直接双击 ./output/open_shiny_studio.command / open_shiny_studio.html，或点击 DSH 界面顶栏「Shiny 调参」按钮
 
 # 5) 给你喜欢的新图片（.png/.jpg/.webp），自动分析色板与版式、Python+R 1:1 复刻并注册到模板库
-node packages/dsh-science-workbench/bin/science.mjs plottie analyze --image ./my_new_figure.png
-node packages/dsh-science-workbench/bin/science.mjs plottie ingest \
+node packages/dsh-science-workbench/bin/science.mjs figure analyze --image ./my_new_figure.png
+node packages/dsh-science-workbench/bin/science.mjs figure ingest \
   --image ./my_new_figure.png \
   --skill plot-volcano \
   --template-id volcano_my_custom_2026 \
@@ -191,31 +191,31 @@ node packages/dsh-science-workbench/bin/science.mjs plottie ingest \
   --input ./deseq2_results.tsv
 
 # 6) 启动交互式 Web Studio 门户（在线切换模板、导入新图入库、微调参数并导出零依赖 .R/.py 脚本）
-node packages/dsh-science-workbench/bin/science.mjs plottie studio --port 8780
+node packages/dsh-science-workbench/bin/science.mjs figure studio --port 8780
 ```
 
 #### 2. 端到端可运行示例脚本（Node.js / ESM）
 
-仓库提供完整的 `nf-core/rnaseq` 下游绘图与新图入库实战示例 [run_example.mjs](packages/dsh-science-workbench/examples/plottie-rnaseq-downstream/run_example.mjs)（说明文档见 [示例 README](packages/dsh-science-workbench/examples/plottie-rnaseq-downstream/README.md)），一键演示 **Python + R 双引擎 1:1 渲染**、**自动列名映射 (`DataContract`)**、**零依赖独立脚本导出**、**非法表头拦截 (`DataContractError`)** 以及 **新图自动分析 → 1:1 复刻 → 注册入库 (`analyzePlottieFigure` / `ingestPlottieFigure`)**：
+仓库提供完整的 `nf-core/rnaseq` 下游绘图与新图入库实战示例 [run_example.mjs](packages/dsh-science-workbench/examples/figure-rnaseq-downstream/run_example.mjs)（说明文档见 [示例 README](packages/dsh-science-workbench/examples/figure-rnaseq-downstream/README.md)），一键演示 **Python + R 双引擎 1:1 渲染**、**自动列名映射 (`DataContract`)**、**零依赖独立脚本导出**、**非法表头拦截 (`DataContractError`)** 以及 **新图自动分析 → 1:1 复刻 → 注册入库 (`analyzeReferenceFigure` / `ingestReferenceFigure`)**：
 
 ```sh
-node packages/dsh-science-workbench/examples/plottie-rnaseq-downstream/run_example.mjs
+node packages/dsh-science-workbench/examples/figure-rnaseq-downstream/run_example.mjs
 ```
 
 编程调用示例：
 
 ```js
 import {
-  listPlottieSkills,
-  renderPlottieTemplate,
-  analyzePlottieFigure,
-  ingestPlottieFigure,
-} from 'dsh-science-workbench/plottie';
+  listFigureSkills,
+  renderFigureTemplate,
+  analyzeReferenceFigure,
+  ingestReferenceFigure,
+} from 'dsh-science-workbench/figure';
 
-console.log(listPlottieSkills());
+console.log(listFigureSkills());
 
 // 1) 使用现有模板渲染数据
-const res = renderPlottieTemplate({
+const res = renderFigureTemplate({
   skill: 'plot-volcano',
   template: 'volcano_104632',
   inputPath: './custom_deseq2_results.tsv',
@@ -228,8 +228,8 @@ const res = renderPlottieTemplate({
 console.log('生成文件:', res.files);
 
 // 2) 传入任意新的好看图片，自动提取主色板/边框/网格、1:1 双引擎复刻并永久加入模板库
-const analysis = analyzePlottieFigure({ imagePath: './my_new_figure.png', skill: 'plot-volcano' });
-const ingested = ingestPlottieFigure({
+const analysis = analyzeReferenceFigure({ imagePath: './my_new_figure.png', skill: 'plot-volcano' });
+const ingested = ingestReferenceFigure({
   imagePath: './my_new_figure.png',
   skill: 'plot-volcano',
   templateId: 'volcano_my_custom_2026',
@@ -240,7 +240,7 @@ const ingested = ingestPlottieFigure({
 console.log('新入库模板 ID:', ingested.template_id, '三联对比图:', ingested.compare_preview);
 ```
 
-更多界面操作步骤与 7 大技能速查表见 [使用帮助画廊教程](packages/dsh-science-workbench/docs/USAGE_HELP.zh-CN.md#plottie-顶刊可复现绘图系统spec-v200教程与例子)。
+更多界面操作步骤与 7 大技能速查表见 [使用帮助画廊教程](packages/dsh-science-workbench/docs/USAGE_HELP.zh-CN.md#绘图教程与实战例子)。
 
 ### 成果复跑
 

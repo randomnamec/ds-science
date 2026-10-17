@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for the 10 Plottie GSEA templates (Spec v2.0.0). Read by BOTH python/gsea_engine.py and R/gsea_engine.R. Text supports shared mini-markup _{sub} ^{sup} *italic* and dynamic placeholders {pathway} {nes} {pval} {fdr} {n_up} {n_down} {n_ns} {n_total} {n_sig} {fdr_cutoff}. Sizes: width/height in inches; fonts in pt; point_size = diameter in pt.",
+  "_comment": "Single source of truth for the 10 参考图 GSEA templates (Spec v2.0.0). Read by BOTH python/gsea_engine.py and R/gsea_engine.R. Text supports shared mini-markup _{sub} ^{sup} *italic* and dynamic placeholders {pathway} {nes} {pval} {fdr} {n_up} {n_down} {n_ns} {n_total} {n_sig} {fdr_cutoff}. Sizes: width/height in inches; fonts in pt; point_size = diameter in pt.",
   "spec_version": "2.0.0",
   "selection_rule": "Category 'gsea' on plottie.art, sorted by like_count DESC, views DESC. Excluded as mis-categorized / duplicate across other archive categories: #103235 (Cytoscape EnrichmentMap network graph, in network/), #55261 (5-panel radar spider chart, in radar/), #101767 (grouped bar plot of D2/D58 ratios, in enrichment_bar/), and #22160 (composite EnhancedVolcano + Cox Hazard Ratio forest plot).",
   "defaults": {

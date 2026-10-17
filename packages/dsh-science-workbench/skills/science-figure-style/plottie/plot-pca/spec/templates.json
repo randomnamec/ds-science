@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for the 10 Plottie PCA/Ordination templates (Spec v2.0.0). Read by python/pca_engine.py AND R/pca_engine.R. Text supports markup _{sub}, ^{sup}, *italic*, and dynamic placeholders {pc1_var}, {pc2_var}, {n_samples}, {n_groups}. Sizes: width/height in inches; fonts in pt; point_size = point DIAMETER in pt.",
+  "_comment": "Single source of truth for the 10 参考图 PCA/Ordination templates (Spec v2.0.0). Read by python/pca_engine.py AND R/pca_engine.R. Text supports markup _{sub}, ^{sup}, *italic*, and dynamic placeholders {pc1_var}, {pc2_var}, {n_samples}, {n_groups}. Sizes: width/height in inches; fonts in pt; point_size = point DIAMETER in pt.",
   "spec_version": "2.0.0",
   "selection_rule": "Category 'pca' on plottie.art, sorted by like_count DESC, views DESC. Excluded mis-categorized non-PCA/ordination plots: #8633 (Radar/Spider chart, Nature Communications 2023 Fig 6a) and #89656 (t-SNE plot, Genome Medicine 2023 Fig 3b).",
   "defaults": {

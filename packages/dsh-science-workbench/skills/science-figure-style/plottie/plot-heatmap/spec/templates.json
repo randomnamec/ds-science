@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for the 10 Plottie heatmap templates (Spec v2.0.0). Read by BOTH python/heatmap_engine.py and R/heatmap_engine.R. Sizes: width/height in inches; fonts in pt; dot_max_size = circle diameter in pt.",
+  "_comment": "Single source of truth for the 10 参考图 heatmap templates (Spec v2.0.0). Read by BOTH python/heatmap_engine.py and R/heatmap_engine.R. Sizes: width/height in inches; fonts in pt; dot_max_size = circle diameter in pt.",
   "spec_version": "2.0.0",
   "selection_rule": "Category 'heatmap' on plottie.art, sorted by like_count DESC, views DESC. Excluded mis-categorized non-matrix plots: #21089 (ML pipeline flowchart), #28928 (GLUE/MOFA schematic diagram), #4189 (pQTL workflow + Manhattan plot), #105950 (2D continuous THz physics spectrum), #24291 (circular phylogenetic cladogram tree), #103575 (mouse schematic + kymograph), #103474 (2D plasmonic spectrum), #103414 (H&E spatial tissue slice), #103135 (2D excitation-emission contour), #103151 (material photography grid).",
   "defaults": {

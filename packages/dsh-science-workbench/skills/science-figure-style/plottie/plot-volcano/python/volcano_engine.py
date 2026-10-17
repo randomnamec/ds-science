@@ -1294,7 +1294,7 @@ def generate_python_script(template_id: str, params: dict | None, data_path: str
     header = f'''#!/usr/bin/env python3
 # ============================================================================
 # Reproducible volcano plot — ds-science plot-volcano (spec {load_spec()["spec_version"]})
-# Template : {tid}  (rank {tpl["rank"]}, Plottie #{tpl["plot_id"]})
+# Template : {tid}  (rank {tpl["rank"]}, Source figure #{tpl["plot_id"]})
 # Source   : {tpl["journal"]} {tpl["year"]} {tpl["figure_panel"]}  https://doi.org/{tpl["doi"]}
 # Requires : python>=3.9, matplotlib, numpy        Run: python this_script.py
 # This file is standalone: the plotting engine and template spec are embedded below.
@@ -1343,7 +1343,7 @@ def generate_r_script(template_id: str, params: dict | None, data_path: str, map
     return f'''#!/usr/bin/env Rscript
 # ============================================================================
 # Reproducible volcano plot — ds-science plot-volcano (spec {load_spec()["spec_version"]})
-# Template : {tid}  (rank {tpl["rank"]}, Plottie #{tpl["plot_id"]})
+# Template : {tid}  (rank {tpl["rank"]}, Source figure #{tpl["plot_id"]})
 # Source   : {tpl["journal"]} {tpl["year"]} {tpl["figure_panel"]}  https://doi.org/{tpl["doi"]}
 # Requires : R>=4.1, ggplot2, ggrepel, ggtext, jsonlite, patchwork (svg export: base svg())
 # This file is standalone: the plotting engine and template spec are embedded below.
@@ -1410,7 +1410,7 @@ def verify_all(with_r: bool = False, only: list[str] | None = None) -> list[dict
         py_png = out_dir / f"{tid}_python.png"
         meta = render_volcano(records, tid, None, out_path=py_png, dpi=220, demo=True)
         render_volcano(records, tid, None, out_path=out_dir / f"{tid}_python.pdf", demo=True)
-        paths, titles = [archive / f"plot_{tpl['plot_id']}" / "figure.webp"], [f"Original (Plottie #{tpl['plot_id']})"]
+        paths, titles = [archive / f"plot_{tpl['plot_id']}" / "figure.webp"], [f"Original (Source figure #{tpl['plot_id']})"]
         paths.append(py_png)
         titles.append("Python engine")
         if with_r and rscript:

@@ -41,9 +41,9 @@ plot-enrichment-dot/
 
 ## 2. The 10 Audited Journal Templates (`spec/templates.json`)
 
-> **Visual Audit Rule**: All Plottie `enrichment_dot` entries (plus `#52553`, a GO enrichment dot plot mis-filed under `volcano`) were visually audited. Non-enrichment-dot figures (`#79631` correlation matrix, `#103482` nanophotonics scatter, `#76511` 2D scatter, `#7350`/`#7362` clonal rank waterfalls, `#23492` schematic, `#14586` joint marginal scatter, `#60739` WNN UMAP, `#63532` world map) and duplicate-paper panels (`#6379`, `#102882`, `#62687`) were excluded and documented in `spec/templates.json -> selection_rule`.
+> **Visual Audit Rule**: All reference figure `enrichment_dot` entries (plus `#52553`, a GO enrichment dot plot mis-filed under `volcano`) were visually audited. Non-enrichment-dot figures (`#79631` correlation matrix, `#103482` nanophotonics scatter, `#76511` 2D scatter, `#7350`/`#7362` clonal rank waterfalls, `#23492` schematic, `#14586` joint marginal scatter, `#60739` WNN UMAP, `#63532` world map) and duplicate-paper panels (`#6379`, `#102882`, `#62687`) were excluded and documented in `spec/templates.json -> selection_rule`.
 
-| Template ID | Rank | Plottie ID | Journal & Source Panel | Layout Mode | Visual Signature |
+| Template ID | Rank | 参考图编号 | Journal & Source Panel | Layout Mode | Visual Signature |
 | :--- | :---: | :---: | :--- | :---: | :--- |
 | `enrichment_dot_105832` | 1 | #105832 (18❤ / 1025👁) | *Nature Genetics* (2025) Fig 2c | `matrix` | Single-cell lineage marker dot matrix with dashed module boxes & cluster brackets |
 | `enrichment_dot_52553` | 2 | #52553 (2❤ / 27👁) | *Cell Reports Methods* (2025) Fig 3f | `category_shape_matrix` | Multi-cell-type GO enrichment dot plot with BP/CC/MF shapes & FDR sizing |

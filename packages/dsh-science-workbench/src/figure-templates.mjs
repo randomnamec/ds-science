@@ -1,0 +1,17 @@
+export {
+  plottieRoot as figureRoot,
+  globalStudioStatePath,
+  getPlottieCatalog as getFigureCatalog,
+  getPlottiePresets32 as getFigurePresets32,
+  listPlottieSkills as listFigureSkills,
+  listPlottieTemplates as listFigureTemplates,
+  getPlottieSkillSpec as getFigureSkillSpec,
+  getPlottieStudioState as getFigureStudioState,
+  recordPlottieStudioChoice as recordFigureStudioChoice,
+  ensurePlottieShinyStudio as ensureFigureShinyStudio,
+  verifyPlottieSuite as verifyFigureSuite,
+  renderPlottieTemplate as renderFigureTemplate,
+  analyzePlottieFigure as analyzeReferenceFigure,
+  ingestPlottieFigure as ingestReferenceFigure,
+  removePlottieTemplate as removeFigureTemplate,
+} from './plottie-templates.mjs';

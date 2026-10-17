@@ -1,6 +1,6 @@
 ---
 name: plot-pca
-description: Publication-grade 1:1 PCA / PCoA / MDS / Harmony Ordination dual-engine (Python matplotlib + R ggplot2/ggrepel/ggtext/patchwork) and Shiny interactive adjustment studio powered by 10 top-liked Plottie.art journal templates (Nature Genetics, Science Advances, Nature, Nature Methods, Cell, Cell Reports, Cell Stem Cell). Supports both pre-computed ordination coordinates (prcomp, DESeq2::plotPCA, Seurat, FactoMineR, vegan/QIIME2 PCoA, limma::plotMDS, PLINK, Harmony) and raw Features x Samples / Samples x Features expression matrices via deterministic SVD with sample-size and 95% confidence ellipse guardrails.
+description: Publication-grade 1:1 PCA / PCoA / MDS / Harmony Ordination dual-engine (Python matplotlib + R ggplot2/ggrepel/ggtext/patchwork) and Shiny interactive adjustment studio powered by 10 top-liked reference figure journal templates (Nature Genetics, Science Advances, Nature, Nature Methods, Cell, Cell Reports, Cell Stem Cell). Supports both pre-computed ordination coordinates (prcomp, DESeq2::plotPCA, Seurat, FactoMineR, vegan/QIIME2 PCoA, limma::plotMDS, PLINK, Harmony) and raw Features x Samples / Samples x Features expression matrices via deterministic SVD with sample-size and 95% confidence ellipse guardrails.
 ---
 
 # `plot-pca`: 顶刊 PCA / PCoA / MDS 降维排序图 1:1 双引擎复刻与 Shiny 交互调参技能 (Spec v2.0.0)
@@ -56,12 +56,12 @@ description: Publication-grade 1:1 PCA / PCoA / MDS / Harmony Ordination dual-en
 
 ---
 
-## 3. 10 套 Plottie 顶刊高赞 PCA / MDS 模板（按 Likes & Views 降序）
+## 3. 10 套 PCA / MDS 参考模板（按 Likes & Views 降序）
 
 > **关于原归档图片甄别与诚实来源标注**：
 > 经逐一核验 `/plottie_archive/pca/` 下的全部 20 张图片，其中 **`#8633`**（*Nature Communications* 2023 Fig. 6a，实为多维临床指标**雷达图 / Spider chart**，★2）与 **`#89656`**（*Genome Medicine* 2023 Fig. 3b，实为 **t-SNE** 图，★0）属于原网站标签误分类，已严格从 PCA 模板库中剔除。以下精选点赞与浏览量最高的 **10 套真正 PCA / MDS / Harmony 降维排序图模板**，每套模板在 `spec/templates.json` 中均诚实标注 `provenance.data` 与 `provenance.style`：
 
-| 排名 | 模板 ID (`id`) | 兼容旧 ID | Plottie ID & 期刊出处 | 布局 (`layout`) | 演示数据来源 (`provenance.data`) | 核心视觉特征 |
+| 排名 | 模板 ID (`id`) | 兼容旧 ID | 参考图编号与期刊出处 | 布局 (`layout`) | 演示数据来源 (`provenance.data`) | 核心视觉特征 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **#01** | `pca_105838` | `rank01_plot105838` | `#105838` (*Nature Genetics* 2025 Fig. 4d, ★13, 867 views) | `facet_continuous` | `synthetic` | 3×2 多基因分面 (`GATA6`/`GATA4`/`LEFTY1`/`SOX17`/`CER1`/`LHX1`) + 面板独立上限蓝白红 (`RdBu_r`) 连续表达色标 |
 | **#02** | `pca_17028` | `rank02_plot17028` | `#17028` (*Science Advances* 2024 Fig. 1a, ★2, 18 views) | `continuous` | `synthetic` | 经典 L 型坐标轴 + 新月形连续轨迹 (`Fish EC50` 对数色标 `<10⁻⁴`–`10²` mg/liter，深红-粉紫-深蓝渐变) |

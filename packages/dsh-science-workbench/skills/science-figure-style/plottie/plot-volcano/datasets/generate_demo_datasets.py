@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate Standardized Demo & Author Datasets for all 12 Ranked Plottie Volcano Templates
+Generate Standardized Demo & Author Datasets for all 12 Ranked reference figure Volcano Templates
 =========================================================================================
 All datasets conform strictly to `schemas/volcano_data_contract.json`:
 Columns:

@@ -23,7 +23,7 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.SC
 const ids=['rnaseq','single-cell','spatial','epigenetics','plotting','reconstruction','report'];
 const titles={
   en:['Transcriptomics','Single-cell sequencing','Spatial transcriptomics','Epigenetic analysis','Plotting & refinement','Figure reconstruction','Interpretation reports'],
-  zh:['转录组分析','单细胞测序分析','空间转录组','各类表观遗传分析','各类生物信息学图像绘图与调整','复现好图','生成解读报告'],
+  zh:['转录组分析','单细胞测序分析','空间转录组','各类表观遗传分析','各类生物信息学图像绘图与调整','美图复现','生成解读报告'],
 };
 const screenshot=process.env.SCIENCE_HELP_SCREENSHOT??'/tmp/science-help-gallery-en.png';
 try {

@@ -105,7 +105,7 @@ export function workspaceHandler(ctx,service,workspace,tokens,classroom,updater)
         }
         res.writeHead(405).end();return;
       }
-      if(path==='plottie-studio') {
+      if(path==='figure-studio'||path==='plottie-studio') {
         res.setHeader('Content-Type','application/json; charset=utf-8');
         let cwd=process.cwd();
         const sessionParam=url.searchParams.get('session');

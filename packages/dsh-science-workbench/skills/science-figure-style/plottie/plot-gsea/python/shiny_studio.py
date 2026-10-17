@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ds-science GSEA Studio (Python, no extra dependencies) — interactive adjustment of the 10 Plottie templates
+ds-science GSEA Studio (Python, no extra dependencies) — interactive adjustment of the 10 reference figure templates
 ===========================================================================================================
 Same controls as R/app.R. Preview can be rendered by the Python engine OR the R engine (Rscript), so you can
 check that both produce the same figure. Downloads: PDF / PNG / SVG, standalone .py and standalone .R.
@@ -41,7 +41,7 @@ RSCRIPT = shutil.which("Rscript") or (
 from ui_theme import themed_page
 
 PAGE = r"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
-<title>ds-science GSEA Studio</title>
+<title>美图复现 · GSEA</title>
 <style>
 :root{--b:#dfe4ee;--p:#2563eb}*{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f5f7fb;color:#1e293b}
@@ -68,10 +68,10 @@ pre{background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11
 .seg{display:flex;gap:0}.seg button{border-radius:0;background:#e2e8f0;color:#334155}.seg button.on{background:var(--p);color:#fff}
 .seg button:first-child{border-radius:5px 0 0 5px}.seg button:last-child{border-radius:0 5px 5px 0}
 </style></head><body>
-<header><h1>ds-science GSEA Studio · 10 个 Plottie 顶刊模板（Python 与 R 同一规格）</h1><span class="hint" style="color:#93c5fd" id="ver"></span></header>
+<header><h1>美图复现 · GSEA交互调参</h1><span class="hint" style="color:#93c5fd" id="ver"></span></header>
 <div class="wrap"><div class="side">
 <details open><summary>模板与数据</summary>
-<label>顶刊模板（按 Plottie 喜爱数与浏览量排序）</label><select id="tpl"></select>
+<label>参考图模板（按归档收藏数与浏览量排序）</label><select id="tpl"></select>
 <label>上传 GSEA 结果（fgsea / clusterProfiler / gseapy / 运行曲线 TSV/CSV；留空 = 模板示例数据）</label><input type="file" id="file" accept=".csv,.tsv,.txt">
 <div class="g2"><div><label>通路列 (Format B/A)</label><select id="col_pathway"></select></div><div><label>NES 列 (Format B)</label><select id="col_nes"></select></div></div>
 <div class="g2"><div><label>FDR / padj 列</label><select id="col_fdr"></select></div><div><label>分组/对比列 (可选)</label><select id="col_group"></select></div></div>
@@ -106,7 +106,7 @@ pre{background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11
 <div id="msgs"></div><img id="live"><div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
 <button onclick="dl('pdf')">PDF</button><button onclick="dl('png')">PNG 300dpi</button><button onclick="dl('svg')">SVG</button>
 <button class="ok" onclick="dl('R')">R 脚本（独立）</button><button class="ok" onclick="dl('py')">Python 脚本（独立）</button></div></div>
-<div class="card"><h3>原图（Plottie）</h3><img id="orig"><pre id="diag"></pre></div>
+<div class="card"><h3>参考原图</h3><img id="orig"><pre id="diag"></pre></div>
 </div></div>
 <script>
 let T={},UP=null,UPNAME="",ENGINE="python",timer=null;

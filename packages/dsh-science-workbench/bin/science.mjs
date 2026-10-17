@@ -65,7 +65,7 @@ async function main(){
     finally{process.off('SIGINT',interrupt);process.off('SIGTERM',terminate);}
     return;
   }
-  if(command==='plottie'){
+  if(command==='figure'||command==='plottie'){
     const python=option('--python',existsSync('/opt/homebrew/bin/python3')?'/opt/homebrew/bin/python3':'python3');const index=args.indexOf('--python');
     if(index>=0){if(!args[index+1])throw Error('PLOTTIE_PYTHON_PATH_REQUIRED');args.splice(index,2);}
     const script=fileURLToPath(new URL('../skills/science-figure-style/plottie/studio_hub.py',import.meta.url));
@@ -118,6 +118,6 @@ async function main(){
     }finally{clearTimeout(timeout);child.stdin.end();child.kill('SIGTERM');lines.close();}
     return;
   }
-  console.log('Science Workbench '+version+'\n  software-check --language python|r --packages COMMA_LIST [--state-root DIR]\n  software-decide CHECK_ID (interactive user only)\n  plot-replay BUNDLE NEW_DIRECTORY --execute --python EXECUTABLE|--r EXECUTABLE\n  doctor [--python executable] [--r executable]\n  skills [--source all|workbench|kdense]\n  skills search QUERY [--source all|workbench|kdense]\n  skills info NAME | skills verify\n  catalog [group] | mcp-config\n  nfcore [--python executable] <doctor|catalog|list|inspect|sheet|prepare|launch|resume|status|docker> [args]\n  plottie [--python executable] <list|verify|test|render|open-shiny|analyze|ingest|remove|studio|catalog> [args]\n  unpack bundle.json NEW_DIRECTORY\n  replay bundle.json NEW_DIRECTORY --execute [--python executable] [--r executable]\n\nInstall: dsh plugin --profile <profile> add <package.tgz>\nSelect the Science agent preset. Replays execute the bundle\'s captured code in a new directory.');
+  console.log('Science Workbench '+version+'\n  software-check --language python|r --packages COMMA_LIST [--state-root DIR]\n  software-decide CHECK_ID (interactive user only)\n  plot-replay BUNDLE NEW_DIRECTORY --execute --python EXECUTABLE|--r EXECUTABLE\n  doctor [--python executable] [--r executable]\n  skills [--source all|workbench|kdense]\n  skills search QUERY [--source all|workbench|kdense]\n  skills info NAME | skills verify\n  catalog [group] | mcp-config\n  nfcore [--python executable] <doctor|catalog|list|inspect|sheet|prepare|launch|resume|status|docker> [args]\n  figure [--python executable] <list|verify|test|render|open-shiny|analyze|ingest|remove|studio|catalog> [args]\n  unpack bundle.json NEW_DIRECTORY\n  replay bundle.json NEW_DIRECTORY --execute [--python executable] [--r executable]\n\nInstall: dsh plugin --profile <profile> add <package.tgz>\nSelect the Science agent preset. Replays execute the bundle\'s captured code in a new directory.');
 }
 main().catch(error=>{console.error(error.message);process.exitCode=1;});
