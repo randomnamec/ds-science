@@ -39,6 +39,7 @@ wait = bind(K, 'WaitForSingleObject', [W.HANDLE, W.DWORD], W.DWORD)
 exit_code = bind(K, 'GetExitCodeProcess', [W.HANDLE, C.POINTER(W.DWORD)])
 resume = bind(K, 'ResumeThread', [W.HANDLE], W.DWORD)
 terminate_process = bind(K, 'TerminateProcess', [W.HANDLE, W.UINT])
+get_short_path = bind(K, 'GetShortPathNameW', [W.LPCWSTR, W.LPWSTR, W.DWORD], W.DWORD)
 init_attrs = bind(K, 'InitializeProcThreadAttributeList', [P, W.DWORD, W.DWORD, C.POINTER(SIZE)])
 update_attrs = bind(K, 'UpdateProcThreadAttribute', [P, W.DWORD, SIZE, P, SIZE, P, P])
 delete_attrs = bind(K, 'DeleteProcThreadAttributeList', [P], None)
@@ -55,6 +56,12 @@ def check(ok):
     if not ok:
         raise C.WinError(C.get_last_error())
     return ok
+
+
+def short_path(path):
+    buffer = C.create_unicode_buffer(32768)
+    count = get_short_path(str(path), buffer, len(buffer))
+    return buffer.value if 0 < count < len(buffer) else str(path)
 
 
 class IO(C.Structure):

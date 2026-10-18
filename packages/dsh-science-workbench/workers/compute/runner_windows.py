@@ -44,9 +44,10 @@ def runtime_roots(policy, executable):
     return roots
 
 
-def target_env(spec, work):
+def target_env(spec, work, temporary=None):
+    temporary = str(temporary or work/'outputs'/'tmp')
     env = environment({'PATH':str(Path(spec['environment']['executable']).parent)+';'+os.environ.get('SystemRoot','C:\\Windows')+'\\System32',
-                       'TEMP':str(work/'outputs'/'tmp'),'TMP':str(work/'outputs'/'tmp'),
+                       'TEMP':temporary,'TMP':temporary,'TMPDIR':temporary,
                        'USERPROFILE':str(work/'outputs'),'HOME':str(work/'outputs'),
                        'LOCALAPPDATA':str(work/'outputs'/'tmp'),'APPDATA':str(work/'outputs'/'tmp'),
                        'MPLBACKEND':'Agg','MPLCONFIGDIR':str(work/'outputs'/'tmp'/'matplotlib'),
@@ -60,7 +61,7 @@ def target_env(spec, work):
 
 def native_run(policy, spec, work, name, out, err, callback):
     container = win.Container(name)
-    job, process = None, None
+    job, process, scratch = None, None, None
     readers, failure = [], None
     confirmed = False
     try:
@@ -68,6 +69,17 @@ def native_run(policy, spec, work, name, out, err, callback):
             container.grant(root, 'RX')
         container.grant(work, 'RX')
         container.grant(work/'outputs', 'M')
+        temporary = work/'outputs'/'tmp'
+        if spec['language']=='r':
+            # R itself rejects a TEMP path containing spaces. Prefer the NTFS
+            # alias, and use an owned scratch folder when 8.3 names are disabled.
+            temporary = win.short_path(temporary)
+            if ' ' in temporary:
+                scratch = Path(tempfile.mkdtemp(prefix='dsscience-',dir=Path(os.environ['SystemRoot'])/'Temp'))
+                win.private_directory(scratch)
+                container.grant(scratch,'M')
+                temporary = str(scratch)
+            core.require(' ' not in temporary, 'WINDOWS_R_TEMP_PATH_CONTAINS_SPACES')
         job = win.Job('Local\\'+name, spec['resources']['cpus'], spec['resources']['memory_mb'])
         argv = [spec['environment']['executable']] + (['-B','-s'] if spec['language']=='python' else ['--vanilla']) + [str(work/'inputs'/('code.py' if spec['language']=='python' else 'code.R'))]
         for arg in spec.get('argv', []):
@@ -85,7 +97,7 @@ def native_run(policy, spec, work, name, out, err, callback):
             reader = threading.Thread(target=drain,args=(read_fd,target,limit),daemon=True)
             reader.start(); readers.append(reader)
         try:
-            process = win.spawn(argv, work/'outputs', target_env(spec, work), job, container, *streams)
+            process = win.spawn(argv, work/'outputs', target_env(spec, work, temporary), job, container, *streams)
             job.child_pid = win.bind(win.K,'GetProcessId',[win.W.HANDLE],win.W.DWORD)(process)
         finally:
             for stream in streams: stream.close()
@@ -116,6 +128,8 @@ def native_run(policy, spec, work, name, out, err, callback):
             container.close()
         except Exception as error:
             failure = failure or error
+        finally:
+            if scratch: shutil.rmtree(scratch)
     if failure:
         failure.termination_confirmed = confirmed and getattr(failure, 'termination_confirmed', True)
         raise failure
@@ -153,7 +167,7 @@ def probe(policy):
     addresses = [(host,listener.getsockname()[1]) for host in sorted(hosts)]
     for address in addresses:
         with socket.create_connection(address,timeout=3): pass
-    code = 'import pathlib,socket,os\ntry:\n pathlib.Path('+repr(str(hidden))+').read_bytes()\n raise AssertionError("private file readable")\nexcept PermissionError: pass\nfor address in '+repr(addresses)+':\n s=socket.socket(); s.settimeout(3)\n try:\n  s.connect(address)\n  raise AssertionError("network allowed")\n except OSError as e:\n  assert e.winerror in (10013,10061),repr(e)\n finally: s.close()\npathlib.Path("ok.txt").write_text("isolated")\nprint("WINDOWS_ISOLATION_OK")\n'
+    code = 'import pathlib,socket,os\ntry:\n pathlib.Path('+repr(str(hidden))+').read_bytes()\n raise AssertionError("private file readable")\nexcept PermissionError: pass\nfor address in '+repr(addresses)+':\n s=socket.socket(); s.settimeout(3)\n try:\n  s.connect(address)\n  raise AssertionError("network allowed")\n except OSError as e:\n  assert isinstance(e,TimeoutError) or e.winerror in (10013,10061),repr(e)\n finally: s.close()\npathlib.Path("ok.txt").write_text("isolated")\nprint("WINDOWS_ISOLATION_OK")\n'
     spec = {'code':code,'language':'python','inputs':[], 'environment':{'executable':sys.executable},'resources':{'cpus':1,'memory_mb':512}}
     try:
         prepare_work(work, spec)

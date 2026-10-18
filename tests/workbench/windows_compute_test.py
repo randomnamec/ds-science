@@ -131,7 +131,7 @@ class WindowsCompute(unittest.TestCase):
         self.assertEqual(base64.b64decode(figure['base64'])[:8], b'\x89PNG\r\n\x1a\n')
 
     def test_06_memory_and_affinity_limits(self):
-        job = self.launch('import ctypes,json,pathlib\nk=ctypes.WinDLL("kernel32",use_last_error=True)\nk.GetCurrentProcess.restype=ctypes.c_void_p\nk.SetProcessAffinityMask.argtypes=[ctypes.c_void_p,ctypes.c_size_t]\nassert not k.SetProcessAffinityMask(k.GetCurrentProcess(),3)\ntry:\n a=bytearray(800*1024*1024)\n raise AssertionError("memory limit bypassed")\nexcept MemoryError: pass\npathlib.Path("result.json").write_text("{}")')
+        job = self.launch('import ctypes,json,pathlib\nk=ctypes.WinDLL("kernel32",use_last_error=True)\nk.GetCurrentProcess.restype=ctypes.c_void_p\nk.SetProcessAffinityMask.argtypes=[ctypes.c_void_p,ctypes.c_size_t]\nk.GetProcessAffinityMask.argtypes=[ctypes.c_void_p,ctypes.POINTER(ctypes.c_size_t),ctypes.POINTER(ctypes.c_size_t)]\nk.SetProcessAffinityMask(k.GetCurrentProcess(),3)\na,b=ctypes.c_size_t(),ctypes.c_size_t()\nassert k.GetProcessAffinityMask(k.GetCurrentProcess(),ctypes.byref(a),ctypes.byref(b))\nassert a.value.bit_count()==1,("affinity widened",a.value)\ntry:\n allocation=bytearray(800*1024*1024)\n raise AssertionError("memory limit bypassed")\nexcept MemoryError: pass\npathlib.Path("result.json").write_text("{}")')
         self.assertEqual(self.wait(job)['status'],'COMPLETED')
 
 

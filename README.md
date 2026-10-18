@@ -18,6 +18,7 @@ Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作
 
 - Windows 10/11 x64、Linux 或 macOS
 - Node.js ≥24
+- pnpm 11，用于 DSH 插件依赖安装
 - DeepSeek Harness **0.2.1-rc.2**
 - Python：Windows 默认 `python.exe`，建议 Python 3.12；Linux/macOS 默认 `python3`
 - R：默认 `Rscript`，需要 `jsonlite`；具体绘图和分析依赖按任务准备
