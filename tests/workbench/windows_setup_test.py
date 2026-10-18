@@ -27,6 +27,16 @@ class SetupTest(unittest.TestCase):
             self.assertTrue(all(c['ok'] for c in report['checks']))
             self.assertFalse(Path(env['DSH_HOME']).exists())
 
+    def test_interactive_runtime_choice_can_cancel_before_install(self):
+        with tempfile.TemporaryDirectory(prefix='science guided ') as temporary:
+            env = {**os.environ, 'DSH_HOME': str(Path(temporary)/'uncreated')}
+            result = self.powershell(['-File', str(INSTALL)], env=env, input='1\nn\n')
+            self.assertEqual(result.returncode, 2, result.stdout+result.stderr)
+            self.assertIn('Windows native:', result.stdout)
+            self.assertIn('WSL2:', result.stdout)
+            self.assertIn('Ready. Install', result.stdout)
+            self.assertFalse(Path(env['DSH_HOME']).exists())
+
     def test_validation_before_mutation(self):
         for args in (['-Runtime','WSL2','-LinuxUser','root'], ['-Runtime','WSL2','-Distribution','Ubuntu;whoami'], ['-Json']):
             result = self.powershell(['-File',str(INSTALL),*args])

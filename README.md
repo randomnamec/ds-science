@@ -2,7 +2,7 @@
 
 Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作台，提供公开数据检索、Python/R 分析、绘图、成果管理、独立复核和 nf-core 生物信息学流程。
 
-当前源码版为 **0.10.0-dev.21**，配套 DSH **0.2.1-rc.2**。
+当前源码版为 **0.10.0-dev.22**，配套 DSH **0.2.1-rc.2**。
 
 ## 功能
 
@@ -37,14 +37,24 @@ dsh --profile web
 
 ### Windows 安装与启动
 
-在 PowerShell 中运行上面的 GitHub 安装命令即可，无需 WSL。已克隆仓库时也可以使用：
+下载仓库 ZIP 并解压后，双击 **`scripts/windows/install-workbench.cmd`**，或在 PowerShell 中运行：
 
 ```powershell
-.\scripts\windows\install-workbench.ps1 -Profile web
-.\scripts\windows\start-workbench.ps1 -Profile web
+.\scripts\windows\install-workbench.cmd -Profile web
 ```
 
-也可双击 `scripts/windows/start-workbench.cmd`。本地终端优先使用 PowerShell 7，未安装时使用系统自带的 Windows PowerShell；Python/R 任务由 Windows Job Object 管理，通过 AppContainer 限制文件访问和网络。也可在文件与终端页面选择 **WSL2 · Ubuntu 24.04 LTS**，按项目保存计算环境；终端、Python/R 和绘图随之使用 Linux 环境。准备方法、数据路径和测试范围见 [WSL2 使用指南](packages/dsh-science-workbench/docs/WSL2.zh-CN.md)，原生设置见 [Windows 使用指南](packages/dsh-science-workbench/docs/WINDOWS.zh-CN.md)。
+向导先让你选择 **Windows 原生** 或 **WSL2 · Ubuntu 24.04 LTS**，再检测宿主工具、Python/R、绘图包和所选 Ubuntu。缺少的项目提供安装入口：Windows 使用 winget、npm、pip 和 R 包安装；Ubuntu 使用准备脚本安装依赖、配置 systemd 和普通用户服务。没有 winget 时会打开官方安装页面。按提示完成安装后可直接重新检测，无需手改 PATH；遇到系统重启或 Ubuntu 首次创建账号时，完成后重新打开向导即可继续。
+
+检查通过且插件安装成功后，双击 `scripts/windows/start-workbench.cmd` 启动。向导会保存所选环境和检测到的解释器目录；新项目采用该默认环境，已有项目仍保留自己的选择。发布安装包也包含 `bin/windows/` 下的同一套向导和启动脚本。
+
+只检查、不安装或保存设置：
+
+```powershell
+.\scripts\windows\install-workbench.ps1 -Runtime Native -CheckOnly -Json
+.\scripts\windows\install-workbench.ps1 -Runtime WSL2 -LinuxUser yourname -CheckOnly -Json
+```
+
+需要 Linux 工具链时可选择 WSL2；普通 Python/R 统计与绘图可使用原生环境。终端、计算和绘图随所选环境运行。各步骤、自动安装范围和问题处理见 [Windows 使用指南](packages/dsh-science-workbench/docs/WINDOWS.zh-CN.md)与 [WSL2 使用指南](packages/dsh-science-workbench/docs/WSL2.zh-CN.md)。
 
 ### 从源码构建安装包
 
@@ -52,10 +62,10 @@ dsh --profile web
 git clone https://github.com/randomnamec/ds-science.git
 cd ds-science
 python3 scripts/workbench/package.py
-dsh plugin --profile web add "$(pwd)/dist/dsh-science-workbench-0.10.0-dev.21.tgz"
+dsh plugin --profile web add "$(pwd)/dist/dsh-science-workbench-0.10.0-dev.22.tgz"
 ```
 
-Windows 构建安装包使用 `python scripts/workbench/package.py`，再执行 `dsh plugin --profile web add (Resolve-Path .\dist\dsh-science-workbench-0.10.0-dev.21.tgz).Path`。
+Windows 构建安装包使用 `python scripts/workbench/package.py`，再执行 `dsh plugin --profile web add (Resolve-Path .\dist\dsh-science-workbench-0.10.0-dev.22.tgz).Path`。
 
 构建产物按版本保存；同一版本的包已存在时，打包脚本会停止以避免覆盖。当前版本要求 DSH `0.2.1-rc.2`；遇到版本不兼容提示时，按[更新指南](packages/dsh-science-workbench/docs/PLUGIN_UPDATES.zh-CN.md)更换配套版本。
 

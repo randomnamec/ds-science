@@ -27,13 +27,27 @@ jobs:
           wsl-conf: |
             [boot]
             systemd=true
-          additional-packages: python3 python3-packaging python3-numpy python3-scipy python3-matplotlib python3-sklearn systemd-sysv bubblewrap dbus-user-session r-base r-cran-jsonlite r-cran-ggplot2 r-cran-shiny r-cran-httpuv r-cran-curl
+          additional-packages: python3 systemd-sysv sudo
       - name: Prepare ordinary Ubuntu user
         shell: wsl-bash {0}
         run: |
           id science >/dev/null 2>&1 || useradd --create-home --shell /bin/bash science
-          loginctl enable-linger science
-          systemctl start user@$(id -u science).service
+          echo 'science ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/science-ci
+          chmod 440 /etc/sudoers.d/science-ci
+      - name: Guide detects missing dependencies and prepares Ubuntu
+        shell: powershell
+        run: |
+          . ./scripts/windows/setup-functions.ps1
+          $before = Get-UbuntuSetupReport Ubuntu-24.04 science
+          $before | ConvertTo-Json -Depth 4
+          if ($before.code -ne 0 -or !$before.values.packages) { throw 'Expected a fresh Ubuntu missing scientific packages' }
+          Invoke-WorkbenchSetupAction prepare Ubuntu-24.04 science
+          $after = Get-UbuntuSetupReport Ubuntu-24.04 science
+          $after | ConvertTo-Json -Depth 4
+          foreach ($key in @('python','r','services','linger','cpu','memory','isolation')) {
+            if ($after.values[$key] -ne 'ok') { throw "Ubuntu preparation failed: $key" }
+          }
+          if ($after.values.packages) { throw 'Packages are still missing' }
       - name: Verify real WSL2 kernel and user services
         shell: pwsh
         run: |

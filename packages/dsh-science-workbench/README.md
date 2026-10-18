@@ -4,7 +4,7 @@
 
 ## 安装
 
-当前源码版为 **0.10.0-dev.21**，要求 Node.js ≥24 和 DSH **0.2.1-rc.2**。安装到自己的 DSH profile：
+当前源码版为 **0.10.0-dev.22**，要求 Node.js ≥24 和 DSH **0.2.1-rc.2**。安装到自己的 DSH profile：
 
 ```sh
 dsh plugin --profile web add "git+https://github.com/randomnamec/ds-science.git#main"
@@ -14,12 +14,14 @@ dsh --profile web
 也可安装已构建的产品包：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.21.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.22.tgz
 ```
 
 重启后选择 **Science · 科研工作区**。模型使用 DSH 已配置的原生 provider；运行目录中的 `node bin/science.mjs doctor` 可检查环境。
 
 支持 Windows 10/11 x64、Linux 和 macOS。Windows 默认使用 `python.exe`（建议 Python 3.12），Linux/macOS 默认 `python3`；R 默认 `Rscript` 且需要 `jsonlite`；选择 WSL2 时使用 Ubuntu 内的 R。可在 profile 的 `science-workbench-service` 中配置 `python` 和 `r` 的绝对路径。具体分析包、模型权重和远程账号按任务准备。版本更新与兼容问题见[插件更新](docs/PLUGIN_UPDATES.zh-CN.md)，详细设置见[配置](docs/CONFIGURATION.md)。
+
+Windows 可下载并解压仓库，双击 `scripts/windows/install-workbench.cmd`，在向导中选择原生或 WSL2 Ubuntu 24.04 LTS。向导检测依赖并提供安装入口，检查通过后保存启动设置。发布包在 `bin/windows/` 提供同一套脚本。详细步骤见 [Windows 安装与使用](docs/WINDOWS.zh-CN.md)及 [WSL2 指南](docs/WSL2.zh-CN.md)。
 
 ## 用法
 

@@ -16,31 +16,32 @@
 
 ## 准备 Ubuntu
 
-在 Windows 安装 WSL2 与 Ubuntu，按系统提示完成设置，并在首次打开 Ubuntu 时建立普通用户：
+优先使用 Windows 安装向导：下载仓库 ZIP 并解压后，双击 `scripts/windows/install-workbench.cmd`，选择 WSL2。步骤见 [Windows 安装向导](WINDOWS.zh-CN.md)。向导查找已安装的 Ubuntu 24.04，识别普通用户并检测依赖；缺少 WSL 或 Ubuntu 时提供安装入口，缺少分析和绘图包时可直接运行准备脚本。Windows 端也会检测宿主 Python，不必在 Windows 安装 R。
+
+也可手动安装 WSL2 与 Ubuntu：
 
 ```powershell
 wsl --install -d Ubuntu-24.04
 wsl --list --verbose
 ```
 
-列表中 Ubuntu 的 VERSION 应为 `2`。发行版名字可以不同，但其中的系统必须为 Ubuntu 24.04。WSL1 和其他 Linux 发行版不属于此版支持范围。
+首次打开 Ubuntu 时建立普通用户。列表中 Ubuntu 的 VERSION 应为 `2`；发行版名称可以不同，但系统必须为 Ubuntu 24.04。向导识别到 WSL1 时会提供转换说明，不自动转换已有发行版。
 
-使用仓库中的准备脚本安装基础依赖。在 Ubuntu 的仓库目录中，以普通用户运行：
+在 Ubuntu 中，以普通用户运行准备脚本也可完成同样的依赖安装：
 
 ```bash
 bash scripts/windows/setup-wsl-ubuntu.sh
 ```
 
-脚本使用 sudo 安装 Python、R、NumPy、SciPy、Matplotlib、scikit-learn、ggplot2、Shiny、Bubblewrap 和用户服务依赖，并启用当前用户的 linger。其他分析模块所需的软件包另行安装。工作台本身不会自动安装发行版、执行 sudo、修改系统设置或关闭其他 WSL 环境。
+脚本使用 sudo 安装 Python、R、NumPy、SciPy、Matplotlib、scikit-learn、ggplot2、Shiny、Bubblewrap 和用户服务依赖，并启用当前用户的 linger。其他分析模块的软件按任务准备。
 
-若 PID 1 不是 systemd，在 `/etc/wsl.conf` 中保留现有配置并增加：
+若尚未启用 systemd，脚本会备份 `/etc/wsl.conf`，保留其他设置，补上 `[boot] systemd=true`，并以退出码 `10` 提示重启发行版。关闭其中的任务后，在 Windows 执行：
 
-```ini
-[boot]
-systemd=true
+```powershell
+wsl --terminate Ubuntu-24.04
 ```
 
-关闭该发行版内的任务后，在 Windows 执行 `wsl --terminate Ubuntu-24.04`，重新打开 Ubuntu 并再次运行准备脚本。微软的 [systemd 指南](https://learn.microsoft.com/en-us/windows/wsl/systemd)说明了具体要求。
+重新打开安装向导，继续准备与检测。向导不会自动关闭发行版或重启 Windows。微软的 [systemd 指南](https://learn.microsoft.com/en-us/windows/wsl/systemd)说明了运行条件。
 
 ## 安装与启动脚本
 
@@ -82,7 +83,7 @@ WSL2 不会自动配齐 nf-core、Nextflow、容器引擎或课程数据。按�
 
 ## 验证
 
-仓库的 `WSL2 Ubuntu` 工作流在真实 Windows 2025 x64 主机安装 Ubuntu 24.04 / WSL2，以普通用户运行集成检查。测试包括环境选择、Linux Python/R、Python 与 R 实际绘图、资源与访问限制、取消及超时、中文路径与文件预览、DSH ConPTY/Bash、内置绘图、Shiny HTTP/WebSocket 与控制通道，以及发行版中断后的状态核对。软件上游版本源使用明确标注的离线测试数据，计算和图像由真实解释器生成。
+安装向导测试先在缺少科研依赖的 Ubuntu 中识别缺失项，再实际安装并重新检测。仓库的 `WSL2 Ubuntu` 工作流在真实 Windows 2025 x64 主机安装 Ubuntu 24.04 / WSL2，以普通用户运行集成检查。测试包括环境选择、Linux Python/R、Python 与 R 实际绘图、资源与访问限制、取消及超时、中文路径与文件预览、DSH ConPTY/Bash、内置绘图、Shiny HTTP/WebSocket 与控制通道，以及发行版中断后的状态核对。软件上游版本源使用明确标注的离线测试数据，计算和图像由真实解释器生成。
 
 ```powershell
 $env:SCIENCE_TEST_WSL = '1'

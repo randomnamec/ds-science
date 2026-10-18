@@ -1,28 +1,53 @@
 # Windows 使用指南
 
-Windows 原生运行使用 PowerShell、Python/R、Windows Job Object 和 AppContainer，不需要 WSL。也可以保留 Windows 界面，在工作台选择 WSL2 Ubuntu 24.04 LTS 计算环境，详见 [WSL2 使用指南](WSL2.zh-CN.md)。安装 Node.js 24 或更新版本、pnpm 11、DSH 0.2.1-rc.2、Python 3.12 或更新版本和 R。Python、Rscript、DSH 和 pnpm 应加入 PATH；R 至少安装 `jsonlite`，具体课程所需的分析包另行准备。建议使用 PowerShell 7，系统自带的 Windows PowerShell 也可作为终端。
+Windows 原生运行使用 PowerShell、Python/R、Windows Job Object 和 AppContainer。也可以保留 Windows 界面，选择 WSL2 Ubuntu 24.04 LTS 计算环境，详见 [WSL2 使用指南](WSL2.zh-CN.md)。
 
-## 安装与启动
+## 安装向导
 
-在 PowerShell 中安装：
-
-```powershell
-dsh plugin --profile web add "git+https://github.com/randomnamec/ds-science.git#main"
-dsh --profile web
-```
-
-克隆仓库后可使用 `scripts/windows/install-workbench.ps1` 和 `start-workbench.ps1`，通过 `-Profile` 指定 profile。启动脚本还接受 `-HostAddress`、`-Port` 和 `-NoOpen`。`start-workbench.cmd` 可双击启动。若本机策略限制 `.ps1`，可执行：
+下载仓库 ZIP 并解压，双击 `scripts/windows/install-workbench.cmd`。也可在 PowerShell 中运行：
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\windows\install-workbench.ps1 -Profile web
-.\scripts\windows\start-workbench.cmd -Profile web
+.\scripts\windows\install-workbench.cmd -Profile web
 ```
+
+发布包解压后的 `bin/windows/install-workbench.cmd` 提供同一套向导。`.cmd` 入口调用系统自带 Windows PowerShell，无需先调整执行策略。
+
+1. **选择环境**：输入 `1` 使用 Windows 原生，输入 `2` 使用 WSL2。WSL2 使用 Ubuntu 24.04 LTS；自动查找已有 Ubuntu，发现多个发行版时允许选择。
+2. **检查依赖**：两种模式都检查 Node.js ≥24、pnpm 11、DSH 0.2.1-rc.2 和宿主 Python ≥3.12 / packaging；从 GitHub 安装时检查 Git。原生模式继续检查 NumPy、SciPy、Matplotlib、scikit-learn、R、jsonlite、ggplot2、Shiny、httpuv 和 curl。WSL2 模式检查 Ubuntu 内的对应依赖、普通用户、systemd、用户服务、CPU/内存控制和 Bubblewrap。
+3. **补齐缺失项**：选择对应编号调用安装。Node.js、Python、R 和 Git 优先使用 winget；缺少 winget 时打开官方页面。pnpm / DSH 使用固定版本 npm 安装，Python 和 R 分析包由对应包管理器安装。Ubuntu 准备会调用 sudo，终端中直接输入密码。安装完成后自动重新检测；安装失败可以重试，也可输入 `Q` 退出后继续。
+4. **安装并保存**：检查全部通过后确认安装插件。成功后才保存默认环境和解释器目录。关闭正在运行的 DSH，再双击 `start-workbench.cmd`。
+
+安装器会刷新当前进程 PATH，识别常见安装目录、Python 和 R 注册表记录，并将检测到的目录供启动脚本使用。无需修改系统 PATH；已配置的 profile 解释器设置仍优先。具体课程的额外包、Docker、Nextflow 和参考数据按模块另行准备。
+
+WSL 安装可能触发系统管理员提示或要求重启 Windows。向导不会替你重启 Windows、关闭已有 WSL 任务或转换 WSL1。重启后重新打开向导。Ubuntu 首次启动需创建普通账号；已有普通用户会被识别，只有一个时自动采用，多个时让你选择。默认用户为 root 且没有普通账号时，向导提供创建入口。
+
+如果 Ubuntu 尚未启用 systemd，准备脚本保留现有 `/etc/wsl.conf` 配置并生成一次备份，补上 `systemd=true`，随后提示关闭 Ubuntu 任务、重启该发行版，再继续检测。详情见 [WSL2 准备步骤](WSL2.zh-CN.md)。
+
+## 命令行和自动化
+
+只检测，不安装、不保存设置：
+
+```powershell
+.\scripts\windows\install-workbench.ps1 -Runtime Native -CheckOnly -Json
+.\scripts\windows\install-workbench.ps1 -Runtime WSL2 -Distribution Ubuntu-24.04 -LinuxUser yourname -CheckOnly -Json
+```
+
+退出码 `0` 表示本轮检测通过，`2` 表示需要准备环境或用户退出。JSON 按检查项给出 `ok`、原因、安装动作标识和官方入口，缺失项不会被当成已就绪。检测仅使用本机状态，不查询软件最新版本。
+
+已准备环境可无交互安装；任一依赖缺失即停止，不会代替用户安装系统组件：
+
+```powershell
+.\scripts\windows\install-workbench.ps1 -Profile web -Runtime Native -NonInteractive
+.\scripts\windows\install-workbench.ps1 -Profile web -Runtime WSL2 -Distribution Ubuntu-24.04 -LinuxUser yourname -NonInteractive
+```
+
+安装本地包可加 `-Package C:\path\workbench.tgz`。启动脚本接受 `-Profile`、`-HostAddress`、`-Port`、`-NoOpen`，也可为本次启动指定 `-Runtime`。默认环境保存在 DSH 目录的 `science-windows/<profile>.json`，不会覆盖项目已保存的计算环境。
 
 从源码生成并安装当前包：
 
 ```powershell
 python scripts/workbench/package.py
-.\scripts\windows\install-workbench.ps1 -Package (Resolve-Path .\dist\dsh-science-workbench-0.10.0-dev.21.tgz).Path
+.\scripts\windows\install-workbench.cmd -Package (Resolve-Path .\dist\dsh-science-workbench-0.10.0-dev.22.tgz).Path
 ```
 
 ## 路径与运行环境
@@ -82,7 +107,7 @@ Windows OpenSSH 用于连接已配置的 Linux SSH/Slurm 后端。身份文件�
 
 ## 测试
 
-仓库的 [Windows native 工作流](https://github.com/randomnamec/ds-science/actions/workflows/windows-native.yml) 使用真实 Windows Server 2025 x64 托管机器，安装 Node.js 24、Python 3.12、R 和配套 DSH。检查项目包括 PowerShell/ConPTY 输入输出与尺寸调整、中文和空格路径、私有文件与签名密钥读取限制、网络隔离、Python/R 任务、R 绘图、超时与取消、授权撤销、子进程清理、CPU/内存限制、并发任务权限和成果收集。还会实际构建产品包和仓库根包，通过 Windows 脚本安装到干净的 DSH profile，启动服务并检查科研工具注册。
+仓库的 [Windows native 工作流](https://github.com/randomnamec/ds-science/actions/workflows/windows-native.yml) 使用真实 Windows Server 2025 x64 托管机器，安装 Node.js 24、Python 3.12、R 和配套 DSH。安装向导检查包含真实依赖检测、原生/WSL2 选择、缺失依赖和不兼容版本、只读 JSON 检查、取消安装、中文及特殊字符参数和探测超时。检查项目还包括 PowerShell/ConPTY 输入输出与尺寸调整、中文和空格路径、私有文件与签名密钥读取限制、网络隔离、Python/R 任务、R 绘图、超时与取消、授权撤销、子进程清理、CPU/内存限制、并发任务权限和成果收集。还会实际构建产品包和仓库根包，通过 Windows 脚本安装到干净的 DSH profile，启动服务并检查科研工具注册。
 
 在已有对应环境的 Windows 机器上运行：
 
@@ -90,6 +115,7 @@ Windows OpenSSH 用于连接已配置的 Linux SSH/Slurm 后端。身份文件�
 node --test tests/workbench/platform.test.mjs
 python tests/workbench/windows_compute_test.py
 node --test tests/workbench/windows-service.test.mjs
+python tests/workbench/windows_setup_test.py
 python tests/workbench/windows_launcher_test.py
 python tests/workbench/windows_host_test.py
 ```
