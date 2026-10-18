@@ -10,6 +10,7 @@ import { hash } from '../store.mjs';
 export function rpcJSON(executable,args,request,{timeoutMs=30000,env={},maxBytes=4*1024*1024}={}){
   return new Promise((accept,reject)=>{
     const child=spawn(executable,args,{env:{...nativeEnvironment(),...env},windowsHide:true,stdio:['pipe','pipe','pipe'],shell:false});
+    child.stdout.setEncoding('utf8');child.stderr.setEncoding('utf8');
     let out='',err='',settled=false;
     const finish=(error,result)=>{if(settled)return;settled=true;clearTimeout(timer);error?reject(error):accept(result);};
     const timer=setTimeout(()=>{child.kill('SIGKILL');finish(new Error('SCIENCE_COMPUTE_RPC_TIMEOUT_RESULT_UNKNOWN'));},timeoutMs);

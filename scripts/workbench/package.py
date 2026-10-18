@@ -316,7 +316,7 @@ def main() -> None:
             if path.is_dir()
             else [path]
         )
-    files = sorted(set(files))
+    files = sorted(set(files), key=lambda path: path.relative_to(PACKAGE_ROOT).as_posix())
     for resource in ['schemas/evidence.schema.json','schemas/claim.schema.json','schemas/source.schema.json','schemas/search-log.schema.json','schemas/synthesis.schema.json','schemas/review-v2.schema.json','src/prompts/scientific-contract.mjs','src/prompts/scientific-review.mjs']:
         require(PACKAGE_ROOT / resource in files, f"Scientific runtime resource missing from publication set: {resource}")
     for path in files:

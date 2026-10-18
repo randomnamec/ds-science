@@ -137,22 +137,36 @@ def atomic_json(path, data):
         if os.path.exists(temporary): os.unlink(temporary)
 
 
+def trusted_control_path(value):
+    path = Path(value)
+    require(path.is_absolute(), "UNSAFE_CONTROL_PATH")
+    if os.name == "nt":
+        # NTFS short (8.3) names are aliases, not junctions. Reject real reparse
+        # points before canonicalizing; Node and Python expand short names differently.
+        for parent in [path, *path.parents]:
+            require(not parent.stat().st_file_attributes & 0x400, "UNSAFE_CONTROL_REPARSE_POINT")
+        return path.resolve(strict=True)
+    require(path.resolve() == path and not path.is_symlink(), "UNSAFE_CONTROL_PATH")
+    return path
+
+
 def load_policy(path):
-    path = Path(path)
-    require(path.is_absolute() and path.resolve() == path and not path.is_symlink(), "UNSAFE_POLICY_PATH")
+    path = trusted_control_path(path)
     private_path(path)
     policy = json.loads(path.read_text(encoding="utf-8"))
-    secret = Path(policy["key_path"])
-    require(secret.is_absolute() and secret.resolve() == secret and secret.is_file() and not secret.is_symlink(), "UNSAFE_PERMIT_KEY")
+    secret = trusted_control_path(policy["key_path"])
+    require(secret.is_file(), "UNSAFE_PERMIT_KEY")
     private_path(secret)
     require(policy["type"] in ("local", "ssh", "slurm"), "UNSUPPORTED_BACKEND")
     allowed = {"type", "backend_id", "state_root", "key_path", "executables", "runtime_roots", "language_executables", "scheduler_policy", "verified_node_enforcement", "revoked_grants", "max_health_interval_seconds"}
     require(set(policy) <= allowed, "UNKNOWN_RUNNER_POLICY_FIELD")
-    root = Path(policy["state_root"])
-    require(root.is_dir() and root.resolve() == root and not root.is_symlink(), "UNSAFE_RUNNER_STATE; install/configure through trusted operator")
+    root = trusted_control_path(policy["state_root"])
+    require(root.is_dir(), "UNSAFE_RUNNER_STATE; install/configure through trusted operator")
     private_path(root)
     for mount in ([] if os.name == "nt" else ["/usr"]) + policy.get("runtime_roots", []):
-        require(not root.is_relative_to(Path(mount)) and not Path(policy["key_path"]).is_relative_to(Path(mount)) and not path.is_relative_to(Path(mount)), "POLICY_EXPOSED_BY_RUNTIME_MOUNT")
+        mount = Path(mount).resolve()
+        require(not root.is_relative_to(mount) and not secret.is_relative_to(mount) and not path.is_relative_to(mount), "POLICY_EXPOSED_BY_RUNTIME_MOUNT")
+    policy["state_root"], policy["key_path"] = str(root), str(secret)
     return policy
 
 

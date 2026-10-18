@@ -74,6 +74,9 @@ class WindowsCompute(unittest.TestCase):
     def wait(self,job):
         deadline = time.monotonic()+75
         while time.monotonic()<deadline:
+            log = Path(self.policy['state_root'])/job['id']/'supervisor.log'
+            if log.exists() and '"error":' in log.read_text(encoding='utf-8',errors='replace'):
+                self.fail(log.read_text(encoding='utf-8',errors='replace'))
             status = self.rpc({'action':'status','jobs':[job]})['jobs'][job['id']]
             if status.get('termination_confirmed'): return status
             time.sleep(.25)
@@ -116,10 +119,12 @@ class WindowsCompute(unittest.TestCase):
 
     def test_05_r_native(self):
         self.assertGreater(len(self.policy['executables']),1,'Rscript must be installed for native Windows acceptance')
-        job = self.launch('writeLines("{\\"value\\":42}","result.json")',language='r')
+        job = self.launch('png("figure.png"); plot(1:5,(1:5)^2); dev.off(); writeLines("{\\"value\\":42}","result.json")',language='r',outputs=['result.json','figure.png'])
         self.assertEqual(self.wait(job)['status'],'COMPLETED')
         output = self.rpc({'action':'collect',**job})['artifacts'][0]
         self.assertEqual(json.loads(base64.b64decode(output['base64']))['value'],42)
+        figure = self.rpc({'action':'collect',**job})['artifacts'][1]
+        self.assertEqual(base64.b64decode(figure['base64'])[:8], b'\x89PNG\r\n\x1a\n')
 
     def test_06_memory_and_affinity_limits(self):
         job = self.launch('import ctypes,json,pathlib\nk=ctypes.WinDLL("kernel32",use_last_error=True)\nk.GetCurrentProcess.restype=ctypes.c_void_p\nk.SetProcessAffinityMask.argtypes=[ctypes.c_void_p,ctypes.c_size_t]\nassert not k.SetProcessAffinityMask(k.GetCurrentProcess(),3)\ntry:\n a=bytearray(800*1024*1024)\n raise AssertionError("memory limit bypassed")\nexcept MemoryError: pass\npathlib.Path("result.json").write_text("{}")')
