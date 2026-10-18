@@ -126,6 +126,8 @@ class WindowsCompute(unittest.TestCase):
 
     def test_05_r_native(self):
         self.assertGreater(len(self.policy['executables']),1,'Rscript must be installed for native Windows acceptance')
+        for directory in self.policy['runtime_roots']:
+            print('RUNTIME_ACL',directory,subprocess.check_output(['icacls.exe',directory]).decode('utf-8',errors='replace'),flush=True)
         job = self.launch('png("figure.png"); plot(1:5,(1:5)^2); dev.off(); writeLines("{\\"value\\":42}","result.json"); writeLines(normalizePath(tempdir(),winslash="/"),"temp.txt")',language='r',outputs=['result.json','figure.png','temp.txt'])
         self.assertEqual(self.wait(job)['status'],'COMPLETED')
         output = self.rpc({'action':'collect',**job})['artifacts'][0]

@@ -142,6 +142,7 @@ def assert_private(path):
 class Container:
     def __init__(self, name):
         self.name, self.sid, self.grants = name, P(), []
+        self.permission_warnings = []
         code = create_profile(name, name, 'Science Workbench compute task', None, 0, C.byref(self.sid))
         if code != 0:
             # Crash recovery may find an existing profile with this job's name.
@@ -160,7 +161,9 @@ class Container:
         if result.returncode:
             # Program Files may already permit AppContainer reads while denying
             # ACL edits to a regular user. The OS still checks every actual read.
-            if rights == 'RX': return
+            if rights == 'RX':
+                self.permission_warnings.append(str(path)+': '+result.stderr.decode('utf-8',errors='replace'))
+                return
             result.check_returncode()
         self.grants.append(path)
         if rights == 'M':

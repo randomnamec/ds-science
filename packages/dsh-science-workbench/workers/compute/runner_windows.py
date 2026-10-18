@@ -62,7 +62,7 @@ def target_env(spec, work, temporary=None):
 def native_run(policy, spec, work, name, out, err, callback):
     container = win.Container(name)
     job, process, scratch = None, None, None
-    readers, failure = [], None
+    readers, failure, result = [], None, None
     confirmed = False
     try:
         roots = runtime_roots(policy, spec['environment']['executable'])
@@ -129,6 +129,9 @@ def native_run(policy, spec, work, name, out, err, callback):
         if process:
             win.close(process)
         for reader in readers: reader.join(timeout=5)
+        if failure or result not in (None,0):
+            for warning in container.permission_warnings:
+                err.write(('\nRuntime read permission could not be added: '+warning+'\n').encode('utf-8')[-2000:])
         try:
             container.close()
         except Exception as error:
