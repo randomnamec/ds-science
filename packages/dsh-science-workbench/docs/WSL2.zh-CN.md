@@ -72,7 +72,7 @@ Linux 工作目录和计算控制目录分别保存。计算任务只挂载已�
 
 ## 绘图和长任务
 
-WSL2 模式使用 Ubuntu 的 R、ggplot2 与 Shiny。Windows 浏览器通过工作台打开编辑器，控制请求在 WSL 进程的标准输入输出通道中传递，不需要把 Windows 控制端口开放到局域网。Shiny 网页通过 WSL 的 localhost 转发访问；VPN、防火墙或关闭转发可能影响访问，见微软的[网络指南](https://learn.microsoft.com/en-us/windows/wsl/networking)。
+WSL2 终端和 Shiny 编辑器需要允许完整访问的 DSH 会话；科学计算仍按项目授权并在独立隔离环境中运行。WSL2 模式使用 Ubuntu 的 R、ggplot2 与 Shiny。Windows 浏览器通过工作台打开编辑器，控制请求在 WSL 进程的标准输入输出通道中传递，不需要把 Windows 控制端口开放到局域网。Shiny 网页通过 WSL 的 localhost 转发访问；VPN、防火墙或关闭转发可能影响访问，见微软的[网络指南](https://learn.microsoft.com/en-us/windows/wsl/networking)。
 
 科学任务使用 Linux 用户服务和 cgroups 监督，通过 Bubblewrap 限制文件和网络访问。后台保活进程在任务运行时保持 WSL 活动，任务结束且空闲后退出。关闭工作台不会主动取消已提交的计算。取消或超时会停止任务所在的整个进程组。
 

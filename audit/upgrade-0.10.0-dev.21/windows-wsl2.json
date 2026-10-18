@@ -1,0 +1,86 @@
+{
+  "format": "science-windows-wsl2-acceptance/1",
+  "version": "0.10.0-dev.21",
+  "recordedAt": "2026-10-18T06:36:00.621034+00:00",
+  "testedRuntimeCommit": "9e0cfea6f0f9f3cd08d404f02decb447ec4a738d",
+  "result": "PASSED",
+  "ci": {
+    "wsl2": "https://github.com/randomnamec/ds-science/actions/runs/39104181870",
+    "windowsNative": "https://github.com/randomnamec/ds-science/actions/runs/39104181861"
+  },
+  "platform": {
+    "host": "Windows Server 2025 x64",
+    "linux": "Ubuntu 24.04 LTS / WSL2",
+    "linuxAccount": "ordinary user science",
+    "node": "24",
+    "nativePython": "3.12",
+    "dsh": "0.2.1-rc.2"
+  },
+  "checks": [
+    "per-project native/WSL2 selection and persistence",
+    "real Linux Python and R interpreters",
+    "CPU affinity cannot be widened; cgroup memory limit terminates allocation",
+    "private control state and host environment excluded from scientific jobs",
+    "network access denied inside scientific jobs",
+    "cancel and timeout stop detached descendants, verified by host PID",
+    "R PNG and Unicode JSON returned to Windows",
+    "packaged PCA analysis and PNG rendering in both Python and R",
+    "selected Linux package context retained during pre-dispatch recheck",
+    "DSH ConPTY Bash, resize, Unicode paths and file read/preview transport",
+    "Shiny HTTP/WebSocket, separate UI R context and stdio control callback",
+    "switching back preserves existing plot and job backend IDs",
+    "WSL termination recognized as BACKEND_TERMINATED with confirmed termination",
+    "native PowerShell, Python/R computation, AppContainer and Job Object regression",
+    "native installation scripts, saved runtime preference and DSH web profile boot"
+  ],
+  "wslTestResult": {
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+  },
+  "localRegression": {
+    "workbench": {
+      "passed": 154,
+      "failed": 0,
+      "skipped": 3,
+      "skipReason": "Linux live tests on macOS; corresponding cgroup/isolation behavior exercised by real WSL2 integration"
+    },
+    "targetedAfterFinalRPathFix": {
+      "passed": 33,
+      "failed": 0
+    },
+    "computeRunnerContract": {
+      "passed": 11,
+      "failed": 0
+    },
+    "versionSelectionAndExecutor": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "browser": {
+    "target": "actual workspace HTML/CSS/JS with isolated Windows API fixture",
+    "checks": [
+      "save native choice and restore after reload",
+      "save WSL2 choice and restore Linux file source after reload",
+      "375px viewport has no horizontal overflow",
+      "no console errors after clearing and reloading"
+    ],
+    "liveWSLExecution": "verified separately by Windows/WSL2 integration, not by the browser fixture"
+  },
+  "archiveSHA256": {
+    "dsh-science-workbench-0.10.0-dev.21.tgz": "5119ed5ff020210840412d5c0592ccd4de8a75ee19b2a596f6658d3680f0f08f",
+    "dsh-science-workbench-0.10.0-dev.21-root.tgz": "1dacad1af6c5f0427041a2b7c055d823b1a2c125ff7329b466e9ab6ca3b150a6"
+  },
+  "archiveChecks": [
+    "deterministic builder static and publication-set checks",
+    "WSL runtime and documentation bytes match source in both archives"
+  ],
+  "limits": [
+    "Ubuntu 24.04 LTS x64 only; other LTS versions and Windows ARM64 not tested",
+    "official upstream version metadata uses explicitly marked offline fixture; interpreter probes, calculations and image generation are real",
+    "WSL terminals and Shiny require a DSH full-access session; scientific jobs remain separately authorized and isolated",
+    "GPU and hard disk write quotas are not provided by this backend"
+  ]
+}
