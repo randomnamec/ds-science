@@ -22,8 +22,10 @@ jobs:
           r-version: 'release'
       - name: Prepare R metadata dependency
         run: Rscript -e "install.packages('jsonlite', lib=file.path(R.home(), 'library'), repos='https://cloud.r-project.org')"
-      - name: Native Python and R computation
-        run: python tests/workbench/windows_compute_test.py
+      - name: Native R computation and plotting
+        run: python tests/workbench/windows_compute_test.py WindowsCompute.test_05_r_native
+      - name: Native Python computation and isolation
+        run: python tests/workbench/windows_compute_test.py WindowsCompute.test_01_probe_isolation WindowsCompute.test_02_python_hashes_environment_and_results WindowsCompute.test_03_timeout_kills_detached_child WindowsCompute.test_04_unbounded_cancel_and_revocation WindowsCompute.test_06_memory_and_affinity_limits
   windows:
     runs-on: windows-latest
     timeout-minutes: 20

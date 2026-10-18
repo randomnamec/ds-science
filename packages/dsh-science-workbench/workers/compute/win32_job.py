@@ -12,6 +12,8 @@ import re
 import subprocess
 import sys
 import time
+import hashlib
+from contextlib import contextmanager
 from functools import lru_cache
 
 K = C.WinDLL('kernel32', use_last_error=True)
@@ -49,6 +51,11 @@ free_sid = bind(A, 'FreeSid', [P], P)
 sid_text = bind(A, 'ConvertSidToStringSidW', [P, C.POINTER(W.LPWSTR)])
 get_security = bind(A, 'GetNamedSecurityInfoW', [W.LPWSTR, W.DWORD, W.DWORD, C.POINTER(P), P, C.POINTER(P), P, C.POINTER(P)], W.DWORD)
 security_text = bind(A, 'ConvertSecurityDescriptorToStringSecurityDescriptorW', [P, W.DWORD, W.DWORD, C.POINTER(W.LPWSTR), P])
+set_file_security = bind(A, 'SetFileSecurityW', [W.LPCWSTR, W.DWORD, P])
+init_descriptor = bind(A, 'InitializeSecurityDescriptor', [P, W.DWORD])
+set_descriptor_acl = bind(A, 'SetSecurityDescriptorDacl', [P, W.BOOL, P, W.BOOL])
+create_mutex = bind(K, 'CreateMutexW', [P,W.BOOL,W.LPCWSTR], W.HANDLE)
+release_mutex = bind(K, 'ReleaseMutex', [W.HANDLE])
 
 
 def check(ok):
@@ -93,6 +100,51 @@ class StartupInfoEx(C.Structure):
 
 class ProcessInfo(C.Structure):
     _fields_ = [('process',W.HANDLE),('thread',W.HANDLE),('pid',W.DWORD),('tid',W.DWORD)]
+
+
+class Trustee(C.Structure):
+    _fields_ = [('multiple',P),('operation',C.c_int),('form',C.c_int),('kind',C.c_int),('name',P)]
+
+
+class ExplicitAccess(C.Structure):
+    _fields_ = [('permissions',W.DWORD),('mode',C.c_int),('inheritance',W.DWORD),('trustee',Trustee)]
+
+
+set_acl_entries = bind(A, 'SetEntriesInAclW', [W.ULONG,C.POINTER(ExplicitAccess),P,C.POINTER(P)], W.DWORD)
+
+
+@contextmanager
+def acl_lock(path):
+    name = 'Local\\dsscience.acl.'+hashlib.sha256(str(path).casefold().encode()).hexdigest()
+    mutex = create_mutex(None,False,name)
+    check(mutex)
+    acquired = False
+    try:
+        acquired = wait(mutex,10000) in (0,0x80)
+        if not acquired: raise TimeoutError('WINDOWS_ACL_LOCK_TIMEOUT')
+        yield
+    finally:
+        if acquired: release_mutex(mutex)
+        close(mutex)
+
+
+def directory_metadata(path, sid, remove=False):
+    """Update this directory alone; SetFileSecurity never propagates to children."""
+    descriptor, old_acl, new_acl = P(),P(),P()
+    code = get_security(str(path),1,4,None,None,C.byref(old_acl),None,C.byref(descriptor))
+    if code: raise C.WinError(code)
+    try:
+        if not old_acl: raise ValueError('WINDOWS_NULL_DIRECTORY_DACL')
+        entry = ExplicitAccess(0x1200a9,4 if remove else 1,0,Trustee(None,0,0,0,sid))
+        code = set_acl_entries(1,C.byref(entry),old_acl,C.byref(new_acl))
+        if code: raise C.WinError(code)
+        security = C.create_string_buffer(64)
+        check(init_descriptor(security,1))
+        check(set_descriptor_acl(security,True,new_acl,False))
+        check(set_file_security(str(path),4,security))
+    finally:
+        if new_acl: local_free(new_acl)
+        local_free(descriptor)
 
 
 create_process = bind(K, 'CreateProcessW', [W.LPCWSTR,W.LPWSTR,P,P,W.BOOL,W.DWORD,P,W.LPCWSTR,P,C.POINTER(ProcessInfo)])
@@ -150,7 +202,7 @@ def assert_private(path):
 class Container:
     def __init__(self, name):
         self.name, self.sid, self.grants = name, P(), []
-        self.permission_warnings = []
+        self.permission_warnings, self.metadata_grants = [], set()
         code = create_profile(name, name, 'Science Workbench compute task', None, 0, C.byref(self.sid))
         if code != 0:
             # Crash recovery may find an existing profile with this job's name.
@@ -165,8 +217,18 @@ class Container:
 
     def grant(self, path, rights, inherited=True):
         path = Path(path).resolve(strict=True)
-        access = '(OI)(CI)'+rights if inherited else rights
-        result = subprocess.run(['icacls.exe', str(path), '/grant', '*'+self.text+':'+access], capture_output=True)
+        if not inherited:
+            try:
+                with acl_lock(path): directory_metadata(path,self.sid)
+            except OSError as error:
+                self.permission_warnings.append(str(path)+': '+str(error))
+                return
+            self.grants.append(path)
+            self.metadata_grants.add(path)
+            return
+        access = '(OI)(CI)'+rights
+        with acl_lock(path):
+            result = subprocess.run(['icacls.exe', str(path), '/grant', '*'+self.text+':'+access], capture_output=True,timeout=30)
         if result.returncode:
             # Program Files may already permit AppContainer reads while denying
             # ACL edits to a regular user. The OS still checks every actual read.
@@ -175,6 +237,7 @@ class Container:
                 return
             result.check_returncode()
         self.grants.append(path)
+        self.metadata_grants.discard(path)
         if rights == 'M':
             subprocess.run(['icacls.exe', str(path), '/setintegritylevel', '(OI)(CI)L'], capture_output=True, check=True)
 
@@ -188,8 +251,14 @@ class Container:
     def close(self):
         errors = []
         for path in reversed(self.grants):
-            result = subprocess.run(['icacls.exe', str(path), '/remove:g', '*'+self.text], capture_output=True)
-            if result.returncode: errors.append('ACL:'+str(result.returncode))
+            try:
+                with acl_lock(path):
+                    if path in self.metadata_grants:
+                        directory_metadata(path,self.sid,remove=True)
+                    else:
+                        result = subprocess.run(['icacls.exe', str(path), '/remove:g', '*'+self.text], capture_output=True,timeout=30)
+                        if result.returncode: errors.append('ACL:'+str(result.returncode))
+            except Exception as error: errors.append('ACL:'+str(error))
         code = delete_profile(self.name)
         if code: errors.append('PROFILE:'+hex(code & 0xffffffff))
         free_sid(self.sid)
