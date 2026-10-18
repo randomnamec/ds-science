@@ -38,7 +38,7 @@ jobs:
         run: node --test tests/workbench/platform.test.mjs tests/workbench/windows-terminal.test.mjs
       - name: Native Python and R computation
         if: ${{ !cancelled() }}
-        run: python tests/workbench/windows_compute_test.py -f
+        run: python tests/workbench/windows_compute_test.py
       - name: Native ComputeService integration
         if: ${{ !cancelled() }}
         run: node --test tests/workbench/windows-service.test.mjs

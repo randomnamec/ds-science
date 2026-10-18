@@ -54,6 +54,9 @@ class LauncherTest(unittest.TestCase):
         cli=ROOT/'packages/dsh-science-workbench/bin/science.mjs'
         result=subprocess.run(['node',str(cli),'doctor'],capture_output=True,text=True,encoding='utf-8',timeout=60)
         self.assertEqual(result.returncode,0,result.stderr+result.stdout)
+        self.assertEqual(json.loads(result.stdout)['python']['status'],'PROBE_PASS')
+        result=subprocess.run(['node',str(cli),'skills','verify'],capture_output=True,text=True,encoding='utf-8',timeout=60)
+        self.assertEqual(result.returncode,0,result.stderr+result.stdout)
 
     def test_release_archive_on_native_windows(self):
         build = runpy.run_path(str(ROOT/'scripts/workbench/package.py'))['main']
@@ -63,9 +66,6 @@ class LauncherTest(unittest.TestCase):
             archives = list((Path(temporary)/'dist').glob('*.tgz'))
             self.assertEqual(len(archives),1)
             self.assertGreater(archives[0].stat().st_size,100000)
-        self.assertEqual(json.loads(result.stdout)['python']['status'],'PROBE_PASS')
-        result=subprocess.run(['node',str(cli),'skills','verify'],capture_output=True,text=True,encoding='utf-8',timeout=60)
-        self.assertEqual(result.returncode,0,result.stderr+result.stdout)
 
 
 if __name__=='__main__': unittest.main(verbosity=2)
