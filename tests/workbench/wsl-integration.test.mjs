@@ -51,15 +51,20 @@ test('real Windows host + Ubuntu 24.04 WSL2: terminals, managed compute, files a
       const result=JSON.parse((await collect(await run('python',code)))[0]);assert.equal(result.platform,'Linux');assert.equal(result.text,'中文 path');
     });
     await t.test('cancellation and timeout stop complete Linux task trees',async()=>{
-      const code="import subprocess,time,sys\np=subprocess.Popen([sys.executable,'-c','import time;time.sleep(180)'],start_new_session=True)\nprint(p.pid,flush=True)\ntime.sleep(180)";
       for(const timeout of [false,true]){
-        const job=await run('python',code,['result.json'],timeout?{wall_time_seconds:4}:{});let pid;
+        const marker='science-owned-wsl-child-'+count;
+        const code=`import subprocess,time,sys\np=subprocess.Popen([sys.executable,'-c','import time;time.sleep(180)',${JSON.stringify(marker)}],start_new_session=True)\nprint(p.pid,flush=True)\ntime.sleep(180)`;
+        const job=await run('python',code,['result.json'],timeout?{wall_time_seconds:8}:{});let pid;
         for(let i=0;i<50;i++){const logs=await f.compute.logs(f.scope,job.id);if(/^\d+/.test(logs.stdout)){pid=Number(logs.stdout.trim());break;}await delay(100);}
         assert.ok(pid,'child PID recorded');
+        // /proc inside Bubblewrap exposes namespace PIDs. Identify the same
+        // detached child in the host namespace before verifying its removal.
+        const hostPids=JSON.parse(wsl(`import json\nfrom pathlib import Path\nfound=[]\nfor p in Path('/proc').glob('[0-9]*'):\n try:\n  if ${JSON.stringify(marker)}.encode() in (p/'cmdline').read_bytes().split(b'\\0'): found.append(int(p.name))\n except (OSError,ProcessLookupError): pass\nprint(json.dumps(found))`));
+        assert.equal(hostPids.length,1,'live detached child exists in host namespace');
         if(!timeout)await f.compute.cancel(f.scope,job.id);
         let status;for(let i=0;i<80;i++){status=await f.compute.status(f.scope,job.id);if(status.termination_confirmed)break;await delay(100);}
         assert.equal(status.termination_confirmed,true,JSON.stringify(status));assert.equal(status.status,timeout?'TIMEOUT':'CANCELLED');
-        assert.equal(wsl(`from pathlib import Path;print(Path('/proc/${pid}').exists())`),'False');
+        assert.equal(wsl(`from pathlib import Path;print(Path('/proc/${hostPids[0]}').exists())`),'False');
       }
     });
     await t.test('Linux cgroup memory limit terminates oversized allocation',async()=>{

@@ -58,7 +58,7 @@ export class WSLBackend extends SSHBackend {
     return [wslExecutable(),...this.args,'--cd',root+(path?'/'+path:''),'--exec','/bin/bash','-l'];
   }
   async environment(language,packages,options={}){return this.request({action:'environment',language,packages,...options.executable?{executable:options.executable}:{},overrides:options.env??{}});}
-  async openUI({secret,environment,onControl}){
+  async openUI({secret,executable,environment,onControl}){
     await this.prepare();this.keepAlive();
     const child=this.spawnProcess(wslExecutable(),this.argv('ui'),{env:nativeEnvironment(),windowsHide:true,stdio:['pipe','pipe','pipe']});
     let buffer='',stderr='',settled=false,resolveStarted,rejectStarted;
@@ -81,7 +81,7 @@ export class WSLBackend extends SSHBackend {
     child.stdin.on('error',()=>{});
     const done=new Promise(accept=>{child.once('error',error=>{clearTimeout(timer);rejectStarted(error);accept({exitCode:null});});child.once('close',code=>{clearTimeout(timer);if(!settled)rejectStarted(Error('SCIENCE_WSL_SHINY_UNAVAILABLE:'+stderr));accept({exitCode:code});});});
     const handle={done,terminate:()=>child.stdin.end(),collected:{stderr:{readFrom:()=>({text:stderr})}}};
-    child.stdin.write(JSON.stringify({secret,environment})+'\n');
+    child.stdin.write(JSON.stringify({secret,executable,environment})+'\n');
     try{return {handle,port:await started};}catch(error){child.stdin.end();await done;throw error;}
   }
   // The detached anchor owns its Linux lifetime and exits after jobs finish.

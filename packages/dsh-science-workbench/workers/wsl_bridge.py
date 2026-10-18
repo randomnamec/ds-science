@@ -176,7 +176,12 @@ def ui(policy_path):
     environment.update(SCIENCE_SHINY_PORT=str(port), SCIENCE_CONTROL_PORT=str(server.server_address[1]), SCIENCE_SHINY_SECRET=secret,
                        R_PROFILE_USER="/dev/null", R_ENVIRON_USER="/dev/null")
     app = Path(__file__).parent.parent / "shiny/app.R"
-    process = subprocess.Popen(["/usr/bin/Rscript", "--vanilla", str(app)], cwd=policy_path.parent, env=environment,
+    # The UI uses its own selected R context, separate from scientific jobs.
+    executable = request["executable"]
+    runner = runtime()
+    runner.environment_probe(runner.load_policy(policy_path), "r", ["jsonlite", "shiny", "httpuv", "curl"], executable=executable,
+                             overrides={k: v for k, v in environment.items() if k in ("R_LIBS_USER", "R_LIBS")})
+    process = subprocess.Popen([executable, "--vanilla", str(app)], cwd=policy_path.parent, env=environment,
                                stdin=subprocess.DEVNULL, stdout=sys.stderr, stderr=sys.stderr, start_new_session=True)
 
     def read_replies():

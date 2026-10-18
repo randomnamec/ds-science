@@ -11,7 +11,7 @@ export class ShinyService {
  async open(scope){if(this.opening.has(scope.session))return this.opening.get(scope.session);const pending=this.start(scope);this.opening.set(scope.session,pending);try{return await pending;}finally{this.opening.delete(scope.session);}}
  async start(scope){
   if(this.live.has(scope.session))return {status:'RUNNING',url:this.live.get(scope.session).url};
-  const s=this.service;if(!s.compute)fail('SCIENCE_COMPUTE_SERVICE_REQUIRED');const backendId=s.compute.defaultBackend(scope),backend=s.compute.backend(backendId),wsl=backend.type==='wsl';s.compute.requireOperation(scope,backendId,'port_forward');if(wsl&&s.kernels.policy(scope).mode!=='danger-full-access')fail('WORKSPACE_REMOTE_REQUIRES_FULL_ACCESS_SESSION');const check=wsl?await s.compute.versionGate(scope,backend,{id:'shiny:'+scope.session,language:'r',code:'',packages:['jsonlite','shiny','httpuv','curl'],builtin:true},{}):await s.versions.gate(scope,{language:'r',packages:['jsonlite','shiny','httpuv','curl'],taskId:'shiny:'+scope.session,role:'UI'});if(check.status!=='READY')return {status:check.status,checkId:check.id,url:`/science?session=${encodeURIComponent(scope.session)}#${check.id}`,software:check.software};
+  const s=this.service;if(!s.compute)fail('SCIENCE_COMPUTE_SERVICE_REQUIRED');const backendId=s.compute.defaultBackend(scope),backend=s.compute.backend(backendId),wsl=backend.type==='wsl';s.compute.requireOperation(scope,backendId,'port_forward');if(wsl&&s.kernels.policy(scope).mode!=='danger-full-access')fail('WORKSPACE_REMOTE_REQUIRES_FULL_ACCESS_SESSION');const check=wsl?await s.compute.versionGate(scope,backend,{id:'shiny:'+scope.session,language:'r',code:'',packages:['jsonlite','shiny','httpuv','curl'],builtin:true},{role:'UI'}):await s.versions.gate(scope,{language:'r',packages:['jsonlite','shiny','httpuv','curl'],taskId:'shiny:'+scope.session,role:'UI'});if(check.status!=='READY')return {status:check.status,checkId:check.id,url:`/science?session=${encodeURIComponent(scope.session)}#${check.id}`,software:check.software};
   const secret=randomBytes(32).toString('hex');let shinyPort=await port();
   const record=s.store.create('plot-service',scope,{status:'STARTING',url:`/science/plots/${encodeURIComponent(scope.session)}/`,engine:'R_SHINY',started:now()});
   // Private control channel: ephemeral credential in process memory only, session-scoped.
@@ -39,7 +39,7 @@ export class ShinyService {
   try{
    let handle,confined;
    if(wsl){
-    const result=await s.compute.adapter(backendId).openUI({secret,environment:{R_LIBS_USER:(check.lockedEnvironment.libraryPaths??[]).join(':')},onControl:async(path,body)=>{
+    const result=await s.compute.adapter(backendId).openUI({secret,executable:check.lockedEnvironment.executorPath??check.lockedEnvironment.identity.path,environment:{R_LIBS_USER:(check.lockedEnvironment.libraryPaths??[]).join(':')},onControl:async(path,body)=>{
       if(typeof path!=='string'||!/^\/[a-z-]+$/.test(path))fail('SCIENCE_SHINY_CONTROL_ACTION_INVALID');
       const response=await fetch(`http://127.0.0.1:${control.address().port}${path}`,{method:'POST',headers:{'x-science-control':secret,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(30000)});
       const value=await response.json();if(!response.ok)fail(value.error??'SCIENCE_SHINY_CONTROL_FAILED');return value;

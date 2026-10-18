@@ -138,7 +138,7 @@ export class ComputeService{
   async versionGate(scope,backend,code,args){
     if(backend.type==='local')return this.service.versions.gate(scope,{language:code.language,code:code.builtin?'':code.code,packages:code.packages??[],checkId:args.check_id,taskId:code.version_task_id??args.workflow_id??code.id});
     this.requireOperation(scope,backend.id,'probe');this.requireOperation(scope,backend.id,'connect');
-    return this.versionPolicy(backend).gate(scope,{language:code.language,code:code.builtin?'':code.code,packages:code.packages??[],checkId:args.check_id,taskId:code.version_task_id??args.workflow_id??code.id});
+    return this.versionPolicy(backend).gate(scope,{language:code.language,code:code.builtin?'':code.code,packages:code.packages??[],checkId:args.check_id,taskId:code.version_task_id??args.workflow_id??code.id,role:args.role??'COMPUTE'});
   }
   versionPolicy(backend){
     if(backend.type==='local')return this.service.versions;
@@ -174,7 +174,7 @@ export class ComputeService{
     this.requireOperation(scope,backend.id,'probe');const gate=await this.versionGate(scope,backend,code,args);if(gate.status!=='READY')return {status:gate.status,check_id:gate.id,software:gate.software};
     this.adapter(backend.id).validatePlan(spec);
     const executable=gate.lockedEnvironment.executorPath??gate.lockedEnvironment.identity.path;
-    const executionEnv=backend.type==='local'?this.service.versions.execution(scope,code.language).env??{}:backend.environment_env??{};
+    const executionEnv=this.localTarget(backend)?this.versionPolicy(backend).execution(scope,code.language).env??{}:backend.environment_env??{};
     const environment={fingerprint:gate.lockedEnvironment.fingerprint,locked:gate.lockedEnvironment,executable,executable_hash:gate.lockedEnvironment.identity.sha256,env:{...code.language==='r'?{R_LIBS_USER:(gate.lockedEnvironment.libraryPaths??[]).join(backend.type==='local'?delimiter:':')}:{},...executionEnv}};
     const full={...spec,code_review_id:codeReview.id,environment,check_id:gate.id,health_interval_seconds:limits.health_interval_seconds,grant_id:grant.id,external_limits:backend.external_limits??null};
     let transferEvidence=null;
