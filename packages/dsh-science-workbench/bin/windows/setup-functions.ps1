@@ -60,7 +60,9 @@ function Invoke-SetupProbe([string]$File, [string[]]$Arguments, [string]$InputTe
     }
     # CommandLineToArgvW quoting, including trailing backslashes and literal quotes.
     $quoted = foreach ($argument in $Arguments) {
-        '"' + ([regex]::Replace([regex]::Replace($argument, '(\\*)"', '$1$1\"'), '(\\+)$', '$1$1')) + '"'
+        # wsl.exe parses its own options; quoting a simple option makes it a Linux command.
+        if ($argument -and $argument -notmatch '[\s"]') { $argument }
+        else { '"' + ([regex]::Replace([regex]::Replace($argument, '(\\*)"', '$1$1\"'), '(\\+)$', '$1$1')) + '"' }
     }
     $info = New-Object Diagnostics.ProcessStartInfo
     $info.FileName = $File
@@ -220,12 +222,13 @@ function Invoke-WorkbenchSetupAction([string]$Action, [string]$Distribution, [st
             $arguments = @('--distribution',$Distribution)
             if ($LinuxUser) { $arguments += @('--user',$LinuxUser) }
             # Keep stdin attached for sudo password prompts; stage fixed code privately.
-            $copy = 'umask 077; f=$(mktemp /tmp/science-setup.XXXXXXXX); cat > "$f"; printf "%s\n" "$f"'
             $content = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'setup-wsl-ubuntu.sh')) -replace "`r`n", "`n"
-            $result = Invoke-SetupProbe (Join-Path $env:SystemRoot 'System32\wsl.exe') ($arguments + @('--exec','/bin/sh','-c',$copy)) $content
+            $result = Invoke-SetupProbe (Join-Path $env:SystemRoot 'System32\wsl.exe') ($arguments + @('--exec','/usr/bin/mktemp','/tmp/science-setup.XXXXXXXX'))
             $temporary = $result.text.Trim()
             if ($result.code -ne 0 -or $temporary -notmatch '^/tmp/science-setup\.[A-Za-z0-9]+$') { throw 'Could not prepare Ubuntu setup script.' }
             try {
+                $copy = Invoke-SetupProbe (Join-Path $env:SystemRoot 'System32\wsl.exe') ($arguments + @('--exec','/bin/dd',"of=$temporary",'status=none')) $content
+                if ($copy.code -ne 0) { throw 'Could not copy Ubuntu setup script.' }
                 & (Join-Path $env:SystemRoot 'System32\wsl.exe') @arguments --exec /bin/bash $temporary
                 if ($LASTEXITCODE -eq 10) { Write-Host "systemd is configured. Close Ubuntu tasks, run 'wsl --terminate $Distribution', then reopen this guide." }
                 elseif ($LASTEXITCODE -ne 0) { Write-Host 'Ubuntu setup did not finish. Review the error and retry.' }
