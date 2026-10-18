@@ -78,7 +78,11 @@ class WindowsCompute(unittest.TestCase):
             if log.exists() and '"error":' in log.read_text(encoding='utf-8',errors='replace'):
                 self.fail(log.read_text(encoding='utf-8',errors='replace'))
             status = self.rpc({'action':'status','jobs':[job]})['jobs'][job['id']]
-            if status.get('termination_confirmed'): return status
+            if status.get('termination_confirmed'):
+                if status['status']=='FAILED':
+                    details = Path(self.policy['state_root'])/job['id']/'stderr.log'
+                    self.fail('Native task failed: '+details.read_text(encoding='utf-8',errors='replace'))
+                return status
             time.sleep(.25)
         log = Path(self.policy['state_root'])/job['id']/'supervisor.log'
         self.fail('Job did not finish: '+log.read_text(errors='replace'))

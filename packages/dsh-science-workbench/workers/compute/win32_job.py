@@ -236,9 +236,14 @@ def spawn(argv, cwd, env, job, container, stdout, stderr):
                 check(assign_job(job.handle, target.process))
                 if resume(target.thread) == 0xffffffff:
                     raise C.WinError(C.get_last_error())
-            except BaseException:
-                terminate_process(target.process, 1)
-                close(target.process)
+            except BaseException as error:
+                try:
+                    check(terminate_process(target.process, 1))
+                    check(wait(target.process, 10000) == 0)
+                except BaseException:
+                    error.termination_confirmed = False
+                finally:
+                    close(target.process)
                 raise
             return target.process
         finally:

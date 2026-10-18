@@ -519,7 +519,7 @@ def environment_probe(policy, language, packages, executable=None, overrides=Non
     script = Path(__file__).resolve().parent.parent / ("software_probe.py" if language == "python" else "software_probe.R")
     allowed = {"R_LIBS_USER", "R_LIBS", "PYTHONPATH", "CONDA_PREFIX"}
     require(set(overrides or {}) <= allowed, "UNSAFE_COMPUTE_ENV")
-    r = command([executable] + (["-B"] if language == "python" else ["--vanilla"]) + [str(script), json.dumps({"packages": packages})], timeout=30, env_extra={"PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": "", "R_ENVIRON_SITE": "/dev/null", "R_PROFILE_SITE": "/dev/null", "R_ENVIRON_USER": "/dev/null", "R_PROFILE_USER": "/dev/null", **(overrides or {})})
+    r = command([executable] + (["-B"] if language == "python" else ["--vanilla"]) + [str(script), json.dumps({"packages": packages})], timeout=30, env_extra={"PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": "", "R_ENVIRON_SITE": os.devnull, "R_PROFILE_SITE": os.devnull, "R_ENVIRON_USER": os.devnull, "R_PROFILE_USER": os.devnull, **(overrides or {})})
     require(r.returncode == 0, "REMOTE_ENVIRONMENT_PROBE_FAILED")
     env = json.loads(r.stdout)
     env["identity"]["sha256"] = digest(Path(executable).read_bytes())

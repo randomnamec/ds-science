@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -60,7 +61,8 @@ def target_env(spec, work):
 def native_run(policy, spec, work, name, out, err, callback):
     container = win.Container(name)
     job, process = None, None
-    readers = []
+    readers, failure = [], None
+    confirmed = False
     try:
         for root in runtime_roots(policy, spec['environment']['executable']):
             container.grant(root, 'RX')
@@ -94,18 +96,30 @@ def native_run(policy, spec, work, name, out, err, callback):
             if reason or result is not None:
                 # A successful parent does not leave detached descendants running.
                 job.stop()
-                return result if result is not None else 1, reason
+                result = result if result is not None else 1
+                break
             time.sleep(.1)
+    except Exception as error:
+        failure = error
     finally:
-        if job:
-            try:
-                job.stop()
-            finally:
-                job.close()
+        try:
+            if job: job.stop()
+            confirmed = True
+        except Exception as error:
+            failure = failure or error
+        finally:
+            if job: job.close()
         if process:
             win.close(process)
         for reader in readers: reader.join(timeout=5)
-        container.close()
+        try:
+            container.close()
+        except Exception as error:
+            failure = failure or error
+    if failure:
+        failure.termination_confirmed = confirmed and getattr(failure, 'termination_confirmed', True)
+        raise failure
+    return result,reason
 
 
 def prepare_work(path, spec):
@@ -130,14 +144,23 @@ def probe(policy):
     hidden = test/'private.txt'
     hidden.write_text('not for compute', encoding='utf-8')
     work = test/'work'; work.mkdir()
-    code = 'import pathlib,socket,os\ntry:\n pathlib.Path('+repr(str(hidden))+').read_bytes()\n raise AssertionError("private file readable")\nexcept PermissionError: pass\ns=socket.socket()\ntry:\n s.connect(("127.0.0.1",9))\n raise AssertionError("network allowed")\nexcept OSError as e:\n assert e.winerror==10013,repr(e)\npathlib.Path("ok.txt").write_text("isolated")\nprint("WINDOWS_ISOLATION_OK")\n'
+    # Probe a live listener, not an unused port. Windows may reject an isolated
+    # connection with WSAEACCES or WSAECONNREFUSED, depending on its WFP rules.
+    listener = socket.socket()
+    listener.bind(('0.0.0.0',0)); listener.listen(8)
+    hosts = {'127.0.0.1'}
+    hosts.update(row[4][0] for row in socket.getaddrinfo(socket.gethostname(),None,socket.AF_INET))
+    addresses = [(host,listener.getsockname()[1]) for host in sorted(hosts)]
+    for address in addresses:
+        with socket.create_connection(address,timeout=3): pass
+    code = 'import pathlib,socket,os\ntry:\n pathlib.Path('+repr(str(hidden))+').read_bytes()\n raise AssertionError("private file readable")\nexcept PermissionError: pass\nfor address in '+repr(addresses)+':\n s=socket.socket(); s.settimeout(3)\n try:\n  s.connect(address)\n  raise AssertionError("network allowed")\n except OSError as e:\n  assert e.winerror in (10013,10061),repr(e)\n finally: s.close()\npathlib.Path("ok.txt").write_text("isolated")\nprint("WINDOWS_ISOLATION_OK")\n'
     spec = {'code':code,'language':'python','inputs':[], 'environment':{'executable':sys.executable},'resources':{'cpus':1,'memory_mb':512}}
     try:
         prepare_work(work, spec)
         with (test/'stdout').open('wb') as out, (test/'stderr').open('wb') as err:
             result,reason = native_run(policy, spec, work, 'dsscience.probe.'+uuid.uuid4().hex, out, err,
                                       lambda job,started: 'TIMEOUT' if time.monotonic()-started>30 else None)
-        core.require(result==0 and reason is None and (work/'outputs'/'ok.txt').read_text()=='isolated', 'WINDOWS_ISOLATION_PROBE_FAILED:'+ (test/'stderr').read_text(errors='replace')[-2000:])
+        core.require(result==0 and reason is None and (work/'outputs'/'ok.txt').read_text()=='isolated', 'WINDOWS_ISOLATION_PROBE_FAILED:'+ (test/'stderr').read_text(encoding='utf-8',errors='replace')[-2000:])
         return {'runner_version':'compute-runner/3','scheduler':'none','capabilities':{
             'enforcement':dict.fromkeys(('filesystem','network','process_tree','wall_time','cpu','memory','monitoring','cost'),True)|{'disk':False,'gpu':False},
             'available_resources':{'cpus':min(os.cpu_count() or 1,64),'gpus':0},
@@ -145,10 +168,11 @@ def probe(policy):
             'isolation':'APPCONTAINER_NO_NETWORK_CAPABILITIES','resume':False,'disk':'ADMISSION_AND_COLLECTION_LIMIT_ONLY',
             'self_test':'PRIVATE_FILE_DENIED_NETWORK_DENIED_OUTPUT_WRITTEN'}}
     finally:
+        listener.close()
         shutil.rmtree(test, ignore_errors=True)
 
 
-def execute(policy, path):
+def execute_task(policy, path):
     request = json.loads((path/'request.json').read_text(encoding='utf-8'))
     spec,permit = request['spec'],request['permit']
     # Inputs remain in the protected control root until validation finishes.
@@ -183,6 +207,20 @@ def execute(policy, path):
         shutil.copyfile(source, target)
     core.atomic_json(path/'result.json', {'exit_code':result,'status':reason or ('COMPLETED' if result==0 else 'FAILED'),
                                        'termination_confirmed':True,'ended':time.time()})
+
+
+def execute(policy, path):
+    # Validation failures occur before launch; native_run attaches proof of Job
+    # termination to later failures. Never release a reservation on stale state.
+    core.require(path == core.job_path(policy, path.name), 'INVALID_WINDOWS_EXECUTE_PATH')
+    try:
+        execute_task(policy, path)
+    except Exception as error:
+        core.atomic_json(path/'result.json', {'exit_code':1, 'status':'FAILED',
+            'termination_confirmed':getattr(error, 'termination_confirmed', True), 'ended':time.time()})
+        with (path/'stderr.log').open('ab') as log:
+            log.write(('\nSupervisor: '+str(error)+'\n').encode('utf-8')[-4000:])
+        raise
 
 
 def submit(policy, request, policy_path):
