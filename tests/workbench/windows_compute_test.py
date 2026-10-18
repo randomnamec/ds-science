@@ -128,6 +128,33 @@ class WindowsCompute(unittest.TestCase):
         self.assertGreater(len(self.policy['executables']),1,'Rscript must be installed for native Windows acceptance')
         for directory in self.policy['runtime_roots']:
             print('RUNTIME_ACL',directory,subprocess.check_output(['icacls.exe',directory]).decode('utf-8',errors='replace'),flush=True)
+        r_home = subprocess.check_output([self.policy['executables'][1],'--vanilla','-e','cat(R.home())'],text=True).strip()
+        diagnostic = '''import os,json,pathlib,ctypes
+k=ctypes.WinDLL('kernel32',use_last_error=True)
+k.CreateFileW.argtypes=[ctypes.c_wchar_p,ctypes.c_ulong,ctypes.c_ulong,ctypes.c_void_p,ctypes.c_ulong,ctypes.c_ulong,ctypes.c_void_p]
+k.CreateFileW.restype=ctypes.c_void_p
+k.GetFinalPathNameByHandleW.argtypes=[ctypes.c_void_p,ctypes.c_wchar_p,ctypes.c_ulong,ctypes.c_ulong]
+k.GetLongPathNameW.argtypes=[ctypes.c_wchar_p,ctypes.c_wchar_p,ctypes.c_ulong]
+k.CloseHandle.argtypes=[ctypes.c_void_p]
+report={}
+for p in PATHS:
+ row={}
+ for name,fn in [('list',lambda:len(os.listdir(p))),('realpath',lambda:os.path.realpath(p,strict=True))]:
+  try:row[name]=fn()
+  except OSError as e:row[name]=str(e)
+ buf=ctypes.create_unicode_buffer(4096)
+ n=k.GetLongPathNameW(p,buf,4096);row['long']=[n,buf.value,ctypes.get_last_error()]
+ h=k.CreateFileW(p,0,7,None,3,0x02000002,None);row['handle']=[h,ctypes.get_last_error()]
+ if h not in (None,ctypes.c_void_p(-1).value):
+  for flags in (0,8):
+   n=k.GetFinalPathNameByHandleW(h,buf,4096,flags);row['final'+str(flags)]=[n,buf.value,ctypes.get_last_error()]
+  k.CloseHandle(h)
+ report[p]=row
+pathlib.Path('result.json').write_text(json.dumps(report))
+'''.replace('PATHS',repr([r_home,str(Path(r_home)/'library'),str(Path(r_home)/'library/compiler')]))
+        probe = self.launch(diagnostic)
+        self.wait(probe)
+        print('R_DIRECTORY_DIAGNOSTIC',base64.b64decode(self.rpc({'action':'collect',**probe})['artifacts'][0]['base64']).decode(),flush=True)
         job = self.launch('png("figure.png"); plot(1:5,(1:5)^2); dev.off(); writeLines("{\\"value\\":42}","result.json"); writeLines(normalizePath(tempdir(),winslash="/"),"temp.txt")',language='r',outputs=['result.json','figure.png','temp.txt'])
         self.assertEqual(self.wait(job)['status'],'COMPLETED')
         output = self.rpc({'action':'collect',**job})['artifacts'][0]
