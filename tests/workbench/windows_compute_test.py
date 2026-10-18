@@ -123,12 +123,16 @@ class WindowsCompute(unittest.TestCase):
 
     def test_05_r_native(self):
         self.assertGreater(len(self.policy['executables']),1,'Rscript must be installed for native Windows acceptance')
-        job = self.launch('png("figure.png"); plot(1:5,(1:5)^2); dev.off(); writeLines("{\\"value\\":42}","result.json")',language='r',outputs=['result.json','figure.png'])
+        job = self.launch('png("figure.png"); plot(1:5,(1:5)^2); dev.off(); writeLines("{\\"value\\":42}","result.json"); writeLines(normalizePath(tempdir(),winslash="/"),"temp.txt")',language='r',outputs=['result.json','figure.png','temp.txt'])
         self.assertEqual(self.wait(job)['status'],'COMPLETED')
         output = self.rpc({'action':'collect',**job})['artifacts'][0]
         self.assertEqual(json.loads(base64.b64decode(output['base64']))['value'],42)
         figure = self.rpc({'action':'collect',**job})['artifacts'][1]
         self.assertEqual(base64.b64decode(figure['base64'])[:8], b'\x89PNG\r\n\x1a\n')
+        scratch = self.rpc({'action':'collect',**job})['artifacts'][2]
+        temporary = base64.b64decode(scratch['base64']).decode('utf-8').strip()
+        self.assertNotIn(' ',temporary)
+        self.assertFalse(Path(temporary).parent.exists(),'R scratch folder was not removed')
 
     def test_06_memory_and_affinity_limits(self):
         job = self.launch('import ctypes,json,pathlib\nk=ctypes.WinDLL("kernel32",use_last_error=True)\nk.GetCurrentProcess.restype=ctypes.c_void_p\nk.SetProcessAffinityMask.argtypes=[ctypes.c_void_p,ctypes.c_size_t]\nk.GetProcessAffinityMask.argtypes=[ctypes.c_void_p,ctypes.POINTER(ctypes.c_size_t),ctypes.POINTER(ctypes.c_size_t)]\nk.SetProcessAffinityMask(k.GetCurrentProcess(),3)\na,b=ctypes.c_size_t(),ctypes.c_size_t()\nassert k.GetProcessAffinityMask(k.GetCurrentProcess(),ctypes.byref(a),ctypes.byref(b))\nassert a.value.bit_count()==1,("affinity widened",a.value)\ntry:\n allocation=bytearray(800*1024*1024)\n raise AssertionError("memory limit bypassed")\nexcept MemoryError: pass\npathlib.Path("result.json").write_text("{}")')

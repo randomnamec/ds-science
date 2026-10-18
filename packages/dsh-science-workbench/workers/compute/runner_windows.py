@@ -65,20 +65,25 @@ def native_run(policy, spec, work, name, out, err, callback):
     readers, failure = [], None
     confirmed = False
     try:
-        for root in runtime_roots(policy, spec['environment']['executable']):
+        roots = runtime_roots(policy, spec['environment']['executable'])
+        for root in roots:
             container.grant(root, 'RX')
+        if spec['language']=='r':
+            for library in spec['environment'].get('locked',{}).get('libraryPaths',[]):
+                path = Path(library).resolve(strict=True)
+                core.require(any(path.is_relative_to(root) for root in roots), 'WINDOWS_R_LIBRARY_OUTSIDE_RUNTIME_ROOTS')
+                # R installations can protect the library ACL from inheritance.
+                container.grant(path,'RX')
         container.grant(work, 'RX')
         container.grant(work/'outputs', 'M')
-        temporary = work/'outputs'/'tmp'
-        if spec['language']=='r':
-            # R itself rejects a TEMP path containing spaces. Prefer the NTFS
-            # alias, and use an owned scratch folder when 8.3 names are disabled.
-            temporary = win.short_path(temporary)
-            if ' ' in temporary:
-                scratch = Path(tempfile.mkdtemp(prefix='dsscience-',dir=Path(os.environ['SystemRoot'])/'Temp'))
-                win.private_directory(scratch)
-                container.grant(scratch,'M')
-                temporary = str(scratch)
+        temporary = str(work/'outputs'/'tmp')
+        if spec['language']=='r' and ' ' in temporary:
+            # R rejects spaces in TEMP. A dedicated owned folder also works on
+            # NTFS volumes where 8.3 aliases are disabled.
+            scratch = Path(tempfile.mkdtemp(prefix='dsscience-',dir=Path(os.environ['SystemRoot'])/'Temp'))
+            win.private_directory(scratch)
+            container.grant(scratch,'M')
+            temporary = str(scratch)
             core.require(' ' not in temporary, 'WINDOWS_R_TEMP_PATH_CONTAINS_SPACES')
         job = win.Job('Local\\'+name, spec['resources']['cpus'], spec['resources']['memory_mb'])
         argv = [spec['environment']['executable']] + (['-B','-s'] if spec['language']=='python' else ['--vanilla']) + [str(work/'inputs'/('code.py' if spec['language']=='python' else 'code.R'))]
@@ -129,7 +134,10 @@ def native_run(policy, spec, work, name, out, err, callback):
         except Exception as error:
             failure = failure or error
         finally:
-            if scratch: shutil.rmtree(scratch)
+            try:
+                if scratch: shutil.rmtree(scratch)
+            except Exception as error:
+                failure = failure or error
     if failure:
         failure.termination_confirmed = confirmed and getattr(failure, 'termination_confirmed', True)
         raise failure

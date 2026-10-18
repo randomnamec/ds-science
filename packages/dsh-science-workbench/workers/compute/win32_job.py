@@ -39,7 +39,6 @@ wait = bind(K, 'WaitForSingleObject', [W.HANDLE, W.DWORD], W.DWORD)
 exit_code = bind(K, 'GetExitCodeProcess', [W.HANDLE, C.POINTER(W.DWORD)])
 resume = bind(K, 'ResumeThread', [W.HANDLE], W.DWORD)
 terminate_process = bind(K, 'TerminateProcess', [W.HANDLE, W.UINT])
-get_short_path = bind(K, 'GetShortPathNameW', [W.LPCWSTR, W.LPWSTR, W.DWORD], W.DWORD)
 init_attrs = bind(K, 'InitializeProcThreadAttributeList', [P, W.DWORD, W.DWORD, C.POINTER(SIZE)])
 update_attrs = bind(K, 'UpdateProcThreadAttribute', [P, W.DWORD, SIZE, P, SIZE, P, P])
 delete_attrs = bind(K, 'DeleteProcThreadAttributeList', [P], None)
@@ -56,12 +55,6 @@ def check(ok):
     if not ok:
         raise C.WinError(C.get_last_error())
     return ok
-
-
-def short_path(path):
-    buffer = C.create_unicode_buffer(32768)
-    count = get_short_path(str(path), buffer, len(buffer))
-    return buffer.value if 0 < count < len(buffer) else str(path)
 
 
 class IO(C.Structure):
@@ -163,16 +156,25 @@ class Container:
 
     def grant(self, path, rights):
         path = Path(path).resolve(strict=True)
+        result = subprocess.run(['icacls.exe', str(path), '/grant', '*'+self.text+':(OI)(CI)'+rights], capture_output=True)
+        if result.returncode:
+            # Program Files may already permit AppContainer reads while denying
+            # ACL edits to a regular user. The OS still checks every actual read.
+            if rights == 'RX': return
+            result.check_returncode()
         self.grants.append(path)
-        subprocess.run(['icacls.exe', str(path), '/grant', '*'+self.text+':(OI)(CI)'+rights], capture_output=True, check=True)
         if rights == 'M':
             subprocess.run(['icacls.exe', str(path), '/setintegritylevel', '(OI)(CI)L'], capture_output=True, check=True)
 
     def close(self):
+        errors = []
         for path in reversed(self.grants):
-            subprocess.run(['icacls.exe', str(path), '/remove:g', '*'+self.text], capture_output=True)
-        delete_profile(self.name)
+            result = subprocess.run(['icacls.exe', str(path), '/remove:g', '*'+self.text], capture_output=True)
+            if result.returncode: errors.append('ACL:'+str(result.returncode))
+        code = delete_profile(self.name)
+        if code: errors.append('PROFILE:'+hex(code & 0xffffffff))
         free_sid(self.sid)
+        if errors: raise OSError('WINDOWS_CONTAINER_CLEANUP_FAILED:'+','.join(errors))
 
 
 class Job:

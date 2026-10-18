@@ -22,7 +22,7 @@ export class ComputeService{
   constructor(service,config={},{adapters={},clock=Date.now}={}){
     for(const k of Object.keys(config))if(!['backends','local_runtime_roots','local_executables'].includes(k))fail('SCIENCE_COMPUTE_CONFIG_UNKNOWN:'+k);
     this.service=service;this.store=service.store;this.config=config;this.clock=clock;this.adapters=new Map(Object.entries(adapters));this.versionPolicies=new Map();this.inflightSubmissions=new Set();this.polling=false;this.closed=false;
-    const dir=join(this.store.root,'compute');mkdirSync(dir,{recursive:true,mode:0o700});protectControlDirectory(dir);this.directory=dir;this.keyPath=join(dir,'permit.key');
+    const dir=join(this.store.root,'compute');mkdirSync(dir,{recursive:true,mode:0o700});protectControlDirectory(dir,service.config?.python);this.directory=dir;this.keyPath=join(dir,'permit.key');
     if(!existsSync(this.keyPath))writeFileSync(this.keyPath,randomBytes(32),{flag:'wx',mode:0o600});this.key=readFileSync(this.keyPath);
     const defaults=localRuntimeDefaults(service.config?.python,service.config?.r);
     const initial=[{id:'compute-backend-local',type:'local',name:windows?'Local Windows supervised':'Local Linux supervised',executables:config.local_executables??defaults.executables,runtime_roots:config.local_runtime_roots??defaults.runtime_roots,paid:false},...(config.backends??[])];

@@ -42,10 +42,10 @@ export function portableRelative(value, {empty=false}={}) {
 }
 export const hostRoot = root => parse(root).root;
 export const absoluteHostPath = value => typeof value==='string' && isAbsolute(value) && (!windows || win32.parse(value).root.length>1);
-export function protectControlDirectory(path) {
+export function protectControlDirectory(path, python=pythonExecutable()) {
   if(!windows)return;
   const script=fileURLToPath(new URL('../workers/compute/',import.meta.url));
-  const result=spawnSync(pythonExecutable(),['-I','-c','import sys;sys.path.insert(0,sys.argv[1]);import win32_job;win32_job.private_directory(sys.argv[2])',script,path],{env:nativeEnvironment(),encoding:'utf8',windowsHide:true});
+  const result=spawnSync(python,['-I','-c','import sys;sys.path.insert(0,sys.argv[1]);import win32_job;win32_job.private_directory(sys.argv[2])',script,path],{env:nativeEnvironment(),encoding:'utf8',windowsHide:true});
   if(result.status!==0)throw Error('SCIENCE_WINDOWS_PRIVATE_ACL_FAILED:'+result.stderr);
 }
 export function localRuntimeDefaults(python=pythonExecutable(), r=nativeExecutable('Rscript')) {
@@ -54,8 +54,8 @@ export function localRuntimeDefaults(python=pythonExecutable(), r=nativeExecutab
   const result=spawnSync(python,['-I','-c','import json,sys; print(json.dumps([sys.prefix,sys.base_prefix]))'],{encoding:'utf8',env:nativeEnvironment(),windowsHide:true});
   const roots=result.status===0?JSON.parse(result.stdout):[];
   if(isAbsolute(r)&&existsSync(r)){
-    const home=spawnSync(r,['--vanilla','-e','cat(normalizePath(R.home(),winslash="/"))'],{encoding:'utf8',env:nativeEnvironment(),windowsHide:true});
-    if(home.status===0)roots.push(home.stdout.trim());
+    const home=spawnSync(r,['--vanilla','-e','cat(normalizePath(c(R.home(),.libPaths()),winslash="/"),sep="\\n")'],{encoding:'utf8',env:nativeEnvironment(),windowsHide:true});
+    if(home.status===0)roots.push(...home.stdout.trim().split(/\r?\n/));
   }
   return {executables,runtime_roots:[...new Set(roots)]};
 }
