@@ -351,6 +351,10 @@ def sandbox_argv(policy, path, spec):
     # public runtime paths and disable site/user startup files instead.
     (path / "r-environ").write_text("R_SHARE_DIR=/usr/share/R/share\nR_INCLUDE_DIR=/usr/share/R/include\nR_DOC_DIR=/usr/share/R/doc\nR_PAPERSIZE=a4\nR_PRINTCMD=lpr\nR_GZIPCMD=/usr/bin/gzip\nR_BZIPCMD=/usr/bin/bzip2\nR_UNZIPCMD=/usr/bin/unzip\nR_ZIPCMD=/usr/bin/zip\nR_BROWSER=xdg-open\nR_EDITOR=vi\nEDITOR=vi\n")
     argv += ["--ro-bind", str(path / "r-environ"), "/etc/R/Renviron"]
+    # Ubuntu's mpl-data/matplotlibrc points outside /usr to /etc/matplotlibrc.
+    # Use library defaults without exposing the host's site configuration.
+    (path / "matplotlibrc").write_text("# Isolated Matplotlib library defaults.\n")
+    argv += ["--ro-bind", str(path / "matplotlibrc"), "/etc/matplotlibrc"]
     argv += ["--ro-bind", str(path / "inputs"), "/inputs", "--bind", str(path / "outputs"), "/outputs", "--chdir", "/outputs"]
     executable = spec["environment"]["executable"]
     return argv + [executable] + (["-B"] if spec["language"] == "python" else ["--vanilla"]) + ["/inputs/code.py" if spec["language"] == "python" else "/inputs/code.R"] + spec.get("argv", [])
