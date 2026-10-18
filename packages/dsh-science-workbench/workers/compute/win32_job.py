@@ -120,9 +120,15 @@ def assert_private(path):
     try:
         check(acl.value and security_text(descriptor, 1, 5, C.byref(text), None))
         sddl = text.value
-        # SDDL abbreviates the built-in local Administrator account as LA.
-        # Administrators and SYSTEM already control this user's process/token.
-        allowed = {current_sid(), 'SY', 'BA', 'LA', 'S-1-5-18', 'S-1-5-32-544'}
+        owner_text = W.LPWSTR()
+        check(sid_text(owner, C.byref(owner_text)))
+        try:
+            if owner_text.value not in {current_sid(), 'S-1-5-18', 'S-1-5-32-544'}:
+                raise ValueError('UNSAFE_WINDOWS_CONTROL_OWNER')
+        finally:
+            local_free(owner_text)
+        # LA is the built-in Administrator; OW is OWNER RIGHTS, checked above.
+        allowed = {current_sid(), 'SY', 'BA', 'LA', 'OW', 'S-1-5-18', 'S-1-5-32-544'}
         for ace in re.findall(r'\(([^()]+)\)', sddl):
             fields = ace.split(';')
             if fields[0] in ('A','OA') and fields[5] not in allowed:

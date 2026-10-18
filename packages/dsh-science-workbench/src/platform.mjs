@@ -25,7 +25,8 @@ export async function terminalArgv(resolveExecutable) {
   if(windows) {
     for(const name of ['pwsh.exe',join(process.env.SystemRoot??'C:\\Windows','System32','WindowsPowerShell','v1.0','powershell.exe')]) {
       const executable=await resolveExecutable(name);
-      if(executable)return [executable,'-NoLogo','-NoProfile'];
+      if(executable)return [executable,'-NoLogo','-NoProfile','-NoExit','-Command',
+        '$OutputEncoding = [System.Text.UTF8Encoding]::new($false); [Console]::InputEncoding = $OutputEncoding; [Console]::OutputEncoding = $OutputEncoding'];
     }
     throw Error('WORKSPACE_POWERSHELL_NOT_FOUND');
   }

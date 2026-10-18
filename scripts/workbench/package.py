@@ -276,6 +276,8 @@ def publish_immutable(target: pathlib.Path, payload: bytes) -> None:
         except FileExistsError:
             validate_existing_immutable(target, payload)
         else:
+            if os.name == "nt":
+                return  # file fsync + atomic hard-link publication above; Windows has no O_DIRECTORY.
             directory_descriptor = os.open(target.parent, os.O_RDONLY | os.O_DIRECTORY)
             try:
                 os.fsync(directory_descriptor)
