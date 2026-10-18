@@ -3,6 +3,11 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 export function workspaceMarkup(scope,csrf) {
   return `<section id="workspace-files" aria-label="服务器文件与预览" data-session="${esc(scope.session)}" data-csrf="${esc(csrf)}">
   <header class="workspace-heading"><strong>文件与预览</strong><button id="files-collapse" type="button" aria-label="收起文件面板">收起</button></header>
+  <form id="windows-runtime" hidden>
+    <label>计算环境<select id="windows-runtime-mode" name="mode"><option value="native">Windows 原生</option><option value="wsl2">WSL2 · Ubuntu 24.04 LTS</option></select></label>
+    <div id="windows-wsl-options" hidden><label>Ubuntu 发行版<select id="windows-wsl-distribution" name="distribution"></select></label><label>Linux 用户（留空使用发行版默认用户）<input id="windows-wsl-user" name="user" placeholder="普通用户，不能使用 root" autocomplete="off"></label><p class="workspace-note">首次使用请先按 <a href="https://github.com/randomnamec/ds-science/blob/main/packages/dsh-science-workbench/docs/WSL2.zh-CN.md" target="_blank" rel="noopener noreferrer">WSL2 使用指南</a>准备 Ubuntu 环境。</p></div>
+    <button type="submit" id="windows-runtime-save">使用此环境</button><p id="windows-runtime-status" class="workspace-note" role="status"></p>
+  </form>
   <div class="workspace-toolbar"><label for="file-source">服务器</label><select id="file-source"><option value="local">工作区</option></select><button id="file-refresh" type="button" aria-label="刷新目录">↻</button><button id="connection-toggle" type="button">添加连接</button></div>
   <form id="workspace-connection" hidden>
     <label>连接类型<select name="type"><option value="ssh">SSH 服务器</option><option value="bridge">Colab / HTTPS 桥接</option></select></label>

@@ -32,6 +32,15 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def linux_boot_identity():
+    # WSL distributions share a kernel: restarting one distro can retain the
+    # kernel boot ID. Include its PID namespace and init start time as evidence.
+    kernel = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+    init_start = Path("/proc/1/stat").read_text().rsplit(")", 1)[1].split()[19]
+    namespace = os.stat("/proc/1/ns/pid").st_ino
+    return f"{kernel}:{namespace}:{init_start}"
+
+
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
 
@@ -415,7 +424,7 @@ def submit_locked(policy, request, policy_path):
             args += ["--property=RuntimeMaxSec=" + str(spec["wall_time_seconds"]) + "s"]
         r = command(args + execute)
         require(r.returncode == 0, "SUPERVISOR_SUBMIT_UNKNOWN:" + r.stderr[-500:])
-    atomic_json(path / "owner.json", {"remote_id": remote, "project": spec["project"], "spec_hash": request["permit"]["spec_hash"], "submitted": time.time()})
+    atomic_json(path / "owner.json", {"remote_id": remote, "project": spec["project"], "spec_hash": request["permit"]["spec_hash"], "submitted": time.time(), "boot_id": linux_boot_identity()})
     return {"remote_id": remote, "status": "SUBMITTED", "supervised": True}
 
 
@@ -431,6 +440,8 @@ def status_one(policy, request, scheduler_rows=None):
     result = json.loads((path / "result.json").read_text(encoding="utf-8")) if (path / "result.json").exists() else None
     if (path / "completion-verified.json").exists():
         return {"status": "COMPLETED", "exit_code": 0, "termination_confirmed": True, "supervised": True}
+    if policy["type"] != "slurm" and owner.get("boot_id") and owner["boot_id"] != linux_boot_identity():
+        return {"status": "BACKEND_TERMINATED", "termination_confirmed": True, "supervised": True, "exit_code": None, "reason": "LINUX_BOOT_ID_CHANGED"}
     if policy["type"] == "slurm":
         if scheduler_rows is None:
             scheduler_rows = slurm_status_rows([owner["remote_id"]])

@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 
 export class VersionPolicy {
   constructor(service,{fetchImpl=fetch,maxCheckAgeMs=3600000}={}){this.service=service;this.fetch=fetchImpl;this.maxCheckAgeMs=maxCheckAgeMs;this.cache=new Map();this.equality=new Map();}
+  process(scope,request){return processJSON(this.service.ctx,scope,this.service.config.python,['-B',resourcePath('workers/software_probe.py'),JSON.stringify(request)]);}
   observeUser(scope,event){
     if(event.type!=='user/message'||event.data?.source?.kind!=='user')return;
     const text=(event.data.content??[]).filter(b=>b.type==='text').map(b=>b.text).join('\n');const versions={};
@@ -39,8 +40,8 @@ export class VersionPolicy {
     return {...record,checkId:checked.id,derivedDecisionId:linked.id};
   }
   equal(left,right){return left===right||this.equality.get(JSON.stringify([left,right]))===true;}
-  async compare(scope,left,right){const comparison=await processJSON(this.service.ctx,scope,this.service.config.python,['-B',resourcePath('workers/software_probe.py'),JSON.stringify({mode:'compare',versions:[left,right]})]);this.equality.set(JSON.stringify([left,right]),comparison.order===0);this.equality.set(JSON.stringify([right,left]),comparison.order===0);return comparison;}
-  async ordered(scope,versions){return (await processJSON(this.service.ctx,scope,this.service.config.python,['-B',resourcePath('workers/software_probe.py'),JSON.stringify({mode:'versions',versions})])).versions;}
+  async compare(scope,left,right){const comparison=await this.process(scope,{mode:'compare',versions:[left,right]});this.equality.set(JSON.stringify([left,right]),comparison.order===0);this.equality.set(JSON.stringify([right,left]),comparison.order===0);return comparison;}
+  async ordered(scope,versions){return (await this.process(scope,{mode:'versions',versions})).versions;}
   async official(scope,row,env){
     const source=releaseSource(row,env),prior=this.cache.get(source.url);const checkedAt=now();
     if(source.format==='bioc'){
@@ -70,7 +71,7 @@ export class VersionPolicy {
       }
       let compatibility={compatibility:'NOT_EXECUTION_TESTED'};
       if(source.format==='pypi'&&env.language==='python'){
-        const candidates=await processJSON(this.service.ctx,scope,this.service.config.python,['-B',resourcePath('workers/software_probe.py'),JSON.stringify({mode:'python-compatibility',pythonVersion:env.version,releases:Object.fromEntries(Object.entries(JSON.parse(body).releases).map(([version,files])=>[version,[...new Set(files.filter(f=>!f.yanked).map(f=>f.requires_python??''))].map(requires_python=>({requires_python}))]))})]);
+        const candidates=await this.process(scope,{mode:'python-compatibility',pythonVersion:env.version,releases:Object.fromEntries(Object.entries(JSON.parse(body).releases).map(([version,files])=>[version,[...new Set(files.filter(f=>!f.yanked).map(f=>f.requires_python??''))].map(requires_python=>({requires_python}))]))});
         const compatible=await this.ordered(scope,candidates.compatibleVersions);
         compatibility={compatibleCandidate:compatible.at(-1)??null,latestCompatible:compatible.includes(versions.at(-1)),compatibility:candidates.scope};
       }
@@ -118,7 +119,7 @@ export class VersionPolicy {
     this.service.store.update(check.id,scope.project,{decisionId:r.id,status:r.status},'user');return r;
   }
   async gate(scope,{language,code='',packages=[],checkId,taskId,executable,role='COMPUTE'}){
-    if(language==='python')packages=[...new Set([...packages,...(await processJSON(this.service.ctx,scope,this.service.config.python,['-B',resourcePath('workers/software_probe.py'),JSON.stringify({mode:'imports',code})])).imports])];
+    if(language==='python')packages=[...new Set([...packages,...(await this.process(scope,{mode:'imports',code})).imports])];
     else packages=[...new Set([...packages,...[...code.matchAll(/(?:library|require)\s*\(\s*["']?([A-Za-z][\w.]*)/g)].map(m=>m[1])])];
     const check=checkId?this.scoped(scope,checkId,'software-check'):await this.check(scope,{language,packages,taskId,executable,role});
     if(check.taskId!==(taskId??scope.session))fail('SCIENCE_VERSION_TASK_MISMATCH');

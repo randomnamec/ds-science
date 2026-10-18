@@ -6,6 +6,7 @@ import { Service } from '@deepseek-ai/cordis';
 import { Store, fail, now, bounded, hash } from './store.mjs';
 import { Kernels } from './kernel.mjs';
 import { ComputeService } from './compute/service.mjs';
+import { WindowsRuntime } from './windows-runtime.mjs';
 import { review } from './reviewer.mjs';
 import { resolve, extname, isAbsolute } from 'node:path';
 import { catalog, query } from '../mcp/catalog.mjs';
@@ -35,7 +36,7 @@ export class ScienceWorkbench extends Service {
     for(const key of ['reviewerProvider','reviewerModel'])if(typeof this.config[key]!=='string'||!this.config[key]||this.config[key].length>200)fail(`SCIENCE_CONFIG_INVALID:${key}`);
     this.config.scienceEvidence=evidenceConfig(config.scienceEvidence);
     this.store = new Store(config.stateRoot); this.kernels = new Kernels(ctx, this.config); this.active = new Map();this.tasks=new Set();
-    this.versions=new VersionPolicy(this);this.workflows=new AutoWorkflow(this);this.autoReview=new AutoReview(this);this.reviewBudget=new ReviewBudget(this);this.plots=new PlotManager(this);this.figures=new FigureManager(this);this.compute=new ComputeService(this,config.compute??{});
+    this.versions=new VersionPolicy(this);this.workflows=new AutoWorkflow(this);this.autoReview=new AutoReview(this);this.reviewBudget=new ReviewBudget(this);this.plots=new PlotManager(this);this.figures=new FigureManager(this);this.compute=new ComputeService(this,config.compute??{});this.windowsRuntime=new WindowsRuntime(this);
     ctx.on('session/event',(session,event)=>{if(event.type==='user/message'&&event.data?.source?.kind==='user')this.versions.observeUser(this.scope(session.id),event);});
     ctx.effect(() => async () => { this.reviewBudget.close();await this.compute.close();for (const controller of this.active.values()) controller.abort(); await this.plots.close();await this.kernels.close();await Promise.allSettled([...this.tasks]); this.store.close(); });
   }
@@ -55,7 +56,7 @@ export class ScienceWorkbench extends Service {
       kernels:['python','r'].map(language=>{const {namespace,...state}=this.kernelStatus(scope,language);return state;}),
       researchFocus:this.store.list(scope.project,'continuation',20).filter(x=>x.session===scope.session&&x.status==='READY').map(({id,artifactId,question})=>({id,artifactId,question})),
       connectors: catalog().map(({group,title})=>({group,title})), scienceEvidence:this.config.scienceEvidence, reviewer: { enabled: this.config.reviewerEnabled, model: this.config.reviewerModel,policy:this.config.reviewPolicy,migration:this.config.reviewMigration },
-      computeBackends:this.compute.list(), capabilities: { execution: 'MANAGED_PYTHON_R_PROJECT_GRANTS', dependencies: 'DECLARED_INPUTS_ONLY', remote: 'SSH_SLURM_COLAB_CONTROLLED_ADAPTERS', scientificValidation: 'NOT_IMPLIED' },
+      computeBackends:this.compute.list(),executionTarget:this.windowsRuntime.info(scope), capabilities: { execution: 'MANAGED_PYTHON_R_PROJECT_GRANTS', dependencies: 'DECLARED_INPUTS_ONLY', remote: 'SSH_SLURM_COLAB_CONTROLLED_ADAPTERS', scientificValidation: 'NOT_IMPLIED' },
       gettingStarted: ['检索一个问题的原始文献并保存证据', '分析工作区数据并生成可复查的图表', '核查已有结论与统计设计'] };
   }
   async snapshot(scope, fs, args, signal) {

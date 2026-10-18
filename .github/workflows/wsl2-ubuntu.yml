@@ -17,6 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - uses: Vampire/setup-wsl@4c48163d9f981914dd8caa0fc335fe19cca5bff4 # v7
         with:
           distribution: Ubuntu-24.04
@@ -37,3 +40,15 @@ jobs:
           wsl.exe --list --verbose
           wsl.exe --distribution Ubuntu-24.04 --user science --exec /bin/bash -c 'export XDG_RUNTIME_DIR=/run/user/$(id -u); export DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus; uname -a; systemctl --user show --property=Version; cat /sys/fs/cgroup/user.slice/user-$(id -u).slice/user@$(id -u).service/cgroup.controllers; bwrap --unshare-all --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --proc /proc --dev /dev /usr/bin/true'
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Prepare native DSH ConPTY runtime
+        shell: pwsh
+        run: |
+          $runtime = Join-Path $env:RUNNER_TEMP 'science-dsh-runtime'
+          npm install --prefix "$runtime" --no-audit --no-fund @deepseek-ai/cordis@4.0.5 @deepseek-ai/dsh-subprocess-local@0.2.1-rc.2 @xterm/headless@5.5.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "SCIENCE_TEST_DSH_RUNTIME=$runtime" >> $env:GITHUB_ENV
+      - name: Windows host to WSL2 integration
+        env:
+          SCIENCE_TEST_WSL: '1'
+          SCIENCE_TEST_SECRET: must-not-reach-scientific-job
+        run: node --test tests/workbench/wsl.test.mjs tests/workbench/wsl-integration.test.mjs

@@ -39,7 +39,7 @@ export const contracts = {
  science_figure_validate:['Run declared recipe/numerical checks against actual immutable revisions; separate scientific, structural and visual status. Client cannot supply PASS; image inspection remains NOT_RUN.',schemas['figure-validation']],
  science_figure_repair:['One validation-linked bounded repair (3 attempts total). Cosmetic automatic changes must match validation suggestions; scientific changes require explicit scientificChange and later RECOMPUTE. No code hooks.',figureRepair],
  science_figure_digitize:['Calibrate explicitly supplied pixel coordinates from PNG to a separate approximate artifact, preserving uncertainty. Never measured source data; curve digitization does not invent patients/events.',schemas['figure-digitization']],
-  science_software_check:['Read-only official stable-release check against the actual executor. Returns a real check ID and version waiting state; does not install or execute research.',obj({language:choice(['r','python']),packages:strs,taskId:str},['language'])],
+  science_software_check:['Read-only official stable-release check against the actual executor. Returns a real check ID and version waiting state; does not install or execute research.',obj({language:choice(['r','python']),packages:strs,taskId:str,backendId:str},['language'])],
   science_version_context:['Read a scoped version check or real user decision. The author cannot approve versions.',obj({id:str})],
   science_plot_register:[plotGuidance,obj({language:choice(['r','python']),type:choice(plotTypes),inputId:str,title:str,workflowId:str,backendId:str,parameters:{type:'object',additionalProperties:true}},['language','type','inputId'])],
   science_plot_context:['Read immutable revisions, schema, pending parameters, result provenance and editable coverage.',obj({plotId:str})],
@@ -116,7 +116,7 @@ export function apply(ctx,config={}) {
           case 'science_figure_validate':result=science.figures.validate(scope,args);break;
           case 'science_figure_repair':result=science.figures.repair(scope,args);break;
           case 'science_figure_digitize':result=science.figures.digitize(scope,args);break;
-          case 'science_software_check':science.compute.requireOperation(scope,'compute-backend-local','probe');result=await science.versions.check(scope,args);break;
+          case 'science_software_check':{const backendId=args.backendId??science.compute.defaultBackend(scope),backend=science.compute.backend(backendId);science.compute.requireOperation(scope,backendId,'probe');result=backend.type==='local'?await science.versions.check(scope,args):await science.compute.versionGate(scope,backend,{id:args.taskId??scope.session,language:args.language,code:'',packages:args.packages??[],builtin:true},{});break;}
           case 'science_version_context':result=store.get(args.id,scope.project);if(!['software-check','version-decision'].includes(result.kind)||result.session!==scope.session)fail('SCIENCE_VERSION_SCOPE_INVALID');break;
           case 'science_plot_register':result=science.plots.register(scope,args);break;
           case 'science_plot_context':result=science.plots.context(scope,args.plotId);break;

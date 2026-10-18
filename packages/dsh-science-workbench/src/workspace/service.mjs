@@ -37,15 +37,16 @@ export class WorkspaceService {
   sources(scope) {
     const rows=[{id:'local',type:'local',name:'工作区',root:scope.root}];
     if(this.policy(scope).mode==='danger-full-access')rows.push({id:'host',type:'local',name:'宿主文件系统',root:hostRoot(scope.root)});
-    for(const b of this.service.compute?.list?.()??[])if(['ssh','slurm'].includes(b.type)) {
+    for(const b of this.service.compute?.list?.()??[])if(['ssh','slurm','wsl'].includes(b.type)) {
       const config=this.service.compute.backend(b.id);
       if(config.ownerProject&&config.ownerProject!==scope.project)continue;
-      rows.push({id:'backend:'+b.id,type:'ssh',name:b.name??config.alias,root:config.workspace_root??'/',config});
+      const root=b.type==='wsl'?this.service.windowsRuntime?.workspace(scope,b.id):config.workspace_root??'/';
+      if(root)rows.push({id:'backend:'+b.id,type:b.type==='wsl'?'wsl':'ssh',name:b.name??config.alias,root,config});
     }
     return rows.concat([...this.connections.values()].filter(s=>s.session===scope.session&&s.project===scope.project));
   }
   info(scope) {
-    return {sources:this.sources(scope).map(publicSource),policy:this.policy(scope).mode,
+    return {sources:this.sources(scope).map(publicSource),policy:this.policy(scope).mode,runtime:this.service.windowsRuntime?.info(scope),
       terminals:[...this.terminals.values()].filter(t=>t.session===scope.session&&t.project===scope.project)
         .map(t=>({id:t.id,source:t.sourceId,name:t.name,closed:t.closed}))};
   }
@@ -96,6 +97,7 @@ export class WorkspaceService {
   }
   async remoteFile(s,args) {
     if(s.type==='bridge')return this.bridge(s,args);
+    if(s.type==='wsl')return this.service.compute.adapter(s.config.id).file({...args,root:s.root});
     const code=`import base64;exec(compile(base64.b64decode('${Buffer.from(workerCode).toString('base64')}'),'science_workspace_bridge.py','exec'))`;
     const command=['python3','-c',code,'files'].map(shellQuote).join(' ');
     return this.rpc(sshExecutable(),[...this.ssh(s),command],{...args,root:s.root},{maxBytes:48*1024*1024,env:sshEnvironment(s.config)});
@@ -160,7 +162,8 @@ export class WorkspaceService {
           const {target}=await this.target(s,path);if((await this.ctx.fs.stat(target))?.type!=='directory')fail('WORKSPACE_NOT_A_DIRECTORY');
           cwd=this.ctx.fs.processPath(target);if(!cwd)fail('WORKSPACE_LOCAL_PROCESS_PATH_UNAVAILABLE');
           argv=await terminalArgv(name=>this.ctx.subprocess.resolveExecutable(name));
-        } else argv=[sshExecutable(),...this.ssh(s,true),`cd ${shellQuote(posix.join(s.root,path))} && exec "\${SHELL:-/bin/sh}" -l`];
+        } else if(s.type==='wsl')argv=await this.service.compute.adapter(s.config.id).terminal(scope.project,path);
+        else argv=[sshExecutable(),...this.ssh(s,true),`cd ${shellQuote(posix.join(s.root,path))} && exec "\${SHELL:-/bin/sh}" -l`];
         if(!this.ctx.subprocess.spawnTerminal)fail('WORKSPACE_NATIVE_TERMINAL_UNAVAILABLE');
         const policy=this.policy(scope);
         const confined=policy.mode==='danger-full-access'?{argv}:await this.ctx.sandbox.confine(argv,policy);

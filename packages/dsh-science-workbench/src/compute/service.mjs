@@ -9,6 +9,7 @@ import { resourcePath } from '../executor.mjs';
 import { VersionPolicy } from '../version-check.mjs';
 import { version } from '../version.mjs';
 import { LocalBackend } from './local.mjs';
+import { WSLBackend } from './wsl.mjs';
 import { SSHBackend } from './ssh.mjs';
 import { SlurmBackend } from './slurm.mjs';
 import { ColabBackend } from './colab.mjs';
@@ -38,6 +39,9 @@ export class ComputeService{
     // UNKNOWN is never converted to a new submission.
     this.timer=setInterval(()=>this.tick().catch(()=>{}),1000);this.timer.unref();
   }
+  defaultBackend(scope){return this.service.windowsRuntime?.defaultBackend(scope)??'compute-backend-local';}
+  localTarget(backend){return ['local','wsl'].includes(backend.type);}
+  signingKey(backend){return this.localTarget(backend)?this.key:readFileSync(backend.permit_key_path);}
   backend(id){return this.store.get(id,'COMPUTE_CONFIGURATION','compute-backend');}
   list(){return this.store.all('COMPUTE_CONFIGURATION','compute-backend').map(({id,type,name,status,capabilities,external_limits,probeAt})=>({id,type,name,status,capabilities,external_limits,probeAt,requestable:true,usable:status==='PROBED'&&!this.revocationPending(id),revocationPending:this.revocationPending(id),liveValidation:'NOT_RUN_UNLESS_RECORDED'}));}
   requestBackend(scope,args){validate(schemas['compute-backend-request'],args);return this.store.create('compute-backend-request',scope,{...args,status:'AWAITING_USER_CONFIGURATION'});}
@@ -53,7 +57,7 @@ export class ComputeService{
       const policyPath=join(this.directory,b.id==='compute-backend-local'?'local-policy.json':b.id+'.policy.json'),runnerRoot=join(this.directory,b.id==='compute-backend-local'?'runner':b.id+'-runner');mkdirSync(runnerRoot,{recursive:true,mode:0o700});
       const policy={backend_id:b.id,type:'local',state_root:runnerRoot,key_path:this.keyPath,executables:b.executables,runtime_roots:b.runtime_roots,revoked_grants:this.store.db.prepare("SELECT json_extract(data,'$.grant_id') AS id FROM records WHERE kind='compute-revocation'").all().map(r=>r.id)};
       writeFileSync(policyPath,canonical(policy),{mode:0o600});a=new LocalBackend({...b,policy_path:policyPath,runner_executable:this.service.config?.python});
-    }else if(b.type==='ssh')a=new SSHBackend(b);else if(b.type==='slurm')a=new SlurmBackend(b);else if(b.type==='colab')a=new ColabBackend(b);else fail('UNSUPPORTED_BACKEND');
+    }else if(b.type==='wsl')a=new WSLBackend(b,{key:this.key});else if(b.type==='ssh')a=new SSHBackend(b);else if(b.type==='slurm')a=new SlurmBackend(b);else if(b.type==='colab')a=new ColabBackend(b);else fail('UNSUPPORTED_BACKEND');
     this.adapters.set(id,a);return a;
   }
   grants(scope,id){return this.store.all(scope.project,'compute-grant').filter(g=>g.terms.backend_id===id&&!this.store.all(scope.project,'compute-revocation').some(r=>r.grant_id===g.id)&&grantValid(g,this.clock()));}
@@ -87,7 +91,7 @@ export class ComputeService{
       if(!acknowledged&&backend.type==='colab')acknowledged=true; // No admitted Colab execution is supported.
       else if(!acknowledged){
         const unsigned={backend_id:backend.id,project:scope.project,grant_id:control.grant_id,action:'REVOKE',nonce:control.id};
-        const signature=createHmac('sha256',backend.type==='local'?this.key:readFileSync(backend.permit_key_path)).update(canonical(unsigned)).digest('hex');
+        const signature=createHmac('sha256',this.signingKey(backend)).update(canonical(unsigned)).digest('hex');
         const response=await this.adapter(backend.id).revoke({...unsigned,signature});
         validate({type:'object',properties:{status:{const:'REVOKED'},backend_id:{const:backend.id},grant_id:{const:control.grant_id}},required:['status','backend_id','grant_id'],additionalProperties:false},response);
         acknowledged=true;
@@ -137,6 +141,7 @@ export class ComputeService{
     if(!this.versionPolicies.has(backend.id)){
       const v=new VersionPolicy(this.service);
       v.probe=(sc,language,packages=[])=>this.remoteEnvironment(sc,backend.id,language,packages);
+      if(backend.type==='wsl')v.process=(sc,request)=>this.adapter(backend.id).software(request);
       this.versionPolicies.set(backend.id,v);
     }
     return this.versionPolicies.get(backend.id).gate(scope,{language:code.language,code:code.builtin?'':code.code,packages:code.packages??[],checkId:args.check_id,taskId:code.version_task_id??args.workflow_id??code.id});
@@ -154,7 +159,7 @@ export class ComputeService{
     try{limits=checkGrant(grant??{},spec,backend,this.clock());}catch(e){missing.push(e.message);}
     try{this.reviewed(scope,code);}catch(e){missing.push(e.message);}
     if(missing.length)return {status:'BLOCKED',missing,spec:cleanRecord(spec),sideEffects:'NONE'};
-    if(backend.type!=='local')try{const preflight={...spec};delete preflight.check_id;this.authorizeComputePayload(scope,this.wire(scope,preflight,code),backend.id);}catch(e){return {status:'BLOCKED',missing:[e.message],spec:cleanRecord(spec),sideEffects:'NONE',...(args.check_id?{check_id:args.check_id}:{})};}
+    if(!this.localTarget(backend))try{const preflight={...spec};delete preflight.check_id;this.authorizeComputePayload(scope,this.wire(scope,preflight,code),backend.id);}catch(e){return {status:'BLOCKED',missing:[e.message],spec:cleanRecord(spec),sideEffects:'NONE',...(args.check_id?{check_id:args.check_id}:{})};}
     this.requireOperation(scope,backend.id,'probe');const gate=await this.versionGate(scope,backend,code,args);if(gate.status!=='READY')return {status:gate.status,check_id:gate.id,software:gate.software};
     this.adapter(backend.id).validatePlan(spec);
     const executable=gate.lockedEnvironment.executorPath??gate.lockedEnvironment.identity.path;
@@ -162,7 +167,7 @@ export class ComputeService{
     const environment={fingerprint:gate.lockedEnvironment.fingerprint,locked:gate.lockedEnvironment,executable,executable_hash:gate.lockedEnvironment.identity.sha256,env:{...code.language==='r'?{R_LIBS_USER:(gate.lockedEnvironment.libraryPaths??[]).join(backend.type==='local'?delimiter:':')}:{},...executionEnv}};
     const full={...spec,code_review_id:codeReview.id,environment,check_id:gate.id,health_interval_seconds:limits.health_interval_seconds,grant_id:grant.id,external_limits:backend.external_limits??null};
     let transferEvidence=null;
-    if(backend.type!=='local')try{transferEvidence=this.authorizeComputePayload(scope,this.wire(scope,full,code),backend.id);}catch(e){return {status:'BLOCKED',missing:[e.message],check_id:gate.id,spec:cleanRecord(full),sideEffects:'METADATA_ONLY; NO_SCIENTIFIC_JOB_OR_DATA_SUBMIT'};}
+    if(!this.localTarget(backend))try{transferEvidence=this.authorizeComputePayload(scope,this.wire(scope,full,code),backend.id);}catch(e){return {status:'BLOCKED',missing:[e.message],check_id:gate.id,spec:cleanRecord(full),sideEffects:'METADATA_ONLY; NO_SCIENTIFIC_JOB_OR_DATA_SUBMIT'};}
     const snapshot=this.store.create('compute-plan',scope,{spec:full,spec_hash:payloadHash(full),transfer_evidence:transferEvidence,status:'READY',scientific_review:'NOT_RUN'});
     return {...snapshot,spec:cleanRecord(full)};
   }
@@ -179,7 +184,7 @@ export class ComputeService{
     signal?.throwIfAborted();
     const labels=this.dataLabels(scope,spec.input_hashes.map(a=>this.store.get(a.id,scope.project,'artifact')));if(payloadHash(labels)!==payloadHash(spec.data_labels))fail('SCIENCE_COMPUTE_DATA_CLASSIFICATION_CHANGED');
     const wire=this.wire(scope,spec,code),wireHash=payloadHash(wire);
-    const transferEvidence=b.type==='local'?null:this.authorizeComputePayload(scope,wire,b.id);
+    const transferEvidence=this.localTarget(b)?null:this.authorizeComputePayload(scope,wire,b.id);
     if(transferEvidence&&transferEvidence.artifact_id!==plan.transfer_evidence?.artifact_id)fail('SCIENCE_COMPUTE_PAYLOAD_CHANGED');
     const jobId='compute-job-'+randomUUID();let job;
     this.store.db.exec('BEGIN IMMEDIATE');
@@ -188,7 +193,7 @@ export class ComputeService{
       checkGrant(this.grants(scope,b.id).find(g=>g.id===grant.id)??{},spec,this.backend(b.id),this.clock());
       this.assertExecutable(scope,spec.workflow_id);if(this.reviewed(scope,code).id!==spec.code_review_id)fail('SCIENCE_CODE_REVIEW_OR_CLASSIFICATION_CHANGED');
       if(this.revocationPending(b.id))fail('SCIENCE_REMOTE_REVOCATION_OR_CLEANUP_PENDING');
-      if(b.type!=='local'){this.requireOperation(scope,b.id,'connect');this.authorizeComputePayload(scope,wire,b.id);}
+      if(b.type!=='local')this.requireOperation(scope,b.id,'connect');if(!this.localTarget(b))this.authorizeComputePayload(scope,wire,b.id);
       const raced=this.store.all(scope.project,'compute-job').find(j=>j.backend_id===b.id&&j.idempotency_key===spec.idempotency_key);if(raced){this.store.db.exec('COMMIT');if(raced.plan_hash!==plan.spec_hash)fail('SCIENCE_COMPUTE_IDEMPOTENCY_CONFLICT');return raced;}
       const projects=this.store.db.prepare("SELECT DISTINCT project FROM records WHERE kind='compute-job'").all();
       const active=projects.flatMap(p=>this.store.all(p.project,'compute-job')).filter(j=>j.backend_id===b.id&&j.reservation!=='RELEASED');
@@ -200,7 +205,7 @@ export class ComputeService{
       job=this.store.create('compute-job',scope,{backend_id:b.id,grant_id:grant.id,upload_grant_id:transferEvidence?.grant_id??null,plan_id:planId,plan_hash:plan.spec_hash,spec_hash:wireHash,idempotency_key:spec.idempotency_key,resources:spec.resources,status:'SUBMITTING',remote_id:null,health_interval_seconds:spec.health_interval_seconds,next_poll_at:this.clock(),scientific_review:'NOT_RUN',reservation:'HELD',outputs:[]},jobId);this.store.db.exec('COMMIT');
     }catch(e){if(this.store.db.isTransaction)this.store.db.exec('ROLLBACK');throw e;}
     try{
-      const signingKey=b.type==='local'?this.key:readFileSync(b.permit_key_path);
+      const signingKey=this.signingKey(b);
       const unsigned={job_id:jobId,spec_hash:wireHash,backend_id:b.id,project:scope.project,grant_id:grant.id,resources:grant.terms.resources,output_paths:spec.output_paths,data_labels:grant.terms.data_labels,unbounded_analysis:grant.terms.unbounded_analysis,admit_until:Math.floor(this.clock()/1000)+60,...transferEvidence?{upload_grant_id:transferEvidence.grant_id,outbound_payload_label:transferEvidence.label,outbound_payload_hash:transferEvidence.sha256}:{}};
       const permit={...unsigned,signature:createHmac('sha256',signingKey).update(canonical(unsigned)).digest('hex')};
       this.inflightSubmissions.add(job.id);
@@ -211,7 +216,7 @@ export class ComputeService{
   async reconcile(scope,id){
     const job=this.getJob(scope,id);if(this.inflightSubmissions.has(id))return job;
     const backend=this.backend(job.backend_id),unsigned={action:'CLOSE_ADMISSION',backend_id:backend.id,project:scope.project,job_id:id,spec_hash:job.spec_hash};
-    const signature=createHmac('sha256',backend.type==='local'?this.key:readFileSync(backend.permit_key_path)).update(canonical(unsigned)).digest('hex');
+    const signature=createHmac('sha256',this.signingKey(backend)).update(canonical(unsigned)).digest('hex');
     const result=await this.adapter(job.backend_id).reconcile(job,{...unsigned,signature});validate(schemas['compute-observation'],result);
     const current=this.getJob(scope,id);if(this.inflightSubmissions.has(id)||current.remote_id&&current.remote_id!==result.remote_id)return current;
     if(result.remote_id)this.store.update(id,scope.project,{remote_id:result.remote_id,status:'SUBMITTED',reservation:'HELD',reconciliation:result},'trusted-compute');
@@ -283,7 +288,7 @@ export class ComputeService{
   }
   async startRun(scope,args,actor){
     this.store.checkPlan(scope,args.planId);
-    workspaceBoundary(this.store.root,scope.root);const backendId=args.backendId??'compute-backend-local';
+    workspaceBoundary(this.store.root,scope.root);const backendId=args.backendId??this.defaultBackend(scope);
     const grant=this.grants(scope,backendId).find(g=>g.terms.operations.includes('execute'));if(!grant)fail('SCIENCE_COMPUTE_GRANT_MISSING_EXPIRED_OR_REVOKED');
     const code=this.store.all(scope.project,'compute-code').find(c=>!c.builtin&&c.code===args.code&&c.language===args.language&&payloadHash(c.packages??[])===payloadHash(args.packages??[]))??this.registerCode(scope,{language:args.language,code:args.code,packages:args.packages??[]});
     try{this.reviewed(scope,code);}catch{return {id:code.id,codeId:code.id,kind:'compute-code',status:'AWAITING_CODE_REVIEW',workbench:`/science?session=${encodeURIComponent(scope.session)}#${code.id}`};}
@@ -305,7 +310,7 @@ export class ComputeService{
   async executePlot(scope,{spec,data,fixedResults,check,timeoutMs=300000,analysisRuntimeMode,analysisWallTimeSeconds,signal,runId}){
     signal?.throwIfAborted();
     if(!Number.isSafeInteger(timeoutMs)||timeoutMs<1000||timeoutMs>3600000)fail('SCIENCE_PLOT_RUNTIME_INVALID');
-    const backendId=spec.backendId??'compute-backend-local',grant=this.grants(scope,backendId).find(g=>g.terms.operations.includes('execute')&&g.terms.input_ids.includes(spec.inputId));
+    const backendId=spec.backendId??this.defaultBackend(scope),grant=this.grants(scope,backendId).find(g=>g.terms.operations.includes('execute')&&g.terms.input_ids.includes(spec.inputId));
     if(!grant)fail('SCIENCE_COMPUTE_GRANT_MISSING_EXPIRED_OR_REVOKED');
     let resultText=fixedResults;const packages=this.service.plots.dependencies(spec),jobs=[];
     const launch=async(kind,request,outputs,mode,seconds)=>{
@@ -333,7 +338,7 @@ export class ComputeService{
     signal?.throwIfAborted();const j=await this.submit(scope,p.id,signal);jobs.push(j.id);this.store.update(runId,scope.project,{computeJobIds:[...jobs]});await this.wait(scope,j.id,signal);await this.collect(scope,j.id);
     const collected=this.getJob(scope,j.id),dir=resolve(scope.root,'.science-plots',runId);mkdirSync(dir,{recursive:true,mode:0o700});if(realpathSync(dir)!==dir||relative(realpathSync(scope.root),realpathSync(dir)).startsWith('..'))fail('SCIENCE_PLOT_OUTPUT_OUTSIDE_PROJECT');
     for(let i=0;i<outputPaths.length;i++)writeFileSync(join(dir,outputPaths[i]),this.store.readBlob(this.store.get(collected.outputs[i],scope.project,'artifact').sha256));
-    const result=JSON.parse(resultText);return {ok:true,resultPath:join(dir,'results.json'),figurePath:join(dir,'figure.'+spec.pending.format),previewPath:join(dir,spec.pending.format==='png'?'figure.png':'preview.png'),scientificMethod:result.method??'fixed cohort summary',computeJobIds:jobs,outputArtifacts:Object.fromEntries(outputPaths.map((path,i)=>[path,collected.outputs[i]])),enforcement:windows?'APPCONTAINER_AND_JOB_OBJECT':'BUBBLEWRAP_AND_SUPERVISOR; see backend capabilities'};
+    const result=JSON.parse(resultText);return {ok:true,resultPath:join(dir,'results.json'),figurePath:join(dir,'figure.'+spec.pending.format),previewPath:join(dir,spec.pending.format==='png'?'figure.png':'preview.png'),scientificMethod:result.method??'fixed cohort summary',computeJobIds:jobs,outputArtifacts:Object.fromEntries(outputPaths.map((path,i)=>[path,collected.outputs[i]])),enforcement:windows&&this.backend(backendId).type==='local'?'APPCONTAINER_AND_JOB_OBJECT':'BUBBLEWRAP_AND_SUPERVISOR; see backend capabilities'};
   }
   // Old native kernels cannot offer cgroup lifetime/credential exclusion. The
   // durable managed job tool is required whenever those invariants are needed.
@@ -346,10 +351,10 @@ export class ComputeService{
     validate({type:'object',properties:{action:{const:'environment'},language:{enum:['python','r']},packages:{type:'array',maxItems:200,items:{type:'string',minLength:1,maxLength:200}}},required:['action','language','packages'],additionalProperties:false},request);
     // Gate the actual RPC after import inference, including callers that query
     // environment metadata directly. Package names can themselves contain data.
-    this.authorizeComputePayload(scope,request,backendId);
+    if(!this.localTarget(this.backend(backendId)))this.authorizeComputePayload(scope,request,backendId);
     const env=await this.adapter(backendId).environment(language,packages);
     validate(schemas['compute-environment'],env);if(env.language!==language||!env.identity?.sha256||!env.version)fail('SCIENCE_REMOTE_ENVIRONMENT_EVIDENCE_REQUIRED');
-    this.requireOperation(scope,backendId,'probe');this.requireOperation(scope,backendId,'connect');this.authorizeComputePayload(scope,request,backendId);
+    this.requireOperation(scope,backendId,'probe');this.requireOperation(scope,backendId,'connect');if(!this.localTarget(this.backend(backendId)))this.authorizeComputePayload(scope,request,backendId);
     const data={...env,backend_id:backendId};return {...data,fingerprint:payloadHash(data)};
   }
   async probeEnvironment(scope,backendId,language,packages=[]){if(this.backend(backendId).type==='local')return this.service.versions.probe(scope,language,packages);return this.remoteEnvironment(scope,backendId,language,packages);}

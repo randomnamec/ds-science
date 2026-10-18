@@ -186,6 +186,8 @@ export function workspaceHandler(ctx,service,workspace,tokens,classroom,updater)
       }
       switch(args.action) {
         case 'info':result=workspace.info(scope);break;
+        case 'windows-runtimes':result=await service.windowsRuntime.discover();break;
+        case 'windows-runtime-select':result=await service.windowsRuntime.select(scope,args,{actor:'user',identity:'authenticated-host-operator',source:'AUTHENTICATED_BROWSER'});break;
         case 'connect':result=await workspace.connect(scope,args);break;
         case 'disconnect':result=await workspace.disconnect(scope,args.source);break;
         case 'list':result=await workspace.list(scope,args.source,args.path,args.offset);break;

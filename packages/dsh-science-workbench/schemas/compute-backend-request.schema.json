@@ -9,7 +9,8 @@
         "local",
         "ssh",
         "slurm",
-        "colab"
+        "colab",
+        "wsl"
       ]
     },
     "name": {

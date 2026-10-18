@@ -3,6 +3,7 @@
   const panel=document.getElementById('workspace-files');if(!panel)return;
   const $=id=>document.getElementById(id),session=panel.dataset.session,csrf=panel.dataset.csrf;
   const api='/science/workspace/api?session='+encodeURIComponent(session);
+  let runtimeLoaded=false;
   let sources=[],directory='',next=null,fileGeneration=0,previewGeneration=0,active=null,pollGeneration=0;
   let objectURLs=[],pdfTask=null,inputQueue=Promise.resolve(),inputGeneration=0,inputBlocked=false,terminals=new Map();
   const messages={WORKSPACE_REMOTE_REQUIRES_FULL_ACCESS_SESSION:'此会话尚未启用完整访问权限，请在 DSH 会话权限中设置后连接远端。',
@@ -11,7 +12,11 @@
     WORKSPACE_FILE_TOO_LARGE:'文件超过预览上限（8 MiB）或下载上限（32 MiB），可在终端中查看。',
     WORKSPACE_BRIDGE_TERMINAL_DISABLED:'此桥接只开放文件访问。请在 Notebook 中启用终端后重新添加连接。',
     WORKSPACE_PATH_OUTSIDE_ROOT:'目录超出所选服务器的根目录。',
-    WORKSPACE_TERMINAL_LIMIT:'已达到终端数量上限，请先断开一个终端。'};
+    WORKSPACE_TERMINAL_LIMIT:'已达到终端数量上限，请先断开一个终端。',
+    SCIENCE_WSL_ORDINARY_USER_REQUIRED:'请填写 Ubuntu 中已有的普通用户名，或更改发行版默认用户。',
+    SCIENCE_WSL_UBUNTU_24_04_REQUIRED:'目前支持 Ubuntu 24.04 LTS，请选择该发行版。',
+    SCIENCE_WSL2_REQUIRED:'所选发行版尚未使用 WSL2，请按指南完成设置。',
+    SCIENCE_WSL_DISTRIBUTION_NOT_INSTALLED:'未找到所选发行版，请先安装 Ubuntu 24.04 LTS。'};
   const describe=error=>messages[error.message]??error.message;
   async function request(action,args={}) {
     const response=await fetch(api,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
@@ -26,11 +31,25 @@
   function option(select,value,label) {const o=element('option',label);o.value=value;select.append(o);}
   async function refreshSources(selected) {
     const info=await request('info');sources=info.sources;
-    const old=selected??$('file-source').value;$('file-source').replaceChildren();
+    const runtime=info.runtime;if(runtime?.available){$('windows-runtime').hidden=false;$('windows-runtime-mode').value=runtime.mode;$('windows-wsl-user').value=runtime.user??'';if(runtime.distribution&&!Array.from($('windows-wsl-distribution').options).some(o=>o.value===runtime.distribution))option($('windows-wsl-distribution'),runtime.distribution,runtime.distribution);$('windows-wsl-options').hidden=runtime.mode!=='wsl2';$('windows-runtime-status').textContent='当前：'+runtime.label+'。选择按项目保存，新任务使用所选环境。';}
+    const old=selected??(!runtimeLoaded&&runtime?.mode==='wsl2'?'backend:'+runtime.backendId:$('file-source').value);runtimeLoaded=true;$('file-source').replaceChildren();
     sources.forEach(s=>option($('file-source'),s.id,s.name));
     if(sources.some(s=>s.id===old))$('file-source').value=old;
     terminals=new Map(info.terminals.map(t=>[t.id,t]));renderTerminals();
   }
+  async function loadDistributions(){
+    const result=await request('windows-runtimes'),select=$('windows-wsl-distribution'),old=select.value;select.replaceChildren();
+    result.distributions.forEach(name=>option(select,name,name));
+    if(result.distributions.includes(old))select.value=old;
+    else if(result.distributions.includes('Ubuntu-24.04'))select.value='Ubuntu-24.04';
+    if(!result.distributions.length)$('windows-runtime-status').textContent='未找到 WSL 发行版，请先按指南安装 Ubuntu 24.04 LTS。';
+  }
+  $('windows-runtime-mode').onchange=async e=>{const wsl=e.target.value==='wsl2';$('windows-wsl-options').hidden=!wsl;if(wsl)try{await loadDistributions();}catch(error){$('windows-runtime-status').textContent=describe(error);}};
+  $('windows-runtime').onsubmit=async e=>{e.preventDefault();const button=$('windows-runtime-save');button.disabled=true;$('windows-runtime-status').textContent='正在检查环境…';
+    try{const result=await request('windows-runtime-select',Object.fromEntries(new FormData(e.target)));await refreshSources(result.mode==='wsl2'?'backend:'+result.backendId:'local');directory='';clearPreview();await list();}
+    catch(error){$('windows-runtime-status').textContent=error.message.startsWith('SCIENCE_WSL_SETUP_REQUIRED:')?'Ubuntu 环境尚未准备完成：'+error.message.split(':')[1]+'。请按 WSL2 使用指南配置。':describe(error);}
+    finally{button.disabled=false;}
+  };
   function clearPreview() {previewGeneration++;pdfTask?.destroy().catch(()=>{});pdfTask=null;objectURLs.forEach(URL.revokeObjectURL);objectURLs=[];$('preview-content').replaceChildren();$('file-download').hidden=true;}
   async function list(path='',append=false) {
     const generation=++fileGeneration,id=$('file-source').value;directory=path;$('file-path').value=path;

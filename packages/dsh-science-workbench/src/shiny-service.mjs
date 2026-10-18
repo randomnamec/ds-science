@@ -11,8 +11,8 @@ export class ShinyService {
  async open(scope){if(this.opening.has(scope.session))return this.opening.get(scope.session);const pending=this.start(scope);this.opening.set(scope.session,pending);try{return await pending;}finally{this.opening.delete(scope.session);}}
  async start(scope){
   if(this.live.has(scope.session))return {status:'RUNNING',url:this.live.get(scope.session).url};
-  const s=this.service;if(!s.compute)fail('SCIENCE_COMPUTE_SERVICE_REQUIRED');s.compute.requireOperation(scope,'compute-backend-local','port_forward');const check=await s.versions.gate(scope,{language:'r',packages:['jsonlite','shiny','httpuv','curl'],taskId:'shiny:'+scope.session,role:'UI'});if(check.status!=='READY')return {status:check.status,checkId:check.id,url:`/science?session=${encodeURIComponent(scope.session)}#${check.id}`,software:check.software};
-  const secret=randomBytes(32).toString('hex');const shinyPort=await port();
+  const s=this.service;if(!s.compute)fail('SCIENCE_COMPUTE_SERVICE_REQUIRED');const backendId=s.compute.defaultBackend(scope),backend=s.compute.backend(backendId),wsl=backend.type==='wsl';s.compute.requireOperation(scope,backendId,'port_forward');if(wsl&&s.kernels.policy(scope).mode!=='danger-full-access')fail('WORKSPACE_REMOTE_REQUIRES_FULL_ACCESS_SESSION');const check=wsl?await s.compute.versionGate(scope,backend,{id:'shiny:'+scope.session,language:'r',code:'',packages:['jsonlite','shiny','httpuv','curl'],builtin:true},{}):await s.versions.gate(scope,{language:'r',packages:['jsonlite','shiny','httpuv','curl'],taskId:'shiny:'+scope.session,role:'UI'});if(check.status!=='READY')return {status:check.status,checkId:check.id,url:`/science?session=${encodeURIComponent(scope.session)}#${check.id}`,software:check.software};
+  const secret=randomBytes(32).toString('hex');let shinyPort=await port();
   const record=s.store.create('plot-service',scope,{status:'STARTING',url:`/science/plots/${encodeURIComponent(scope.session)}/`,engine:'R_SHINY',started:now()});
   // Private control channel: ephemeral credential in process memory only, session-scoped.
   const control=createServer(async(req,res)=>{
@@ -37,10 +37,19 @@ export class ShinyService {
   });
   await new Promise(accept=>control.listen(0,'127.0.0.1',accept));
   try{
+   let handle,confined;
+   if(wsl){
+    const result=await s.compute.adapter(backendId).openUI({secret,environment:{R_LIBS_USER:(check.lockedEnvironment.libraryPaths??[]).join(':')},onControl:async(path,body)=>{
+      if(typeof path!=='string'||!/^\/[a-z-]+$/.test(path))fail('SCIENCE_SHINY_CONTROL_ACTION_INVALID');
+      const response=await fetch(`http://127.0.0.1:${control.address().port}${path}`,{method:'POST',headers:{'x-science-control':secret,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(30000)});
+      const value=await response.json();if(!response.ok)fail(value.error??'SCIENCE_SHINY_CONTROL_FAILED');return value;
+    }});handle=result.handle;shinyPort=result.port;confined={enforcement:'WSL2_UBUNTU_UI; managed analysis jobs remain isolated'};
+   }else{
    const uiExecution=s.versions.execution(scope,'r','UI'),exe=await s.ctx.subprocess.resolveExecutable(uiExecution.executable);if(!exe)fail('SCIENCE_R_SHINY_UNAVAILABLE');
-   const policy=s.kernels.policy(scope);const argv=[exe,'--vanilla',resourcePath('shiny/app.R')];const confined=policy.mode==='danger-full-access'?{argv,enforcement:'none'}:await s.ctx.sandbox.confine(argv,policy);
-   const handle=s.ctx.subprocess.spawn({argv:confined.argv,cwd:scope.root,env:{SCIENCE_SHINY_PORT:String(shinyPort),SCIENCE_CONTROL_PORT:String(control.address().port),SCIENCE_SHINY_SECRET:secret,R_PROFILE_USER:nullDevice,R_ENVIRON_USER:nullDevice,...uiExecution.env},stdio:{stdin:'pipe',stdout:'pipe',stderr:{maxBytes:4000}},graceMs:1000});handle.stdin.end();
-   const entry={handle,control,port:shinyPort,secret,recordId:record.id,url:record.url,scope};this.live.set(scope.session,entry);
+   const policy=s.kernels.policy(scope);const argv=[exe,'--vanilla',resourcePath('shiny/app.R')];confined=policy.mode==='danger-full-access'?{argv,enforcement:'none'}:await s.ctx.sandbox.confine(argv,policy);
+   handle=s.ctx.subprocess.spawn({argv:confined.argv,cwd:scope.root,env:{SCIENCE_SHINY_PORT:String(shinyPort),SCIENCE_CONTROL_PORT:String(control.address().port),SCIENCE_SHINY_SECRET:secret,R_PROFILE_USER:nullDevice,R_ENVIRON_USER:nullDevice,...uiExecution.env},stdio:{stdin:'pipe',stdout:'pipe',stderr:{maxBytes:4000}},graceMs:1000});handle.stdin.end();
+   }
+   const entry={handle,control,port:shinyPort,secret,recordId:record.id,url:record.url,scope,backendId};this.live.set(scope.session,entry);
    handle.done.then(()=>{if(this.live.get(scope.session)===entry){this.live.delete(scope.session);s.store.update(record.id,scope.project,{status:'STOPPED',ended:now()});}control.close();entry.disposeUpgrade?.();}).catch(()=>{});
    let ready=false;for(let i=0;i<80;i++){if(!this.live.has(scope.session))break;try{const r=await fetch(`http://127.0.0.1:${shinyPort}/`,{headers:{'Shiny-Shared-Secret':secret},signal:AbortSignal.timeout(500)});if(r.ok){ready=true;break;}}catch{}await new Promise(accept=>setTimeout(accept,100));}
    if(!ready){handle.terminate();fail('SCIENCE_R_SHINY_UNAVAILABLE:'+String(handle.collected?.stderr?.readFrom(0)?.text??'').slice(-1500));}
@@ -63,5 +72,6 @@ export class ShinyService {
   const upstream=httpRequest({host:'127.0.0.1',port:entry.port,path:'/websocket/',headers:{...req.headers,host:`127.0.0.1:${entry.port}`,'shiny-shared-secret':entry.secret}});
   upstream.on('upgrade',(reply,remote,remoteHead)=>{socket.write('HTTP/1.1 101 Switching Protocols\r\n'+Object.entries(reply.headers).map(([k,v])=>`${k}: ${v}`).join('\r\n')+'\r\n\r\n');if(remoteHead.length)socket.write(remoteHead);if(head.length)remote.write(head);remote.pipe(socket);socket.pipe(remote);socket.on('close',()=>remote.destroy());remote.on('close',()=>socket.destroy());});upstream.on('response',reply=>{socket.end(`HTTP/1.1 ${reply.statusCode} Bad Gateway\r\n\r\n`);});upstream.on('error',()=>socket.destroy());upstream.end();
  }
+ async closeSession(session){const pending=this.opening.get(session);if(pending)await pending.catch(()=>{});const entry=this.live.get(session);if(entry){entry.disposeUpgrade?.();entry.control.close();entry.handle.terminate();await entry.handle.done;this.live.delete(session);}}
  async close(){await Promise.allSettled([...this.opening.values()]);const entries=[...this.live.values()];for(const e of entries){e.disposeUpgrade?.();e.control.close();e.handle.terminate();}await Promise.allSettled(entries.map(e=>e.handle.done));this.live.clear();}
 }
