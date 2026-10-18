@@ -19,7 +19,8 @@ class SetupTest(unittest.TestCase):
 
     def test_real_native_detection_is_read_only(self):
         with tempfile.TemporaryDirectory(prefix='science setup 中文 ') as temporary:
-            env = {**os.environ, 'DSH_HOME': str(Path(temporary)/'uncreated'), 'R_LIBS_USER': str(Path(temporary)/'unrelated-r-library')}
+            env = {**os.environ, 'DSH_HOME': str(Path(temporary)/'uncreated'), 'R_LIBS_USER': str(Path(temporary)/'unrelated-r-library'),
+                   'TEMP': temporary, 'TMP': temporary, 'TMPDIR': temporary}
             result = self.powershell(['-File', str(INSTALL), '-Runtime', 'Native', '-CheckOnly', '-Json'], env=env)
             self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
             report = json.loads(result.stdout)

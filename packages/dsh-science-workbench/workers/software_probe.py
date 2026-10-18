@@ -1,6 +1,20 @@
 """Read-only executor identity, import/distribution mapping and PEP 440 ordering."""
 import ast, hashlib, importlib.util, importlib.metadata as md, json, os, platform, re, shutil, subprocess, sys
 
+def machine_architecture():
+    if os.name != 'nt':
+        return platform.machine()
+    # platform.machine() can query WMI on Windows, timing out or returning an
+    # empty fallback under concurrent probes. Read the native kernel value.
+    import ctypes
+    info = ctypes.create_string_buffer(64)
+    get_info = ctypes.WinDLL('kernel32', use_last_error=True).GetNativeSystemInfo
+    get_info.argtypes = [ctypes.c_void_p]
+    get_info.restype = None
+    get_info(ctypes.byref(info))
+    architecture = ctypes.cast(info, ctypes.POINTER(ctypes.c_ushort)).contents.value
+    return {0:'x86', 9:'AMD64', 12:'ARM64'}.get(architecture, 'WINDOWS_ARCH_'+str(architecture))
+
 def identity(path):
     path=os.path.realpath(path)
     h=hashlib.sha256()
@@ -60,6 +74,6 @@ def main():
                 origin=spec.origin if spec and spec.origin and os.path.isfile(spec.origin) else None
                 rows.append({'importPath':origin,'importFileSHA256':identity(origin)['sha256'] if origin else None,'id':'pypi:'+d.metadata['Name'].lower(),'name':d.metadata['Name'],'importName':name,'version':d.version,'location':str(d.locate_file('')),'ecosystem':'pypi'})
             except md.PackageNotFoundError:rows.append({'id':'pypi:'+name.lower(),'name':name,'importName':name,'version':None,'ecosystem':'pypi'})
-    print(json.dumps({'identity':identity(sys.executable),'version':platform.python_version(),'architecture':platform.machine(),'prefix':sys.prefix,'packages':rows,'libraryPaths':sys.path}))
+    print(json.dumps({'identity':identity(sys.executable),'version':platform.python_version(),'architecture':machine_architecture(),'prefix':sys.prefix,'packages':rows,'libraryPaths':sys.path}))
 
 if __name__=='__main__':main()

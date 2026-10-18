@@ -15,6 +15,12 @@ function Find-SetupCommand([string[]]$Names) {
     if ($found) { return $found.Source }
     return $null
 }
+function New-SetupRTemporary {
+    # R rejects a TEMP path containing spaces. Use the same Windows Temp base as jobs.
+    $directory = Join-Path (Join-Path $env:SystemRoot 'Temp') ('science-setup-' + [guid]::NewGuid().ToString('N'))
+    [void](New-Item -ItemType Directory -Path $directory)
+    return $directory
+}
 function Update-SetupPath([string]$PreferInstalled) {
     $directories = @($env:PATH, [Environment]::GetEnvironmentVariable('Path','Machine'), [Environment]::GetEnvironmentVariable('Path','User')) -join ';'
     $candidates = @((Join-Path $env:APPDATA 'npm'), (Join-Path $env:ProgramFiles 'nodejs'))
@@ -74,9 +80,12 @@ function Invoke-SetupProbe([string]$File, [string[]]$Arguments, [string]$InputTe
     $info.RedirectStandardInput = $true
     $info.StandardOutputEncoding = [Text.Encoding]::UTF8
     $info.StandardErrorEncoding = [Text.Encoding]::UTF8
+    $rTemporary = $null
     if ([IO.Path]::GetFileName($File) -ieq 'Rscript.exe') {
         # Match the workbench's native R environment rather than a caller's custom library.
         foreach ($key in @('R_LIBS','R_LIBS_USER','R_LIBS_SITE','R_HOME','R_ENVIRON','R_ENVIRON_USER','R_PROFILE','R_PROFILE_USER')) { $info.EnvironmentVariables.Remove($key) }
+        $rTemporary = New-SetupRTemporary
+        foreach ($key in @('TEMP','TMP','TMPDIR')) { $info.EnvironmentVariables[$key] = $rTemporary }
     }
     $process = New-Object Diagnostics.Process
     $process.StartInfo = $info
@@ -94,7 +103,10 @@ function Invoke-SetupProbe([string]$File, [string[]]$Arguments, [string]$InputTe
         if ($process.ExitCode -ne 0) { $output += $stderr.Result }
         return @{code=$process.ExitCode;text=$output;error=$stderr.Result}
     } catch { return @{code=127;text=$_.Exception.Message} }
-    finally { $process.Dispose() }
+    finally {
+        $process.Dispose()
+        if ($rTemporary) { Remove-Item -LiteralPath $rTemporary -Recurse -Force -ErrorAction SilentlyContinue }
+    }
 }
 function New-SetupCheck($Id, $Title, [bool]$OK, $Detail, $Action, $URL) {
     return [pscustomobject]@{id=$Id;title=$Title;ok=$OK;detail=[string]$Detail;action=$Action;url=$URL}
@@ -207,15 +219,19 @@ function Invoke-WorkbenchSetupAction([string]$Action, [string]$Distribution, [st
             $script = Join-Path ([IO.Path]::GetTempPath()) ([IO.Path]::GetRandomFileName() + '.R')
             $r = Find-SetupCommand @('Rscript.exe')
             $saved = @{}
+            $temporary = $null
             try {
-                foreach ($key in @('R_LIBS','R_LIBS_USER','R_LIBS_SITE','R_HOME','R_ENVIRON','R_ENVIRON_USER','R_PROFILE','R_PROFILE_USER')) {
+                foreach ($key in @('R_LIBS','R_LIBS_USER','R_LIBS_SITE','R_HOME','R_ENVIRON','R_ENVIRON_USER','R_PROFILE','R_PROFILE_USER','TEMP','TMP','TMPDIR')) {
                     $saved[$key] = [Environment]::GetEnvironmentVariable($key,'Process')
                     [Environment]::SetEnvironmentVariable($key,$null,'Process')
                 }
+                $temporary = New-SetupRTemporary
+                foreach ($key in @('TEMP','TMP','TMPDIR')) { [Environment]::SetEnvironmentVariable($key,$temporary,'Process') }
                 [IO.File]::WriteAllText($script, 'lib<-path.expand(Sys.getenv("R_LIBS_USER"));dir.create(lib,recursive=TRUE,showWarnings=FALSE);.libPaths(c(lib,.libPaths()));install.packages(c("jsonlite","ggplot2","shiny","httpuv","curl"),lib=lib,repos="https://cloud.r-project.org")')
                 & $r --vanilla $script
             } finally {
                 foreach ($key in $saved.Keys) { [Environment]::SetEnvironmentVariable($key,$saved[$key],'Process') }
+                if ($temporary) { Remove-Item -LiteralPath $temporary -Recurse -Force -ErrorAction SilentlyContinue }
                 Remove-Item -LiteralPath $script -ErrorAction SilentlyContinue
             }
         }

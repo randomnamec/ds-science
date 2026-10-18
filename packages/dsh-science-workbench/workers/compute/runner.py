@@ -140,7 +140,16 @@ def atomic_json(path, data):
     try:
         with os.fdopen(fd, "wb") as stream:
             stream.write(canonical(data))
-        os.replace(temporary, path)
+        for attempt in range(40):
+            try:
+                os.replace(temporary, path)
+                break
+            except PermissionError as error:
+                # Windows readers/antivirus can briefly deny delete sharing.
+                # Keep the atomic replacement and propagate permanent failures.
+                if os.name != 'nt' or getattr(error, 'winerror', None) not in (5, 32, 33) or attempt == 39:
+                    raise
+                time.sleep(.025)
     finally:
         if os.path.exists(temporary): os.unlink(temporary)
 

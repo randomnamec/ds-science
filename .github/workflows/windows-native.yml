@@ -22,6 +22,8 @@ jobs:
           r-version: 'release'
       - name: Prepare R metadata dependency
         run: Rscript -e "install.packages('jsonlite', lib=file.path(R.home(), 'library'), repos='https://cloud.r-project.org')"
+      - name: Native architecture and state-file regression
+        run: python tests/workbench/windows_runtime_probe_test.py
       - name: Native R computation and plotting
         run: python tests/workbench/windows_compute_test.py WindowsCompute.test_05_r_native
       - name: Native Python computation and isolation
@@ -65,7 +67,10 @@ jobs:
         run: node --test tests/workbench/windows-service.test.mjs
       - name: Windows installation guide and dependency detection
         if: ${{ !cancelled() }}
-        run: python tests/workbench/windows_setup_test.py
+        run: |
+          python tests/workbench/windows_setup_config_test.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tests/workbench/windows_setup_test.py
       - name: Launcher and package verification
         if: ${{ !cancelled() }}
         run: python tests/workbench/windows_launcher_test.py
