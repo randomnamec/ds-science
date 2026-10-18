@@ -583,7 +583,9 @@ def execute_job(policy, path):
         env[k] = v
     def drain(stream, target, limit):
         tail = b""
-        for chunk in iter(lambda: stream.read(4096), b""):
+        # Publish short progress lines while the process is still running.
+        # BufferedReader.read() can wait for a full buffer or EOF.
+        for chunk in iter(lambda: stream.read1(4096), b""):
             tail = (tail + chunk)[-limit:]
             target.write_bytes(tail)
 

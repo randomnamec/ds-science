@@ -10,7 +10,7 @@ body:has(#workspace-files) #cards{grid-template-columns:1fr}
 #workspace-files button{padding:7px 9px;font-size:12px}#workspace-files input,#workspace-files select{font-size:12px}#workspace-files form{margin:8px 0}
 .workspace-note{font-size:12px;color:var(--science-muted);margin:6px 0;overflow-wrap:anywhere}
 .workspace-row{display:flex;gap:8px}.workspace-row label{min-width:0;flex:1}
-#workspace-connection{padding:12px;background:var(--science-tint);border:1px solid var(--science-line);border-radius:var(--science-radius)}#workspace-connection label{display:block;font-size:12px}
+#workspace-connection,#windows-runtime{padding:12px;background:var(--science-tint);border:1px solid var(--science-line);border-radius:var(--science-radius)}#workspace-connection label,#windows-runtime label{display:block;font-size:12px}
 #file-status{font-size:12px;overflow-wrap:anywhere;color:var(--science-warning);min-height:18px;margin:6px 0}
 #file-list{min-height:100px;max-height:32vh;overflow:auto;border-block:1px solid var(--science-line);padding:5px 0}
 #file-list .file-entry{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:transparent;color:var(--science-ink);border-radius:var(--science-radius);padding:7px 5px;border:0}
@@ -30,3 +30,5 @@ body.workspace-dock.workspace-terminal-collapsed{--terminal-height:76px}
 @media(min-width:1600px){:root{--files-width:420px}body:has(#workspace-files) #cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1100px){:root{--workspace-nav:170px;--files-width:320px}body:has(#workspace-files) main{padding:24px 20px calc(var(--terminal-height) + 24px)}}
 @media(max-width:800px){:root{--workspace-nav:0px;--files-width:0px;--terminal-height:250px}body:has(#workspace-files) aside{position:static;width:auto;padding:14px 20px}body:has(#workspace-files) aside nav{display:flex;flex-wrap:wrap;max-height:110px;overflow:auto}body:has(#workspace-files) nav button{width:auto;margin:2px}body:has(#workspace-files) main{margin:0;padding:24px 16px}#workspace-files{position:relative;inset:auto;width:auto;border:0;border-top:1px solid var(--science-line);padding:20px 16px;margin-bottom:calc(var(--terminal-height) + 20px)}#file-list{max-height:260px}#workspace-terminal{padding-inline:10px}#workspace-terminal .workspace-heading{flex-wrap:wrap;gap:5px}#workspace-terminal .workspace-heading strong{flex:0 0 auto;white-space:nowrap;overflow-wrap:normal}#workspace-terminal button{padding:5px 7px;font-size:11px}#terminal-sessions{max-width:130px;min-width:80px}.workspace-floating{top:auto;bottom:calc(var(--terminal-height) + 10px)}body.workspace-files-hidden #workspace-files{display:none}body.workspace-files-hidden main{padding-bottom:calc(var(--terminal-height) + 24px)}body.workspace-terminal-collapsed{--terminal-height:76px}}
+
+#windows-runtime select{display:block;width:100%;margin:4px 0}#windows-runtime-save{margin-top:8px}

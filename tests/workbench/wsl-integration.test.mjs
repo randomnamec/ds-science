@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync,readFileSync,mkdirSync,writeFileSync } from 'node:fs';
+import { mkdtempSync,readFileSync,writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -9,10 +9,7 @@ import { createServer } from 'node:http';
 import { fixture,grant,user } from './compute-fixture.mjs';
 import { plotData } from './plot-fixtures.mjs';
 import { WindowsRuntime } from '../../packages/dsh-science-workbench/src/windows-runtime.mjs';
-import { VersionPolicy } from '../../packages/dsh-science-workbench/src/version-check.mjs';
 import { PlotManager } from '../../packages/dsh-science-workbench/src/plots.mjs';
-import { resourcePath } from '../../packages/dsh-science-workbench/src/executor.mjs';
-import { payloadHash } from '../../packages/dsh-science-workbench/src/workflow.mjs';
 import { wslExecutable } from '../../packages/dsh-science-workbench/src/compute/wsl.mjs';
 import { WorkspaceService } from '../../packages/dsh-science-workbench/src/workspace/service.mjs';
 
@@ -42,12 +39,10 @@ test('real Windows host + Ubuntu 24.04 WSL2: terminals, managed compute, files a
       assert.equal(new WindowsRuntime(f.service).defaultBackend({...f.scope,project:'another-project'}),'compute-backend-local');
       const info=await adapter.prepare();assert.equal(info.release,'24.04');assert.notEqual(info.uid,0);
       assert.match(wsl('import os;print(os.uname().release)'),/microsoft.*WSL2/i);
-      const versions=new VersionPolicy(f.service);versions.probe=(scope,language,packages=[])=>f.compute.remoteEnvironment(scope,backendId,language,packages);
-      versions.process=(scope,request)=>adapter.software(request);
-      // Actual installed identities and packages, with an explicitly offline
-      // latest-version source. No paid model calls or dependency upgrades.
+      const versions=f.compute.versionPolicy(f.compute.backend(backendId));
+      // Real target selection, interpreter hashes and Linux version comparison;
+      // upstream release metadata alone is intentionally offline in this test.
       versions.official=async(scope,row)=>({latestStable:row.version,checkedAt:new Date().toISOString(),verification:'OWNED_OFFLINE_CURRENT_VERSION'});
-      f.compute.versionPolicies.set(backendId,versions);
       grant(f,{backend_id:backendId,output_paths:['result.json','figure.png','results.json'],resources:{cpus:2,memory_mb:2048,gpus:0,disk_mb:128}});
     });
     await t.test('Python uses Linux identity, enforces resources and hides control state',async()=>{
@@ -66,6 +61,12 @@ test('real Windows host + Ubuntu 24.04 WSL2: terminals, managed compute, files a
         assert.equal(status.termination_confirmed,true,JSON.stringify(status));assert.equal(status.status,timeout?'TIMEOUT':'CANCELLED');
         assert.equal(wsl(`from pathlib import Path;print(Path('/proc/${pid}').exists())`),'False');
       }
+    });
+    await t.test('Linux cgroup memory limit terminates oversized allocation',async()=>{
+      const job=await run('python','data=bytearray(900*1024*1024)');
+      let status;for(let i=0;i<100;i++){status=await f.compute.status(f.scope,job.id);if(status.termination_confirmed)break;await delay(100);}
+      assert.equal(status.termination_confirmed,true,JSON.stringify(status));assert.equal(status.status,'OUT_OF_MEMORY',JSON.stringify(status));
+      await assert.rejects(f.compute.collect(f.scope,job.id));
     });
     await t.test('WSL2 R produces a real PNG and Unicode JSON returned to Windows',async()=>{
       const job=await run('r',"png('figure.png');plot(1:5,1:5);dev.off();jsonlite::write_json(list(text='中文结果',value=42),'result.json',auto_unbox=TRUE)",['figure.png','result.json']);
@@ -105,6 +106,7 @@ test('real Windows host + Ubuntu 24.04 WSL2: terminals, managed compute, files a
       await assert.rejects(workspace.read(f.scope,source,'../permit.key'));
     });
     await t.test('WSL2 Shiny opens from Windows and control requests cross stdio',async()=>{
+      let controlReads=0;const originalContext=f.service.plots.context.bind(f.service.plots);f.service.plots.context=(...args)=>{controlReads++;return originalContext(...args);};
       f.service.ctx={connection:{requestRejection:()=>null}};f.service.figures={};
       const opened=await f.service.plots.shiny.open(f.scope);assert.equal(opened.status,'RUNNING',JSON.stringify(opened));
       const shiny=f.service.plots.shiny,entry=shiny.live.get(f.scope.session);
@@ -114,7 +116,7 @@ test('real Windows host + Ubuntu 24.04 WSL2: terminals, managed compute, files a
       const ws=new WebSocket(base.replace('http:','ws:')+opened.url+'websocket/');const messages=[];ws.onmessage=e=>messages.push(e.data);
       await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject;});ws.send(JSON.stringify({method:'init',data:{gallerySearch:'',parameterSearch:'',advanced:false,refresh:0}}));
       for(let i=0;i<80&&!messages.some(x=>x.includes('科学')||x.includes('可编辑')||x.includes('会话图形库'));i++)await delay(100);
-      assert.ok(messages.some(x=>x.includes('values')),JSON.stringify(messages));ws.close();await shiny.closeSession(f.scope.session);
+      assert.ok(messages.some(x=>x.includes('values')),JSON.stringify(messages));assert.ok(controlReads>0,'Shiny gallery reached the Windows controller over stdio');ws.close();await shiny.closeSession(f.scope.session);
     });
     await t.test('switching back keeps plot binding; WSL termination never becomes success',async()=>{
       const job=await run('python','import time\ntime.sleep(180)');

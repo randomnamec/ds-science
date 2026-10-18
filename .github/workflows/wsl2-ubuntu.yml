@@ -2,7 +2,7 @@ name: WSL2 Ubuntu
 on:
   workflow_dispatch:
   push:
-    branches: [wsl2-ubuntu]
+    branches: [main, wsl2-ubuntu]
 permissions:
   contents: read
 concurrency:
