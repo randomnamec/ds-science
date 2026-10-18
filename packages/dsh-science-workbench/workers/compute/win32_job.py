@@ -132,6 +132,14 @@ def assert_private(path):
         for ace in re.findall(r'\(([^()]+)\)', sddl):
             fields = ace.split(';')
             if fields[0] in ('A','OA') and fields[5] not in allowed:
+                # Path normalization needs directory metadata on ancestors.
+                # A noninheriting RX ACE on a directory grants no file reads.
+                rights = fields[2]
+                mask = int(rights,16) if rights.startswith('0x') else {'FRFX':0x1200a9}.get(rights,0xffffffff)
+                metadata = (Path(path).is_dir() and not fields[1]
+                            and re.fullmatch(r'S-1-15-2-[0-9-]+',fields[5])
+                            and not mask & ~0x1200a9)
+                if metadata: continue
                 raise ValueError('UNSAFE_WINDOWS_CONTROL_ACL:'+fields[5])
     finally:
         if text:
