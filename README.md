@@ -44,7 +44,7 @@ dsh --profile web
 .\scripts\windows\start-workbench.ps1 -Profile web
 ```
 
-也可双击 `scripts/windows/start-workbench.cmd`。本地终端优先使用 PowerShell 7，未安装时使用系统自带的 Windows PowerShell；Python/R 任务由 Windows Job Object 管理，通过 AppContainer 限制文件访问和网络。详细的路径、环境设置与测试方法见 [Windows 使用指南](packages/dsh-science-workbench/docs/WINDOWS.zh-CN.md)。
+也可双击 `scripts/windows/start-workbench.cmd`。本地终端优先使用 PowerShell 7，未安装时使用系统自带的 Windows PowerShell；Python/R 任务由 Windows Job Object 管理，通过 AppContainer 限制文件访问和网络。也可在文件与终端页面选择 **WSL2 · Ubuntu 24.04 LTS**，按项目保存计算环境；终端、Python/R 和绘图随之使用 Linux 环境。准备方法、数据路径和测试范围见 [WSL2 使用指南](packages/dsh-science-workbench/docs/WSL2.zh-CN.md)，原生设置见 [Windows 使用指南](packages/dsh-science-workbench/docs/WINDOWS.zh-CN.md)。
 
 ### 从源码构建安装包
 

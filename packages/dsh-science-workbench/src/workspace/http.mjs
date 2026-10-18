@@ -185,7 +185,7 @@ export function workspaceHandler(ctx,service,workspace,tokens,classroom,updater)
         res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(result));return;
       }
       switch(args.action) {
-        case 'info':result=workspace.info(scope);break;
+        case 'info':await service.windowsRuntime?.initialize(scope);result=workspace.info(scope);break;
         case 'windows-runtimes':result=await service.windowsRuntime.discover();break;
         case 'windows-runtime-select':result=await service.windowsRuntime.select(scope,args,{actor:'user',identity:'authenticated-host-operator',source:'AUTHENTICATED_BROWSER'});break;
         case 'connect':result=await workspace.connect(scope,args);break;

@@ -31,7 +31,7 @@
   function option(select,value,label) {const o=element('option',label);o.value=value;select.append(o);}
   async function refreshSources(selected) {
     const info=await request('info');sources=info.sources;
-    const runtime=info.runtime;if(runtime?.available){$('windows-runtime').hidden=false;$('windows-runtime-mode').value=runtime.mode;$('windows-wsl-user').value=runtime.user??'';if(runtime.distribution&&!Array.from($('windows-wsl-distribution').options).some(o=>o.value===runtime.distribution))option($('windows-wsl-distribution'),runtime.distribution,runtime.distribution);$('windows-wsl-options').hidden=runtime.mode!=='wsl2';$('windows-runtime-status').textContent='当前：'+runtime.label+'。选择按项目保存，新任务使用所选环境。';}
+    const runtime=info.runtime;if(runtime?.available){$('windows-runtime').hidden=false;$('windows-runtime-mode').value=runtime.mode;$('windows-wsl-user').value=runtime.user??'';if(runtime.distribution&&!Array.from($('windows-wsl-distribution').options).some(o=>o.value===runtime.distribution))option($('windows-wsl-distribution'),runtime.distribution,runtime.distribution);$('windows-wsl-options').hidden=runtime.mode!=='wsl2';$('windows-runtime-status').textContent=runtime.error?'WSL2 尚未就绪：'+runtime.error:'当前：'+runtime.label+'。选择按项目保存，新任务使用所选环境。';}
     const old=selected??(!runtimeLoaded&&runtime?.mode==='wsl2'?'backend:'+runtime.backendId:$('file-source').value);runtimeLoaded=true;$('file-source').replaceChildren();
     sources.forEach(s=>option($('file-source'),s.id,s.name));
     if(sources.some(s=>s.id===old))$('file-source').value=old;

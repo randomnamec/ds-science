@@ -55,9 +55,9 @@ export class WSLBackend extends SSHBackend {
   async terminal(project,path=''){
     const root=await this.workspace(project),value=await this.file({action:'list',root,path,offset:0});
     if(!value.entries)fail('WORKSPACE_NOT_A_DIRECTORY');
-    return [...this.args,'--cd',root+(path?'/'+path:''),'--exec','/bin/bash','-l'];
+    return [wslExecutable(),...this.args,'--cd',root+(path?'/'+path:''),'--exec','/bin/bash','-l'];
   }
-  async environment(language,packages,overrides={}){return this.request({action:'environment',language,packages,overrides});}
+  async environment(language,packages,options={}){return this.request({action:'environment',language,packages,...options.executable?{executable:options.executable}:{},overrides:options.env??{}});}
   async openUI({secret,environment,onControl}){
     await this.prepare();this.keepAlive();
     const child=this.spawnProcess(wslExecutable(),this.argv('ui'),{env:nativeEnvironment(),windowsHide:true,stdio:['pipe','pipe','pipe']});

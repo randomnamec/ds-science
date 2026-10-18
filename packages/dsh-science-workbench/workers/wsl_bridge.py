@@ -230,7 +230,7 @@ def main():
         from workspace_bridge import file_rpc
         value = file_rpc(request["request"])
     elif request["action"] == "environment":
-        value = runner.environment_probe(policy, request["language"], request.get("packages", []), overrides=request.get("overrides"))
+        value = runner.environment_probe(policy, request["language"], request.get("packages", []), executable=request.get("executable"), overrides=request.get("overrides"))
     else:
         value = runner.handle(policy, request, policy_path)
     emit(value)

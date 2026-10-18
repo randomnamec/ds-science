@@ -132,4 +132,4 @@ science-workbench figure studio --port 8780
 
 按参考图建立结构化绘图任务，核对数据契约、参数和输出。支持原生图形、分层检查、有界修复与 Shiny 调参。使用方法见[参考图复现](docs/FIGURE_RECONSTRUCTION.zh-CN.md)、[图形编辑](docs/PLOT_EDITOR.zh-CN.md)和[版本设置](docs/SOFTWARE_VERSION_POLICY.zh-CN.md)。
 
-Windows 原生终端、本地 Python/R 计算、安装和启动脚本见 [Windows 使用指南](docs/WINDOWS.zh-CN.md)。
+Windows 保留 PowerShell 与原生 Python/R 运行，也可按项目选择 WSL2 Ubuntu 24.04 LTS，用 Bash、Linux Python/R 和绘图环境。安装与启动见 [Windows 使用指南](docs/WINDOWS.zh-CN.md)，WSL2 准备、路径和测试范围见 [WSL2 使用指南](docs/WSL2.zh-CN.md)。

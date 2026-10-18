@@ -1,6 +1,6 @@
 # Windows 使用指南
 
-Windows 原生运行使用 PowerShell、Python/R、Windows Job Object 和 AppContainer，不需要 WSL。安装 Node.js 24 或更新版本、pnpm 11、DSH 0.2.1-rc.2、Python 3.12 或更新版本和 R。Python、Rscript、DSH 和 pnpm 应加入 PATH；R 至少安装 `jsonlite`，具体课程所需的分析包另行准备。建议使用 PowerShell 7，系统自带的 Windows PowerShell 也可作为终端。
+Windows 原生运行使用 PowerShell、Python/R、Windows Job Object 和 AppContainer，不需要 WSL。也可以保留 Windows 界面，在工作台选择 WSL2 Ubuntu 24.04 LTS 计算环境，详见 [WSL2 使用指南](WSL2.zh-CN.md)。安装 Node.js 24 或更新版本、pnpm 11、DSH 0.2.1-rc.2、Python 3.12 或更新版本和 R。Python、Rscript、DSH 和 pnpm 应加入 PATH；R 至少安装 `jsonlite`，具体课程所需的分析包另行准备。建议使用 PowerShell 7，系统自带的 Windows PowerShell 也可作为终端。
 
 ## 安装与启动
 

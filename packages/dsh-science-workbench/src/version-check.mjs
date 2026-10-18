@@ -7,7 +7,7 @@ import { fail,now,hash } from './store.mjs';
 import { readFileSync } from 'node:fs';
 
 export class VersionPolicy {
-  constructor(service,{fetchImpl=fetch,maxCheckAgeMs=3600000}={}){this.service=service;this.fetch=fetchImpl;this.maxCheckAgeMs=maxCheckAgeMs;this.cache=new Map();this.equality=new Map();}
+  constructor(service,{fetchImpl=fetch,maxCheckAgeMs=3600000}={}){this.service=service;this.fetch=fetchImpl;this.maxCheckAgeMs=maxCheckAgeMs;this.cache=new Map();this.equality=new Map();this.backendId='compute-backend-local';this.isAbsolute=absoluteHostPath;}
   process(scope,request){return processJSON(this.service.ctx,scope,this.service.config.python,['-B',resourcePath('workers/software_probe.py'),JSON.stringify(request)]);}
   observeUser(scope,event){
     if(event.type!=='user/message'||event.data?.source?.kind!=='user')return;
@@ -15,7 +15,7 @@ export class VersionPolicy {
     for(const line of text.split('\n')){const match=line.match(/^(?:请)?(?:使用|用|固定|保持|选择|Use|Pin|Keep)\s+(Python|R|[A-Za-z][A-Za-z0-9_.-]*)\s+(v?\d+\.\d+(?:\.\d+)?(?:[a-zA-Z0-9.+-]*))(?:\s|$)/i);if(match){const id=match[1].toLowerCase();versions[id==='python'||id==='r'?id:'pypi:'+id]=match[2].replace(/^v/,'');}}
     this.service.store.create('user-version-request',scope,{eventSeq:event.seq,source:'HOST_USER_REQUEST',versions,boundTaskId:null});
   }
-  execution(scope,language,role='COMPUTE'){return this.service.store?.all(scope.project,'execution-environment').findLast(e=>e.session===scope.session&&e.language===language&&(e.executionRole??'COMPUTE')===role&&e.status==='READY')??{executable:this.service.config[language==='python'?'python':'r'],env:{}};}
+  execution(scope,language,role='COMPUTE'){return this.service.store?.all(scope.project,'execution-environment').findLast(e=>e.session===scope.session&&(e.backend_id??'compute-backend-local')===this.backendId&&e.language===language&&(e.executionRole??'COMPUTE')===role&&e.status==='READY')??{executable:this.backendId==='compute-backend-local'?this.service.config[language==='python'?'python':'r']:undefined,env:{}};}
   scoped(scope,id,kind){const r=this.service.store.get(id,scope.project,kind);if(r.session!==scope.session)fail('SCIENCE_VERSION_SESSION_MISMATCH');return r;}
   async probe(scope,language,packages=[],executable,overrides={},role='COMPUTE'){
     if(!['python','r'].includes(language))fail('SCIENCE_LANGUAGE_INVALID');
@@ -29,12 +29,12 @@ export class VersionPolicy {
   async activate(scope,{decisionId,executable,rLibrary},user){
     if(user?.actor!=='user'||!user.identity||user.source!=='AUTHENTICATED_BROWSER')fail('SCIENCE_REAL_USER_DECISION_REQUIRED');
     const decision=this.scoped(scope,decisionId,'version-decision'),checkId=decision.checkId??this.service.store.all(scope.project,'user-request-check-link').find(r=>r.decisionId===decision.id)?.checkId,check=this.scoped(scope,checkId,'software-check');
-    if(typeof executable!=='string'||!absoluteHostPath(executable))fail('SCIENCE_ABSOLUTE_EXECUTOR_REQUIRED');
+    if(typeof executable!=='string'||!this.isAbsolute(executable))fail('SCIENCE_ABSOLUTE_EXECUTOR_REQUIRED');
     const language=check.environment.language,role=check.environment.executionRole??'COMPUTE',packages=check.environment.packages.map(p=>p.ecosystem==='cli'?'cli:'+p.name:p.importName??p.name);
-    if(rLibrary&&(language!=='r'||!absoluteHostPath(rLibrary)))fail('SCIENCE_ABSOLUTE_R_LIBRARY_REQUIRED');
+    if(rLibrary&&(language!=='r'||!this.isAbsolute(rLibrary)))fail('SCIENCE_ABSOLUTE_R_LIBRARY_REQUIRED');
     const environmentOverrides=rLibrary?{R_LIBS_USER:rLibrary}:{};const env=await this.probe(scope,language,packages,executable,environmentOverrides,role),rows=[{id:language,version:env.version},...env.packages];
     for(const c of decision.choices){const actual=rows.find(r=>r.id===c.id)?.version;if(!actual||(await this.compare(scope,actual,c.selectedVersion)).order!==0)fail('SCIENCE_SELECTED_ENVIRONMENT_VERSION_MISMATCH');}
-    const record=this.service.store.create('execution-environment',scope,{language,executionRole:role,executable:env.executorPath,env:environmentOverrides,status:'READY',decisionId:decision.id,environment:env,selectedVersions:decision.choices,previousEnvironment:check.environment.fingerprint,context:'NEW_MANAGED_CONTEXT_OLD_KERNEL_RETAINED'});
+    const record=this.service.store.create('execution-environment',scope,{language,backend_id:this.backendId,executionRole:role,executable:env.executorPath,env:environmentOverrides,status:'READY',decisionId:decision.id,environment:env,selectedVersions:decision.choices,previousEnvironment:check.environment.fingerprint,context:'NEW_MANAGED_CONTEXT_OLD_KERNEL_RETAINED'});
     const checked=await this.check(scope,{language,packages,taskId:check.taskId,role});
     const linked=this.decide(scope,{checkId:checked.id,choices:decision.choices.map(c=>({id:c.id,action:'SPECIFY',version:c.selectedVersion}))},user);
     return {...record,checkId:checked.id,derivedDecisionId:linked.id};

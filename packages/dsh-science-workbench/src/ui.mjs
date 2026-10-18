@@ -120,10 +120,10 @@ export function apply(ctx){
         const id=data.get('id');let destination=`/science?session=${encodeURIComponent(session)}`;
         if(data.get('action')?.startsWith('kernel-')&&!['python','r'].includes(id))fail('SCIENCE_LANGUAGE_INVALID');
         switch(data.get('action')){
-          case 'version-activate':service.compute.requireOperation(scope,'compute-backend-local','probe');await service.versions.activate(scope,{decisionId:id,executable:data.get('executable'),rLibrary:data.get('rLibrary')||undefined},{actor:'user',identity:'authenticated-host-operator',source:'AUTHENTICATED_BROWSER'});break;
+          case 'version-activate':{const decision=service.versions.scoped(scope,id,'version-decision'),check=service.versions.scoped(scope,decision.checkId??service.store.all(scope.project,'user-request-check-link').find(r=>r.decisionId===decision.id)?.checkId,'software-check'),backend=service.compute.backend(check.environment.backend_id??'compute-backend-local');service.compute.requireOperation(scope,backend.id,'probe');await service.compute.versionPolicy(backend).activate(scope,{decisionId:id,executable:data.get('executable'),rLibrary:data.get('rLibrary')||undefined},{actor:'user',identity:'authenticated-host-operator',source:'AUTHENTICATED_BROWSER'});break;}
           case 'version-decide': {
             const check=service.versions.scoped(scope,id,'software-check');
-            service.versions.decide(scope,{checkId:id,choices:check.software.map((v,i)=>({id:v.id,action:data.get('choice-'+i),version:data.get('version-'+i)}))},{actor:'user',identity:'authenticated-host-operator',source:'AUTHENTICATED_BROWSER'});break;
+            service.compute.versionPolicy(service.compute.backend(check.environment.backend_id??'compute-backend-local')).decide(scope,{checkId:id,choices:check.software.map((v,i)=>({id:v.id,action:data.get('choice-'+i),version:data.get('version-'+i)}))},{actor:'user',identity:'authenticated-host-operator',source:'AUTHENTICATED_BROWSER'});break;
           }
           case 'compute-grant-approve':service.compute.approveGrant(scope,id,{actor:'user',identity:'authenticated-host-operator',source:'AUTHENTICATED_BROWSER'});break;
           case 'compute-grant-revoke':await service.compute.revokeGrant(scope,id,{actor:'user',identity:'authenticated-host-operator',source:'AUTHENTICATED_BROWSER'});break;

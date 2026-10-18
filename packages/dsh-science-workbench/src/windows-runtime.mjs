@@ -11,12 +11,22 @@ export function parseDistributions(value){
   return text.replace(/^\uFEFF/,'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean).filter(s=>/^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(s));
 }
 export class WindowsRuntime {
-  constructor(service,{spawnProcess=spawn}={}){this.service=service;this.spawnProcess=spawnProcess;this.settingUp=new Map();}
-  defaultBackend(scope){return this.service.store.all(scope.project,'windows-runtime').findLast(s=>s.status==='READY')?.backendId??'compute-backend-local';}
+  constructor(service,{spawnProcess=spawn}={}){
+    this.service=service;this.spawnProcess=spawnProcess;this.settingUp=new Map();this.startupErrors=new Map();
+    if(windows&&process.env.SCIENCE_WINDOWS_RUNTIME==='WSL2')this.startupBackend=this.register(process.env.SCIENCE_WSL_DISTRIBUTION??'Ubuntu-24.04',process.env.SCIENCE_WSL_USER||undefined);
+  }
+  defaultBackend(scope){return this.service.store.all(scope.project,'windows-runtime').findLast(s=>s.status==='READY')?.backendId??this.startupBackend??'compute-backend-local';}
+  async initialize(scope){
+    if(!this.startupBackend||this.service.store.all(scope.project,'windows-runtime').some(s=>s.status==='READY'))return;
+    const backend=this.service.compute.backend(this.startupBackend);
+    if(this.startupErrors.has(scope.project))return;
+    try{await this.select(scope,{mode:'wsl2',distribution:backend.distribution,user:backend.wsl_user},{actor:'user',identity:'windows-launcher',source:'TRUSTED_CONFIGURATION'});}
+    catch(error){this.startupErrors.set(scope.project,String(error.message));}
+  }
   info(scope){
     const id=this.defaultBackend(scope),backend=this.service.compute.backend(id);
     return {available:windows,mode:backend.type==='wsl'?'wsl2':'native',backendId:id,distribution:backend.distribution??null,user:backend.wsl_user??'',
-      label:backend.type==='wsl'?`WSL2 · ${backend.distribution}`:windows?'Windows 原生':'本机',supported:'Ubuntu 24.04 LTS'};
+      label:backend.type==='wsl'?`WSL2 · ${backend.distribution}`:windows?'Windows 原生':'本机',supported:'Ubuntu 24.04 LTS',error:this.startupErrors.get(scope.project)??null};
   }
   async discover(){
     if(!windows)return {available:false,distributions:[]};
@@ -61,7 +71,7 @@ export class WindowsRuntime {
       this.service.store.create('windows-runtime',scope,{status:'READY',backendId:id,mode,distribution,user:user??'',workspace:root,decidedBy:actor.identity});
     }else this.service.store.create('windows-runtime',scope,{status:'READY',backendId:id,mode,decidedBy:actor.identity});
     // Existing plot specifications and running jobs retain their backend IDs.
-    await this.service.plots?.shiny?.closeSession?.(scope.session);
+    this.startupErrors.delete(scope.project);await this.service.plots?.shiny?.closeSession?.(scope.session);
     return this.info(scope);
   }
   workspace(scope,id=this.defaultBackend(scope)){

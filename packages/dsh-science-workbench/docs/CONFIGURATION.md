@@ -152,3 +152,7 @@ scienceEvidence 子对象定义读取、解析、报告、公开调用与 Review
 参见 [科学证据说明](SCIENCE_EVIDENCE.zh-CN.md)。
 
 版本门与独立环境选择见 [软件政策](SOFTWARE_VERSION_POLICY.zh-CN.md)；Shiny UI 需要 shiny/httpuv/curl/jsonlite，计算库组合见 [图形说明](PLOT_EDITOR.zh-CN.md)。默认本地文件沙箱仍由 DSH 设置，版本选择不授予更大权限。
+
+## Windows 与 WSL2 计算选择
+
+在文件与终端页面选择 Windows 原生或 WSL2 Ubuntu 24.04 LTS。选择按项目保存，新登记的计算和绘图采用所选后端，已有任务继续使用原后端。WSL2 使用独立 Linux 解释器、包库、工作目录和计算控制目录。准备步骤及启动脚本参数见 [WSL2 使用指南](WSL2.zh-CN.md)。

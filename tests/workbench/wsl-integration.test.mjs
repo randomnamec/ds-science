@@ -56,7 +56,7 @@ test('real Windows host + Ubuntu 24.04 WSL2: terminals, managed compute, files a
       const result=JSON.parse((await collect(await run('python',code)))[0]);assert.equal(result.platform,'Linux');assert.equal(result.text,'中文 path');
     });
     await t.test('cancellation and timeout stop complete Linux task trees',async()=>{
-      const code="import subprocess,time\np=subprocess.Popen(['/usr/bin/python3','-c','import time;time.sleep(180)'],start_new_session=True)\nprint(p.pid,flush=True)\ntime.sleep(180)";
+      const code="import subprocess,time,sys\np=subprocess.Popen([sys.executable,'-c','import time;time.sleep(180)'],start_new_session=True)\nprint(p.pid,flush=True)\ntime.sleep(180)";
       for(const timeout of [false,true]){
         const job=await run('python',code,['result.json'],timeout?{wall_time_seconds:4}:{});let pid;
         for(let i=0;i<50;i++){const logs=await f.compute.logs(f.scope,job.id);if(/^\d+/.test(logs.stdout)){pid=Number(logs.stdout.trim());break;}await delay(100);}

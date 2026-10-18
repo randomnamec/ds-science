@@ -34,11 +34,10 @@ def digest(data):
 
 def linux_boot_identity():
     # WSL distributions share a kernel: restarting one distro can retain the
-    # kernel boot ID. Include its PID namespace and init start time as evidence.
+    # kernel boot ID. Include its init start time as distro-specific evidence.
     kernel = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
     init_start = Path("/proc/1/stat").read_text().rsplit(")", 1)[1].split()[19]
-    namespace = os.stat("/proc/1/ns/pid").st_ino
-    return f"{kernel}:{namespace}:{init_start}"
+    return f"{kernel}:{init_start}"
 
 
 def canonical(value):

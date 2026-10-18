@@ -138,14 +138,25 @@ export class ComputeService{
   async versionGate(scope,backend,code,args){
     if(backend.type==='local')return this.service.versions.gate(scope,{language:code.language,code:code.builtin?'':code.code,packages:code.packages??[],checkId:args.check_id,taskId:code.version_task_id??args.workflow_id??code.id});
     this.requireOperation(scope,backend.id,'probe');this.requireOperation(scope,backend.id,'connect');
+    return this.versionPolicy(backend).gate(scope,{language:code.language,code:code.builtin?'':code.code,packages:code.packages??[],checkId:args.check_id,taskId:code.version_task_id??args.workflow_id??code.id});
+  }
+  versionPolicy(backend){
+    if(backend.type==='local')return this.service.versions;
     if(!this.versionPolicies.has(backend.id)){
-      const v=new VersionPolicy(this.service);
-      v.probe=(sc,language,packages=[])=>this.remoteEnvironment(sc,backend.id,language,packages);
-      if(backend.type==='wsl')v.process=(sc,request)=>this.adapter(backend.id).software(request);
+      const v=new VersionPolicy(this.service);v.backendId=backend.id;
+      v.probe=(sc,language,packages=[],executable,overrides={},role='COMPUTE')=>{
+        const execution=v.execution(sc,language,role);
+        return this.remoteEnvironment(sc,backend.id,language,packages,executable??execution.executable,{...execution.env,...overrides},role);
+      };
+      if(backend.type==='wsl'){
+        v.process=(sc,request)=>this.adapter(backend.id).software(request);
+        v.isAbsolute=value=>typeof value==='string'&&value.startsWith('/')&&!value.includes('\\');
+      }
       this.versionPolicies.set(backend.id,v);
     }
-    return this.versionPolicies.get(backend.id).gate(scope,{language:code.language,code:code.builtin?'':code.code,packages:code.packages??[],checkId:args.check_id,taskId:code.version_task_id??args.workflow_id??code.id});
+    return this.versionPolicies.get(backend.id);
   }
+
   async plan(scope,args){
     validate(schemas['compute-job-plan'],args);workspaceBoundary(this.store.root,scope.root);this.assertExecutable(scope,args.workflow_id);
     const backend=this.backend(args.backend_id);if(this.revocationPending(backend.id))return {status:'BLOCKED',missing:['SCIENCE_REMOTE_REVOCATION_OR_CLEANUP_PENDING'],sideEffects:'NONE'};if(this.store.db.prepare("SELECT id FROM records WHERE kind='compute-job' AND json_extract(data,'$.backend_id')=? AND json_extract(data,'$.health.status') IN ('MONITORING_UNAVAILABLE','BACKEND_TERMINATED') AND json_extract(data,'$.reservation')!='RELEASED' LIMIT 1").get(backend.id))return {status:'BLOCKED',missing:['MONITORING_UNAVAILABLE'],sideEffects:'NONE'};const code=this.store.get(args.code_id,scope.project,'compute-code');
@@ -344,7 +355,7 @@ export class ComputeService{
   // durable managed job tool is required whenever those invariants are needed.
   guardLegacy(scope,operation){const grant=this.requireOperation(scope,'compute-backend-local',operation);workspaceBoundary(this.store.root,scope.root);if(this.service.kernels.policy(scope).mode==='danger-full-access')fail('POLICY_ENFORCEMENT_UNAVAILABLE: persistent native kernel; use science_compute_job tools');return grant;}
   assertExecutable(scope,workflowId){if(['science-review','science-evidence'].includes(this.service.ctx?.sessions?.get(scope.session)?.header?.agentPreset))fail('SCIENCE_LEGACY_READ_ONLY_SCOPE');this.service.workflows.assertWritable(scope,workflowId);}
-  async remoteEnvironment(scope,backendId,language,packages=[]){
+  async remoteEnvironment(scope,backendId,language,packages=[],executable,overrides={},role='COMPUTE'){
     this.requireOperation(scope,backendId,'probe');this.requireOperation(scope,backendId,'connect');
     if(this.revocationPending(backendId))fail('SCIENCE_REMOTE_REVOCATION_OR_CLEANUP_PENDING');
     const request={action:'environment',language,packages};
@@ -352,10 +363,13 @@ export class ComputeService{
     // Gate the actual RPC after import inference, including callers that query
     // environment metadata directly. Package names can themselves contain data.
     if(!this.localTarget(this.backend(backendId)))this.authorizeComputePayload(scope,request,backendId);
-    const env=await this.adapter(backendId).environment(language,packages);
+    const backend=this.backend(backendId);
+    const cli=backend.type==='wsl'?packages.filter(p=>p.startsWith('cli:')).map(p=>p.slice(4)):[];
+    const env=backend.type==='wsl'?await this.adapter(backendId).environment(language,packages.filter(p=>!p.startsWith('cli:')),{executable,env:overrides}):await this.adapter(backendId).environment(language,packages);
+    if(cli.length)env.packages.push(...(await this.adapter(backendId).software({mode:'cli',software:cli})).packages);
     validate(schemas['compute-environment'],env);if(env.language!==language||!env.identity?.sha256||!env.version)fail('SCIENCE_REMOTE_ENVIRONMENT_EVIDENCE_REQUIRED');
     this.requireOperation(scope,backendId,'probe');this.requireOperation(scope,backendId,'connect');if(!this.localTarget(this.backend(backendId)))this.authorizeComputePayload(scope,request,backendId);
-    const data={...env,backend_id:backendId};return {...data,fingerprint:payloadHash(data)};
+    const data={...env,executionRole:role,backend_id:backendId};return {...data,fingerprint:payloadHash(data)};
   }
   async probeEnvironment(scope,backendId,language,packages=[]){if(this.backend(backendId).type==='local')return this.service.versions.probe(scope,language,packages);return this.remoteEnvironment(scope,backendId,language,packages);}
   async close(){this.closed=true;clearInterval(this.timer);for(const a of this.adapters.values())a.close?.();while(this.polling)await new Promise(r=>setTimeout(r,10));}
