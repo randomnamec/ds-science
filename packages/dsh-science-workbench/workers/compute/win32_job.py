@@ -120,7 +120,9 @@ def assert_private(path):
     try:
         check(acl.value and security_text(descriptor, 1, 5, C.byref(text), None))
         sddl = text.value
-        allowed = {current_sid(), 'SY', 'BA', 'S-1-5-18', 'S-1-5-32-544'}
+        # SDDL abbreviates the built-in local Administrator account as LA.
+        # Administrators and SYSTEM already control this user's process/token.
+        allowed = {current_sid(), 'SY', 'BA', 'LA', 'S-1-5-18', 'S-1-5-32-544'}
         for ace in re.findall(r'\(([^()]+)\)', sddl):
             fields = ace.split(';')
             if fields[0] in ('A','OA') and fields[5] not in allowed:

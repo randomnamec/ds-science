@@ -52,6 +52,9 @@ export function localRuntimeDefaults(python=pythonExecutable(), r=nativeExecutab
   const executables=[python,r].filter(p=>isAbsolute(p)&&existsSync(p));
   const result=spawnSync(python,['-I','-c','import json,sys; print(json.dumps([sys.prefix,sys.base_prefix]))'],{encoding:'utf8',env:nativeEnvironment(),windowsHide:true});
   const roots=result.status===0?JSON.parse(result.stdout):[];
-  if(isAbsolute(r)&&existsSync(r))roots.push(dirname(dirname(r)));
+  if(isAbsolute(r)&&existsSync(r)){
+    const home=spawnSync(r,['--vanilla','-e','cat(normalizePath(R.home(),winslash="/"))'],{encoding:'utf8',env:nativeEnvironment(),windowsHide:true});
+    if(home.status===0)roots.push(home.stdout.trim());
+  }
   return {executables,runtime_roots:[...new Set(roots)]};
 }

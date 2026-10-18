@@ -31,9 +31,10 @@ class WindowsCompute(unittest.TestCase):
         self.key = os.urandom(32)
         (self.root/'permit.key').write_bytes(self.key)
         r = shutil.which('Rscript')
+        r_home = subprocess.check_output([r,'--vanilla','-e','cat(normalizePath(R.home(),winslash="/"))'],text=True).strip() if r else None
         self.policy = {'type':'local','backend_id':'compute-backend-local','state_root':str(self.root/'runner'),
                        'key_path':str(self.root/'permit.key'),'executables':[str(Path(sys.executable).resolve())]+([str(Path(r).resolve())] if r else []),
-                       'runtime_roots':list(set([sys.prefix,sys.base_prefix]+([str(Path(r).resolve().parent.parent)] if r else []))), 'revoked_grants':[]}
+                       'runtime_roots':list(set([sys.prefix,sys.base_prefix]+([r_home] if r else []))), 'revoked_grants':[]}
         self.policy_path = self.root/'policy.json'
         core.atomic_json(self.policy_path,self.policy)
         self.jobs = []

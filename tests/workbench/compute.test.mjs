@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync,writeFileSync,readFileSync } from 'node:fs';
+import { mkdtempSync,realpathSync,writeFileSync,readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { hash } from '../../packages/dsh-science-workbench/src/store.mjs';
@@ -214,7 +214,7 @@ test('Slurm states and structured scheduling preserve external MaxTime and never
 test('SSH strictly verifies hosts, disables agent forwarding and quotes remote shell arguments',()=>{
   assert.equal(shellQuote("a'b"),"'a'\\''b'");assert.throws(()=>sshArgv({alias:'host;bad'}));
   assert.throws(()=>sshArgv({alias:'host',config_path:'/tmp/unreviewed'}),/REVIEWED_CONFIG/);
-  const configPath=join(mkdtempSync(join(tmpdir(),'ssh-reviewed-fixture-')),'config');writeFileSync(configPath,'Host owned\n  HostName 127.0.0.1\n');
+  const configPath=join(realpathSync(mkdtempSync(join(tmpdir(),'ssh-reviewed-fixture-'))),'config');writeFileSync(configPath,'Host owned\n  HostName 127.0.0.1\n');
   const a=sshArgv({alias:'owned',reviewed_config:true,config_path:configPath,config_sha256:hash(readFileSync(configPath)),runner_path:'/opt/science/runner.py',policy_path:'/opt/science/policy.json'});assert.ok(a.includes('StrictHostKeyChecking=yes'));assert.ok(a.includes('ForwardAgent=no'));
 });
 test('official Colab MCP dynamic tools stay private and schema/session changes block calls',async()=>{

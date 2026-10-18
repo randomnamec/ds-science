@@ -1,0 +1,11 @@
+# Signed recipes and vendored resource hashes must keep the same bytes on Windows.
+* text=auto eol=lf
+packages/dsh-science-workbench/third_party/** -text
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.webp -text
+*.pdf -text
+*.tgz -text
+*.zip -text
+*.cmd text eol=crlf

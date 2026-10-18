@@ -28,10 +28,26 @@ class LauncherTest(unittest.TestCase):
             capture.write_text('import json,sys,pathlib\npathlib.Path(__file__).with_suffix(".json").write_text(json.dumps(sys.argv[1:]))',encoding='utf-8')
             state['launcher_script']=str(capture)
             (out/'shiny_studio_entry.json').write_text(json.dumps(state),encoding='utf-8')
-            for command in ([os.environ['ComSpec'],'/d','/c',str(Path(paths['command']))],
+            for command in (f'"{os.environ["ComSpec"]}" /d /s /c ""{paths["command"]}""',
                             ['powershell.exe','-NoLogo','-NoProfile','-ExecutionPolicy','Bypass','-File',str(out/'open_shiny_studio.ps1')]):
-                subprocess.run(command,check=True,capture_output=True,timeout=20)
+                result=subprocess.run(command,capture_output=True,timeout=20)
+                self.assertEqual(result.returncode,0,result.stderr.decode(errors="replace"))
                 self.assertEqual(json.loads(capture.with_suffix('.json').read_text()),['--open-now','--skill','plot-volcano','--template',state['template_id'],'--port','8780'])
+
+    def test_start_and_install_scripts(self):
+        with tempfile.TemporaryDirectory(prefix='science launch 中文 ') as temporary:
+            folder=Path(temporary)
+            # The real cmd/PowerShell wrappers pass only the intended argv.
+            fake=folder/'dsh.cmd'
+            fake.write_text('@echo off\necho %* > "%~dp0args.txt"\nexit /b 0\n')
+            env={**os.environ,'PATH':str(folder)+os.pathsep+os.environ['PATH']}
+            start=ROOT/'scripts/windows/start-workbench.cmd'
+            subprocess.run([os.environ['ComSpec'],'/d','/c',str(start),'-Profile','science'],env=env,check=True,capture_output=True,timeout=20)
+            self.assertEqual((folder/'args.txt').read_text().strip(),'--profile science')
+            package=folder/'workbench package.tgz';package.write_bytes(b'test boundary')
+            subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(ROOT/'scripts/windows/install-workbench.ps1'),'-Package',str(package)],env=env,check=True,capture_output=True,timeout=20)
+            self.assertIn('plugin --profile web add', (folder/'args.txt').read_text())
+            self.assertIn('workbench package.tgz', (folder/'args.txt').read_text())
 
     def test_cli_doctor_and_skills(self):
         cli=ROOT/'packages/dsh-science-workbench/bin/science.mjs'

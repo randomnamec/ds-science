@@ -349,7 +349,7 @@ def main() -> None:
         ).hexdigest()
         require(actual == expected, f"Vendored resource changed: {path}")
     actual_vendor = {
-        str(path.relative_to(PACKAGE_ROOT / "third_party/kdense"))
+        (path.relative_to(PACKAGE_ROOT / "third_party/kdense")).as_posix()
         for path in files
         if "third_party" in path.relative_to(PACKAGE_ROOT).parts
     }
@@ -362,10 +362,10 @@ def main() -> None:
         with tarfile.open(fileobj=archive_file, mode="w") as archive:
             for path in files:
                 data = path.read_bytes()
-                info = tarfile.TarInfo("package/" + str(path.relative_to(PACKAGE_ROOT)))
+                info = tarfile.TarInfo("package/" + (path.relative_to(PACKAGE_ROOT)).as_posix())
                 info.size = len(data)
                 vendor_path = (
-                    str(path.relative_to(PACKAGE_ROOT / "third_party/kdense"))
+                    (path.relative_to(PACKAGE_ROOT / "third_party/kdense")).as_posix()
                     if "third_party" in path.relative_to(PACKAGE_ROOT).parts
                     else None
                 )
@@ -391,7 +391,7 @@ def main() -> None:
         "bytes": len(data),
         "fileCount": len(files),
         "files": {
-            str(path.relative_to(PACKAGE_ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+            (path.relative_to(PACKAGE_ROOT)).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in files
         },
         "installerPeers": INSTALLER_PEERS,

@@ -21,12 +21,14 @@ jobs:
         with:
           r-version: 'release'
           use-public-rspm: true
+      - name: Prepare R metadata dependency
+        run: Rscript -e "install.packages('jsonlite', lib=file.path(R.home(), 'library'), repos='https://cloud.r-project.org')"
       - name: Prepare native DSH terminal runtime
         shell: pwsh
         run: |
           $runtime = Join-Path $env:RUNNER_TEMP 'science-dsh-runtime'
           New-Item -ItemType Directory -Force $runtime | Out-Null
-          npm install --prefix "$runtime" --no-audit --no-fund @deepseek-ai/cordis@4.0.5 @deepseek-ai/dsh-subprocess-local@0.2.1-rc.2
+          npm install --prefix "$runtime" --no-audit --no-fund @deepseek-ai/cordis@4.0.5 @deepseek-ai/dsh-subprocess-local@0.2.1-rc.2 @xterm/headless@5.5.0
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           "SCIENCE_TEST_DSH_RUNTIME=$runtime" >> $env:GITHUB_ENV
       - name: Native PowerShell terminal and portable paths

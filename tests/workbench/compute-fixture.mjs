@@ -1,3 +1,4 @@
+import { pythonExecutable, nativeEnvironment } from '../../packages/dsh-science-workbench/src/platform.mjs';
 import { mkdtempSync,realpathSync,readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -5,12 +6,13 @@ import { Store,hash } from '../../packages/dsh-science-workbench/src/store.mjs';
 import { ComputeService } from '../../packages/dsh-science-workbench/src/compute/service.mjs';
 import { spawnSync } from 'node:child_process';
 import { resourcePath } from '../../packages/dsh-science-workbench/src/executor.mjs';
-const measuredPython=JSON.parse(spawnSync('/usr/bin/python3',['-B',resourcePath('workers/software_probe.py'),'{"packages":[]}'],{encoding:'utf8',env:{PATH:'/usr/bin:/bin',PYTHONNOUSERSITE:'1',PYTHONDONTWRITEBYTECODE:'1'}}).stdout);
+const python=process.env.SCIENCE_PYTHON??pythonExecutable();
+const measuredPython=JSON.parse(spawnSync(python,['-B',resourcePath('workers/software_probe.py'),'{"packages":[]}'],{encoding:'utf8',env:{...nativeEnvironment(),PYTHONNOUSERSITE:'1',PYTHONDONTWRITEBYTECODE:'1'}}).stdout);
 export const user={actor:'user',identity:'owned-local-test',source:'OWNED_TEST'};
 export function fixture({adapter,clock,storage,projectRoot,monitor=false}={}){
   const root=projectRoot??realpathSync(mkdtempSync(join(tmpdir(),'compute-project-'))),state=storage??realpathSync(mkdtempSync(join(tmpdir(),'compute-policy-'))),scope={root,project:'owned-compute',session:'s'};
-  const store=new Store(state),environment={...measuredPython,executorPath:'/usr/bin/python3',fingerprint:'owned-test-environment',language:'python'};
-  const service={store,config:{python:'/usr/bin/python3',r:'/usr/bin/Rscript'},tasks:new Set(),workflows:{assertWritable:()=>{}},kernels:{policy:()=>({mode:'danger-full-access'})},versions:{gate:async()=>({id:'owned-version-check',status:'READY',lockedEnvironment:environment}),execution:()=>({env:{}})}};
+  const store=new Store(state),environment={...measuredPython,executorPath:python,fingerprint:'owned-test-environment',language:'python'};
+  const service={store,config:{python,r:'/usr/bin/Rscript'},tasks:new Set(),workflows:{assertWritable:()=>{}},kernels:{policy:()=>({mode:'danger-full-access'})},versions:{gate:async()=>({id:'owned-version-check',status:'READY',lockedEnvironment:environment}),execution:()=>({env:{}})}};
   const compute=new ComputeService(service,{},{adapters:adapter?{'compute-backend-local':adapter}:{},clock});service.compute=compute;
   return {root,state,scope,store,service,compute,environment,async close(){await compute.close();await Promise.allSettled([...service.tasks]);store.close();}};
 }

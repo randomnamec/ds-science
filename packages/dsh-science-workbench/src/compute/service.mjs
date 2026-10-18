@@ -48,7 +48,7 @@ export class ComputeService{
     if(b.type==='local'){
       const policyPath=join(this.directory,b.id==='compute-backend-local'?'local-policy.json':b.id+'.policy.json'),runnerRoot=join(this.directory,b.id==='compute-backend-local'?'runner':b.id+'-runner');mkdirSync(runnerRoot,{recursive:true,mode:0o700});
       const policy={backend_id:b.id,type:'local',state_root:runnerRoot,key_path:this.keyPath,executables:b.executables,runtime_roots:b.runtime_roots,revoked_grants:this.store.db.prepare("SELECT json_extract(data,'$.grant_id') AS id FROM records WHERE kind='compute-revocation'").all().map(r=>r.id)};
-      writeFileSync(policyPath,canonical(policy),{mode:0o600});a=new LocalBackend({...b,policy_path:policyPath});
+      writeFileSync(policyPath,canonical(policy),{mode:0o600});a=new LocalBackend({...b,policy_path:policyPath,runner_executable:this.service.config?.python});
     }else if(b.type==='ssh')a=new SSHBackend(b);else if(b.type==='slurm')a=new SlurmBackend(b);else if(b.type==='colab')a=new ColabBackend(b);else fail('UNSUPPORTED_BACKEND');
     this.adapters.set(id,a);return a;
   }
