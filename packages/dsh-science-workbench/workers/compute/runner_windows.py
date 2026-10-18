@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import threading
 import uuid
 
 import runner as core
@@ -58,6 +59,7 @@ def target_env(spec, work):
 def native_run(policy, spec, work, name, out, err, callback):
     container = win.Container(name)
     job, process = None, None
+    readers = []
     try:
         for root in runtime_roots(policy, spec['environment']['executable']):
             container.grant(root, 'RX')
@@ -67,7 +69,23 @@ def native_run(policy, spec, work, name, out, err, callback):
         argv = [spec['environment']['executable']] + (['-B','-s'] if spec['language']=='python' else ['--vanilla']) + [str(work/'inputs'/('code.py' if spec['language']=='python' else 'code.R'))]
         for arg in spec.get('argv', []):
             argv.append(str(work/arg.removeprefix('/')) if arg.startswith(('/inputs/','/outputs/')) else arg)
-        process = win.spawn(argv, work/'outputs', target_env(spec, work), job, container, out, err)
+        streams = []
+        def drain(fd, target, limit):
+            tail = b""
+            with os.fdopen(fd, 'rb', buffering=0) as source:
+                while chunk := source.read(4096):
+                    tail = (tail+chunk)[-limit:]
+                    target.seek(0); target.write(tail); target.truncate(); target.flush()
+        for target,limit in ((out,16000),(err,4000)):
+            read_fd,write_fd = os.pipe()
+            streams.append(os.fdopen(write_fd,'wb',buffering=0))
+            reader = threading.Thread(target=drain,args=(read_fd,target,limit),daemon=True)
+            reader.start(); readers.append(reader)
+        try:
+            process = win.spawn(argv, work/'outputs', target_env(spec, work), job, container, *streams)
+            job.child_pid = win.bind(win.K,'GetProcessId',[win.W.HANDLE],win.W.DWORD)(process)
+        finally:
+            for stream in streams: stream.close()
         started = time.monotonic()
         while True:
             result = win.process_result(process)
@@ -85,6 +103,7 @@ def native_run(policy, spec, work, name, out, err, callback):
                 job.close()
         if process:
             win.close(process)
+        for reader in readers: reader.join(timeout=5)
         container.close()
 
 
@@ -144,7 +163,7 @@ def execute(policy, path):
         if spec['wall_time_seconds'] is not None and time.monotonic()-started >= spec['wall_time_seconds']: return 'TIMEOUT'
         if time.monotonic()-last_health >= min(spec['health_interval_seconds'],1):
             last_health = time.monotonic()
-            core.atomic_json(path/'health.json', {'heartbeat_at':time.time(),'runner_pid':os.getpid(),'child_pid':os.getpid(),'signals':{},'scientific_progress':'NOT_OBSERVED'})
+            core.atomic_json(path/'health.json', {'heartbeat_at':time.time(),'runner_pid':os.getpid(),'child_pid':job.child_pid,'signals':{},'scientific_progress':'NOT_OBSERVED'})
 
     with (path/'stdout.log').open('wb') as out, (path/'stderr.log').open('wb') as err:
         result,reason = native_run(policy, spec, work, 'dsscience.'+path.name, out, err, health)

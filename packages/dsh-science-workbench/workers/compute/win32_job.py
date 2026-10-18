@@ -158,6 +158,8 @@ class Container:
         path = Path(path).resolve(strict=True)
         self.grants.append(path)
         subprocess.run(['icacls.exe', str(path), '/grant', '*'+self.text+':(OI)(CI)'+rights], capture_output=True, check=True)
+        if rights == 'M':
+            subprocess.run(['icacls.exe', str(path), '/setintegritylevel', '(OI)(CI)L'], capture_output=True, check=True)
 
     def close(self):
         for path in reversed(self.grants):
