@@ -206,7 +206,7 @@ export class WorkspaceService {
     const s=this.connections.get(id);if(!s||s.session!==scope.session||s.project!==scope.project)fail('WORKSPACE_CONNECTION_NOT_FOUND');
     await Promise.allSettled([...this.terminals.values()].filter(t=>t.sourceId===id).map(async t=>{await this.stop(t);this.terminals.delete(t.id);}));
     this.connections.delete(id);if(s.controlDirectory){
-      await this.rpc(sshExecutable(),[...this.ssh(s).slice(0,-2),'-O','exit',s.config.host],{}, {timeoutMs:3000,env:sshEnvironment(s.config)}).catch(()=>{});
+      if(!windows)await this.rpc(sshExecutable(),[...this.ssh(s).slice(0,-2),'-O','exit',s.config.host],{}, {timeoutMs:3000,env:sshEnvironment(s.config)}).catch(()=>{});
       rmSync(s.controlDirectory,{recursive:true,force:true});
     }
     return {ok:true};

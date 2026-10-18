@@ -17,7 +17,7 @@ import win32_job as win
 
 
 def environment(extra=None):
-    result = {k:v for k,v in os.environ.items() if k.upper() in ('SYSTEMROOT','WINDIR','PATH','TEMP','TMP')}
+    result = {k:v for k,v in os.environ.items() if k.upper() in ('SYSTEMROOT','WINDIR','PATH','TEMP','TMP','USERPROFILE','LOCALAPPDATA','APPDATA')}
     result.update({'PYTHONUTF8':'1','PYTHONNOUSERSITE':'1','PYTHONDONTWRITEBYTECODE':'1','PYTHONPATH':'',
                    'R_ENVIRON_SITE':'NUL','R_PROFILE_SITE':'NUL','R_ENVIRON_USER':'NUL','R_PROFILE_USER':'NUL'})
     result.update(extra or {})
@@ -47,6 +47,7 @@ def target_env(spec, work):
     env = environment({'PATH':str(Path(spec['environment']['executable']).parent)+';'+os.environ.get('SystemRoot','C:\\Windows')+'\\System32',
                        'TEMP':str(work/'outputs'/'tmp'),'TMP':str(work/'outputs'/'tmp'),
                        'USERPROFILE':str(work/'outputs'),'HOME':str(work/'outputs'),
+                       'LOCALAPPDATA':str(work/'outputs'/'tmp'),'APPDATA':str(work/'outputs'/'tmp'),
                        'MPLBACKEND':'Agg','MPLCONFIGDIR':str(work/'outputs'/'tmp'/'matplotlib'),
                        'SCIENCE_INPUTS':str(work/'inputs'),'SCIENCE_OUTPUTS':str(work/'outputs'),
                        'OPENBLAS_NUM_THREADS':str(spec['resources']['cpus']),'OMP_NUM_THREADS':str(spec['resources']['cpus'])})
@@ -111,13 +112,14 @@ def prepare_work(path, spec):
     (path/'inputs').mkdir()
     (path/'outputs').mkdir()
     (path/'outputs'/'tmp').mkdir()
-    (path/'inputs'/('code.py' if spec['language']=='python' else 'code.R')).write_text(spec['code'], encoding='utf-8')
+    # The signed hash is over UTF-8 bytes. Windows text mode must not add CRs.
+    (path/'inputs'/('code.py' if spec['language']=='python' else 'code.R')).write_bytes(spec['code'].encode('utf-8'))
     for item in spec['inputs']:
         core.require(core.safe_name(item['id']) and '/' not in item['id'], 'INVALID_INPUT_ID')
         (path/'inputs'/item['id']).write_bytes(base64.b64decode(item['base64'], validate=True))
     for name,contents in spec.get('fixed_files', {}).items():
         core.require(core.safe_name(name) and '/' not in name and name not in ('code.py','code.R'), 'INVALID_FIXED_INPUT')
-        (path/'inputs'/name).write_text(contents, encoding='utf-8')
+        (path/'inputs'/name).write_bytes(contents.encode('utf-8'))
 
 
 def probe(policy):
