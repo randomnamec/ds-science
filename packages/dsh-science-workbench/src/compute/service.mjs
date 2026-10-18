@@ -29,6 +29,10 @@ export class ComputeService{
     for(const b of initial){validate(schemas['compute-backend-config'],b);
       const prior=this.store.db.prepare("SELECT project FROM records WHERE id=? AND kind='compute-backend'").get(b.id);
       if(!prior)this.store.create('compute-backend',{project:'COMPUTE_CONFIGURATION',session:'TRUSTED_CONFIGURATION'},{...b,status:'REGISTERED',capabilities:{enforcement:{}},configuredBy:'TRUSTED_CONFIGURATION'},b.id);
+      else if(windows&&b.id==='compute-backend-local'){
+        const old=this.backend(b.id);
+        if(old.name==='Local Linux supervised'&&old.configuredBy==='TRUSTED_CONFIGURATION')this.store.update(b.id,'COMPUTE_CONFIGURATION',{...b,status:'REGISTERED',capabilities:{enforcement:{}}},'platform-migration');
+      }
     }
     // One host owns Store. Persisted jobs retain their reservations on restart;
     // UNKNOWN is never converted to a new submission.

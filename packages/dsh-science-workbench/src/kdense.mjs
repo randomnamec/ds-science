@@ -84,11 +84,12 @@ export function verifyKdense(root = kdenseRoot) {
     try {
       const target=inside(root,path);
       if (sha256(readFileSync(target)) !== expected) failures.push({ path, error: 'HASH_MISMATCH' });
-      if (index.modes?.[path] && (lstatSync(target).mode & 0o111) !== (parseInt(index.modes[path],8) & 0o111)) failures.push({ path, error: 'EXECUTABLE_MODE_MISMATCH' });
+      if (process.platform!=='win32' && index.modes?.[path] && (lstatSync(target).mode & 0o111) !== (parseInt(index.modes[path],8) & 0o111)) failures.push({ path, error: 'EXECUTABLE_MODE_MISMATCH' });
     }
     catch (error) { failures.push({ path, error: error.code ?? error.message }); }
   }
   return { status: failures.length ? 'FAIL' : 'PASS', repository: index.repository, commit: index.commit,
     skills: index.skills.length, files: Object.keys(index.files).length, failures,
+    executableModeVerification:process.platform==='win32'?'NOT_APPLICABLE_NTFS; ARCHIVE_MODES_PINNED_IN_INDEX':'POSIX_MODE_BITS',
     excluded: index.excluded, dependencyReadiness: 'NOT_PROBED', scientificExecution: 'NOT_RUN' };
 }

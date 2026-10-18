@@ -244,7 +244,7 @@ def run_all_tests() -> bool:
     env = os.environ.copy()
     pylibs = [str(p) for p in (SKILLS_ROOT.parent / "_pylib", DEV_PYLIB) if p.exists()]
     if pylibs:
-        env["PYTHONPATH"] = ":".join(pylibs + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
+        env["PYTHONPATH"] = os.pathsep.join(pylibs + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
     all_ok = True
     for item in SKILL_REGISTRY:
         sdir = SKILLS_ROOT / item["skill_id"]
@@ -775,7 +775,7 @@ def main():
         env = os.environ.copy()
         pylibs = [str(p) for p in (SKILLS_ROOT.parent / "_pylib", DEV_PYLIB) if p.exists()]
         if pylibs:
-            env["PYTHONPATH"] = ":".join(pylibs + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
+            env["PYTHONPATH"] = os.pathsep.join(pylibs + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
         env["PLOTTIE_SUPPRESS_CHILD_POPUP"] = "1"
 
         if args.engine == "python":
@@ -859,7 +859,7 @@ def main():
         env = os.environ.copy()
         pylibs = [str(p) for p in (SKILLS_ROOT.parent / "_pylib", DEV_PYLIB) if p.exists()]
         if pylibs:
-            env["PYTHONPATH"] = ":".join(pylibs + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
+            env["PYTHONPATH"] = os.pathsep.join(pylibs + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
         sys.exit(subprocess.call([sys.executable, str(sdir / "python" / "shiny_studio.py"), "--port", str(args.port)], env=env))
 
     os.environ["PLOTTIE_INTERNAL_RENDER"] = "1"

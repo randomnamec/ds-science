@@ -36,6 +36,9 @@ jobs:
       - name: Native Python and R computation
         if: ${{ !cancelled() }}
         run: python tests/workbench/windows_compute_test.py
+      - name: Native ComputeService integration
+        if: ${{ !cancelled() }}
+        run: node --test tests/workbench/windows-service.test.mjs
       - name: Launcher and package verification
         if: ${{ !cancelled() }}
         run: python tests/workbench/windows_launcher_test.py
