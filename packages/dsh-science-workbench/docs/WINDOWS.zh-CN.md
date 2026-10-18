@@ -47,7 +47,7 @@ WSL 安装可能触发系统管理员提示或要求重启 Windows。向导不�
 
 ```powershell
 python scripts/workbench/package.py
-.\scripts\windows\install-workbench.cmd -Package (Resolve-Path .\dist\dsh-science-workbench-0.10.0-dev.22.tgz).Path
+.\scripts\windows\install-workbench.cmd -Package (Resolve-Path .\dist\dsh-science-workbench-0.10.0-dev.23.tgz).Path
 ```
 
 ## 路径与运行环境

@@ -51,6 +51,8 @@ class LauncherTest(unittest.TestCase):
             subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(ROOT/'scripts/windows/install-workbench.ps1'),'-Package',str(package),'-Runtime','Native','-NonInteractive'],env=env,check=True,capture_output=True,timeout=20)
             self.assertIn('plugin --profile web add', (folder/'args.txt').read_text())
             self.assertIn('workbench package.tgz', (folder/'args.txt').read_text())
+            subprocess.run([os.environ['ComSpec'],'/d','/c',str(start),'-Profile','web'],env=env,check=True,capture_output=True,timeout=20)
+            self.assertTrue((folder/'runtime.txt').read_text().startswith('Native '))
             preference=folder/'dsh-home/science-windows/science.json'
             preference.write_text(json.dumps({'runtime':'WSL2','distribution':'Ubuntu-24.04','user':'science'}))
             saved=json.loads((folder/'dsh-home/science-windows/science.json').read_text(encoding='utf-8-sig'))

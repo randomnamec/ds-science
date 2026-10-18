@@ -9,5 +9,6 @@ param(
     [switch]$Json,
     [switch]$NonInteractive
 )
+$ErrorActionPreference = 'Stop'
 & (Join-Path $PSScriptRoot '../../packages/dsh-science-workbench/bin/windows/install-workbench.ps1') @PSBoundParameters
 exit $LASTEXITCODE
