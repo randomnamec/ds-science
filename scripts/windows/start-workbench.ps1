@@ -14,12 +14,16 @@ param(
     [string]$LinuxUser
 )
 $ErrorActionPreference = 'Stop'
-$dsh = Get-Command dsh.cmd, dsh.exe, dsh -ErrorAction SilentlyContinue | Select-Object -First 1
-if (!$dsh) { throw 'DSH is not installed or is missing from PATH. Install DSH 0.2.1-rc.2, then reopen this terminal.' }
 $dshDirectory = if ($env:DSH_HOME) { $env:DSH_HOME } else { Join-Path $env:USERPROFILE '.dsh' }
 $preference = Join-Path (Join-Path $dshDirectory 'science-windows') "$Profile.json"
-if (!$Runtime -and (Test-Path -LiteralPath $preference -PathType Leaf)) {
+if (Test-Path -LiteralPath $preference -PathType Leaf) {
     $saved = Get-Content -LiteralPath $preference -Raw | ConvertFrom-Json
+    $directories = @($saved.executableDirectories | Where-Object { $_ -and [IO.Path]::IsPathRooted($_) -and (Test-Path -LiteralPath $_ -PathType Container) })
+    if ($directories.Count) { $env:PATH = ($directories -join ';') + ';' + $env:PATH }
+}
+$dsh = Get-Command dsh.cmd, dsh.exe, dsh -ErrorAction SilentlyContinue | Select-Object -First 1
+if (!$dsh) { throw 'DSH is missing. Double-click install-workbench.cmd to detect and install dependencies.' }
+if (!$Runtime -and (Test-Path -LiteralPath $preference -PathType Leaf)) {
     $Runtime = $saved.runtime
     $Distribution = $saved.distribution
     $LinuxUser = $saved.user

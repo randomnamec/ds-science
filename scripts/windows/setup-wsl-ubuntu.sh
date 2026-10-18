@@ -13,8 +13,25 @@ fi
 sudo apt-get update
 sudo apt-get install --no-install-recommends -y python3 python3-packaging python3-numpy python3-scipy python3-matplotlib python3-sklearn bubblewrap dbus-user-session systemd-sysv r-base r-cran-jsonlite r-cran-ggplot2 r-cran-shiny r-cran-httpuv r-cran-curl
 if [ "$(ps -p 1 -o comm=)" != systemd ]; then
-  echo 'Enable [boot] systemd=true in /etc/wsl.conf, restart this distribution from Windows, then run this script again.' >&2
-  exit 1
+  # Preserve other sections, comments and mount/network settings. Back up once.
+  sudo /usr/bin/python3 -I - <<'PY'
+from pathlib import Path
+import re
+p = Path('/etc/wsl.conf')
+text = p.read_text() if p.exists() else ''
+if p.exists() and not p.with_suffix('.conf.science-backup').exists():
+    p.with_suffix('.conf.science-backup').write_text(text)
+section = re.search(r'(?ms)^\[boot\][ \t]*\n(.*?)(?=^\[|\Z)', text)
+if section:
+    body = section.group(1)
+    body = re.sub(r'(?m)^[ \t]*systemd[ \t]*=.*$', 'systemd=true', body) if re.search(r'(?m)^[ \t]*systemd[ \t]*=', body) else body.rstrip() + '\nsystemd=true\n'
+    text = text[:section.start(1)] + body + text[section.end(1):]
+else:
+    text = text.rstrip() + '\n[boot]\nsystemd=true\n'
+p.write_text(text)
+PY
+  echo 'systemd is configured. Close Ubuntu tasks, terminate only this distribution from Windows, then reopen the guide.' >&2
+  exit 10
 fi
 sudo loginctl enable-linger "$(id -un)"
 sudo systemctl start "user@$(id -u).service"

@@ -56,7 +56,7 @@ class NativeHost(unittest.TestCase):
             runtime = Path(os.environ['SCIENCE_TEST_DSH_RUNTIME'])
             cli = runtime/'node_modules/@deepseek-ai/dsh/lib/bin.js'
             installed = subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',
-                str(ROOT/'scripts/windows/install-workbench.ps1'),'-Profile','workbench','-Package',str(package)],
+                str(ROOT/'scripts/windows/install-workbench.ps1'),'-Profile','workbench','-Package',str(package),'-Runtime','Native','-NonInteractive'],
                 cwd=area,env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=300)
             self.assertEqual(installed.returncode,0,installed.stdout+installed.stderr)
             installed = subprocess.run(['node',str(cli),'plugin','--profile','workbench','add',str(driver)],

@@ -2,7 +2,7 @@ name: WSL2 Ubuntu
 on:
   workflow_dispatch:
   push:
-    branches: [main, wsl2-ubuntu]
+    branches: [main, wsl2-ubuntu, windows-setup]
 permissions:
   contents: read
 concurrency:
@@ -27,7 +27,7 @@ jobs:
           wsl-conf: |
             [boot]
             systemd=true
-          additional-packages: python3 python3-packaging python3-numpy python3-scipy python3-matplotlib python3-sklearn bubblewrap dbus-user-session r-base r-cran-jsonlite r-cran-ggplot2 r-cran-shiny r-cran-httpuv r-cran-curl
+          additional-packages: python3 python3-packaging python3-numpy python3-scipy python3-matplotlib python3-sklearn systemd-sysv bubblewrap dbus-user-session r-base r-cran-jsonlite r-cran-ggplot2 r-cran-shiny r-cran-httpuv r-cran-curl
       - name: Prepare ordinary Ubuntu user
         shell: wsl-bash {0}
         run: |
@@ -44,9 +44,20 @@ jobs:
         shell: pwsh
         run: |
           $runtime = Join-Path $env:RUNNER_TEMP 'science-dsh-runtime'
-          npm install --prefix "$runtime" --no-audit --no-fund @deepseek-ai/cordis@4.0.5 @deepseek-ai/dsh-subprocess-local@0.2.1-rc.2 @xterm/headless@5.5.0
+          npm install --prefix "$runtime" --no-audit --no-fund @deepseek-ai/dsh@0.2.1-rc.2 pnpm@11.7.0 @deepseek-ai/cordis@4.0.5 @deepseek-ai/dsh-subprocess-local@0.2.1-rc.2 @xterm/headless@5.5.0
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           "SCIENCE_TEST_DSH_RUNTIME=$runtime" >> $env:GITHUB_ENV
+          (Join-Path $runtime 'node_modules/.bin') >> $env:GITHUB_PATH
+      - name: Installation guide detects real Ubuntu and dependencies
+        shell: powershell
+        run: |
+          python -m pip install packaging
+          . ./scripts/windows/setup-functions.ps1
+          $probe = Get-UbuntuSetupReport Ubuntu-24.04 science
+          $probe | ConvertTo-Json -Depth 4
+          if ($probe.code -ne 0 -or $probe.values.os -ne 'ubuntu:24.04' -or $probe.values.uid -eq '0') { throw 'Ubuntu diagnostic failed' }
+          ./scripts/windows/install-workbench.ps1 -Runtime WSL2 -Distribution Ubuntu-24.04 -LinuxUser science -CheckOnly -Json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Windows host to WSL2 integration
         env:
           SCIENCE_TEST_WSL: '1'

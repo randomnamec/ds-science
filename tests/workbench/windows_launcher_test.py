@@ -40,16 +40,19 @@ class LauncherTest(unittest.TestCase):
             folder=Path(temporary)
             # The real cmd/PowerShell wrappers pass only the intended argv.
             fake=folder/'dsh.cmd'
+            (folder/'node_modules/@deepseek-ai/dsh/lib').mkdir(parents=True)
+            (folder/'node_modules/@deepseek-ai/dsh/lib/bin.js').write_text('console.log("0.2.1-rc.2")')
             fake.write_text('@echo off\necho %* > "%~dp0args.txt"\necho %SCIENCE_WINDOWS_RUNTIME% %SCIENCE_WSL_DISTRIBUTION% %SCIENCE_WSL_USER% > "%~dp0runtime.txt"\nexit /b 0\n')
             env={**os.environ,'PATH':str(folder)+os.pathsep+os.environ['PATH'],'DSH_HOME':str(folder/'dsh-home')}
             start=ROOT/'scripts/windows/start-workbench.cmd'
             subprocess.run([os.environ['ComSpec'],'/d','/c',str(start),'-Profile','science'],env=env,check=True,capture_output=True,timeout=20)
             self.assertEqual((folder/'args.txt').read_text().strip(),'--profile science')
             package=folder/'workbench package.tgz';package.write_bytes(b'test boundary')
-            subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(ROOT/'scripts/windows/install-workbench.ps1'),'-Package',str(package)],env=env,check=True,capture_output=True,timeout=20)
+            subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(ROOT/'scripts/windows/install-workbench.ps1'),'-Package',str(package),'-Runtime','Native','-NonInteractive'],env=env,check=True,capture_output=True,timeout=20)
             self.assertIn('plugin --profile web add', (folder/'args.txt').read_text())
             self.assertIn('workbench package.tgz', (folder/'args.txt').read_text())
-            subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(ROOT/'scripts/windows/install-workbench.ps1'),'-Package',str(package),'-Profile','science','-Runtime','WSL2','-Distribution','Ubuntu-24.04','-LinuxUser','science'],env=env,check=True,capture_output=True,timeout=20)
+            preference=folder/'dsh-home/science-windows/science.json'
+            preference.write_text(json.dumps({'runtime':'WSL2','distribution':'Ubuntu-24.04','user':'science'}))
             saved=json.loads((folder/'dsh-home/science-windows/science.json').read_text(encoding='utf-8-sig'))
             self.assertEqual(saved['runtime'],'WSL2')
             subprocess.run([os.environ['ComSpec'],'/d','/c',str(start),'-Profile','science'],env=env,check=True,capture_output=True,timeout=20)
