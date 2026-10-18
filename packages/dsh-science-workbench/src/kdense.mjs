@@ -1,6 +1,6 @@
 import { kdenseAdaptation } from './prompts/scientific-contract.mjs';
 import { readFileSync, realpathSync, lstatSync } from 'node:fs';
-import { join, resolve, dirname, isAbsolute } from 'node:path';
+import { join, resolve, dirname, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
@@ -11,7 +11,7 @@ const identifier = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 function inside(root, path) {
   if (typeof path !== 'string' || isAbsolute(path) || path.includes('\\') || path.split('/').includes('..') || path.includes('\0')) throw Error('KDENSE_PATH_INVALID');
   const base = realpathSync(root), target = resolve(base, path);
-  if (!target.startsWith(base + '/') || lstatSync(target).isSymbolicLink() || !realpathSync(target).startsWith(base + '/')) throw Error('KDENSE_PATH_OUTSIDE_LIBRARY');
+  if (!target.startsWith(base + sep) || lstatSync(target).isSymbolicLink() || !realpathSync(target).startsWith(base + sep)) throw Error('KDENSE_PATH_OUTSIDE_LIBRARY');
   return target;
 }
 
@@ -84,11 +84,12 @@ export function verifyKdense(root = kdenseRoot) {
     try {
       const target=inside(root,path);
       if (sha256(readFileSync(target)) !== expected) failures.push({ path, error: 'HASH_MISMATCH' });
-      if (index.modes?.[path] && (lstatSync(target).mode & 0o111) !== (parseInt(index.modes[path],8) & 0o111)) failures.push({ path, error: 'EXECUTABLE_MODE_MISMATCH' });
+      if (process.platform!=='win32' && index.modes?.[path] && (lstatSync(target).mode & 0o111) !== (parseInt(index.modes[path],8) & 0o111)) failures.push({ path, error: 'EXECUTABLE_MODE_MISMATCH' });
     }
     catch (error) { failures.push({ path, error: error.code ?? error.message }); }
   }
   return { status: failures.length ? 'FAIL' : 'PASS', repository: index.repository, commit: index.commit,
     skills: index.skills.length, files: Object.keys(index.files).length, failures,
+    executableModeVerification:process.platform==='win32'?'NOT_APPLICABLE_NTFS; ARCHIVE_MODES_PINNED_IN_INDEX':'POSIX_MODE_BITS',
     excluded: index.excluded, dependencyReadiness: 'NOT_PROBED', scientificExecution: 'NOT_RUN' };
 }

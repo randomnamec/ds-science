@@ -94,7 +94,7 @@ def pack(source, target):
     ) as compressed, tarfile.open(fileobj=compressed, mode="w") as archive:
         for path in sorted(set(files)):
             data = path.read_bytes()
-            info = tarfile.TarInfo("package/" + str(path.relative_to(source)))
+            info = tarfile.TarInfo("package/" + path.relative_to(source).as_posix())
             info.size = len(data)
             info.mode = (
                 0o755

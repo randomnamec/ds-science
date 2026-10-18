@@ -1,4 +1,5 @@
-import { isAbsolute, posix, relative, resolve } from 'node:path';
+import { portableRelative } from '../platform.mjs';
+import { isAbsolute, posix, sep, relative, resolve } from 'node:path';
 import { realpathSync } from 'node:fs';
 import { schemas, validate } from '../contracts.mjs';
 import { fail } from '../store.mjs';
@@ -12,10 +13,10 @@ export function trustedUser(actor){
 export function workspaceBoundary(stateRoot, projectRoot){
   const state=realpathSync(stateRoot),project=realpathSync(projectRoot);
   const rel=relative(project,state);
-  if(!rel||(!rel.startsWith('..'+posix.sep)&&rel!=='..'&&!isAbsolute(rel)))fail('SCIENCE_POLICY_STORAGE_INSIDE_COMPUTE_PROJECT');
+  if(!rel||(!rel.startsWith('..'+sep)&&rel!=='..'&&!isAbsolute(rel)))fail('SCIENCE_POLICY_STORAGE_INSIDE_COMPUTE_PROJECT');
 }
 export function safeOutput(path){
-  if(typeof path!=='string'||!path||path.length>1024||path.includes('\\')||path.includes('\0')||posix.isAbsolute(path)||path.split('/').some(p=>['..','.',''].includes(p)))fail('SCIENCE_COMPUTE_OUTPUT_PATH_INVALID');
+  if(!portableRelative(path)||path.length>1024)fail('SCIENCE_COMPUTE_OUTPUT_PATH_INVALID');
   return path;
 }
 export function runtime(jobKind,mode,seconds){

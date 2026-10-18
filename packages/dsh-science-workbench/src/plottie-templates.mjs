@@ -1,3 +1,5 @@
+import { pythonExecutable } from './platform.mjs';
+import { tmpdir } from 'node:os';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -7,7 +9,7 @@ export const plottieRoot = fileURLToPath(
   new URL('../skills/science-figure-style/plottie/', import.meta.url),
 );
 
-export const globalStudioStatePath = '/tmp/ds_science_plottie_studio_state.json';
+export const globalStudioStatePath = join(tmpdir(),'ds_science_plottie_studio_state.json');
 
 export function getPlottieCatalog() {
   return JSON.parse(readFileSync(join(plottieRoot, 'catalog_v2.json'), 'utf8'));
@@ -134,7 +136,7 @@ export function ensurePlottieShinyStudio({
   python,
   cwd = process.cwd(),
 } = {}) {
-  const pyExe = python ?? (existsSync('/opt/homebrew/bin/python3') ? '/opt/homebrew/bin/python3' : 'python3');
+  const pyExe = python ?? pythonExecutable();
   const launcher = join(plottieRoot, 'shiny_launcher.py');
   const tpl = template || templateId || '';
   const argv = [
@@ -163,7 +165,7 @@ export function ensurePlottieShinyStudio({
 }
 
 export function verifyPlottieSuite({ python } = {}) {
-  const pyExe = python ?? (existsSync('/opt/homebrew/bin/python3') ? '/opt/homebrew/bin/python3' : 'python3');
+  const pyExe = python ?? pythonExecutable();
   const hub = join(plottieRoot, 'studio_hub.py');
   const res = spawnSync(pyExe, [hub, 'verify', '--json'], {
     encoding: 'utf8',
@@ -192,7 +194,7 @@ export function renderPlottieTemplate({
 }) {
   if (!skill || !template) throw new Error('SCIENCE_PLOTTIE_SKILL_AND_TEMPLATE_REQUIRED');
   if (!['python', 'r'].includes(engine)) throw new Error('SCIENCE_PLOTTIE_ENGINE_INVALID');
-  const pyExe = python ?? (existsSync('/opt/homebrew/bin/python3') ? '/opt/homebrew/bin/python3' : 'python3');
+  const pyExe = python ?? pythonExecutable();
   const hub = join(plottieRoot, 'studio_hub.py');
   const resolvedOut = resolve(cwd, outputPrefix);
   const argv = [
@@ -259,7 +261,7 @@ export function analyzePlottieFigure({
   cwd = process.cwd(),
 }) {
   if (!imagePath) throw new Error('SCIENCE_PLOTTIE_IMAGE_PATH_REQUIRED');
-  const pyExe = python ?? (existsSync('/opt/homebrew/bin/python3') ? '/opt/homebrew/bin/python3' : 'python3');
+  const pyExe = python ?? pythonExecutable();
   const hub = join(plottieRoot, 'studio_hub.py');
   const argv = [hub, 'analyze', '--image', resolve(cwd, imagePath), '--json'];
   if (skill) argv.push('--skill', skill);
@@ -290,7 +292,7 @@ export function ingestPlottieFigure({
   cwd = process.cwd(),
 }) {
   if (!imagePath) throw new Error('SCIENCE_PLOTTIE_IMAGE_PATH_REQUIRED');
-  const pyExe = python ?? (existsSync('/opt/homebrew/bin/python3') ? '/opt/homebrew/bin/python3' : 'python3');
+  const pyExe = python ?? pythonExecutable();
   const hub = join(plottieRoot, 'studio_hub.py');
   const argv = [hub, 'ingest', '--image', resolve(cwd, imagePath), '--json'];
   if (skill) argv.push('--skill', skill);
@@ -323,7 +325,7 @@ export function removePlottieTemplate({
   cwd = process.cwd(),
 }) {
   if (!skill || !templateId) throw new Error('SCIENCE_PLOTTIE_SKILL_AND_TEMPLATE_ID_REQUIRED');
-  const pyExe = python ?? (existsSync('/opt/homebrew/bin/python3') ? '/opt/homebrew/bin/python3' : 'python3');
+  const pyExe = python ?? pythonExecutable();
   const hub = join(plottieRoot, 'studio_hub.py');
   const argv = [hub, 'remove', '--skill', skill, '--template-id', templateId, '--json'];
   if (force) argv.push('--force');

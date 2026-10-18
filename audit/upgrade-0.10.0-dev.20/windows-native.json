@@ -1,0 +1,61 @@
+{
+  "format": "science-windows-native-acceptance/1",
+  "version": "0.10.0-dev.20",
+  "recordedAt": "2026-10-18T04:17:07.520017+00:00",
+  "testedSourceCommit": "9c828eda1cdc3f749cbeff4ad44e3738025d7806",
+  "result": "PASSED",
+  "ciURL": "https://github.com/randomnamec/ds-science/actions/runs/39096181894",
+  "platform": "Windows Server 2025 x64 (windows-latest)",
+  "runtime": {
+    "node": "24",
+    "python": "3.12",
+    "r": "release",
+    "dsh": "0.2.1-rc.2"
+  },
+  "checks": [
+    "PowerShell ConPTY input, output, Unicode, resize and close",
+    "portable Unicode and space-containing paths",
+    "private files and signing key denied inside AppContainer",
+    "live network listener denied inside AppContainer",
+    "Python JSON output and artifact hashes",
+    "native R PNG output and temporary-directory cleanup",
+    "timeout including detached descendants",
+    "cancel and signed authorization revocation",
+    "effective CPU affinity and memory limits",
+    "concurrent containers preserve independent directory grants",
+    "ComputeService signed plan, native adapter and artifact collection",
+    "Windows .cmd and .ps1 literal argument handling",
+    "native product archive build",
+    "repository root archive installation and real DSH web profile boot"
+  ],
+  "nativeProductRebuildMatchesReleaseBytes": true,
+  "archiveSHA256": {
+    "dsh-science-workbench-0.10.0-dev.20.tgz": "6136d2fc82a6a23e42dbe2f8f21173f250a6af3e41ed4f25482c47a63c41025c",
+    "dsh-science-workbench-0.10.0-dev.20-root.tgz": "6c96829d962afb9ccd7287b2c85ee58c63128816a20c5af3d601978ec3ff4911"
+  },
+  "localRegression": {
+    "relatedNodeTests": {
+      "passed": 48,
+      "failed": 0
+    },
+    "computeRunnerContractTests": {
+      "passed": 11,
+      "failed": 0
+    },
+    "versionPolicyTests": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "runtimeVersions": [
+        "3.12.13",
+        "3.13.11"
+      ]
+    }
+  },
+  "limits": [
+    "Windows ARM64 not tested",
+    "GPU isolation and hard disk write quotas unavailable",
+    "nf-core uses Linux compute targets or Docker Linux containers",
+    "runtime and ancestor directory ACL access must be available to the operating account"
+  ]
+}

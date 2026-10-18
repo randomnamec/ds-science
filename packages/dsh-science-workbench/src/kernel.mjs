@@ -1,3 +1,4 @@
+import { nullDevice } from './platform.mjs';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { hash } from './store.mjs';
@@ -23,7 +24,7 @@ export class Kernels {
     const confined = policy.mode === 'danger-full-access' ? { argv, enforcement: 'none' } : await this.ctx.sandbox.confine(argv, policy);
     const handle = this.ctx.subprocess.spawn({ argv: confined.argv, cwd: scope.root,
       stdio: { stdin: 'pipe', stdout: 'pipe', stderr: { maxBytes: 16000 }, ...(language==='python'?{control:'pipe'}:{}) }, graceMs: 1000,
-      env: { PYTHONNOUSERSITE: '1', PYTHONDONTWRITEBYTECODE: '1', MPLBACKEND: 'Agg', R_ENVIRON_USER: '/dev/null', R_PROFILE_USER: '/dev/null',...execution?.env } });
+      env: { PYTHONNOUSERSITE: '1', PYTHONDONTWRITEBYTECODE: '1', MPLBACKEND: 'Agg', R_ENVIRON_USER: nullDevice, R_PROFILE_USER: nullDevice,...execution?.env } });
     const kernel = { handle, executorPath:executable,executorHash:hash(readFileSync(executable)), policyKey, pending: null, history: [], enforcement: confined.enforcement, generation: randomUUID(), closed: false };
     this.live.set(key, kernel);
     let buffer='';handle.stdout.setEncoding('utf8');

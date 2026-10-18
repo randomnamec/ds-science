@@ -1,3 +1,4 @@
+import { absoluteHostPath } from './platform.mjs';
 import { schemas,validate } from './contracts.mjs';
 import { processJSON,resourcePath } from './executor.mjs';
 import { releaseSource,releaseVersions } from './software-registry.mjs';
@@ -27,9 +28,9 @@ export class VersionPolicy {
   async activate(scope,{decisionId,executable,rLibrary},user){
     if(user?.actor!=='user'||!user.identity||user.source!=='AUTHENTICATED_BROWSER')fail('SCIENCE_REAL_USER_DECISION_REQUIRED');
     const decision=this.scoped(scope,decisionId,'version-decision'),checkId=decision.checkId??this.service.store.all(scope.project,'user-request-check-link').find(r=>r.decisionId===decision.id)?.checkId,check=this.scoped(scope,checkId,'software-check');
-    if(typeof executable!=='string'||!executable.startsWith('/'))fail('SCIENCE_ABSOLUTE_EXECUTOR_REQUIRED');
+    if(typeof executable!=='string'||!absoluteHostPath(executable))fail('SCIENCE_ABSOLUTE_EXECUTOR_REQUIRED');
     const language=check.environment.language,role=check.environment.executionRole??'COMPUTE',packages=check.environment.packages.map(p=>p.ecosystem==='cli'?'cli:'+p.name:p.importName??p.name);
-    if(rLibrary&&(language!=='r'||!rLibrary.startsWith('/')))fail('SCIENCE_ABSOLUTE_R_LIBRARY_REQUIRED');
+    if(rLibrary&&(language!=='r'||!absoluteHostPath(rLibrary)))fail('SCIENCE_ABSOLUTE_R_LIBRARY_REQUIRED');
     const environmentOverrides=rLibrary?{R_LIBS_USER:rLibrary}:{};const env=await this.probe(scope,language,packages,executable,environmentOverrides,role),rows=[{id:language,version:env.version},...env.packages];
     for(const c of decision.choices){const actual=rows.find(r=>r.id===c.id)?.version;if(!actual||(await this.compare(scope,actual,c.selectedVersion)).order!==0)fail('SCIENCE_SELECTED_ENVIRONMENT_VERSION_MISMATCH');}
     const record=this.service.store.create('execution-environment',scope,{language,executionRole:role,executable:env.executorPath,env:environmentOverrides,status:'READY',decisionId:decision.id,environment:env,selectedVersions:decision.choices,previousEnvironment:check.environment.fingerprint,context:'NEW_MANAGED_CONTEXT_OLD_KERNEL_RETAINED'});

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { StringDecoder } from 'node:string_decoder';
 import { fail } from '../store.mjs';
 import { rpcJSON, shellQuote, sshArgv } from '../compute/transport.mjs';
+import { windows, nullDevice, sshExecutable, terminalArgv, portableRelative, absoluteHostPath, hostRoot } from '../platform.mjs';
 
 const worker = fileURLToPath(new URL('../../workers/workspace_bridge.py', import.meta.url));
 const workerCode = readFileSync(worker, 'utf8');
@@ -18,7 +19,7 @@ const integer = (n, min, max) => { if (!Number.isSafeInteger(n) || n < min || n 
 const text = (value, max=4096) => { if(typeof value!=='string'||value.length>max||/[\0\r\n]/.test(value))fail('WORKSPACE_INVALID_ARGUMENT');return value; };
 export function relativePath(value='') {
   text(value);
-  if(value.startsWith('/')||value.split('/').includes('..'))fail('WORKSPACE_PATH_OUTSIDE_ROOT');
+  if(!portableRelative(value,{empty:true}))fail('WORKSPACE_PATH_OUTSIDE_ROOT');
   return value.split('/').filter(p=>p&&p!=='.').join('/');
 }
 const publicSource = s => ({id:s.id,name:s.name,type:s.type,root:s.root,terminal:s.terminal!==false});
@@ -35,7 +36,7 @@ export class WorkspaceService {
   remoteAllowed(scope) {if(this.policy(scope).mode!=='danger-full-access')fail('WORKSPACE_REMOTE_REQUIRES_FULL_ACCESS_SESSION');}
   sources(scope) {
     const rows=[{id:'local',type:'local',name:'工作区',root:scope.root}];
-    if(this.policy(scope).mode==='danger-full-access')rows.push({id:'host',type:'local',name:'宿主服务器 /',root:'/'});
+    if(this.policy(scope).mode==='danger-full-access')rows.push({id:'host',type:'local',name:'宿主文件系统',root:hostRoot(scope.root)});
     for(const b of this.service.compute?.list?.()??[])if(['ssh','slurm'].includes(b.type)) {
       const config=this.service.compute.backend(b.id);
       if(config.ownerProject&&config.ownerProject!==scope.project)continue;
@@ -56,7 +57,7 @@ export class WorkspaceService {
     if(args.type==='ssh') {
       const host=text(args.host,253),user=text(args.user,120),port=integer(Number(args.port??22),1,65535);
       if(!/^[a-zA-Z0-9][a-zA-Z0-9.:-]*$/.test(host)||! /^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$/.test(user))fail('WORKSPACE_SSH_ADDRESS_INVALID');
-      const identity=text(args.identity||'');if(identity&&!identity.startsWith('/'))fail('WORKSPACE_SSH_IDENTITY_ABSOLUTE_PATH_REQUIRED');
+      const identity=text(args.identity||'');if(identity&&!absoluteHostPath(identity))fail('WORKSPACE_SSH_IDENTITY_ABSOLUTE_PATH_REQUIRED');
       s.root=text(args.root||'/');if(!s.root.startsWith('/'))fail('WORKSPACE_REMOTE_ROOT_ABSOLUTE_PATH_REQUIRED');
       s.controlDirectory=mkdtempSync(join(tmpdir(),'science-ssh-'));
       s.config={host,user,port,identity,controlPath:join(s.controlDirectory,'socket')};
@@ -77,10 +78,10 @@ export class WorkspaceService {
     if(s.config.alias) {
       const fixed=sshArgv(s.config);args=fixed.slice(0,-3).map(v=>v==='BatchMode=yes'&&interactive?'BatchMode=no':v);destination=s.config.alias;
     } else {
-      const c=s.config;args=['-F','/dev/null','-p',String(c.port),'-l',c.user,
+      const c=s.config;args=['-F',nullDevice,'-p',String(c.port),'-l',c.user,
         '-o','StrictHostKeyChecking=yes','-o','ForwardAgent=no','-o','PermitLocalCommand=no',
         '-o','ConnectTimeout=15','-o','ServerAliveInterval=30','-o','ServerAliveCountMax=3',
-        '-o','BatchMode='+(interactive?'no':'yes'),'-o','ControlMaster=auto','-o','ControlPersist=60','-S',c.controlPath];
+        '-o','BatchMode='+(interactive?'no':'yes'),...windows?[]:['-o','ControlMaster=auto','-o','ControlPersist=60','-S',c.controlPath]];
       if(c.identity)args.push('-i',c.identity);destination=c.host;
     }
     return [...args,interactive?'-tt':'-T',destination];
@@ -97,7 +98,7 @@ export class WorkspaceService {
     if(s.type==='bridge')return this.bridge(s,args);
     const code=`import base64;exec(compile(base64.b64decode('${Buffer.from(workerCode).toString('base64')}'),'science_workspace_bridge.py','exec'))`;
     const command=['python3','-c',code,'files'].map(shellQuote).join(' ');
-    return this.rpc('/usr/bin/ssh',[...this.ssh(s),command],{...args,root:s.root},{maxBytes:48*1024*1024,env:sshEnvironment(s.config)});
+    return this.rpc(sshExecutable(),[...this.ssh(s),command],{...args,root:s.root},{maxBytes:48*1024*1024,env:sshEnvironment(s.config)});
   }
   async target(s,path) {
     const fs=this.ctx.fs,root=await fs.resolve(s.root),target=await fs.resolve(path||'.',{cwd:s.root});
@@ -158,9 +159,8 @@ export class WorkspaceService {
         if(s.type==='local') {
           const {target}=await this.target(s,path);if((await this.ctx.fs.stat(target))?.type!=='directory')fail('WORKSPACE_NOT_A_DIRECTORY');
           cwd=this.ctx.fs.processPath(target);if(!cwd)fail('WORKSPACE_LOCAL_PROCESS_PATH_UNAVAILABLE');
-          const shell=await this.ctx.subprocess.resolveExecutable('/bin/bash')??await this.ctx.subprocess.resolveExecutable('/bin/sh');
-          if(!shell)fail('WORKSPACE_SHELL_UNAVAILABLE');argv=[shell,'-l'];
-        } else argv=['/usr/bin/ssh',...this.ssh(s,true),`cd ${shellQuote(posix.join(s.root,path))} && exec "\${SHELL:-/bin/sh}" -l`];
+          argv=await terminalArgv(name=>this.ctx.subprocess.resolveExecutable(name));
+        } else argv=[sshExecutable(),...this.ssh(s,true),`cd ${shellQuote(posix.join(s.root,path))} && exec "\${SHELL:-/bin/sh}" -l`];
         if(!this.ctx.subprocess.spawnTerminal)fail('WORKSPACE_NATIVE_TERMINAL_UNAVAILABLE');
         const policy=this.policy(scope);
         const confined=policy.mode==='danger-full-access'?{argv}:await this.ctx.sandbox.confine(argv,policy);
@@ -206,7 +206,7 @@ export class WorkspaceService {
     const s=this.connections.get(id);if(!s||s.session!==scope.session||s.project!==scope.project)fail('WORKSPACE_CONNECTION_NOT_FOUND');
     await Promise.allSettled([...this.terminals.values()].filter(t=>t.sourceId===id).map(async t=>{await this.stop(t);this.terminals.delete(t.id);}));
     this.connections.delete(id);if(s.controlDirectory){
-      await this.rpc('/usr/bin/ssh',[...this.ssh(s).slice(0,-2),'-O','exit',s.config.host],{}, {timeoutMs:3000,env:sshEnvironment(s.config)}).catch(()=>{});
+      if(!windows)await this.rpc(sshExecutable(),[...this.ssh(s).slice(0,-2),'-O','exit',s.config.host],{}, {timeoutMs:3000,env:sshEnvironment(s.config)}).catch(()=>{});
       rmSync(s.controlDirectory,{recursive:true,force:true});
     }
     return {ok:true};

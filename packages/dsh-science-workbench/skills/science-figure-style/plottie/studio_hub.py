@@ -244,7 +244,7 @@ def run_all_tests() -> bool:
     env = os.environ.copy()
     pylibs = [str(p) for p in (SKILLS_ROOT.parent / "_pylib", DEV_PYLIB) if p.exists()]
     if pylibs:
-        env["PYTHONPATH"] = ":".join(pylibs + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
+        env["PYTHONPATH"] = os.pathsep.join(pylibs + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
     all_ok = True
     for item in SKILL_REGISTRY:
         sdir = SKILLS_ROOT / item["skill_id"]
@@ -642,7 +642,7 @@ def main():
     ap.add_argument("--force", action="store_true", help="Force removal in remove subcommand")
     ap.add_argument("--input", "--data", dest="input", help="Input CSV/TSV path (defaults to template demo dataset)")
     ap.add_argument("--engine", choices=["python", "r"], default="python", help="Rendering engine")
-    ap.add_argument("--rscript", default="/Users/aya/miniconda3/bin/Rscript", help="Path to Rscript executable")
+    ap.add_argument("--rscript", default=os.environ.get("RSCRIPT", "Rscript"), help="Path to Rscript executable")
     ap.add_argument("--output-prefix", default="hub_render", help="Output file prefix or output directory for ingest")
     ap.add_argument("--export-script", help="Optional standalone .R or .py script path to export")
     ap.add_argument("--params", help="Optional JSON string of style/parameter overrides")
@@ -775,7 +775,7 @@ def main():
         env = os.environ.copy()
         pylibs = [str(p) for p in (SKILLS_ROOT.parent / "_pylib", DEV_PYLIB) if p.exists()]
         if pylibs:
-            env["PYTHONPATH"] = ":".join(pylibs + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
+            env["PYTHONPATH"] = os.pathsep.join(pylibs + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
         env["PLOTTIE_SUPPRESS_CHILD_POPUP"] = "1"
 
         if args.engine == "python":
@@ -859,7 +859,7 @@ def main():
         env = os.environ.copy()
         pylibs = [str(p) for p in (SKILLS_ROOT.parent / "_pylib", DEV_PYLIB) if p.exists()]
         if pylibs:
-            env["PYTHONPATH"] = ":".join(pylibs + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
+            env["PYTHONPATH"] = os.pathsep.join(pylibs + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
         sys.exit(subprocess.call([sys.executable, str(sdir / "python" / "shiny_studio.py"), "--port", str(args.port)], env=env))
 
     os.environ["PLOTTIE_INTERNAL_RENDER"] = "1"

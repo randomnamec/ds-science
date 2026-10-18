@@ -20,7 +20,11 @@ import threading
 import ctypes
 import errno
 import tempfile
-import fcntl
+if os.name != "nt":
+    import fcntl
+else:
+    import msvcrt
+    import win32_job
 from contextlib import contextmanager
 
 
@@ -83,27 +87,86 @@ def cpu_selftest():
         return False
 
 
+def private_path(path):
+    if os.name == "nt":
+        win32_job.assert_private(path)
+    else:
+        require(path.stat().st_uid == os.getuid() and path.stat().st_mode & 0o077 == 0, "UNSAFE_PRIVATE_PERMISSIONS")
+
+
+@contextmanager
+def file_lock(stream):
+    if os.name == "nt":
+        stream.seek(0, 2)
+        if not stream.tell():
+            stream.write(b"0"); stream.flush()
+        deadline = time.monotonic()+10
+        while True:
+            try:
+                stream.seek(0); msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+                break
+            except OSError:
+                require(time.monotonic() < deadline, "ADMISSION_LOCK_BUSY; reconciliation remains unknown")
+                time.sleep(.05)
+        try:
+            yield
+        finally:
+            stream.seek(0); msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+    else:
+        deadline = time.monotonic()+10
+        while True:
+            try:
+                fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                require(time.monotonic() < deadline, "ADMISSION_LOCK_BUSY; reconciliation remains unknown")
+                time.sleep(.05)
+        try:
+            yield
+        finally:
+            fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+
+
 def atomic_json(path, data):
-    temporary = path.with_suffix(".new")
-    temporary.write_bytes(canonical(data))
-    temporary.chmod(0o600)
-    os.replace(temporary, path)
+    fd, temporary = tempfile.mkstemp(prefix=path.name, suffix=".new", dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(canonical(data))
+        os.replace(temporary, path)
+    finally:
+        if os.path.exists(temporary): os.unlink(temporary)
+
+
+def trusted_control_path(value):
+    path = Path(value)
+    require(path.is_absolute(), "UNSAFE_CONTROL_PATH")
+    if os.name == "nt":
+        # NTFS short (8.3) names are aliases, not junctions. Reject real reparse
+        # points before canonicalizing; Node and Python expand short names differently.
+        for parent in [path, *path.parents]:
+            require(not parent.stat().st_file_attributes & 0x400, "UNSAFE_CONTROL_REPARSE_POINT")
+        return path.resolve(strict=True)
+    require(path.resolve() == path and not path.is_symlink(), "UNSAFE_CONTROL_PATH")
+    return path
 
 
 def load_policy(path):
-    path = Path(path)
-    require(path.is_absolute() and path.resolve() == path and not path.is_symlink(), "UNSAFE_POLICY_PATH")
-    require(path.stat().st_uid == os.getuid() and path.stat().st_mode & 0o077 == 0, "UNSAFE_POLICY_PERMISSIONS")
-    policy = json.loads(path.read_text())
-    secret = Path(policy["key_path"])
-    require(secret.is_absolute() and secret.resolve() == secret and secret.is_file() and secret.stat().st_uid == os.getuid() and secret.stat().st_mode & 0o077 == 0, "UNSAFE_PERMIT_KEY")
+    path = trusted_control_path(path)
+    private_path(path)
+    policy = json.loads(path.read_text(encoding="utf-8"))
+    secret = trusted_control_path(policy["key_path"])
+    require(secret.is_file(), "UNSAFE_PERMIT_KEY")
+    private_path(secret)
     require(policy["type"] in ("local", "ssh", "slurm"), "UNSUPPORTED_BACKEND")
     allowed = {"type", "backend_id", "state_root", "key_path", "executables", "runtime_roots", "language_executables", "scheduler_policy", "verified_node_enforcement", "revoked_grants", "max_health_interval_seconds"}
     require(set(policy) <= allowed, "UNKNOWN_RUNNER_POLICY_FIELD")
-    root = Path(policy["state_root"])
-    require(root.is_dir() and root.resolve() == root and root.stat().st_uid == os.getuid() and root.stat().st_mode & 0o077 == 0, "UNSAFE_RUNNER_STATE; install/configure through trusted operator")
-    for mount in ["/usr"] + policy.get("runtime_roots", []):
-        require(not root.is_relative_to(Path(mount)) and not Path(policy["key_path"]).is_relative_to(Path(mount)) and not path.is_relative_to(Path(mount)), "POLICY_EXPOSED_BY_RUNTIME_MOUNT")
+    root = trusted_control_path(policy["state_root"])
+    require(root.is_dir(), "UNSAFE_RUNNER_STATE; install/configure through trusted operator")
+    private_path(root)
+    for mount in ([] if os.name == "nt" else ["/usr"]) + policy.get("runtime_roots", []):
+        mount = Path(mount).resolve()
+        require(not root.is_relative_to(mount) and not secret.is_relative_to(mount) and not path.is_relative_to(mount), "POLICY_EXPOSED_BY_RUNTIME_MOUNT")
+    policy["state_root"], policy["key_path"] = str(root), str(secret)
     return policy
 
 
@@ -111,8 +174,9 @@ def revocation_ledger(policy):
     path = Path(policy["state_root"]) / "revocations.json"
     if not path.exists():
         return {}
-    require(not path.is_symlink() and path.stat().st_uid == os.getuid() and path.stat().st_mode & 0o077 == 0, "UNSAFE_REVOCATION_LEDGER")
-    return json.loads(path.read_text())
+    require(not path.is_symlink(), "UNSAFE_REVOCATION_LEDGER")
+    private_path(path)
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def grant_revoked(policy, grant_id, project):
@@ -131,12 +195,16 @@ def revoke(policy, revocation):
     require(not lock.is_symlink(), "UNSAFE_REVOCATION_LOCK")
     with lock.open("a+b") as stream:
         lock.chmod(0o600)
-        fcntl.flock(stream.fileno(), fcntl.LOCK_EX)
-        ledger = revocation_ledger(policy)
-        prior = ledger.get(revocation["grant_id"])
-        require(not prior or prior["project"] == revocation["project"], "REVOCATION_PROJECT_CONFLICT")
-        ledger[revocation["grant_id"]] = {"project": revocation["project"], "nonce": revocation["nonce"], "at": time.time()}
-        atomic_json(root / "revocations.json", ledger)
+        with file_lock(stream):
+            return revoke_locked(policy, revocation, root)
+
+
+def revoke_locked(policy, revocation, root):
+    ledger = revocation_ledger(policy)
+    prior = ledger.get(revocation["grant_id"])
+    require(not prior or prior["project"] == revocation["project"], "REVOCATION_PROJECT_CONFLICT")
+    ledger[revocation["grant_id"]] = {"project": revocation["project"], "nonce": revocation["nonce"], "at": time.time()}
+    atomic_json(root / "revocations.json", ledger)
     return {"status": "REVOKED", "backend_id": policy["backend_id"], "grant_id": revocation["grant_id"]}
 
 
@@ -150,20 +218,15 @@ def admission_lock(policy, job_id):
     job_path(policy, job_id)
     root = Path(policy["state_root"]) / "admissions"
     root.mkdir(mode=0o700, exist_ok=True)
-    require(not root.is_symlink() and root.stat().st_uid == os.getuid() and root.stat().st_mode & 0o077 == 0, "UNSAFE_ADMISSION_STATE")
+    require(not root.is_symlink(), "UNSAFE_ADMISSION_STATE")
+    private_path(root)
     lock = root / (job_id + ".lock")
-    fd = os.open(lock, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
-    with os.fdopen(fd, "a+b") as stream:
-        require(os.fstat(stream.fileno()).st_uid == os.getuid() and os.fstat(stream.fileno()).st_mode & 0o077 == 0, "UNSAFE_ADMISSION_LOCK")
-        deadline = time.monotonic() + 10
-        while True:
-            try:
-                fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-                break
-            except BlockingIOError:
-                require(time.monotonic() < deadline, "ADMISSION_LOCK_BUSY; reconciliation remains unknown")
-                time.sleep(0.05)
-        yield root / (job_id + ".closed.json")
+    require(not lock.is_symlink(), "UNSAFE_ADMISSION_LOCK")
+    fd = os.open(lock, os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0), 0o600)
+    with os.fdopen(fd, "r+b") as stream:
+        private_path(lock)
+        with file_lock(stream):
+            yield root / (job_id + ".closed.json")
 
 
 def validate_closure(policy, request):
@@ -203,7 +266,7 @@ def probe(policy):
     enforcement = {k: isolated and manager for k in ("filesystem", "network", "process_tree", "wall_time", "cpu", "memory", "monitoring")}
     enforcement["cpu"] = isolated and manager and cpu_selftest()
     controller_files = list(Path(f"/sys/fs/cgroup/user.slice/user-{os.getuid()}.slice/user@{os.getuid()}.service").glob("cgroup.controllers"))
-    enforcement["memory"] = isolated and manager and any("memory" in file.read_text().split() for file in controller_files)
+    enforcement["memory"] = isolated and manager and any("memory" in file.read_text(encoding="utf-8").split() for file in controller_files)
     enforcement.update({"gpu": False, "disk": False, "cost": policy["type"] == "local"})
     if policy["type"] == "slurm":
         # Node OS/cgroup capabilities require explicit site verification. A
@@ -218,6 +281,10 @@ def probe(policy):
         external_limits = {"source": "LIVE_SINFO", "partitions": [dict(zip(("partition", "max_time", "availability", "gres", "cpus", "memory_mb"), line.split("|"))) for line in r.stdout.splitlines()]}
     available = {"cpus": len(os.sched_getaffinity(0)), "memory_mb": os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE") // 1048576, "gpus": 0} if policy["type"] != "slurm" else {}
     return {"scheduler": scheduler, "capabilities": {"enforcement": enforcement, "available_resources": available, "persistent_supervisor": persistent, "cpu_method": "INHERITED_CORE_MASK_AND_KERNEL_SECCOMP", "memory_method": "CGROUP_MEMORY_MAX_AND_SWAP_MAX_ZERO", "resume": False, "r": "NOT_RUN", "python": "NOT_RUN", "disk": "ADMISSION_AND_COLLECTION_LIMIT_ONLY"}, "external_limits": external_limits, "runner_version": "compute-runner/3"}
+
+
+def safe_name(name):
+    return isinstance(name, str) and bool(name) and not re.search(r'[\\\x00-\x1f:<>"|?*]', name) and all(p not in ("", ".", "..") and not p.endswith((".", " ")) and not re.match(r"^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)", p, re.I) for p in name.split("/"))
 
 
 def verify_request(policy, request):
@@ -246,6 +313,7 @@ def verify_request(policy, request):
         require(type(v) is int and v <= permit["resources"][k], "RESOURCE_SCOPE:" + k)
     require(spec["output_paths"] == permit["output_paths"], "OUTPUT_SCOPE")
     for path in spec["output_paths"]:
+        require(safe_name(path), "UNSAFE_OUTPUT_PATH")
         require(path and not path.startswith("/") and all(p not in ("", ".", "..") for p in path.split("/")) and "\\" not in path, "UNSAFE_OUTPUT_PATH")
     require(spec["environment"]["executable"] in policy["executables"], "EXECUTABLE_NOT_AUTHORIZED")
     require(type(spec["health_interval_seconds"]) is int and 1 <= spec["health_interval_seconds"] <= policy.get("max_health_interval_seconds", 120 if policy["type"] == "slurm" else 60), "INVALID_MONITORING_INTERVAL")
@@ -253,6 +321,7 @@ def verify_request(policy, request):
     # Environment fingerprints pin the reviewed environment; package drift is
     # checked by the Workbench immediately before dispatch. No host env copied.
     for item in spec["inputs"]:
+        require(safe_name(item["id"]) and "/" not in item["id"], "INVALID_INPUT_ID")
         require(item["label"] in permit["data_labels"], "DATA_SCOPE")
         require(digest(base64.b64decode(item["base64"], validate=True)) == item["sha256"], "INPUT_HASH_MISMATCH")
 
@@ -305,14 +374,14 @@ def submit_locked(policy, request, policy_path):
     try:
         path.mkdir(mode=0o700)
     except FileExistsError:
-        prior = json.loads((path / "request.json").read_text())
+        prior = json.loads((path / "request.json").read_text(encoding="utf-8"))
         require(prior["permit"]["spec_hash"] == request["permit"]["spec_hash"], "IDEMPOTENCY_SPEC_CONFLICT")
         return reconcile_locked(policy, {"id": request["permit"]["job_id"], "spec_hash": request["permit"]["spec_hash"]}, None, None)
     atomic_json(path / "request.json", request)
     (path / "inputs").mkdir(mode=0o700)
     (path / "outputs").mkdir(mode=0o700)
     spec = request["spec"]
-    (path / "inputs" / ("code.py" if spec["language"] == "python" else "code.R")).write_text(spec["code"])
+    (path / "inputs" / ("code.py" if spec["language"] == "python" else "code.R")).write_text(spec["code"], encoding="utf-8")
     for item in spec["inputs"]:
         target = path / "inputs" / item["id"]
         require(target.parent == path / "inputs", "INVALID_INPUT_ID")
@@ -352,14 +421,14 @@ def submit_locked(policy, request, policy_path):
 
 def owned(policy, request):
     path = job_path(policy, request["id"])
-    owner = json.loads((path / "owner.json").read_text())
+    owner = json.loads((path / "owner.json").read_text(encoding="utf-8"))
     require(owner["spec_hash"] == request["spec_hash"] and owner["remote_id"] == request["remote_id"], "JOB_OWNERSHIP_MISMATCH")
     return path, owner
 
 
 def status_one(policy, request, scheduler_rows=None):
     path, owner = owned(policy, request)
-    result = json.loads((path / "result.json").read_text()) if (path / "result.json").exists() else None
+    result = json.loads((path / "result.json").read_text(encoding="utf-8")) if (path / "result.json").exists() else None
     if (path / "completion-verified.json").exists():
         return {"status": "COMPLETED", "exit_code": 0, "termination_confirmed": True, "supervised": True}
     if policy["type"] == "slurm":
@@ -386,7 +455,7 @@ def status_one(policy, request, scheduler_rows=None):
         return {"status": "CANCELLED", "termination_confirmed": True, "supervised": True, "exit_code": None}
     group = p.get("ControlGroup")
     events = Path("/sys/fs/cgroup" + group) / "cgroup.events" if group else None
-    group_empty = not group or p.get("TasksCurrent") == "0" or events.exists() and "populated 0" in events.read_text()
+    group_empty = not group or p.get("TasksCurrent") == "0" or events.exists() and "populated 0" in events.read_text(encoding="utf-8")
     stopped = (p.get("ActiveState") in ("inactive", "failed") or p.get("SubState") == "exited") and group_empty
     state = "RUNNING"
     if stopped:
@@ -395,7 +464,7 @@ def status_one(policy, request, scheduler_rows=None):
             state = "DISK_FULL"
     if state == "COMPLETED":
         atomic_json(path / "completion-verified.json", {"spec_hash": owner["spec_hash"], "exit_code": 0, "at": time.time()})
-    heartbeat = json.loads((path / "health.json").read_text()) if (path / "health.json").exists() else None
+    heartbeat = json.loads((path / "health.json").read_text(encoding="utf-8")) if (path / "health.json").exists() else None
     return {"status": state, "exit_code": result.get("exit_code") if result else None, "termination_confirmed": stopped, "supervised": True, "signals": p, "heartbeat": heartbeat, "progress": result.get("ended") if result else None}
 
 
@@ -426,7 +495,7 @@ def reconcile_locked(policy, request, closure, closed):
     if not path.exists():
         if closure:
             if closed.exists():
-                require(not closed.is_symlink() and json.loads(closed.read_text()) == closure, "ADMISSION_CLOSURE_CONFLICT")
+                require(not closed.is_symlink() and json.loads(closed.read_text(encoding="utf-8")) == closure, "ADMISSION_CLOSURE_CONFLICT")
             else:
                 atomic_json(closed, closure)
             return {"status": "NOT_FOUND", "verified_absence": True, "admission_closed": True, "job_id": closure["job_id"], "spec_hash": closure["spec_hash"], "project": closure["project"]}
@@ -435,9 +504,9 @@ def reconcile_locked(policy, request, closure, closed):
         # Crash between scheduler acceptance and owner persistence is ambiguous.
         return {"status": "SUBMISSION_UNKNOWN", "verified_absence": False}
     if closure:
-        prior = json.loads((path / "request.json").read_text())
+        prior = json.loads((path / "request.json").read_text(encoding="utf-8"))
         require(prior["permit"]["project"] == closure["project"] and prior["permit"]["spec_hash"] == closure["spec_hash"], "ADMISSION_CLOSURE_PROJECT_OR_SPEC_CONFLICT")
-    owner = json.loads((path / "owner.json").read_text())
+    owner = json.loads((path / "owner.json").read_text(encoding="utf-8"))
     require(owner["spec_hash"] == request["spec_hash"], "IDEMPOTENCY_SPEC_CONFLICT")
     return {"remote_id": owner["remote_id"], **status_one(policy, {**request, "remote_id": owner["remote_id"]})}
 
@@ -450,7 +519,7 @@ def environment_probe(policy, language, packages, executable=None, overrides=Non
     script = Path(__file__).resolve().parent.parent / ("software_probe.py" if language == "python" else "software_probe.R")
     allowed = {"R_LIBS_USER", "R_LIBS", "PYTHONPATH", "CONDA_PREFIX"}
     require(set(overrides or {}) <= allowed, "UNSAFE_COMPUTE_ENV")
-    r = command([executable] + (["-B"] if language == "python" else ["--vanilla"]) + [str(script), json.dumps({"packages": packages})], timeout=30, env_extra={"PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": "", "R_ENVIRON_SITE": "/dev/null", "R_PROFILE_SITE": "/dev/null", "R_ENVIRON_USER": "/dev/null", "R_PROFILE_USER": "/dev/null", **(overrides or {})})
+    r = command([executable] + (["-B"] if language == "python" else ["--vanilla"]) + [str(script), json.dumps({"packages": packages})], timeout=30, env_extra={"PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": "", "R_ENVIRON_SITE": os.devnull, "R_PROFILE_SITE": os.devnull, "R_ENVIRON_USER": os.devnull, "R_PROFILE_USER": os.devnull, **(overrides or {})})
     require(r.returncode == 0, "REMOTE_ENVIRONMENT_PROBE_FAILED")
     env = json.loads(r.stdout)
     env["identity"]["sha256"] = digest(Path(executable).read_bytes())
@@ -492,13 +561,13 @@ def verify_dispatch(policy, path, request):
 
 
 def execute_job(policy, path):
-    request = json.loads((path / "request.json").read_text())
+    request = json.loads((path / "request.json").read_text(encoding="utf-8"))
     # Admission expiration only governs submission. Delayed Slurm dispatch
     # verifies signature/spec again but does not impose token TTL on computation.
     permit = request["permit"]
     spec = request["spec"]
     verify_dispatch(policy, path, request)
-    env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "LANG": "C.UTF-8", "HOME": "/tmp", "TMPDIR": "/tmp", "MPLBACKEND": "Agg", "MPLCONFIGDIR": "/tmp/matplotlib", "PYTHONNOUSERSITE": "1", "R_ENVIRON_SITE": "/dev/null", "R_PROFILE_SITE": "/dev/null", "R_ENVIRON_USER": "/dev/null", "R_PROFILE_USER": "/dev/null", "OPENBLAS_NUM_THREADS": str(spec["resources"]["cpus"]), "OMP_NUM_THREADS": str(spec["resources"]["cpus"])}
+    env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "LANG": "C.UTF-8", "HOME": "/tmp", "TMPDIR": "/tmp", "SCIENCE_INPUTS": "/inputs", "SCIENCE_OUTPUTS": "/outputs", "MPLBACKEND": "Agg", "MPLCONFIGDIR": "/tmp/matplotlib", "PYTHONNOUSERSITE": "1", "R_ENVIRON_SITE": "/dev/null", "R_PROFILE_SITE": "/dev/null", "R_ENVIRON_USER": "/dev/null", "R_PROFILE_USER": "/dev/null", "OPENBLAS_NUM_THREADS": str(spec["resources"]["cpus"]), "OMP_NUM_THREADS": str(spec["resources"]["cpus"])}
     for k, v in spec["environment"].get("env", {}).items():
         require(k in ("R_LIBS_USER", "R_LIBS", "PYTHONPATH", "CONDA_PREFIX"), "UNSAFE_COMPUTE_ENV")
         env[k] = v
@@ -509,9 +578,9 @@ def execute_job(policy, path):
             target.write_bytes(tail)
 
     if policy["type"] != "slurm":
-        group = Path("/sys/fs/cgroup" + Path("/proc/self/cgroup").read_text().strip().split(":")[-1])
-        require((group / "memory.max").read_text().strip() == str(spec["resources"]["memory_mb"] * 1048576), "POLICY_ENFORCEMENT_UNAVAILABLE: memory.max not applied")
-        require((group / "memory.swap.max").read_text().strip() == "0", "POLICY_ENFORCEMENT_UNAVAILABLE: swap not disabled")
+        group = Path("/sys/fs/cgroup" + Path("/proc/self/cgroup").read_text(encoding="utf-8").strip().split(":")[-1])
+        require((group / "memory.max").read_text(encoding="utf-8").strip() == str(spec["resources"]["memory_mb"] * 1048576), "POLICY_ENFORCEMENT_UNAVAILABLE: memory.max not applied")
+        require((group / "memory.swap.max").read_text(encoding="utf-8").strip() == "0", "POLICY_ENFORCEMENT_UNAVAILABLE: swap not disabled")
     mask = set(sorted(os.sched_getaffinity(0))[:spec["resources"]["cpus"]])
     require(len(mask) == spec["resources"]["cpus"], "INSUFFICIENT_CPU_CORES")
     with tempfile.TemporaryFile() as stream:
@@ -527,15 +596,15 @@ def execute_job(policy, path):
     deadline = started + spec["wall_time_seconds"] if policy["type"] == "slurm" and spec["wall_time_seconds"] is not None else None
     while True:
         if any(grant_revoked(policy, id, permit["project"]) for id in (permit["grant_id"], permit.get("upload_grant_id")) if id):
-            owner = json.loads((path / "owner.json").read_text())
+            owner = json.loads((path / "owner.json").read_text(encoding="utf-8"))
             (path / "cancel-requested").write_text("grant revoked")
             require(command(["scancel", owner["remote_id"]] if policy["type"] == "slurm" else ["systemctl", "--user", "stop", owner["remote_id"]]).returncode == 0, "REVOCATION_STOP_REQUEST_FAILED")
             raise ValueError("GRANT_REVOKED_STOP_REQUESTED; termination requires supervisor accounting")
-        cgroup = Path("/sys/fs/cgroup" + Path("/proc/self/cgroup").read_text().strip().split(":")[-1])
+        cgroup = Path("/sys/fs/cgroup" + Path("/proc/self/cgroup").read_text(encoding="utf-8").strip().split(":")[-1])
         signals = {}
         for file in ("cpu.stat", "memory.current", "io.stat"):
             try:
-                signals[file] = (cgroup / file).read_text()[:4000]
+                signals[file] = (cgroup / file).read_text(encoding="utf-8")[:4000]
             except OSError:
                 signals[file] = None
         atomic_json(path / "health.json", {"heartbeat_at": time.time(), "runner_pid": os.getpid(), "child_pid": child.pid, "signals": signals, "scientific_progress": "NOT_OBSERVED"})
@@ -548,7 +617,7 @@ def execute_job(policy, path):
                 continue
             # Trusted watchdog stops the owned Slurm allocation; controller
             # timeout or killing the local SSH client is never used as proof.
-            owner = json.loads((path / "owner.json").read_text())
+            owner = json.loads((path / "owner.json").read_text(encoding="utf-8"))
             require(owner["remote_id"] == os.environ.get("SLURM_JOB_ID"), "SLURM_WATCHDOG_OWNERSHIP_MISMATCH")
             atomic_json(path / "timeout.json", {"at": time.time(), "job_id": owner["remote_id"]})
             command(["scancel", owner["remote_id"]])
@@ -588,7 +657,7 @@ def handle(policy, request, policy_path):
         if policy["type"] != "slurm":
             require(group and group.startswith("/user.slice/"), "CANCEL_GROUP_IDENTITY_UNKNOWN")
             events = Path("/sys/fs/cgroup" + group) / "cgroup.events"
-            require(not events.exists() or "populated 0" in events.read_text(), "CANCEL_RESOURCES_STILL_PRESENT")
+            require(not events.exists() or "populated 0" in events.read_text(encoding="utf-8"), "CANCEL_RESOURCES_STILL_PRESENT")
             atomic_json(path / "stop-verified.json", {"control_group": group, "at": time.time()})
         return status_one(policy, request)
     if action == "logs":
@@ -596,7 +665,7 @@ def handle(policy, request, policy_path):
     if action == "collect":
         status = status_one(policy, request)
         require(status["status"] == "COMPLETED" and status["exit_code"] == 0 and status["termination_confirmed"], "RESULT_NOT_VERIFIED")
-        spec = json.loads((path / "request.json").read_text())["spec"]
+        spec = json.loads((path / "request.json").read_text(encoding="utf-8"))["spec"]
         items = []
         total = 0
         for name in spec["output_paths"]:

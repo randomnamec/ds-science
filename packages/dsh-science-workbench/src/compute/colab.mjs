@@ -6,6 +6,7 @@ import { hash } from '../store.mjs';
 import { fail } from '../store.mjs';
 import { payloadHash } from '../workflow.mjs';
 import { schemas,validate } from '../contracts.mjs';
+import { absoluteHostPath, nativeEnvironment } from '../platform.mjs';
 
 export const COLAB_UPSTREAM=Object.freeze({repository:'https://github.com/googlecolab/colab-mcp',commit:'b9ab3899e0f1fa493390b1fd6d54aa2e464ecdf1',version:'1.0.1',python_requires:'>=3.13',sourceVerification:'SOURCE_REVIEWED; BROWSER_RUNTIME_NOT_RUN'});
 const upstreamLock=JSON.parse(readFileSync(new URL('./colab-upstream.lock.json',import.meta.url),'utf8'));
@@ -15,11 +16,11 @@ export class StdioMCP extends EventEmitter{
   constructor(config){super();this.config=config;this.pending=new Map();this.sequence=0;this.generation=0;}
   async connect(){
     if(this.child)return;
-    if(this.config.commit!==COLAB_UPSTREAM.commit||!this.config.installed_executable?.startsWith('/'))fail('SCIENCE_COLAB_PINNED_LOCAL_INSTALLATION_REQUIRED');
-    if(!this.config.installed_source_root?.startsWith('/')||realpathSync(this.config.installed_source_root)!==this.config.installed_source_root)fail('SCIENCE_COLAB_INSTALLED_SOURCE_REQUIRED');
+    if(this.config.commit!==COLAB_UPSTREAM.commit||!absoluteHostPath(this.config.installed_executable))fail('SCIENCE_COLAB_PINNED_LOCAL_INSTALLATION_REQUIRED');
+    if(!absoluteHostPath(this.config.installed_source_root)||realpathSync(this.config.installed_source_root)!==this.config.installed_source_root)fail('SCIENCE_COLAB_INSTALLED_SOURCE_REQUIRED');
     for(const file of ['__init__.py','session.py','websocket_server.py'])if(hash(readFileSync(join(this.config.installed_source_root,file)))!==upstreamLock.files['src/colab_mcp/'+file])fail('SCIENCE_COLAB_INSTALLED_SOURCE_CHANGED');
     this.generation++;
-    const child=spawn(this.config.installed_executable,this.config.args??[],{shell:false,env:{PATH:'/usr/local/bin:/usr/bin:/bin',LANG:'C.UTF-8',...this.config.browser_env},stdio:['pipe','pipe','pipe']});
+    const child=spawn(this.config.installed_executable,this.config.args??[],{shell:false,env:{...nativeEnvironment(),...this.config.browser_env},windowsHide:true,stdio:['pipe','pipe','pipe']});
     this.child=child;let buffer='';child.stdout.setEncoding('utf8');
     child.stdout.on('data',chunk=>{
       buffer+=chunk;if(Buffer.byteLength(buffer)>4*1024*1024){child.kill();this.disconnect('MCP_OUTPUT_LIMIT');return;}

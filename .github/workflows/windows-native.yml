@@ -1,0 +1,65 @@
+name: Windows native
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, windows-native]
+permissions:
+  contents: read
+concurrency:
+  group: windows-native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compute:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+      - name: Prepare R metadata dependency
+        run: Rscript -e "install.packages('jsonlite', lib=file.path(R.home(), 'library'), repos='https://cloud.r-project.org')"
+      - name: Native R computation and plotting
+        run: python tests/workbench/windows_compute_test.py WindowsCompute.test_05_r_native
+      - name: Native Python computation and isolation
+        run: python tests/workbench/windows_compute_test.py WindowsCompute.test_01_probe_isolation WindowsCompute.test_02_python_hashes_environment_and_results WindowsCompute.test_03_timeout_kills_detached_child WindowsCompute.test_04_unbounded_cancel_and_revocation WindowsCompute.test_06_memory_and_affinity_limits WindowsCompute.test_07_concurrent_container_permissions
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+          use-public-rspm: true
+      - name: Prepare R metadata dependency
+        run: Rscript -e "install.packages('jsonlite', lib=file.path(R.home(), 'library'), repos='https://cloud.r-project.org')"
+      - name: Prepare native DSH terminal runtime
+        shell: pwsh
+        run: |
+          $runtime = Join-Path $env:RUNNER_TEMP 'science-dsh-runtime'
+          New-Item -ItemType Directory -Force $runtime | Out-Null
+          npm install --prefix "$runtime" --no-audit --no-fund @deepseek-ai/dsh@0.2.1-rc.2 @deepseek-ai/cordis@4.0.5 @deepseek-ai/dsh-subprocess-local@0.2.1-rc.2 @xterm/headless@5.5.0 pnpm@11.7.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "SCIENCE_TEST_DSH_RUNTIME=$runtime" >> $env:GITHUB_ENV
+          (Join-Path $runtime 'node_modules/.bin') >> $env:GITHUB_PATH
+      - name: Native PowerShell terminal and portable paths
+        run: node --test tests/workbench/platform.test.mjs tests/workbench/windows-terminal.test.mjs
+      - name: Native ComputeService integration
+        if: ${{ !cancelled() }}
+        run: node --test tests/workbench/windows-service.test.mjs
+      - name: Launcher and package verification
+        if: ${{ !cancelled() }}
+        run: python tests/workbench/windows_launcher_test.py
+      - name: Install and launch native DSH profile
+        if: ${{ !cancelled() }}
+        run: python tests/workbench/windows_host_test.py

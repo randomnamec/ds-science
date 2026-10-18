@@ -2,7 +2,7 @@
 
 Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作台，提供公开数据检索、Python/R 分析、绘图、成果管理、独立复核和 nf-core 生物信息学流程。
 
-当前源码版为 **0.10.0-dev.19**，配套 DSH **0.2.1-rc.2**。
+当前源码版为 **0.10.0-dev.20**，配套 DSH **0.2.1-rc.2**。
 
 ## 功能
 
@@ -16,10 +16,11 @@ Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作
 
 ### 环境要求
 
-- Linux 或 macOS
+- Windows 10/11 x64、Linux 或 macOS
 - Node.js ≥24
+- pnpm 11，用于 DSH 插件依赖安装
 - DeepSeek Harness **0.2.1-rc.2**
-- Python：默认 `python3`
+- Python：Windows 默认 `python.exe`，建议 Python 3.12；Linux/macOS 默认 `python3`
 - R：默认 `Rscript`，需要 `jsonlite`；具体绘图和分析依赖按任务准备
 - nf-core Docker 运行方式需要 Docker，并按流程准备参考数据和计算资源
 
@@ -34,14 +35,27 @@ dsh --profile web
 
 安装后重启 DSH，选择 **Science · 科研工作区**。模型使用 DSH 已配置的原生 provider，配置方法见[环境与模型设置](packages/dsh-science-workbench/docs/CONFIGURATION.md)。
 
+### Windows 安装与启动
+
+在 PowerShell 中运行上面的 GitHub 安装命令即可，无需 WSL。已克隆仓库时也可以使用：
+
+```powershell
+.\scripts\windows\install-workbench.ps1 -Profile web
+.\scripts\windows\start-workbench.ps1 -Profile web
+```
+
+也可双击 `scripts/windows/start-workbench.cmd`。本地终端优先使用 PowerShell 7，未安装时使用系统自带的 Windows PowerShell；Python/R 任务由 Windows Job Object 管理，通过 AppContainer 限制文件访问和网络。详细的路径、环境设置与测试方法见 [Windows 使用指南](packages/dsh-science-workbench/docs/WINDOWS.zh-CN.md)。
+
 ### 从源码构建安装包
 
 ```sh
 git clone https://github.com/randomnamec/ds-science.git
 cd ds-science
 python3 scripts/workbench/package.py
-dsh plugin --profile web add "$(pwd)/dist/dsh-science-workbench-0.10.0-dev.19.tgz"
+dsh plugin --profile web add "$(pwd)/dist/dsh-science-workbench-0.10.0-dev.20.tgz"
 ```
+
+Windows 构建安装包使用 `python scripts/workbench/package.py`，再执行 `dsh plugin --profile web add (Resolve-Path .\dist\dsh-science-workbench-0.10.0-dev.20.tgz).Path`。
 
 构建产物按版本保存；同一版本的包已存在时，打包脚本会停止以避免覆盖。当前版本要求 DSH `0.2.1-rc.2`；遇到版本不兼容提示时，按[更新指南](packages/dsh-science-workbench/docs/PLUGIN_UPDATES.zh-CN.md)更换配套版本。
 
@@ -117,7 +131,7 @@ node packages/dsh-science-workbench/bin/science.mjs figure verify
 
 # 3) 传入上游 nf-core/rnaseq (DESeq2) 结果表，使用 Molecular Cell 2025 模板渲染 PDF/PNG/SVG 并导出独立 R 脚本
 #    渲染完成后会自动启动后台 Shiny Studio 守护进程并弹出确认框询问是否立即打开 Shiny 调参；
-#    若选择「暂不打开」，会在输出目录保留 open_shiny_studio.command / open_shiny_studio.html 随时重开入口
+#    若选择「暂不打开」，会在输出目录保留 open_shiny_studio.command（Windows 为 .cmd / .ps1）/ open_shiny_studio.html 随时重开入口
 node packages/dsh-science-workbench/bin/science.mjs figure render \
   --skill plot-volcano \
   --template volcano_104632 \
@@ -130,7 +144,7 @@ node packages/dsh-science-workbench/bin/science.mjs figure render \
 
 # 4) 若此前在弹窗中选择了「暂不打开」，可随时一键重新打开预载了上次渲染数据与模板的 Shiny Studio
 node packages/dsh-science-workbench/bin/science.mjs figure open-shiny
-# 或直接双击 ./output/open_shiny_studio.command / open_shiny_studio.html，或点击 DSH 界面顶栏「Shiny 调参」按钮
+# 或直接双击 ./output/open_shiny_studio.command（Windows 为 .cmd / .ps1）/ open_shiny_studio.html，或点击 DSH 界面顶栏「Shiny 调参」按钮
 
 # 5) 给你喜欢的新图片（.png/.jpg/.webp），自动分析色板与版式、Python+R 1:1 复刻并注册到模板库
 node packages/dsh-science-workbench/bin/science.mjs figure analyze --image ./my_new_figure.png

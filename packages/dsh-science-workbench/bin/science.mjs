@@ -1,7 +1,8 @@
 #!/usr/bin/env node
+import { pythonExecutable, nativeExecutable, nullDevice } from '../src/platform.mjs';
 import { spawnSync, spawn } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, realpathSync, lstatSync } from 'node:fs';
-import { resolve, join, dirname, isAbsolute } from 'node:path';
+import { resolve, join, dirname, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { createInterface } from 'node:readline';
@@ -17,12 +18,12 @@ const args=process.argv.slice(2);const command=args.shift();
 const option=(key,fallback)=>{const i=args.indexOf(key);return i<0?fallback:args[i+1];};
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const emit=v=>console.log(JSON.stringify(v,null,2));
-const safePath=(root,path)=>{if(typeof path!=='string'||isAbsolute(path)||path.split(/[\\/]/).includes('..')||path.includes('\0'))throw Error('UNSAFE_BUNDLE_PATH');const target=resolve(root,path);if(target===root||!target.startsWith(root+'/'))throw Error('UNSAFE_BUNDLE_PATH');return target;};
+const safePath=(root,path)=>{if(typeof path!=='string'||isAbsolute(path)||path.split(/[\\/]/).includes('..')||path.includes('\0'))throw Error('UNSAFE_BUNDLE_PATH');const target=resolve(root,path);if(target===root||!target.startsWith(root+sep))throw Error('UNSAFE_BUNDLE_PATH');return target;};
 const packageLocks=rows=>rows.map(p=>[p.id,p.version,p.location??null,p.importFileSHA256??null,p.metadataMD5??null]);
 async function main(){
   if(command==='software-check'||command==='software-decide'){
     const stateRoot=resolve(option('--state-root',join(process.cwd(),'.science-version-state'))),store=new Store(stateRoot);
-    const scope={root:process.cwd(),project:hash(process.cwd()),session:'interactive-cli'},config={python:option('--python','python3'),r:option('--r','Rscript')},service={ctx:localContext(),config,store},policy=new VersionPolicy(service);
+    const scope={root:process.cwd(),project:hash(process.cwd()),session:'interactive-cli'},config={python:option('--python',pythonExecutable()),r:option('--r',nativeExecutable('Rscript'))},service={ctx:localContext(),config,store},policy=new VersionPolicy(service);
     try{
       if(command==='software-check'){emit(await policy.check(scope,{language:option('--language','python'),packages:option('--packages','').split(',').filter(Boolean),taskId:option('--task','cli')}));return;}
       if(!process.stdin.isTTY)throw Error('REAL_INTERACTIVE_USER_DECISION_REQUIRED');
@@ -36,8 +37,8 @@ async function main(){
     const bundle=JSON.parse(readFileSync(args[0],'utf8'));if(bundle.format!=='science-plot-reproduction/1')throw Error('INVALID_PLOT_BUNDLE');
     const dest=resolve(args[1]);if(existsSync(dest))throw Error('DESTINATION_MUST_BE_NEW');
     const {spec,revision}=bundle;const language=spec.language;if(!['r','python'].includes(language))throw Error('LANGUAGE_INVALID');
-    const exe=option(language==='r'?'--r':'--python',language==='r'?'Rscript':'python3');
-    const config={python:option('--python','python3'),r:option('--r','Rscript')};const policy=new VersionPolicy({ctx:localContext(),config});
+    const exe=option(language==='r'?'--r':'--python',language==='r'?nativeExecutable('Rscript'):pythonExecutable());
+    const config={python:option('--python',pythonExecutable()),r:option('--r',nativeExecutable('Rscript'))};const policy=new VersionPolicy({ctx:localContext(),config});
     const observed=await policy.probe({root:process.cwd(),session:'cli'},language,revision.environment.packages.map(p=>p.importName??p.name),exe,language==='r'&&option('--r-library')?{R_LIBS_USER:option('--r-library')}:{});
     if(observed.version!==revision.environment.version||observed.identity.sha256!==revision.environment.identity.sha256||JSON.stringify(packageLocks(observed.packages))!==JSON.stringify(packageLocks(revision.environment.packages)))throw Error('PLOT_REPLAY_LOCKED_ENVIRONMENT_DRIFTED');
     mkdirSync(dest,{recursive:true,mode:0o700});if(realpathSync(dest)!==dest)throw Error('DESTINATION_MUST_BE_CANONICAL');
@@ -55,7 +56,7 @@ async function main(){
     const report={status:equal(expected,actual)?'PASS_NUMERICAL_EQUIVALENCE':'FAIL_NUMERICAL_RESULTS',imageBytesEqual:bytesEqual,numericalTolerance:tolerance,scientificValidation:'NOT_IMPLIED',originalRevision:revision.id};writeFileSync(join(dest,'replay-report.json'),JSON.stringify(report,null,2));emit(report);if(report.status!=='PASS_NUMERICAL_EQUIVALENCE')process.exitCode=2;return;
   }
   if(command==='nfcore'){
-    const python=option('--python','python3');const index=args.indexOf('--python');
+    const python=option('--python',pythonExecutable());const index=args.indexOf('--python');
     if(index>=0){if(!args[index+1])throw Error('NFCORE_PYTHON_PATH_REQUIRED');args.splice(index,2);}
     const script=fileURLToPath(new URL('../skills/science-nfcore/scripts/nfcore.py',import.meta.url));
     const child=spawn(python,[script,...args],{stdio:'inherit'});
@@ -66,7 +67,7 @@ async function main(){
     return;
   }
   if(command==='figure'||command==='plottie'){
-    const python=option('--python',existsSync('/opt/homebrew/bin/python3')?'/opt/homebrew/bin/python3':'python3');const index=args.indexOf('--python');
+    const python=option('--python',existsSync('/opt/homebrew/bin/python3')?'/opt/homebrew/bin/python3':pythonExecutable());const index=args.indexOf('--python');
     if(index>=0){if(!args[index+1])throw Error('PLOTTIE_PYTHON_PATH_REQUIRED');args.splice(index,2);}
     const script=fileURLToPath(new URL('../skills/science-figure-style/plottie/studio_hub.py',import.meta.url));
     const child=spawn(python,[script,...args],{stdio:'inherit'});
@@ -77,8 +78,8 @@ async function main(){
     return;
   }
   if(command==='doctor'){
-    const python=option('--python','python3'),r=option('--r','Rscript');
-    const probe=(exe,argv)=>{const p=spawnSync(exe,argv,{encoding:'utf8',timeout:15000,maxBuffer:64000,env:{...process.env,PYTHONNOUSERSITE:'1',PYTHONDONTWRITEBYTECODE:'1',R_ENVIRON_USER:'/dev/null',R_PROFILE_USER:'/dev/null'}});return{executable:exe,status:p.status===0?'PROBE_PASS':'UNAVAILABLE',detail:(p.stdout||p.stderr||p.error?.code||'').slice(0,2000)};};
+    const python=option('--python',pythonExecutable()),r=option('--r',nativeExecutable('Rscript'));
+    const probe=(exe,argv)=>{const p=spawnSync(exe,argv,{encoding:'utf8',timeout:15000,maxBuffer:64000,env:{...process.env,PYTHONNOUSERSITE:'1',PYTHONDONTWRITEBYTECODE:'1',R_ENVIRON_USER:nullDevice,R_PROFILE_USER:nullDevice}});return{executable:exe,status:p.status===0?'PROBE_PASS':'UNAVAILABLE',detail:(p.stdout||p.stderr||p.error?.code||'').slice(0,2000)};};
     emit({version,node:process.version,python:probe(python,['-c','import sys,json;print(json.dumps({"version":sys.version,"executable":sys.executable}))']),shiny:probe(r,['--vanilla','-e','for(p in c("shiny","httpuv","curl","jsonlite")){cat(p,requireNamespace(p,quietly=TRUE),"\\n");if(!requireNamespace(p,quietly=TRUE))quit(status=2)}']),r:probe(r,['--vanilla','-e','cat(as.character(getRversion()), " jsonlite=", requireNamespace("jsonlite",quietly=TRUE)); if(!requireNamespace("jsonlite",quietly=TRUE)) quit(status=2)']),skills:skillCatalog().length,skillLibrary:{workbench:skillDefinitions().length,kdense:kdenseIndex().skills.length,commit:kdenseIndex().commit,dependencies:'NOT_PROBED'},connectorGroups:catalog().length,modelLive:'NOT_RUN',scientificValidation:'NOT_RUN'});return;
   }
   if(command==='catalog'){emit(catalog(args[0]));return;}
@@ -103,10 +104,10 @@ async function main(){
     if(command==='unpack'){emit({status:'UNPACKED_RERUN_NOT_RUN',directory:dest});return;}
     if(!args.includes('--execute'))throw Error('REPLAY_REQUIRES_EXPLICIT_--execute');
     if(!['python','r'].includes(bundle.run.language))throw Error('LANGUAGE_INVALID');
-    const language=bundle.run.language;const exe=option(language==='python'?'--python':'--r',language==='python'?'python3':'Rscript');
-    if(bundle.run.lockedEnvironment){const locked=bundle.run.lockedEnvironment,policy=new VersionPolicy({ctx:localContext(),config:{python:option('--python','python3'),r:option('--r','Rscript')}});const observed=await policy.probe({root:process.cwd(),session:'cli'},language,locked.packages.map(p=>p.ecosystem==='cli'?'cli:'+p.name:p.importName??p.name),exe);if(observed.version!==locked.version||observed.identity.sha256!==locked.identity.sha256||JSON.stringify(packageLocks(observed.packages))!==JSON.stringify(packageLocks(locked.packages)))throw Error('REPLAY_LOCKED_ENVIRONMENT_DRIFTED_CREATE_NEW_RUN');}
+    const language=bundle.run.language;const exe=option(language==='python'?'--python':'--r',language==='python'?pythonExecutable():nativeExecutable('Rscript'));
+    if(bundle.run.lockedEnvironment){const locked=bundle.run.lockedEnvironment,policy=new VersionPolicy({ctx:localContext(),config:{python:option('--python',pythonExecutable()),r:option('--r',nativeExecutable('Rscript'))}});const observed=await policy.probe({root:process.cwd(),session:'cli'},language,locked.packages.map(p=>p.ecosystem==='cli'?'cli:'+p.name:p.importName??p.name),exe);if(observed.version!==locked.version||observed.identity.sha256!==locked.identity.sha256||JSON.stringify(packageLocks(observed.packages))!==JSON.stringify(packageLocks(locked.packages)))throw Error('REPLAY_LOCKED_ENVIRONMENT_DRIFTED_CREATE_NEW_RUN');}
     const worker=fileURLToPath(new URL(language==='python'?'../workers/python.py':'../workers/r.R',import.meta.url));
-    const child=spawn(exe,[...(language==='python'?['-u','-B']:['--vanilla']),worker],{cwd:dest,stdio:['pipe','pipe','pipe'],env:{...process.env,PYTHONNOUSERSITE:'1',PYTHONDONTWRITEBYTECODE:'1',MPLBACKEND:'Agg',R_PROFILE_USER:'/dev/null',R_ENVIRON_USER:'/dev/null'}});
+    const child=spawn(exe,[...(language==='python'?['-u','-B']:['--vanilla']),worker],{cwd:dest,stdio:['pipe','pipe','pipe'],env:{...process.env,PYTHONNOUSERSITE:'1',PYTHONDONTWRITEBYTECODE:'1',MPLBACKEND:'Agg',R_PROFILE_USER:nullDevice,R_ENVIRON_USER:nullDevice}});
     let stderr='';child.stderr.on('data',b=>{stderr=(stderr+b).slice(-12000);});const lines=createInterface({input:child.stdout});const iterator=lines[Symbol.asyncIterator]();
     const timeout=setTimeout(()=>child.kill('SIGKILL'),Math.min(3600000,Number(option('--timeout-ms','120000'))));const cells=[];
     try{

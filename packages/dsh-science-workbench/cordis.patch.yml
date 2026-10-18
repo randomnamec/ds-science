@@ -2,9 +2,7 @@
     - id: science-workbench-service
       name: dsh-science-workbench
       config:
-        stateRoot: !!js (process.env.DSH_HOME ?? (process.env.HOME + '/.dsh')) + '/science-workbench'
-        python: python3
-        r: Rscript
+        stateRoot: !!js (process.env.DSH_HOME ?? ((process.env.USERPROFILE ?? process.env.HOME) + '/.dsh')) + '/science-workbench'
         reviewerProvider: deepseek
         reviewerModel: deepseek-flash
         reviewerEnabled: true

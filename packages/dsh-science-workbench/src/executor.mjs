@@ -1,3 +1,4 @@
+import { nullDevice } from './platform.mjs';
 import { fileURLToPath } from 'node:url';
 import { fail } from './store.mjs';
 
@@ -12,7 +13,7 @@ export async function processJSON(ctx, scope, executable, args, {signal, timeout
   const fixedProbe=args[1]===resourcePath('workers/software_probe.py')&&args[0]==='-B'||args[1]===resourcePath('workers/software_probe.R')&&args[0]==='--vanilla';
   const confined=policy.mode==='danger-full-access'?{argv,enforcement:'none'}:await ctx.sandbox.confine(argv,fixedProbe?{...policy,mode:'read-only'}:policy);
   signal?.throwIfAborted();
-  const handle=ctx.subprocess.spawn({argv:confined.argv,cwd:scope.root,env:{PYTHONNOUSERSITE:'1',PYTHONDONTWRITEBYTECODE:'1',PYTHONPATH:'',MPLBACKEND:'Agg',R_ENVIRON_USER:'/dev/null',R_PROFILE_USER:'/dev/null',OPENBLAS_NUM_THREADS:'1',OMP_NUM_THREADS:'1',...env},stdio:{stdin:'pipe',stdout:'pipe',stderr:{maxBytes:16000}},graceMs:1000});
+  const handle=ctx.subprocess.spawn({argv:confined.argv,cwd:scope.root,env:{PYTHONNOUSERSITE:'1',PYTHONDONTWRITEBYTECODE:'1',PYTHONPATH:'',MPLBACKEND:'Agg',R_ENVIRON_USER:nullDevice,R_PROFILE_USER:nullDevice,OPENBLAS_NUM_THREADS:'1',OMP_NUM_THREADS:'1',...env},stdio:{stdin:'pipe',stdout:'pipe',stderr:{maxBytes:16000}},graceMs:1000});
   let stdout='',outputExceeded=false,timedOut=false;handle.stdout.setEncoding('utf8');handle.stdout.on('data',s=>{stdout+=s;if(Buffer.byteLength(stdout)>4*1024*1024){outputExceeded=true;handle.terminate();}});
   const stop=()=>handle.terminate();signal?.addEventListener('abort',stop,{once:true});
   if(signal?.aborted)stop();const timer=setTimeout(()=>{timedOut=true;stop();},timeoutMs);handle.stdin.end();

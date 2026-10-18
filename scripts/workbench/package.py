@@ -276,6 +276,8 @@ def publish_immutable(target: pathlib.Path, payload: bytes) -> None:
         except FileExistsError:
             validate_existing_immutable(target, payload)
         else:
+            if os.name == "nt":
+                return  # file fsync + atomic hard-link publication above; Windows has no O_DIRECTORY.
             directory_descriptor = os.open(target.parent, os.O_RDONLY | os.O_DIRECTORY)
             try:
                 os.fsync(directory_descriptor)
@@ -286,7 +288,7 @@ def publish_immutable(target: pathlib.Path, payload: bytes) -> None:
 
 
 def main() -> None:
-    package = json.loads((PACKAGE_ROOT / "package.json").read_text())
+    package = json.loads((PACKAGE_ROOT / "package.json").read_text(encoding="utf-8"))
     require(isinstance(package, dict), "package metadata must be an object")
     package_name, package_version = validate_package_identity(
         package.get("name"), package.get("version")
@@ -314,7 +316,7 @@ def main() -> None:
             if path.is_dir()
             else [path]
         )
-    files = sorted(set(files))
+    files = sorted(set(files), key=lambda path: path.relative_to(PACKAGE_ROOT).as_posix())
     for resource in ['schemas/evidence.schema.json','schemas/claim.schema.json','schemas/source.schema.json','schemas/search-log.schema.json','schemas/synthesis.schema.json','schemas/review-v2.schema.json','src/prompts/scientific-contract.mjs','src/prompts/scientific-review.mjs']:
         require(PACKAGE_ROOT / resource in files, f"Scientific runtime resource missing from publication set: {resource}")
     for path in files:
@@ -324,9 +326,9 @@ def main() -> None:
         if path.suffix in {".mjs", ".js"}:
             subprocess.run(["node", "--check", str(path)], check=True)
         if path.suffix == ".py":
-            compile(path.read_text(), str(path), "exec")
+            compile(path.read_text(encoding="utf-8"), str(path), "exec")
         if path.suffix == ".md":
-            for link in re.findall(r"\]\(([^)]+)\)", path.read_text()):
+            for link in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
                 if re.match(r"^(https?://|#)", link):
                     continue
                 require(
@@ -336,20 +338,20 @@ def main() -> None:
     for name in ["src", "bin", "mcp", "workers", "skills"]:
         for path in [item for item in files if item.relative_to(PACKAGE_ROOT).parts[0] == name]:
             if path.suffix in {".mjs", ".json", ".py", ".R", ".md"}:
-                text = path.read_text()
+                text = path.read_text(encoding="utf-8")
                 require(
                     "/Users/sam/" not in text and "/Volumes/d/" not in text,
                     f"Nonportable path in {path}",
                 )
 
-    vendor = json.loads((PACKAGE_ROOT / "third_party/kdense/index.json").read_text())
+    vendor = json.loads((PACKAGE_ROOT / "third_party/kdense/index.json").read_text(encoding="utf-8"))
     for path, expected in vendor["files"].items():
         actual = hashlib.sha256(
             (PACKAGE_ROOT / "third_party/kdense" / path).read_bytes()
         ).hexdigest()
         require(actual == expected, f"Vendored resource changed: {path}")
     actual_vendor = {
-        str(path.relative_to(PACKAGE_ROOT / "third_party/kdense"))
+        (path.relative_to(PACKAGE_ROOT / "third_party/kdense")).as_posix()
         for path in files
         if "third_party" in path.relative_to(PACKAGE_ROOT).parts
     }
@@ -362,10 +364,10 @@ def main() -> None:
         with tarfile.open(fileobj=archive_file, mode="w") as archive:
             for path in files:
                 data = path.read_bytes()
-                info = tarfile.TarInfo("package/" + str(path.relative_to(PACKAGE_ROOT)))
+                info = tarfile.TarInfo("package/" + (path.relative_to(PACKAGE_ROOT)).as_posix())
                 info.size = len(data)
                 vendor_path = (
-                    str(path.relative_to(PACKAGE_ROOT / "third_party/kdense"))
+                    (path.relative_to(PACKAGE_ROOT / "third_party/kdense")).as_posix()
                     if "third_party" in path.relative_to(PACKAGE_ROOT).parts
                     else None
                 )
@@ -386,12 +388,12 @@ def main() -> None:
     manifest = {
         "name": package_name,
         "version": package_version,
-        "archive": str(archive_target.relative_to(ROOT)),
+        "archive": archive_target.relative_to(ROOT).as_posix(),
         "sha256": hashlib.sha256(data).hexdigest(),
         "bytes": len(data),
         "fileCount": len(files),
         "files": {
-            str(path.relative_to(PACKAGE_ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+            (path.relative_to(PACKAGE_ROOT)).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in files
         },
         "installerPeers": INSTALLER_PEERS,

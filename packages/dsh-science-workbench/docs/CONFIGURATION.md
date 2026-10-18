@@ -50,6 +50,18 @@ npm run test:workbench-ui-native -- /absolute/path/to/node_modules/@deepseek-ai/
     endpoints: []
 ```
 
+Windows 路径在 YAML 中使用单引号或正斜杠，例如：
+
+```yaml
+- id: science-workbench-service
+  config:
+    stateRoot: 'C:/Users/your-name/.dsh/science-workbench'
+    python: 'C:/Users/your-name/AppData/Local/Programs/Python/Python312/python.exe'
+    r: 'C:/Program Files/R/R-4.5.2/bin/Rscript.exe'
+```
+
+默认会查找 PATH 中的解释器，并读取 Python prefix 与 R.home() 确定本地计算运行目录。自定义 Conda、R 包库或独立运行库时，按照 [Windows 使用指南](WINDOWS.zh-CN.md) 配置 `compute.local_runtime_roots`。
+
 `stateRoot` 保存研究代码、证据快照与元数据，应放在自己管理的本地目录，每个并行宿主使用独立目录。原始文件仍在工作区。每份成果最多 32 MiB；每次公开响应最多 4 MiB。较大数据集保存清单、摘要与分块成果，不要把整套测序原始数据塞进模型上下文。
 
 新安装默认 `reviewerEnabled: true`；已有显式 `false` 保持关闭。完整交付通过 `science_workflow_complete` 调度，`science_synthesis_finalize` 本身仍不调用模型。可以指定 `reviewerReasoningEffort`，但其值必须受当前 provider/model 支持；省略时使用 provider 默认值。审查数据仅包含指定成果、相关运行和待验证的修复，不继承作者完整会话。

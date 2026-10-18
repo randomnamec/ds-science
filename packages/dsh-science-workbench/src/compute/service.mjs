@@ -1,6 +1,7 @@
+import { windows, localRuntimeDefaults, protectControlDirectory } from '../platform.mjs';
 import { createHmac, randomBytes, randomUUID } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, realpathSync } from 'node:fs';
-import { join, resolve, relative, extname } from 'node:path';
+import { join, resolve, relative, extname, delimiter } from 'node:path';
 import { schemas, validate } from '../contracts.mjs';
 import { hash, now, fail } from '../store.mjs';
 import { payloadHash } from '../workflow.mjs';
@@ -21,12 +22,17 @@ export class ComputeService{
   constructor(service,config={},{adapters={},clock=Date.now}={}){
     for(const k of Object.keys(config))if(!['backends','local_runtime_roots','local_executables'].includes(k))fail('SCIENCE_COMPUTE_CONFIG_UNKNOWN:'+k);
     this.service=service;this.store=service.store;this.config=config;this.clock=clock;this.adapters=new Map(Object.entries(adapters));this.versionPolicies=new Map();this.inflightSubmissions=new Set();this.polling=false;this.closed=false;
-    const dir=join(this.store.root,'compute');mkdirSync(dir,{recursive:true,mode:0o700});this.directory=dir;this.keyPath=join(dir,'permit.key');
+    const dir=join(this.store.root,'compute');mkdirSync(dir,{recursive:true,mode:0o700});protectControlDirectory(dir,service.config?.python);this.directory=dir;this.keyPath=join(dir,'permit.key');
     if(!existsSync(this.keyPath))writeFileSync(this.keyPath,randomBytes(32),{flag:'wx',mode:0o600});this.key=readFileSync(this.keyPath);
-    const initial=[{id:'compute-backend-local',type:'local',name:'Local Linux supervised',executables:config.local_executables??['/usr/bin/python3','/usr/bin/Rscript'],runtime_roots:config.local_runtime_roots??[],paid:false},...(config.backends??[])];
+    const defaults=localRuntimeDefaults(service.config?.python,service.config?.r);
+    const initial=[{id:'compute-backend-local',type:'local',name:windows?'Local Windows supervised':'Local Linux supervised',executables:config.local_executables??defaults.executables,runtime_roots:config.local_runtime_roots??defaults.runtime_roots,paid:false},...(config.backends??[])];
     for(const b of initial){validate(schemas['compute-backend-config'],b);
       const prior=this.store.db.prepare("SELECT project FROM records WHERE id=? AND kind='compute-backend'").get(b.id);
       if(!prior)this.store.create('compute-backend',{project:'COMPUTE_CONFIGURATION',session:'TRUSTED_CONFIGURATION'},{...b,status:'REGISTERED',capabilities:{enforcement:{}},configuredBy:'TRUSTED_CONFIGURATION'},b.id);
+      else if(windows&&b.id==='compute-backend-local'){
+        const old=this.backend(b.id);
+        if(old.name==='Local Linux supervised'&&old.configuredBy==='TRUSTED_CONFIGURATION')this.store.update(b.id,'COMPUTE_CONFIGURATION',{...b,status:'REGISTERED',capabilities:{enforcement:{}}},'platform-migration');
+      }
     }
     // One host owns Store. Persisted jobs retain their reservations on restart;
     // UNKNOWN is never converted to a new submission.
@@ -46,7 +52,7 @@ export class ComputeService{
     if(b.type==='local'){
       const policyPath=join(this.directory,b.id==='compute-backend-local'?'local-policy.json':b.id+'.policy.json'),runnerRoot=join(this.directory,b.id==='compute-backend-local'?'runner':b.id+'-runner');mkdirSync(runnerRoot,{recursive:true,mode:0o700});
       const policy={backend_id:b.id,type:'local',state_root:runnerRoot,key_path:this.keyPath,executables:b.executables,runtime_roots:b.runtime_roots,revoked_grants:this.store.db.prepare("SELECT json_extract(data,'$.grant_id') AS id FROM records WHERE kind='compute-revocation'").all().map(r=>r.id)};
-      writeFileSync(policyPath,canonical(policy),{mode:0o600});a=new LocalBackend({...b,policy_path:policyPath});
+      writeFileSync(policyPath,canonical(policy),{mode:0o600});a=new LocalBackend({...b,policy_path:policyPath,runner_executable:this.service.config?.python});
     }else if(b.type==='ssh')a=new SSHBackend(b);else if(b.type==='slurm')a=new SlurmBackend(b);else if(b.type==='colab')a=new ColabBackend(b);else fail('UNSUPPORTED_BACKEND');
     this.adapters.set(id,a);return a;
   }
@@ -153,7 +159,7 @@ export class ComputeService{
     this.adapter(backend.id).validatePlan(spec);
     const executable=gate.lockedEnvironment.executorPath??gate.lockedEnvironment.identity.path;
     const executionEnv=backend.type==='local'?this.service.versions.execution(scope,code.language).env??{}:backend.environment_env??{};
-    const environment={fingerprint:gate.lockedEnvironment.fingerprint,locked:gate.lockedEnvironment,executable,executable_hash:gate.lockedEnvironment.identity.sha256,env:{...code.language==='r'?{R_LIBS_USER:(gate.lockedEnvironment.libraryPaths??[]).join(':')}:{},...executionEnv}};
+    const environment={fingerprint:gate.lockedEnvironment.fingerprint,locked:gate.lockedEnvironment,executable,executable_hash:gate.lockedEnvironment.identity.sha256,env:{...code.language==='r'?{R_LIBS_USER:(gate.lockedEnvironment.libraryPaths??[]).join(backend.type==='local'?delimiter:':')}:{},...executionEnv}};
     const full={...spec,code_review_id:codeReview.id,environment,check_id:gate.id,health_interval_seconds:limits.health_interval_seconds,grant_id:grant.id,external_limits:backend.external_limits??null};
     let transferEvidence=null;
     if(backend.type!=='local')try{transferEvidence=this.authorizeComputePayload(scope,this.wire(scope,full,code),backend.id);}catch(e){return {status:'BLOCKED',missing:[e.message],check_id:gate.id,spec:cleanRecord(full),sideEffects:'METADATA_ONLY; NO_SCIENTIFIC_JOB_OR_DATA_SUBMIT'};}
@@ -325,9 +331,9 @@ export class ComputeService{
     const p=await this.plan(scope,{backend_id:backendId,code_id:rc.id,recipe_id:spec.recipeId,input_ids:[spec.inputId],output_paths:outputPaths,resources:{cpus:1,memory_mb:Math.min(2048,grant.terms.resources.memory_mb),gpus:0,disk_mb:Math.min(64,grant.terms.resources.disk_mb)},runtime_mode:'bounded',wall_time_seconds:timeoutMs/1000,check_id:check.id,...spec.workflowId?{workflow_id:spec.workflowId}:{},idempotency_key:`plot-${spec.id}-${spec.sequence}-${runId}-render`});
     if(p.status!=='READY')fail('SCIENCE_COMPUTE_PLOT_PLAN_BLOCKED:'+JSON.stringify(p.missing??p.status));
     signal?.throwIfAborted();const j=await this.submit(scope,p.id,signal);jobs.push(j.id);this.store.update(runId,scope.project,{computeJobIds:[...jobs]});await this.wait(scope,j.id,signal);await this.collect(scope,j.id);
-    const collected=this.getJob(scope,j.id),dir=resolve(scope.root,'.science-plots',runId);mkdirSync(dir,{recursive:true,mode:0o700});if(realpathSync(dir)!==dir||!realpathSync(dir).startsWith(realpathSync(scope.root)+'/'))fail('SCIENCE_PLOT_OUTPUT_OUTSIDE_PROJECT');
+    const collected=this.getJob(scope,j.id),dir=resolve(scope.root,'.science-plots',runId);mkdirSync(dir,{recursive:true,mode:0o700});if(realpathSync(dir)!==dir||relative(realpathSync(scope.root),realpathSync(dir)).startsWith('..'))fail('SCIENCE_PLOT_OUTPUT_OUTSIDE_PROJECT');
     for(let i=0;i<outputPaths.length;i++)writeFileSync(join(dir,outputPaths[i]),this.store.readBlob(this.store.get(collected.outputs[i],scope.project,'artifact').sha256));
-    const result=JSON.parse(resultText);return {ok:true,resultPath:join(dir,'results.json'),figurePath:join(dir,'figure.'+spec.pending.format),previewPath:join(dir,spec.pending.format==='png'?'figure.png':'preview.png'),scientificMethod:result.method??'fixed cohort summary',computeJobIds:jobs,outputArtifacts:Object.fromEntries(outputPaths.map((path,i)=>[path,collected.outputs[i]])),enforcement:'BUBBLEWRAP_AND_SUPERVISOR; see backend capabilities'};
+    const result=JSON.parse(resultText);return {ok:true,resultPath:join(dir,'results.json'),figurePath:join(dir,'figure.'+spec.pending.format),previewPath:join(dir,spec.pending.format==='png'?'figure.png':'preview.png'),scientificMethod:result.method??'fixed cohort summary',computeJobIds:jobs,outputArtifacts:Object.fromEntries(outputPaths.map((path,i)=>[path,collected.outputs[i]])),enforcement:windows?'APPCONTAINER_AND_JOB_OBJECT':'BUBBLEWRAP_AND_SUPERVISOR; see backend capabilities'};
   }
   // Old native kernels cannot offer cgroup lifetime/credential exclusion. The
   // durable managed job tool is required whenever those invariants are needed.

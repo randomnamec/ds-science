@@ -1,3 +1,4 @@
+import { nullDevice } from './platform.mjs';
 import { createServer } from 'node:http';
 import { request as httpRequest } from 'node:http';
 import { createServer as createNetServer } from 'node:net';
@@ -38,7 +39,7 @@ export class ShinyService {
   try{
    const uiExecution=s.versions.execution(scope,'r','UI'),exe=await s.ctx.subprocess.resolveExecutable(uiExecution.executable);if(!exe)fail('SCIENCE_R_SHINY_UNAVAILABLE');
    const policy=s.kernels.policy(scope);const argv=[exe,'--vanilla',resourcePath('shiny/app.R')];const confined=policy.mode==='danger-full-access'?{argv,enforcement:'none'}:await s.ctx.sandbox.confine(argv,policy);
-   const handle=s.ctx.subprocess.spawn({argv:confined.argv,cwd:scope.root,env:{SCIENCE_SHINY_PORT:String(shinyPort),SCIENCE_CONTROL_PORT:String(control.address().port),SCIENCE_SHINY_SECRET:secret,R_PROFILE_USER:'/dev/null',R_ENVIRON_USER:'/dev/null',...uiExecution.env},stdio:{stdin:'pipe',stdout:'pipe',stderr:{maxBytes:4000}},graceMs:1000});handle.stdin.end();
+   const handle=s.ctx.subprocess.spawn({argv:confined.argv,cwd:scope.root,env:{SCIENCE_SHINY_PORT:String(shinyPort),SCIENCE_CONTROL_PORT:String(control.address().port),SCIENCE_SHINY_SECRET:secret,R_PROFILE_USER:nullDevice,R_ENVIRON_USER:nullDevice,...uiExecution.env},stdio:{stdin:'pipe',stdout:'pipe',stderr:{maxBytes:4000}},graceMs:1000});handle.stdin.end();
    const entry={handle,control,port:shinyPort,secret,recordId:record.id,url:record.url,scope};this.live.set(scope.session,entry);
    handle.done.then(()=>{if(this.live.get(scope.session)===entry){this.live.delete(scope.session);s.store.update(record.id,scope.project,{status:'STOPPED',ended:now()});}control.close();entry.disposeUpgrade?.();}).catch(()=>{});
    let ready=false;for(let i=0;i<80;i++){if(!this.live.has(scope.session))break;try{const r=await fetch(`http://127.0.0.1:${shinyPort}/`,{headers:{'Shiny-Shared-Secret':secret},signal:AbortSignal.timeout(500)});if(r.ok){ready=true;break;}}catch{}await new Promise(accept=>setTimeout(accept,100));}
