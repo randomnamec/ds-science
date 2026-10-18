@@ -17,9 +17,9 @@ Windows 原生运行使用 PowerShell、Python/R、Windows Job Object 和 AppCon
 3. **补齐缺失项**：选择对应编号调用安装。Node.js、Python、R 和 Git 优先使用 winget；缺少 winget 时打开官方页面。pnpm / DSH 使用固定版本 npm 安装，Python 和 R 分析包由对应包管理器安装。Ubuntu 准备会调用 sudo，终端中直接输入密码。安装完成后自动重新检测；安装失败可以重试，也可输入 `Q` 退出后继续。
 4. **安装并保存**：检查全部通过后确认安装插件。成功后才保存默认环境和解释器目录。关闭正在运行的 DSH，再双击 `start-workbench.cmd`。
 
-安装器会刷新当前进程 PATH，识别常见安装目录、Python 和 R 注册表记录，并将检测到的目录供启动脚本使用。无需修改系统 PATH；已配置的 profile 解释器设置仍优先。具体课程的额外包、Docker、Nextflow 和参考数据按模块另行准备。
+安装器会刷新当前进程 PATH，识别常见安装目录、Python 和 R 注册表记录，并将检测到的目录供启动脚本使用。无需修改系统 PATH；已配置的 profile 解释器设置仍优先。R 包检测和安装使用工作台的默认 R 环境，基础包放在该版本的默认用户包库；额外的自定义包库仍按下文配置。具体课程的额外包、Docker、Nextflow 和参考数据按模块另行准备。
 
-WSL 安装可能触发系统管理员提示或要求重启 Windows。向导不会替你重启 Windows、关闭已有 WSL 任务或转换 WSL1。重启后重新打开向导。Ubuntu 首次启动需创建普通账号；已有普通用户会被识别，只有一个时自动采用，多个时让你选择。默认用户为 root 且没有普通账号时，向导提供创建入口。
+WSL 安装可能触发系统管理员提示或要求重启 Windows。向导不会替你重启 Windows、关闭已有 WSL 任务或转换 WSL1。重启后重新打开向导。Ubuntu 首次启动需创建普通账号；已有普通用户会被识别，只有一个时自动采用，多个时让你选择。默认用户为 root 且没有普通账号时，向导提供创建入口，并为新账号启用 sudo 以便安装依赖。
 
 如果 Ubuntu 尚未启用 systemd，准备脚本保留现有 `/etc/wsl.conf` 配置并生成一次备份，补上 `systemd=true`，随后提示关闭 Ubuntu 任务、重启该发行版，再继续检测。详情见 [WSL2 准备步骤](WSL2.zh-CN.md)。
 

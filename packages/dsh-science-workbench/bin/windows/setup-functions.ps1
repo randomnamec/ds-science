@@ -74,6 +74,10 @@ function Invoke-SetupProbe([string]$File, [string[]]$Arguments, [string]$InputTe
     $info.RedirectStandardInput = $true
     $info.StandardOutputEncoding = [Text.Encoding]::UTF8
     $info.StandardErrorEncoding = [Text.Encoding]::UTF8
+    if ([IO.Path]::GetFileName($File) -ieq 'Rscript.exe') {
+        # Match the workbench's native R environment rather than a caller's custom library.
+        foreach ($key in @('R_LIBS','R_LIBS_USER','R_LIBS_SITE','R_HOME','R_ENVIRON','R_ENVIRON_USER','R_PROFILE','R_PROFILE_USER')) { $info.EnvironmentVariables.Remove($key) }
+    }
     $process = New-Object Diagnostics.Process
     $process.StartInfo = $info
     try {
@@ -201,10 +205,19 @@ function Invoke-WorkbenchSetupAction([string]$Action, [string]$Distribution, [st
         'pythonPlot' { & (Find-SetupCommand @('python.exe')) -m pip install packaging numpy scipy matplotlib scikit-learn }
         'rPlot' {
             $script = Join-Path ([IO.Path]::GetTempPath()) ([IO.Path]::GetRandomFileName() + '.R')
+            $r = Find-SetupCommand @('Rscript.exe')
+            $saved = @{}
             try {
+                foreach ($key in @('R_LIBS','R_LIBS_USER','R_LIBS_SITE','R_HOME','R_ENVIRON','R_ENVIRON_USER','R_PROFILE','R_PROFILE_USER')) {
+                    $saved[$key] = [Environment]::GetEnvironmentVariable($key,'Process')
+                    [Environment]::SetEnvironmentVariable($key,$null,'Process')
+                }
                 [IO.File]::WriteAllText($script, 'lib<-path.expand(Sys.getenv("R_LIBS_USER"));dir.create(lib,recursive=TRUE,showWarnings=FALSE);.libPaths(c(lib,.libPaths()));install.packages(c("jsonlite","ggplot2","shiny","httpuv","curl"),lib=lib,repos="https://cloud.r-project.org")')
-                & (Find-SetupCommand @('Rscript.exe')) --vanilla $script
-            } finally { Remove-Item -LiteralPath $script -ErrorAction SilentlyContinue }
+                & $r --vanilla $script
+            } finally {
+                foreach ($key in $saved.Keys) { [Environment]::SetEnvironmentVariable($key,$saved[$key],'Process') }
+                Remove-Item -LiteralPath $script -ErrorAction SilentlyContinue
+            }
         }
         'ubuntu' {
             Start-Process (Join-Path $env:SystemRoot 'System32\wsl.exe') -Verb RunAs -ArgumentList @('--install','-d','Ubuntu-24.04','--no-launch') -Wait
@@ -213,10 +226,13 @@ function Invoke-WorkbenchSetupAction([string]$Action, [string]$Distribution, [st
         'openUbuntu' { & (Join-Path $env:SystemRoot 'System32\wsl.exe') --distribution $Distribution }
         'wsl2' { Write-Host "Back up Ubuntu data before converting. Run: wsl --set-version $Distribution 2"; Start-Process 'https://learn.microsoft.com/en-us/windows/wsl/basic-commands#set-wsl-version-to-1-or-2' }
         'user' {
+            Write-Host 'Create an Ubuntu account with sudo access for dependency installation.'
             $name = Read-SetupAnswer 'New Ubuntu username (lowercase letters, digits, underscore or dash)'
             if ($name -notmatch '^[a-z_][a-z0-9_-]{0,31}$' -or $name -eq 'root') { throw 'Invalid ordinary username.' }
             & (Join-Path $env:SystemRoot 'System32\wsl.exe') --distribution $Distribution --user root --exec /usr/sbin/adduser $name
             if ($LASTEXITCODE -ne 0) { throw 'Ubuntu user creation did not complete.' }
+            & (Join-Path $env:SystemRoot 'System32\wsl.exe') --distribution $Distribution --user root --exec /usr/sbin/usermod --append --groups sudo $name
+            if ($LASTEXITCODE -ne 0) { throw 'Could not enable sudo for the new Ubuntu account.' }
         }
         'prepare' {
             $arguments = @('--distribution',$Distribution)
