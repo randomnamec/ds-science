@@ -47,7 +47,7 @@ python scripts/workbench/package.py
         - 'C:/Users/your-name/AppData/Local/R/win-library/4.5'
 ```
 
-填入已有目录。不要把整个盘符、用户目录、研究项目或 `stateRoot` 放入运行目录。工作台的签名密钥、策略和任务记录保存在任务可访问的输入、输出目录之外，ACL 仅允许当前用户、SYSTEM 和管理员访问。
+填入已有目录。不要把整个盘符、用户目录、研究项目或 `stateRoot` 放入运行目录。工作台的签名密钥、策略和任务记录保存在任务可访问的输入、输出目录之外，这些文件的 ACL 仅允许当前用户、SYSTEM 和管理员访问。
 
 任务的当前目录是输出目录。R 不接受含空格的临时目录，工作台会在 Windows 临时目录建立当前任务专用目录，结束后删除；不依赖 NTFS 短文件名。项目和成果路径仍可包含中文与空格。跨平台代码通过环境变量找到输入和输出：
 
@@ -70,7 +70,9 @@ outputs <- Sys.getenv("SCIENCE_OUTPUTS")
 
 本地终端通过 DSH ConPTY 打开 PowerShell，启用 UTF-8，支持输入、输出、窗口大小调整和关闭。终端沿用当前 DSH 会话的权限设置。
 
-本地计算保留代码审阅、对象授权、环境检查和结果校验。AppContainer 不授予网络能力，运行库和输入只读，本任务输出与临时目录可写。系统对所有应用公开的运行文件仍遵循 Windows 自身的访问规则。每个任务使用独立容器身份；执行结束后移除授予的目录权限。
+本地计算保留代码审阅、对象授权、环境检查和结果校验。AppContainer 不授予网络能力，运行库和输入只读，本任务输出与临时目录可写。为解析 Windows 路径，还会给祖先目录本身添加读取和遍历权限；这些权限不继承到其他文件。目录权限通过 Windows 原生 API 更新，多个任务并发时分别添加和清理各自的身份。
+
+运行账号需要能够设置这些目录的 ACL，或使用 Windows 已允许 AppContainer 读取的运行目录。如果出现 `Runtime read permission could not be added` 和目录访问拒绝，请由管理员为日志列出的运行库及其祖先目录配置相应只读权限，再启动工作台。程序不会自动提升权限。系统对应用公开的运行文件仍遵循 Windows 自身的访问规则；任务结束后会移除为该任务添加的权限。
 
 Job Object 限制 CPU、内存和进程数量，取消或超时会停止整个任务进程树，包括脱离父进程的子进程。后台监督进程会记录状态，任务结束后核对输出哈希。探测未通过时不会将后端标为可用。GPU 隔离、硬盘写入配额和目标地址网络白名单不在当前实现范围，要求这些强制限制的任务会被阻止。
 
@@ -80,7 +82,7 @@ Windows OpenSSH 用于连接已配置的 Linux SSH/Slurm 后端。身份文件�
 
 ## 测试
 
-仓库的 [Windows native 工作流](https://github.com/randomnamec/ds-science/actions/workflows/windows-native.yml) 使用真实 Windows Server 2025 x64 托管机器，安装 Node.js 24、Python 3.12、R 和配套 DSH。检查项目包括 PowerShell/ConPTY 输入输出与尺寸调整、中文和空格路径、私有文件与网络访问限制、Python/R 任务、R 绘图、超时与取消、授权撤销、子进程清理、CPU/内存限制和成果收集。还会实际构建安装包，通过 Windows 脚本安装到干净的 DSH profile，启动服务并检查科研工具注册。
+仓库的 [Windows native 工作流](https://github.com/randomnamec/ds-science/actions/workflows/windows-native.yml) 使用真实 Windows Server 2025 x64 托管机器，安装 Node.js 24、Python 3.12、R 和配套 DSH。检查项目包括 PowerShell/ConPTY 输入输出与尺寸调整、中文和空格路径、私有文件与签名密钥读取限制、网络隔离、Python/R 任务、R 绘图、超时与取消、授权撤销、子进程清理、CPU/内存限制、并发任务权限和成果收集。还会实际构建产品包和仓库根包，通过 Windows 脚本安装到干净的 DSH profile，启动服务并检查科研工具注册。
 
 在已有对应环境的 Windows 机器上运行：
 

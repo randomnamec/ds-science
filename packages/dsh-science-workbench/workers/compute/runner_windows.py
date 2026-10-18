@@ -181,7 +181,7 @@ def probe(policy):
     addresses = [(host,listener.getsockname()[1]) for host in sorted(hosts)]
     for address in addresses:
         with socket.create_connection(address,timeout=3): pass
-    code = 'import pathlib,socket,os\ntry:\n pathlib.Path('+repr(str(hidden))+').read_bytes()\n raise AssertionError("private file readable")\nexcept PermissionError: pass\nfor address in '+repr(addresses)+':\n s=socket.socket(); s.settimeout(3)\n try:\n  s.connect(address)\n  raise AssertionError("network allowed")\n except OSError as e:\n  assert isinstance(e,TimeoutError) or e.winerror in (10013,10061),repr(e)\n finally: s.close()\npathlib.Path("ok.txt").write_text("isolated")\nprint("WINDOWS_ISOLATION_OK")\n'
+    code = 'import pathlib,socket,os\nfor private in '+repr([str(hidden),policy['key_path']])+':\n try:\n  pathlib.Path(private).read_bytes()\n  raise AssertionError("private file readable")\n except PermissionError: pass\nfor address in '+repr(addresses)+':\n s=socket.socket(); s.settimeout(3)\n try:\n  s.connect(address)\n  raise AssertionError("network allowed")\n except OSError as e:\n  assert isinstance(e,TimeoutError) or e.winerror in (10013,10061),repr(e)\n finally: s.close()\npathlib.Path("ok.txt").write_text("isolated")\nprint("WINDOWS_ISOLATION_OK")\n'
     spec = {'code':code,'language':'python','inputs':[], 'environment':{'executable':sys.executable},'resources':{'cpus':1,'memory_mb':512}}
     try:
         prepare_work(work, spec)
