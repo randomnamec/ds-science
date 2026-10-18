@@ -73,7 +73,7 @@ Node 126/126、Python 116/116，64 条真实 R/Python renderer 检查与两语�
 - [本机使用说明](PHASE45_GETTING_STARTED.md)、[兼容矩阵](PHASE45_COMPATIBILITY.md)、[原34项映射](PHASE45_ACCEPTANCE_MAP.json)。
 - 最终归因、证据清单和预算账本的结论保留在[本轮总结](PHASE3B_SUMMARY.md)；原始机器记录仍是本机材料，未纳入 Git，范围见[仓库收录说明](GIT_SYNC.zh-CN.md)。
 
-不需要再次输入密钥。当前正常余额不能容纳下一笔保守预留；没有自动挪用USD0.60总额中的安全余量。实例和模型访问关闭，心跳PAUSED。完整科研、Reviewer促成实际修订、三组比较及独立研究者试用仍缺验收证据。未宣称与完整Claude Science等效，未发布、未push。NEXT_PHASE_AUTHORIZED: NO。
+不需要再次输入密钥。当前正常余额不能容纳下一笔保守预留；没有自动挪用USD0.60总额中的安全余量。实例和模型访问关闭，心跳PAUSED。完整科研、Reviewer促成实际修订、三组比较及独立研究者试用仍缺验收证据。本阶段未发布、未push。NEXT_PHASE_AUTHORIZED: NO。
 
 
 ## Figure Intelligence 当前候选

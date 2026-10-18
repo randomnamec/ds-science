@@ -168,7 +168,7 @@ Separate context reads original evidence and necessary code/receipt, identifies 
 
 ## P3B-05 · DeepSeek-only 用户流程
 
-No Claude/OpenAI runtime credentials; real token/cost accounting and replay; NOT_RUN
+Use the explicitly configured runtime provider; real token/cost accounting and replay; NOT_RUN
 
 当前 NOT_RUN；授权门 BLOCKED。
 

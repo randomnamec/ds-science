@@ -10,8 +10,8 @@
 |Node v26.5.0 / pnpm 11.7.0 / macOS arm64 15.6.1|PASS（本次环境）|其他 Node、OS、浏览器版本未声明验证；engines>=24 是加载下限，非完整测试矩阵|
 |本机生产 DSH 0.1.1-rc.2|NOT_RUN|未升级，未声明兼容；Phase0 版本证据与有限元数据保留|
 |npm 同版本发布包、其他 commit、master/latest|NOT_RUN|未证明与本次构建相同，不静默替换|
-|DeepSeek 模型完整调用|NOT_RUN|只有 scripted provider；不得称 DeepSeek/Claude Science 科研能力已验证|
-|Codex/Claude/OpenAI/Rosalind 登录|运行代码未依赖|本机开发由 Codex 完成；产品 provider 由宿主配置；真实 DeepSeek-only E2E 仍未运行|
+|DeepSeek 模型完整调用|NOT_RUN|只有 scripted provider；真实模型科研能力未验证|
+|模型配置|使用宿主 provider|由 DSH profile 配置；真实模型端到端研究流程仍未运行|
 |Python/R、连接器、Reviewer、远程计算|UNSUPPORTED|后续阶段，尚未授权|
 |敏感/真实科研数据、恶意同权限写入者|NOT_SUPPORTED|仅合成数据开发配置，不是多用户安全隔离产品|
 

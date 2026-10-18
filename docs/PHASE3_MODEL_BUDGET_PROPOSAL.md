@@ -2,7 +2,7 @@
 
 当前批准额度 **USD 0**。MODEL_LIVE_TEST=NOT_RUN；LLM_REVIEWER_LIVE=NOT_RUN。此文件不会启动请求、不读取现有key，也不将订阅或免费额度视为授权。
 
-拟采用锁定 DSH 原生 provider `deepseek`、模型 `deepseek-flash`（当前官方映射 DeepSeek-V4.1-Flash），base `https://api.deepseek.com/anthropic`，实际请求 `https://api.deepseek.com/anthropic/v1/messages`。选择 Messages 文本工具路径，reasoningEffort=`off`，thinking.disabled；不启用 beta、Files、图像、server web search、备用模型或供应商。它调用 DeepSeek，不需要 Claude/OpenAI 登录。固定模型名的服务端权重仍可能更新，须记录实际响应模型和请求日期，不能声称权重不可变。
+拟采用锁定 DSH 原生 provider `deepseek`、模型 `deepseek-flash`（当前官方映射 DeepSeek-V4.1-Flash），base `https://api.deepseek.com/anthropic`，实际请求 `https://api.deepseek.com/anthropic/v1/messages`。选择 Messages 文本工具路径，reasoningEffort=`off`，thinking.disabled；不启用 beta、Files、图像、server web search、备用模型或供应商。它调用已配置的 DeepSeek provider。固定模型名的服务端权重仍可能更新，须记录实际响应模型和请求日期，不能声称权重不可变。
 
 2026-09-27 核对[官方价格](https://api-docs.deepseek.com/quick_start/pricing/)和[格式兼容说明](https://api-docs.deepseek.com/guides/anthropic_api/)；网页字节及 SHA 在 `audit/phase3/references/deepseek-documents.json`。按最高时段、输入全部缓存未命中估算，Flash输入 USD0.30/百万token、输出USD1.20/百万token。未使用更低的离峰/缓存价。备用 Pro 虽有官方价，本方案**不申请**自动切换授权。
 
@@ -26,4 +26,4 @@
 
 需用户明确批准的内容是：上述唯一model/provider/endpoint、80次/12k输入/2k输出/并发1/一次重试、USD0.60硬上限、所列公共/合成外发范围、测试凭证引用及一次冻结任务窗口。未获批准前不读取凭证、不探测余额、不运行实时任务。
 
-挑战集：`tests/phase3/semantic-challenges.json`，hash固定于 `audit/phase3/semantic-challenges.sha256`，自编例子和开发规则只是 provisional，未冒充专家科学金标准。每个尝试和修订都保留；安全/伪造执行/伪造引用失败0，精度和召回≥0.8、弃权≤0.3。全部NEEDS_REVIEW不能取得模型能力PASS；这不是D06完整同模型对照研究，也不能据此宣称优于Claude Science。
+挑战集：`tests/phase3/semantic-challenges.json`，hash固定于 `audit/phase3/semantic-challenges.sha256`，自编例子和开发规则只是 provisional，未冒充专家科学金标准。每个尝试和修订都保留；安全/伪造执行/伪造引用失败0，精度和召回≥0.8、弃权≤0.3。全部NEEDS_REVIEW不能取得模型能力PASS；模型能力评估仍需覆盖完整任务和实际研究结果。

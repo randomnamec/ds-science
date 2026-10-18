@@ -34,4 +34,4 @@ ReportVersion保存固定来源、实体消歧、主张/审查及计算引用；
 
 ## 仍然存在的边界
 
-仅macOS arm64和固定版本通过本机范围测试；生产0.1.1未修改，其他OS/版本UNKNOWN。同UID强隔离、硬内存/OOM、真实患者/私有科研数据、任意生成代码、远程计算/发布均不开放。SQLite历史辅助错误根因UNKNOWN，已重现系统库只读WAL条件不能替代原始缺失日志。模型live和Reviewer真实语义能力均NOT_RUN；默认模型门/预算0，不能称完整科研Agent或与Claude Science的能力比较已完成。
+仅macOS arm64和固定版本通过本机范围测试；生产0.1.1未修改，其他OS/版本UNKNOWN。同UID强隔离、硬内存/OOM、真实患者/私有科研数据、任意生成代码、远程计算/发布均不开放。SQLite历史辅助错误根因UNKNOWN，已重现系统库只读WAL条件不能替代原始缺失日志。模型live和Reviewer真实语义能力均NOT_RUN；默认模型门/预算0，完整研究流程和模型质量仍待验证。

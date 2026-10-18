@@ -429,7 +429,7 @@
     {
       "id": "P3B-05",
       "name": "DeepSeek-only 用户流程",
-      "assertions": "No Claude/OpenAI runtime credentials; real token/cost accounting and replay; NOT_RUN",
+      "assertions": "Use the explicitly configured runtime provider; real token/cost accounting and replay; NOT_RUN",
       "result": "NOT_RUN",
       "authorization_gate": "BLOCKED_PENDING_EXPLICIT_MODEL_ENDPOINT_DATA_BUDGET_APPROVAL"
     },

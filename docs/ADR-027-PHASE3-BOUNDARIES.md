@@ -14,7 +14,7 @@ SQLite 的原始历史辅助失败仍为 UNKNOWN：Phase 2 没有留下可核对
 
 PMC 采用当前 OAI `https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/`。先 `pmc_fm` 核验逐篇许可，再 `pmc` 取有许可正文。ID转换使用 `/tools/idconv/api/v1/articles/`。不沿用2026年8月迁移前批量下载路径，不抓取出版商网页。PubMed保存元数据和最小摘要片段，全文版权UNKNOWN不视为许可；UniProt按CC-BY-4.0标来源。产品发行包不包含真实API内容快照。
 
-锁定源码实际自带 DeepSeek **Messages** 适配器。冻结计划 P3A-18 的“DeepSeek/OpenAI-format”措辞经源码与当前官方文档校正为原生 Messages 主路径；测试强度与范围不减少。主候选 `deepseek-flash`，base `https://api.deepseek.com/anthropic`，线请求 `/v1/messages`，reasoningEffort=`off`→thinking.disabled；不启用 beta、图片、Files、server tools或备用provider。格式兼容不代表依赖 Anthropic/Claude 登录。依据：固定源码 packages/llm/llm-deepseek/src 与官方 https://api-docs.deepseek.com/guides/anthropic_api/，文件快照见 audit/phase3/references。当前API忽略tool_result.is_error，因此错误也必须明确写入工具结果文本。
+锁定源码实际自带 DeepSeek **Messages** 适配器。冻结计划 P3A-18 的“DeepSeek/OpenAI-format”措辞经源码与当前官方文档校正为原生 Messages 主路径；测试强度与范围不减少。主候选 `deepseek-flash`，base `https://api.deepseek.com/anthropic`，线请求 `/v1/messages`，reasoningEffort=`off`→thinking.disabled；不启用 beta、图片、Files、server tools或备用provider。认证由当前 DeepSeek provider 配置提供。依据：固定源码 packages/llm/llm-deepseek/src 与官方 https://api-docs.deepseek.com/guides/anthropic_api/，文件快照见 audit/phase3/references。当前API忽略tool_result.is_error，因此错误也必须明确写入工具结果文本。
 
 模型门拦截宿主 llm/stream；默认批准额度0、非测试provider拒绝，外部模型网络还被宿主OS策略拒绝。Reviewer只通过宿主llm服务发一个独立上下文请求，不另建Agent主循环。脚本响应仅为协议fixture，不能写入SUPPORTED科学认证；记录保留实际提供的原始片段、代码/回执/表格/复跑定位、输入hash、provider/model/request ID及fixture标记。六类真实模型测试继续NOT_RUN。
 

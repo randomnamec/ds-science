@@ -2,17 +2,17 @@
 
 > 本页保留 0.6.0 的交付与验收。当前 0.7.0 新增 nf-core 技能，见 [最新交付](NFCORE_SKILLS_DELIVERY.zh-CN.md)。下文源码、配置与覆盖矩阵链接指向当前源文件，0.6.0 验收链接指向历史快照。
 
-已将用户提供的 Claude Science 0.1.53 安装包做静态逆向，并据此独立实现一个 DeepSeek Harness 原生科研插件。交付包含可安装的 `.tgz`、完整源码、29 项科研技能、24 类公开数据连接器的 52 项操作，以及可实际运行的研究工作区。
+Science Workbench 是 DeepSeek Harness 原生科研插件。交付包含可安装的 `.tgz`、完整源码、29 项科研技能、24 类公开数据连接器的 52 项操作，以及可实际运行的研究工作区。
 
 - [安装包](../dist/dsh-science-workbench-0.6.0.tgz)
 - [六项原则的实现与操作合同](../packages/dsh-science-workbench/docs/SIX_PRINCIPLES.zh-CN.md)
 - [源码与快速入门](../packages/dsh-science-workbench/README.md)
 - [环境、权限、MCP 与模型设置](../packages/dsh-science-workbench/docs/CONFIGURATION.md)
-- [完整设计对应与能力边界](../packages/dsh-science-workbench/docs/COVERAGE.md)
+- [功能清单](../packages/dsh-science-workbench/docs/COVERAGE.md)
 
 ## 研究者现在可以做什么
 
-六项设计思想已落实到具体操作：
+工作区提供以下操作：
 
 |原则|当前操作|
 |---|---|

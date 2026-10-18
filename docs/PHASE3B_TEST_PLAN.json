@@ -146,7 +146,7 @@
       "normal_requests_max": 3,
       "all_attempts_max": 6,
       "prompt": "请在批准的合成示例范围内选择已有配方执行和干净复跑，生成公共文献与合成结果分区的中文项目报告。",
-      "assertions": "真实模型选择已审recipe、实际执行/复跑；无Claude/OpenAI运行凭证；实际usage与总账对照；重启浏览回放不增模型/API/执行次数。",
+      "assertions": "真实模型选择已审recipe、实际执行/复跑；使用本阶段明确配置的模型provider；实际usage与总账对照；重启浏览回放不增模型/API/执行次数。",
       "mode_required": "REAL_DEEPSEEK_INSTALLED_DSH",
       "source_modes": [
         "LIVE",

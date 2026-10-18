@@ -1,32 +1,25 @@
-> 当前远程算力候选为 0.10.0-dev.8。[项目授权与受管作业](docs/REMOTE_COMPUTE.zh-CN.md)说明真实执行门、CPU/内存/隔离、绘图 300/3600 秒、无限分析与自动监控。SSH/Slurm/Colab 真实验收 NOT_RUN；science_run 的持久变量语义改为冷隔离作业，不能沿用旧内核教程的跨单元变量假设。
-
 # Science Workbench for DeepSeek Harness
 
-面向科研人员的原生 DSH 插件：在同一研究工作区中检索证据、运行 Python/R、保存成果版本、批注、复核和复跑。
+在同一研究工作区中检索证据、运行 Python/R、绘图、学习分析流程、保存成果版本、复核和复跑。
 
 ## 安装
 
-当前源码版为 **0.10.0-dev.19**，集成美图复现与双引擎绘图（7 大核心技能 · 72 套 1:1 模板 + 32 类组学 477 套预设）、新图自动视觉分析复刻入库接口（`figure analyze/ingest`）、以及**渲染后自动弹窗确认打开 Shiny Studio 与永久保留一键重开入口 (`figure open-shiny` / `open_shiny_studio.command`)**，并包含分析教程（pipeline-v2，共 78 步）。首次安装源码版后重启 DSH，后续可在界面检查更新。详见[插件更新指南](docs/PLUGIN_UPDATES.zh-CN.md)。下面的 dev.8 包属于保留的历史发行记录。
+当前源码版为 **0.10.0-dev.19**，要求 Node.js ≥24 和 DSH **0.2.1-rc.2**。安装到自己的 DSH profile：
 
-当前源码版需要 Node.js ≥24 和 DeepSeek Harness **0.2.1-rc.2**，包含七门教程与使用指南风格统一的页面。构建安装包后，在自己的 DSH profile 安装：
+```sh
+dsh plugin --profile web add "git+https://github.com/randomnamec/ds-science.git#main"
+dsh --profile web
+```
+
+也可安装已构建的产品包：
 
 ```sh
 dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.19.tgz
 ```
 
-版本必须与宿主配套；不要使用风险豁免绕过 DSH 的兼容性预检：
+重启后选择 **Science · 科研工作区**。模型使用 DSH 已配置的原生 provider；运行目录中的 `node bin/science.mjs doctor` 可检查环境。
 
-| Workbench | DSH | 状态 |
-|---|---|---|
-| 0.10.0-dev.19 | 0.2.1-rc.2 | 当前源码版与安装包 |
-| 0.10.0-dev.16 | 0.2.0-rc.2 | 旧宿主版本 |
-| 0.10.0-dev.8 | 0.2.0-rc.2 | 独立 AI 复核候选，计算基准不等于生物学验证 |
-| 0.9.6 | 0.2.0-rc.2 | 不可变历史安装包与审计保留 |
-| 0.9.3 | 0.1.7-rc.2 | 不可变历史版本 |
-
-选择 **Science · 科研工作区** agent preset。在会话里提出研究问题，助手通过 `science_status` 返回成果工作区链接。模型使用 DSH 已配置的原生 provider；插件不收集或保存模型密钥。
-
-先运行安装目录中的 `node bin/science.mjs doctor`。Python 默认 `python3`；R 默认 `Rscript` 且需要 `jsonlite`。可在 profile 的 `science-workbench-service` 配置项设置 `python`、`r` 为现有环境中的可执行文件绝对路径。Python/R 环境和模型权重不随包分发。
+Python 默认 `python3`；R 默认 `Rscript` 且需要 `jsonlite`。可在 profile 的 `science-workbench-service` 中配置 `python` 和 `r` 的绝对路径。具体分析包、模型权重和远程账号按任务准备。版本更新与兼容问题见[插件更新](docs/PLUGIN_UPDATES.zh-CN.md)，详细设置见[配置](docs/CONFIGURATION.md)。
 
 ## 用法
 
@@ -38,21 +31,21 @@ dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.19.
 
 1. 提出具体交付，例如“检索某靶点的干预证据，输出带来源的证据表”或“分析工作区的 CSV，输出图表、脚本和方法说明”。
 2. 助手发现并加载有关技能。小任务直接完成，多阶段工作登记计划；远程或付费操作使用绑定对象和次数的范围授权。
-3. 输入与输出作为不可变成果版本保存。Python/R 在每个会话中保留变量；长任务出现在 DSH 原生任务服务中。
+3. 输入与输出作为不可变成果版本保存。`science_run` 以隔离作业运行 Python/R；跨作业的数据通过成果文件传递，长任务可查看状态并取消。
 4. 从成果卡查看研究关系，建立基于固定版本的下一步问题与会话分支。在「计算状态与用户接管」中查看变量、接管内核并执行自己的代码。作者声明修复后，发现仍保持待复核状态。
 5. 下载复跑包后，用 `node bin/science.mjs replay bundle.json NEW_DIRECTORY --execute` 在新目录复跑，比较输出字节。它运行包中实际代码，请使用自己确认过的研究包。
 
 新会话只显示 **Science · 科研工作区**，按任务自动组合证据、计算、图形和审查；旧 preset 可在专用兼容 profile 恢复，旧只读范围保留。恢复工作时打开「任务账本」，核对未完成事项；重启后的内核明确显示 COLD。
 
-六项原则的具体行为、状态和边界见 [设计合同](docs/SIX_PRINCIPLES.zh-CN.md)。
+成果续接、计算控制和复核操作见[工作区操作](docs/SIX_PRINCIPLES.zh-CN.md)。
 
 ## 内容
 
-- 195 个可发现技能：33 项工作台方法与 nf-core 技能，加上固定版本的 162 项 K-Dense 科研技能；正文按需加载。
-- 24 类公开科研数据适配器；`science_connector_catalog` 返回每项操作与参数。它们不是原应用全部私有 MCP 工具的逐函数复制。
+- 196 个可发现技能：34 项工作台方法与 nf-core 技能，加上固定版本的 162 项 K-Dense 科研技能；正文按需加载。
+- 24 类公开科研数据适配器；`science_connector_catalog` 返回每项操作与参数。
 - 标准 stdio MCP 服务：`node mcp/server.mjs`。`node bin/science.mjs mcp-config` 输出 DSH 原生 MCP client 配置。
 - SQLite 研究记录和内容寻址成果库；版本、声明的依赖、运行、计划、批注、研究分支、记忆与审查通过 ID 关联。
-- Python/R 持久内核、原生任务取消、重启中断标记、精确代码导出与复跑比较。
+- Python/R 隔离作业、任务取消、状态记录、精确代码导出与复跑比较。
 - 经过 DSH 登录认证的 `/science` 工作区。公开 API 原始响应、模型响应都作为资料处理。
 
 ## K-Dense 科研技能
@@ -129,17 +122,12 @@ science-workbench figure studio --port 8780
 
 输入依赖仅覆盖显式登记部分，环境记录不是完整锁文件。哈希相同只证明字节相同。计算完成、传输成功、模型审查与科学有效性分别记录。GPU 模型、第三方公开服务、远程账号和真实 DeepSeek 研究质量需要在使用环境单独验证。
 
-详细说明见 [架构与对应关系](docs/DESIGN.md)、[配置](docs/CONFIGURATION.md) 和 [覆盖矩阵](docs/COVERAGE.md)。
+详细说明见 [工作区说明](docs/DESIGN.md)、[配置](docs/CONFIGURATION.md) 和 [功能清单](docs/COVERAGE.md)。
 
-本插件依据用户提供的 Claude Science 0.1.53 静态分析借鉴设计，独立实现。参考 [DSH bundle](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/bundle)、[原生 skills](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill) 和 [原生 MCP](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/mcp) 接口。
+## 证据与报告
 
+记录连续文本、来源片段、结论和固定报告；可按结论调用独立复核。`finalize` 固定当前报告及其依赖，不调用模型。操作方法见[科学证据](docs/SCIENCE_EVIDENCE.zh-CN.md)。
 
-0.9.6 增加连续文本读取、来源索引、固定结论与报告、可选逐结论 Reviewer V2；finalize 不调用模型。见 [科学证据使用说明](docs/SCIENCE_EVIDENCE.zh-CN.md)。工程回归不等于科学输出已经得到盲评证明。
+## 参考图复现
 
-## 0.10.0-dev.4 升级交付
-
-实际版本门、20 类 R/Python 原生图形、认证 Shiny 与默认独立复核见 [需求](docs/UPGRADE_REQUIREMENTS.zh-CN.md)、[架构](docs/IMPLEMENTATION_PLAN.zh-CN.md)、[版本政策](docs/SOFTWARE_VERSION_POLICY.zh-CN.md)、[图形编辑](docs/PLOT_EDITOR.zh-CN.md)、[工作流/兼容](docs/UNIFIED_WORKFLOW.zh-CN.md)、[参数覆盖 CSV](docs/PARAMETER_COVERAGE.csv)、[验收](docs/ACCEPTANCE_REPORT.zh-CN.md)、[限制](docs/KNOWN_LIMITATIONS.zh-CN.md)。真实模型科学内容和跨电脑 HTTPS 浏览器验收未运行，不能视为已通过。
-
-## 参考图复现（0.10.0-dev.5）
-
-参考图的上游结构化解释、数据契约、确切来源解析、原生映射、分层验证、有界修复与 Shiny 比较见 [用户指南](docs/FIGURE_RECONSTRUCTION.zh-CN.md)、[IR/工具合同](docs/FIGURE_IR.zh-CN.md) 与 [验收](docs/FIGURE_ACCEPTANCE.zh-CN.md)。图像/文本解释不认证科学含义；视觉检查与独立评审保持实际状态。新增 science-figure-reconstruction 自动进入现有技能发现，共 34 原生方法 + 162 固定 K-Dense 技能。旧包、记录及原生 renderer/版本/复核语义保留。
+按参考图建立结构化绘图任务，核对数据契约、参数和输出。支持原生图形、分层检查、有界修复与 Shiny 调参。使用方法见[参考图复现](docs/FIGURE_RECONSTRUCTION.zh-CN.md)、[图形编辑](docs/PLOT_EDITOR.zh-CN.md)和[版本设置](docs/SOFTWARE_VERSION_POLICY.zh-CN.md)。

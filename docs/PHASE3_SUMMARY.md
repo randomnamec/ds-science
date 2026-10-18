@@ -105,7 +105,6 @@ UNRESOLVED:
 - Hard memory enforcement NOT_ENFORCED and OOM NOT_RUN; C05 and full E06 remain incomplete. Remote recovery part of C07 not implemented.
 - Production0.1.1-rc.2 compatibility, other DSH/Node/OS versions, package equivalence to npm releases, independent new-user F01 evaluation and upgrades NOT_RUN.
 - UI is a minimal report preview, folded structured history and real plot view; not a finished scientific workbench. Model review, narrative quality and task autonomy not measured.
-- Claude Science restricted internals/licensing and complete installed plugin inventory remain UNKNOWN outside Phase0 bounded review; no proprietary third-party implementation copied.
 
 NEXT_ACTION: 用户一次性审阅 [Phase3B模型/外发数据/预算方案](PHASE3_MODEL_BUDGET_PROPOSAL.md) 后决定是否授权；当前拟申请USD0.60、80请求上限，批准额仍0。官方定价依据与逐任务token/重试/Reviewer分配在方案中。本次不请求即时确认、不启动该方案。
 

@@ -10,17 +10,11 @@
 
 | ID | 决策/状态 | 依据 | 后果与复核触发 |
 |---|---|---|---|
-| ADR-000 | Phase 0 审计完成后停止；CONFIRMED_SCOPE | 用户本轮指令、06/08 设计文档 | PROJECT_STATE 仅授权 0；不得自动开始 1 |
-| ADR-001 | 推荐 DSH 原生独立插件；PROPOSED | [扩展验证](DSH_EXTENSION_VERIFICATION.md)、[差距分析](GAP_ANALYSIS.md) | core 不依赖 Claude/Codex/Rosalind 登录；P1 真实集成后再冻结 |
+| ADR-000 | Phase 0 审计完成后停止；CONFIRMED_SCOPE | 用户在该阶段的指令 | PROJECT_STATE 仅授权 0；不得自动开始 1 |
+| ADR-001 | 推荐 DSH 原生独立插件；PROPOSED | [扩展验证](DSH_EXTENSION_VERIFICATION.md)、[差距分析](GAP_ANALYSIS.md) | 使用宿主配置的 provider；P1 真实集成后再冻结 |
 | ADR-002 | 固定 DSH `477b4f420553e8a52c2fbccc464d7561b239c443`，建议 P1 用 0.1.7-rc.2；AUDIT_PINNED / RUNTIME_NOT_RUN | upstream-pins、local-versions、npm metadata | 不升级本机 0.1.1-rc.2；无 gitHead 不假设 npm=源码精确对应 |
-| ADR-003 | dsh-science 不作整体依赖；REFERENCE_ONLY；局部复用候选 | artifact/review 代码、旧 bundle test、direct fs/spawn、model-tier；见 G02–G09 | 原作者代码仍可按 MIT 条件复用；本项目边界与测试需重建 |
-| ADR-004 | OpenScience 核心作参考/候选，混合来源严格排除；PROPOSED | [许可矩阵](../audit/LICENSE_REUSE_MATRIX.md)、NOTICE/ATTRIBUTION | 不导入文档专有技能和第三方 Claude Science prompts；逐文件通过才可进入发行物 |
-| ADR-005 | OpenAI Proprietary 材料只作可读设计参考；CONFIRMED_POLICY | 固定 manifest 1.0.3 | 自主 router/connector，不复制原 prompt/实现/资产 |
-| ADR-006 | Claude Science DMG 保持元数据层；LIMITED | hdiutil 挂载权限拒绝、官方使用条款 | 未逆向受限组件，内部实现 UNKNOWN；公开文档足以推进其余审计 |
-| ADR-007 | 审查、方法学判断、执行复现分离；PROPOSED | 官方 reviewer 文档与 artifact 执行日志边界 | reviewer 不自动授予 reproduced；P2/P3 分别验收 |
+| ADR-007 | 审查、方法学判断、执行复现分离；PROPOSED | 项目的复核合同与实际执行记录 | reviewer 不自动授予 reproduced；P2/P3 分别验收 |
 | ADR-008 | 科学 profile 出口逐项验证；PROPOSED | DSH session-log-deepseek、OTel/base 文档 | 默认关闭额外日志上传不代表无 prompt 外发；模型路径与 worker 网络另测 |
-| ADR-009 | 保留设计包命名差异、不重排原文件；COMPLETED | 18 项初始 hash 全匹配 | 只新增审计/设计报告及更新状态；P1 若迁移目录需单独说明 |
-| ADR-010 | 相当能力必须以对照评估界定；PROPOSED | 用户对标目标、D06、Claude/Workbench 公开分层 | 保留完整能力地图，P1 最小插件不是完整对标成果；模型能力/科学效果 UNKNOWN |
 | ADR-011 | Phase 1 用真实本地指纹工具贯通；PROPOSED | 08 阶段定义与真实执行要求 | 零模型预算可验证 host/tool/UI；不把 hash 验证冒充科研复跑 |
 
 决策所用文件级 URL、commit、hash、证据类别与限制在 [EVIDENCE_MANIFEST.json](../audit/EVIDENCE_MANIFEST.json)。本轮没有批准任何代码复用进入发行源码，也没有宣布任何 runtime 测试通过。
@@ -40,7 +34,7 @@
 
 ## 2026-09-27 Phase 2 完成追加（Asia/Shanghai）
 
-前述阶段的“未授权”是当时的历史状态；本次根 PHASE2_AUTHORIZATION.md 与用户请求明确授权 Phase 2。Phase 0/1 原结论、失败和产物保留。当前结果为 PASS — SYNTHETIC_DEV_ONLY；不代表完整科研 agent 或 Claude Science 对标完成。
+前述阶段的“未授权”是当时的历史状态；本次根 PHASE2_AUTHORIZATION.md 与用户请求明确授权 Phase 2。Phase 0/1 原结论、失败和产物保留。当前结果为 PASS — SYNTHETIC_DEV_ONLY；完整研究流程与模型质量仍需验证。
 
 | ID | 决定与状态 | 实际依据与限制 |
 |---|---|---|

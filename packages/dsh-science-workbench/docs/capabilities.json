@@ -1,0 +1,98 @@
+[
+  {
+    "module": "使用指南与教程",
+    "feature": "七张手绘卡片、七门课程和 78 个步骤",
+    "entry": "使用指南 → 分析模块 → 进入教程",
+    "usage": "准备材料、查看方法、完成练习并保存当前会话的学习进度。"
+  },
+  {
+    "module": "技能检索",
+    "feature": "按名称、描述和任务检索工作台及 K-Dense 技能",
+    "entry": "science_discover / science-workbench skills",
+    "usage": "按需加载正文，运行前检查具体依赖。"
+  },
+  {
+    "module": "公开数据检索",
+    "feature": "24 类公开科研数据连接器",
+    "entry": "science_connector_catalog / science_connector",
+    "usage": "按实体和参数查询，保存响应和来源。"
+  },
+  {
+    "module": "证据与报告",
+    "feature": "来源、文本片段、结论、检索记录和固定报告",
+    "entry": "科学证据工作流",
+    "usage": "让结论关联到来源及成果版本。"
+  },
+  {
+    "module": "Python/R 分析",
+    "feature": "隔离作业、运行记录、输入与输出成果",
+    "entry": "science_run",
+    "usage": "跨作业使用文件传递数据，运行前检查环境和资源。"
+  },
+  {
+    "module": "计算资源",
+    "feature": "本地、SSH、Slurm 及已配置的计算连接",
+    "entry": "本地与远程计算配置",
+    "usage": "选择执行资源，核对权限、资源限额和运行环境。"
+  },
+  {
+    "module": "文件与终端",
+    "feature": "目录浏览、图片/PDF/文本/表格/Notebook 预览",
+    "entry": "会话顶部「服务器」",
+    "usage": "选择本地或已配置服务器，查看文件并连接终端。"
+  },
+  {
+    "module": "任务管理",
+    "feature": "计划、资源授权、状态、日志与取消",
+    "entry": "任务账本与计算工作流",
+    "usage": "授权绑定项目、会话和具体输入输出；查看实际执行状态。"
+  },
+  {
+    "module": "成果版本",
+    "feature": "内容快照、父版本、依赖和生成运行记录",
+    "entry": "science_artifact / 成果卡",
+    "usage": "文件更新生成新版本，已有引用保留原版本。"
+  },
+  {
+    "module": "绘图模板",
+    "feature": "7 类核心绘图技能、72 套模板、32 类组学 477 套预设",
+    "entry": "science-workbench figure",
+    "usage": "选择模板、导入结果表、调整参数并导出图表或脚本。"
+  },
+  {
+    "module": "参考图复现",
+    "feature": "参考图解释、数据契约、绘图任务与分层检查",
+    "entry": "参考图复现工作流",
+    "usage": "核对图中元素、输入数据及目标输出。"
+  },
+  {
+    "module": "交互调参",
+    "feature": "Python/R 绘图预览、Shiny 控件和导出",
+    "entry": "Shiny 调参 / science-workbench figure studio",
+    "usage": "渲染后可立即打开，也可使用输出目录中的重开入口。"
+  },
+  {
+    "module": "nf-core 流程",
+    "feature": "流程发现、样本表检查、准备、运行和恢复",
+    "entry": "science-workbench nfcore",
+    "usage": "固定流程版本、样本关系、参考数据和计算资源。"
+  },
+  {
+    "module": "独立复核",
+    "feature": "独立上下文、问题记录、修订与复核状态",
+    "entry": "science_workflow_complete / 复核配置",
+    "usage": "指定成果及证据，按模型配置和预算执行复核。"
+  },
+  {
+    "module": "成果续接",
+    "feature": "固定成果版本的后续问题与会话分支",
+    "entry": "成果卡「从此版本继续研究」",
+    "usage": "保留输入版本，继续追踪后续成果。"
+  },
+  {
+    "module": "代码与复跑",
+    "feature": "实际代码导出、复跑包和输出比较",
+    "entry": "science-workbench replay",
+    "usage": "在新目录中运行已确认的代码并比较产物。"
+  }
+]

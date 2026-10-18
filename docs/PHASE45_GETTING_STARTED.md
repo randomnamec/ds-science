@@ -4,7 +4,7 @@
 
 # 本机开发交付使用说明
 
-这是 macOS arm64 上验证的原生 DSH 科研插件开发版本。它还不是通过完整科研验收的成品。产品运行路径是 DSH + DeepSeek，不要求 Claude、Codex 或 Rosalind 登录；本轮工程测试使用明确标记的 scripted provider，未发出新模型请求。
+这是 macOS arm64 上验证的原生 DSH 科研插件开发版本。它还不是通过完整科研验收的成品。产品运行路径是 DSH + 已配置的模型 provider；本轮工程测试使用明确标记的 scripted provider，未发出新模型请求。
 
 ## 文件与版本
 

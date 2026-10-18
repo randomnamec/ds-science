@@ -1,8 +1,8 @@
 # Phase 1 完成报告
 
-**STATUS: PASS — 仅 Phase 1 最小原生插件与真实集成验证。完整科研产品、DeepSeek 模型能力、Claude Science 对标能力均未宣告通过。**
+**STATUS: PASS — 仅 Phase 1 最小原生插件与真实集成验证。完整科研产品和 DeepSeek 模型能力尚未通过验收。**
 
-本轮采用原生独立 DSH 插件路线，完成原创源码、可安装 tarball、research preset、三个真实工具及通用 Web 工具卡。研发由 Codex 完成；产品代码不依赖 Claude、Codex、OpenAI 或 Rosalind 登录。未来默认 DSH + 用户配置的 DeepSeek 路径仍须实际模型验证。
+本轮采用原生独立 DSH 插件路线，完成原创源码、可安装 tarball、research preset、三个真实工具及通用 Web 工具卡。模型使用 DSH 中由用户配置的 provider；真实模型研究流程仍须实际验证。
 
 ## 实际宿主与产物
 

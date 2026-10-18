@@ -4,7 +4,7 @@
 
 ## 1. 项目目标与当前基线
 
-用户希望在资源更充足的自有服务器上继续开发、测试一个面向科研人员的 **DeepSeek Harness 原生科研插件**。项目名称为 Science Workbench，借鉴 Claude Science 0.1.53 的设计思想，独立实现科研成果、计算、技能、MCP 与复核流程。原应用的静态观察不等于运行验证，也不代表实现了完整等价产品。
+用户希望在资源更充足的自有服务器上继续开发、测试一个面向科研人员的 **DeepSeek Harness 原生科研插件**。项目名称为 Science Workbench，提供科研成果管理、计算、技能检索、MCP 连接与复核流程。
 
 - 私有仓库：<https://github.com/randomnamec/ds-science>，默认分支 `main`。
 - 已同步的实现基线：`3b0d36306a56a1340c25f9cc98985d08a90e57a2`。后续交接文档提交可位于其后；服务器应记录自己实际检出的完整 commit。
@@ -66,7 +66,7 @@
 
 原工作目录是 macOS 上的 `/Volumes/d/codex/ds_science`，不能在服务器照抄其中的绝对路径。
 
-仓库已经排除了密钥、本地 DSH profile、`.phase*` 运行目录、`.science-workbench-test.json`、大部分原始日志、历史测试结果大文件、Claude DMG 和提取资源。不要把这些全部重新加入 Git。主产品自有代码当前仍为私有开发包；K-Dense 文件保留上游许可，`docx/pdf/pptx/xlsx` 四项受独立分发限制的技能未纳入。
+仓库已经排除了密钥、本地 DSH profile、`.phase*` 运行目录、`.science-workbench-test.json`、大部分原始日志、历史测试结果大文件、外部安装包和临时提取资源。不要把这些全部重新加入 Git。主产品自有代码当前仍为私有开发包；K-Dense 文件保留上游许可，`docx/pdf/pptx/xlsx` 四项受独立分发限制的技能未纳入。
 
 服务器需要重新准备 DSH、独立的 `DSH_HOME`/profile、`stateRoot`、Python/R 环境、Docker daemon 和镜像。`locks/science-osx-arm64*` 是旧 Mac 的环境记录，不是 Linux 安装锁。Docker 的旧 image ID、daemon ID 和绝对挂载路径也不能原样当成服务器身份。
 
