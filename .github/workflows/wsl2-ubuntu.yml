@@ -36,7 +36,9 @@ jobs:
           chmod 440 /etc/sudoers.d/science-ci
       - name: Guide detects missing dependencies and prepares Ubuntu
         shell: powershell
+        timeout-minutes: 5
         run: |
+          $VerbosePreference = 'Continue'
           . ./scripts/windows/setup-functions.ps1
           $before = Get-UbuntuSetupReport Ubuntu-24.04 science
           $before | ConvertTo-Json -Depth 4
@@ -64,8 +66,10 @@ jobs:
           (Join-Path $runtime 'node_modules/.bin') >> $env:GITHUB_PATH
       - name: Installation guide detects real Ubuntu and dependencies
         shell: powershell
+        timeout-minutes: 5
         run: |
           python -m pip install packaging
+          $VerbosePreference = 'Continue'
           . ./scripts/windows/setup-functions.ps1
           $probe = Get-UbuntuSetupReport Ubuntu-24.04 science
           $probe | ConvertTo-Json -Depth 4

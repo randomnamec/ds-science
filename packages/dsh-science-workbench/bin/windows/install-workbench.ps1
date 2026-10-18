@@ -25,7 +25,7 @@ if (!$Runtime) {
         Write-Host 'Science Workbench - Windows setup'
         Write-Host '1. Windows native: PowerShell, Windows Python/R and plotting'
         Write-Host '2. WSL2: Windows interface, Ubuntu 24.04 LTS computation and plotting'
-        do { $choice = Read-Host 'Choose 1 or 2 [1]' } while ($choice -notin @('','1','2'))
+        do { $choice = Read-SetupAnswer 'Choose 1 or 2 [1]' } while ($choice -notin @('','1','2'))
         if ($choice -eq '2') { $Runtime = 'WSL2' }
     }
 }
@@ -41,7 +41,7 @@ if ($interactive -and $Runtime -eq 'WSL2') {
         }
         Write-Host "Selected: $Distribution"
         if ($installed.Count -gt 1) {
-            $chosen = Read-Host "Ubuntu 24.04 distribution name [$Distribution]"
+            $chosen = Read-SetupAnswer "Ubuntu 24.04 distribution name [$Distribution]"
             if ($chosen) {
                 if ($chosen -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$') { throw 'Invalid distribution name.' }
                 $Distribution = $chosen
@@ -55,7 +55,7 @@ while ($true) {
         $users = @($report.linux.users -split ',' | Where-Object { $_ -match '^[a-z_][a-z0-9_-]{0,31}$' })
         if ($users.Count -eq 1) { $LinuxUser = $users[0]; continue }
         Write-Host "Ordinary Ubuntu users: $($users -join ', ')"
-        $chosen = Read-Host 'Choose an existing username'
+        $chosen = Read-SetupAnswer 'Choose an existing username'
         if ($users -ccontains $chosen) { $LinuxUser = $chosen; continue }
     }
     if ($Json) { $report | ConvertTo-Json -Depth 8 } else { Show-WorkbenchSetupReport $report }
@@ -69,7 +69,7 @@ while ($true) {
         Write-Host "$($index+1). $($item.title)"
     }
     Write-Host 'R. Detect again   Q. Exit and continue later'
-    $answer = Read-Host 'Selection'
+    $answer = Read-SetupAnswer 'Selection'
     if ($answer -eq 'q') { exit 2 }
     $number = 0
     if ([int]::TryParse($answer,[ref]$number) -and $number -ge 1 -and $number -le $actions.Count) {
@@ -77,7 +77,7 @@ while ($true) {
         catch { Write-Host $_.Exception.Message }
     }
 }
-if ($interactive -and (Read-Host "Ready. Install Science Workbench into profile '$Profile'? [Y/n]") -eq 'n') { exit 2 }
+if ($interactive -and (Read-SetupAnswer "Ready. Install Science Workbench into profile '$Profile'? [Y/n]") -eq 'n') { exit 2 }
 $dsh = Find-SetupCommand @('dsh.cmd','dsh.exe','dsh')
 $source = if ($Package) { (Resolve-Path -LiteralPath $Package).Path } else { 'git+https://github.com/randomnamec/ds-science.git#main' }
 & $dsh plugin --profile $Profile add $source

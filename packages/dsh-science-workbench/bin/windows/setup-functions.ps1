@@ -1,12 +1,21 @@
 # Shared by the guide and read-only diagnostics (Windows PowerShell 5.1+).
 [Console]::OutputEncoding = New-Object Text.UTF8Encoding($false)
 $OutputEncoding = [Console]::OutputEncoding
+function Read-SetupAnswer([string]$Prompt) {
+    if ([Console]::IsInputRedirected) {
+        Write-Host ($Prompt + ': ')
+        $answer = [Console]::ReadLine()
+        if ($null -eq $answer) { throw 'Input closed. Reopen the guide to continue.' }
+        return $answer
+    }
+    return Read-Host $Prompt
+}
 function Find-SetupCommand([string[]]$Names) {
     $found = Get-Command $Names -All -ErrorAction SilentlyContinue | Where-Object { $_.Source -notmatch '\\Microsoft\\WindowsApps\\python' } | Select-Object -First 1
     if ($found) { return $found.Source }
     return $null
 }
-function Update-SetupPath {
+function Update-SetupPath([string]$PreferInstalled) {
     $directories = @($env:PATH, [Environment]::GetEnvironmentVariable('Path','Machine'), [Environment]::GetEnvironmentVariable('Path','User')) -join ';'
     $candidates = @((Join-Path $env:APPDATA 'npm'), (Join-Path $env:ProgramFiles 'nodejs'))
     foreach ($key in @('HKCU:\Software\Python\PythonCore\3.12\InstallPath','HKLM:\Software\Python\PythonCore\3.12\InstallPath','HKCU:\Software\R-core\R','HKLM:\Software\R-core\R')) {
@@ -25,8 +34,14 @@ function Update-SetupPath {
         }
     }
     $env:PATH = (@($directories -split ';') + @($candidates | Where-Object { Test-Path -LiteralPath $_ -PathType Container }) | Select-Object -Unique) -join ';'
+    $preferred = @($candidates | Where-Object {
+        ($PreferInstalled -eq 'node' -and (Test-Path -LiteralPath (Join-Path $_ 'node.exe'))) -or
+        ($PreferInstalled -eq 'python' -and $_ -match '(?i)python3?12' -and (Test-Path -LiteralPath (Join-Path $_ 'python.exe')))
+    } | Select-Object -Unique)
+    if ($preferred.Count) { $env:PATH = ($preferred -join ';') + ';' + $env:PATH }
 }
 function Invoke-SetupProbe([string]$File, [string[]]$Arguments, [string]$InputText, [int]$Timeout = 40) {
+    Write-Verbose "Detecting $File $($Arguments[0])"
     if (!$File) { return @{code=127;text='Not installed'} }
     # Resolve npm shims to their actual JS entrypoints, avoiding cmd.exe quoting.
     if ($File -match '\.(cmd|ps1)$') {
@@ -66,7 +81,12 @@ function Invoke-SetupProbe([string]$File, [string[]]$Arguments, [string]$InputTe
         if ($InputText) { $process.StandardInput.Write($InputText) }
         $process.StandardInput.Close()
         if (!$process.WaitForExit($Timeout * 1000)) { $process.Kill(); return @{code=124;text='Detection timed out. Finish Ubuntu first-run setup, then retry.'} }
-        return @{code=$process.ExitCode;text=$stdout.Result;error=$stderr.Result}
+        # A WSL child can retain a redirected pipe after wsl.exe has exited.
+        if (!$stdout.Wait(3000) -or !$stderr.Wait(3000)) { return @{code=124;text='Detection output did not close. Reopen Ubuntu and retry.'} }
+        Write-Verbose "Detected $File (exit $($process.ExitCode))"
+        $output = $stdout.Result
+        if ($process.ExitCode -ne 0) { $output += $stderr.Result }
+        return @{code=$process.ExitCode;text=$output;error=$stderr.Result}
     } catch { return @{code=127;text=$_.Exception.Message} }
     finally { $process.Dispose() }
 }
@@ -166,7 +186,7 @@ function Invoke-WorkbenchSetupAction([string]$Action, [string]$Distribution, [st
             & $winget install --exact --id $wingetIds[$Action] --source winget
             if ($LASTEXITCODE -ne 0) { Write-Host "Installer exited with $LASTEXITCODE. Retry or open $($links[$Action])." }
         } else { Start-Process $links[$Action] }
-        Update-SetupPath
+        Update-SetupPath $Action
         if ($Action -eq 'python') {
             $python = Find-SetupCommand @('python.exe')
             if ($python) { & $python -m pip install packaging }
@@ -191,7 +211,7 @@ function Invoke-WorkbenchSetupAction([string]$Action, [string]$Distribution, [st
         'openUbuntu' { & (Join-Path $env:SystemRoot 'System32\wsl.exe') --distribution $Distribution }
         'wsl2' { Write-Host "Back up Ubuntu data before converting. Run: wsl --set-version $Distribution 2"; Start-Process 'https://learn.microsoft.com/en-us/windows/wsl/basic-commands#set-wsl-version-to-1-or-2' }
         'user' {
-            $name = Read-Host 'New Ubuntu username (lowercase letters, digits, underscore or dash)'
+            $name = Read-SetupAnswer 'New Ubuntu username (lowercase letters, digits, underscore or dash)'
             if ($name -notmatch '^[a-z_][a-z0-9_-]{0,31}$' -or $name -eq 'root') { throw 'Invalid ordinary username.' }
             & (Join-Path $env:SystemRoot 'System32\wsl.exe') --distribution $Distribution --user root --exec /usr/sbin/adduser $name
             if ($LASTEXITCODE -ne 0) { throw 'Ubuntu user creation did not complete.' }
