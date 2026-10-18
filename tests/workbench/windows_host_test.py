@@ -23,7 +23,15 @@ class NativeHost(unittest.TestCase):
             build = runpy.run_path(str(ROOT/'scripts/workbench/package.py'))['main']
             build.__globals__['ROOT'] = area
             build()
-            package = next((area/'dist').glob('*.tgz'))
+            # Exercise the repository-root bundle used by GitHub installation,
+            # in addition to the product archive checked by the launcher suite.
+            root_builder=area/'scripts/workbench/package-root.py'
+            root_builder.parent.mkdir(parents=True)
+            shutil.copyfile(ROOT/'scripts/workbench/package-root.py',root_builder)
+            for name in ('package.json','README.md'): shutil.copyfile(ROOT/name,area/name)
+            packed=subprocess.run([sys.executable,str(root_builder)],capture_output=True,text=True,encoding='utf-8',timeout=60)
+            self.assertEqual(packed.returncode,0,packed.stdout+packed.stderr)
+            package = next((area/'dist').glob('*-root.tgz'))
             helper = runpy.run_path(str(ROOT/'scripts/workbench/native_host.py'))
             driver = area/'driver.tgz'
             helper['pack'](ROOT/'tests/workbench/driver',driver)

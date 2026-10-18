@@ -2,7 +2,7 @@
 import hashlib,json,os,subprocess,tarfile,tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-identity=json.loads((ROOT/'package.json').read_text());version=identity['version']
+identity=json.loads((ROOT/'package.json').read_text(encoding='utf-8'));version=identity['version']
 target=ROOT/'dist'/f'dsh-science-workbench-{version}-root.tgz'
 if target.exists():raise SystemExit('IMMUTABLE_ROOT_ARCHIVE_ALREADY_EXISTS')
 # Use the verified product publication set, including its vendored dotfiles;
@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory(prefix='.root-package-',dir=ROOT/'dist') as tem
             member=tarfile.TarInfo('package/'+name);member.size=len(data);member.mode=mode;member.mtime=0;tar.addfile(member,io.BytesIO(data))
     os.link(archive,target)
     files=[{'path':name,'bytes':len(data),'mode':mode,'sha256':hashlib.sha256(data).hexdigest()} for name,data,mode in sorted(entries)]
-manifest={'version':version,'format':'science-root-bundle-manifest/1','archive':str(target.relative_to(ROOT)),'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'bytes':target.stat().st_size,'fileCount':len(files),'files':files,'scope':'OWN_ROOT_BUNDLE_FILES; runtime dependencies checked in installed native profile separately'}
+manifest={'version':version,'format':'science-root-bundle-manifest/1','archive':target.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'bytes':target.stat().st_size,'fileCount':len(files),'files':files,'scope':'OWN_ROOT_BUNDLE_FILES; runtime dependencies checked in installed native profile separately'}
 audit=ROOT/'audit'/f'upgrade-{version}';audit.mkdir(parents=True,exist_ok=True);path=audit/'root-package.json'
 with path.open('x') as f:json.dump(manifest,f,indent=2);f.write('\n')
 product=ROOT/'dist'/f'dsh-science-workbench-{version}.tgz'

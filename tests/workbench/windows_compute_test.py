@@ -55,6 +55,9 @@ class WindowsCompute(unittest.TestCase):
     def launch(self, code, seconds=30, language='python', outputs=None):
         executable = self.policy['executables'][0 if language=='python' else 1]
         measured = core.environment_probe(self.policy,language,[],executable)
+        if language == 'r':
+            self.assertIsInstance(measured['libraryPaths'], list)
+            self.assertTrue(all(Path(p).is_dir() for p in measured['libraryPaths']))
         job_id = 'compute-job-'+str(uuid.uuid4())
         outputs = outputs or ['result.json']
         spec = {'runner_version':'compute-runner/3','project':'windows-test','session':'windows',
