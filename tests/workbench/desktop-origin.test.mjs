@@ -89,7 +89,8 @@ test('legacy opaque, malformed and non-HTTP origins fail with the stable denial 
 test('Science HTML forms use the same native desktop admission and CSRF policy',async t=>{
   const f=fixture(t),routes=new Map(),disposers=[];let decisions=0;
   Object.assign(f.ctx,{scienceWorkbench:f.service,webServer:{register(route){routes.set(route.path,route);return()=>routes.delete(route.path);}},effect(setup){disposers.push(setup());}});
-  f.service.versions={scoped:()=>({software:[]}),decide:()=>decisions++};apply(f.ctx);
+  f.service.versions={scoped:()=>({software:[],environment:{backend_id:'compute-backend-local'}}),decide:()=>decisions++};
+  f.service.compute={backend:id=>({id,type:'local'}),requireOperation(){},versionPolicy:()=>f.service.versions};apply(f.ctx);
   t.after(()=>{for(const dispose of disposers.reverse())dispose?.();});
   const request=async(path,body)=>{
     const req=Readable.from(body?[Buffer.from(body)]:[]);

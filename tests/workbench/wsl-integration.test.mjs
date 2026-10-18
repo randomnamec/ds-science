@@ -89,7 +89,9 @@ test('real Windows host + Ubuntu 24.04 WSL2: terminals, managed compute, files a
       const check=await f.compute.versionGate(f.scope,f.compute.backend(backendId),{id:spec.id,version_task_id:spec.id,language,packages,builtin:true},{});assert.equal(check.status,'READY',JSON.stringify(check));
       const recheck=await f.compute.probeEnvironment(f.scope,backendId,language,packages);assert.equal(recheck.fingerprint,check.lockedEnvironment.fingerprint,'plot pre-dispatch probe retains selected Linux package context');
       const record=f.store.create('run',f.scope,{status:'RUNNING'});
-      const result=await f.compute.executePlot(f.scope,{spec,data:plotData(),check,runId:record.id,timeoutMs:30000});
+      let result;
+      try{result=await f.compute.executePlot(f.scope,{spec,data:plotData(),check,runId:record.id,timeoutMs:30000});}
+      catch(error){for(const id of f.store.get(record.id,f.scope.project,'run').computeJobIds??[])console.error(JSON.stringify({language,status:await f.compute.status(f.scope,id),logs:await f.compute.logs(f.scope,id)}));throw error;}
       assert.equal(result.ok,true);assert.equal(result.computeJobIds.length,2);jobs.push(...result.computeJobIds);
       assert.ok(readFileSync(result.figurePath).length>1000);assert.ok(result.figurePath.startsWith(root));
       assert.ok(result.computeJobIds.every(id=>f.compute.getJob(f.scope,id).backend_id===backendId));

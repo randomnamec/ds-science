@@ -4,7 +4,7 @@
 
 ## 选择环境
 
-普通 R/Python 统计与绘图可以使用 Windows 原生环境。需要 Linux 工具链时，可以选择 WSL2。两套 Python、R 和包库分别安装；Windows 安装的包不能直接作为 Linux 包使用。
+普通 R/Python 统计与绘图可以使用 Windows 原生环境。需要 Linux 工具链时，可以选择 WSL2。两套 Python、R 和包库分别安装；Windows 安装的包不能直接作为 Linux 包使用。Windows 端仍需基础 Python 支持宿主服务；选择 WSL2 时可以只在 Ubuntu 安装 R。
 
 在 Science 的“服务器”面板或文件与终端页面，找到“计算环境”：
 

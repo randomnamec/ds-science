@@ -19,7 +19,7 @@ dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.21.
 
 重启后选择 **Science · 科研工作区**。模型使用 DSH 已配置的原生 provider；运行目录中的 `node bin/science.mjs doctor` 可检查环境。
 
-支持 Windows 10/11 x64、Linux 和 macOS。Windows 默认使用 `python.exe`（建议 Python 3.12），Linux/macOS 默认 `python3`；R 默认 `Rscript` 且需要 `jsonlite`。可在 profile 的 `science-workbench-service` 中配置 `python` 和 `r` 的绝对路径。具体分析包、模型权重和远程账号按任务准备。版本更新与兼容问题见[插件更新](docs/PLUGIN_UPDATES.zh-CN.md)，详细设置见[配置](docs/CONFIGURATION.md)。
+支持 Windows 10/11 x64、Linux 和 macOS。Windows 默认使用 `python.exe`（建议 Python 3.12），Linux/macOS 默认 `python3`；R 默认 `Rscript` 且需要 `jsonlite`；选择 WSL2 时使用 Ubuntu 内的 R。可在 profile 的 `science-workbench-service` 中配置 `python` 和 `r` 的绝对路径。具体分析包、模型权重和远程账号按任务准备。版本更新与兼容问题见[插件更新](docs/PLUGIN_UPDATES.zh-CN.md)，详细设置见[配置](docs/CONFIGURATION.md)。
 
 ## 用法
 

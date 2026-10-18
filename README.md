@@ -21,7 +21,7 @@ Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作
 - pnpm 11，用于 DSH 插件依赖安装
 - DeepSeek Harness **0.2.1-rc.2**
 - Python：Windows 默认 `python.exe`，建议 Python 3.12；Linux/macOS 默认 `python3`
-- R：默认 `Rscript`，需要 `jsonlite`；具体绘图和分析依赖按任务准备
+- R：默认 `Rscript`，需要 `jsonlite`；选择 WSL2 时安装 Ubuntu 内的 R 即可，具体绘图和分析依赖按任务准备
 - nf-core Docker 运行方式需要 Docker，并按流程准备参考数据和计算资源
 
 ### 从 GitHub 安装
