@@ -79,16 +79,21 @@ test('real Windows host + Ubuntu 24.04 WSL2: terminals, managed compute, files a
       writeFileSync(join(root,'中文 figure.png'),png);assert.ok(readFileSync(join(root,'中文 figure.png')).length>1000);
     });
     await t.test('packaged plotting adapter runs analysis and rendering in WSL2',async()=>{
+      f.store.create('execution-environment',f.scope,{language:'r',backend_id:backendId,executionRole:'COMPUTE',status:'READY',executable:'/usr/bin/Rscript',env:{R_LIBS_USER:'/usr/lib/R/library'}});
       const input=f.store.artifact(f.scope,{name:'synthetic.json',bytes:Buffer.from(JSON.stringify(plotData())),mediaType:'application/json'});
       f.compute.labelData(f.scope,input.id,'SYNTHETIC',user,'owned test fixture');
       grant(f,{backend_id:backendId,input_ids:[input.id],output_paths:['results.json','figure.png'],resources:{cpus:2,memory_mb:2048,gpus:0,disk_mb:128}});
-      const spec=f.service.plots.register(f.scope,{language:'r',type:'pca',inputId:input.id});assert.equal(spec.backendId,backendId);
-      const check=await f.compute.versionGate(f.scope,f.compute.backend(backendId),{id:spec.id,version_task_id:spec.id,language:'r',packages:['jsonlite','ggplot2'],builtin:true},{});assert.equal(check.status,'READY',JSON.stringify(check));
+      for(const language of ['r','python']){
+      const packages=language==='r'?['jsonlite','ggplot2']:['numpy','scipy','matplotlib','sklearn'];
+      const spec=f.service.plots.register(f.scope,{language,type:'pca',inputId:input.id});assert.equal(spec.backendId,backendId);
+      const check=await f.compute.versionGate(f.scope,f.compute.backend(backendId),{id:spec.id,version_task_id:spec.id,language,packages,builtin:true},{});assert.equal(check.status,'READY',JSON.stringify(check));
+      const recheck=await f.compute.probeEnvironment(f.scope,backendId,language,packages);assert.equal(recheck.fingerprint,check.lockedEnvironment.fingerprint,'plot pre-dispatch probe retains selected Linux package context');
       const record=f.store.create('run',f.scope,{status:'RUNNING'});
       const result=await f.compute.executePlot(f.scope,{spec,data:plotData(),check,runId:record.id,timeoutMs:30000});
       assert.equal(result.ok,true);assert.equal(result.computeJobIds.length,2);jobs.push(...result.computeJobIds);
       assert.ok(readFileSync(result.figurePath).length>1000);assert.ok(result.figurePath.startsWith(root));
       assert.ok(result.computeJobIds.every(id=>f.compute.getJob(f.scope,id).backend_id===backendId));
+      }
     });
     await t.test('real ConPTY opens Bash in Linux project directory with Unicode I/O',async()=>{
       const modules=join(process.env.SCIENCE_TEST_DSH_RUNTIME,'node_modules');
@@ -111,9 +116,11 @@ test('real Windows host + Ubuntu 24.04 WSL2: terminals, managed compute, files a
       await assert.rejects(workspace.read(f.scope,source,'../permit.key'));
     });
     await t.test('WSL2 Shiny opens from Windows and control requests cross stdio',async()=>{
+      f.store.create('execution-environment',f.scope,{language:'r',backend_id:backendId,executionRole:'UI',status:'READY',executable:'/usr/bin/Rscript',env:{R_LIBS_USER:'/usr/lib/R/site-library'}});
       let controlReads=0;const originalContext=f.service.plots.context.bind(f.service.plots);f.service.plots.context=(...args)=>{controlReads++;return originalContext(...args);};
       f.service.ctx={connection:{requestRejection:()=>null}};f.service.figures={};
       const opened=await f.service.plots.shiny.open(f.scope);assert.equal(opened.status,'RUNNING',JSON.stringify(opened));
+      assert.equal(f.store.all(f.scope.project,'software-check').at(-1).environment.executionRole,'UI');
       const shiny=f.service.plots.shiny,entry=shiny.live.get(f.scope.session);
       web=createServer((req,res)=>shiny.proxy(req,res));web.on('upgrade',(req,socket,head)=>shiny.upgrade(entry,req,socket,head));
       await new Promise(resolve=>web.listen(0,'127.0.0.1',resolve));const base='http://127.0.0.1:'+web.address().port;
@@ -126,6 +133,7 @@ test('real Windows host + Ubuntu 24.04 WSL2: terminals, managed compute, files a
     await t.test('switching back keeps plot binding; WSL termination never becomes success',async()=>{
       const job=await run('python','import time\ntime.sleep(180)');
       await f.service.windowsRuntime.select(f.scope,{mode:'native'},user);assert.equal(f.compute.defaultBackend(f.scope),'compute-backend-local');assert.equal(f.compute.getJob(f.scope,job.id).backend_id,backendId);
+      assert.equal(f.store.all(f.scope.project,'plot-spec').at(-1).backendId,backendId);
       const stopped=spawnSync(wslExecutable(),['--terminate',distribution],{encoding:'utf8',timeout:30000});assert.equal(stopped.status,0,stopped.stderr);
       await delay(1500);const status=await f.compute.status(f.scope,job.id);assert.equal(status.status,'BACKEND_TERMINATED',JSON.stringify(status));assert.equal(status.termination_confirmed,true);
     });

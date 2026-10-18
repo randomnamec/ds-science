@@ -371,6 +371,6 @@ export class ComputeService{
     this.requireOperation(scope,backendId,'probe');this.requireOperation(scope,backendId,'connect');if(!this.localTarget(this.backend(backendId)))this.authorizeComputePayload(scope,request,backendId);
     const data={...env,executionRole:role,backend_id:backendId};return {...data,fingerprint:payloadHash(data)};
   }
-  async probeEnvironment(scope,backendId,language,packages=[]){if(this.backend(backendId).type==='local')return this.service.versions.probe(scope,language,packages);return this.remoteEnvironment(scope,backendId,language,packages);}
+  async probeEnvironment(scope,backendId,language,packages=[]){return this.versionPolicy(this.backend(backendId)).probe(scope,language,packages);}
   async close(){this.closed=true;clearInterval(this.timer);for(const a of this.adapters.values())a.close?.();while(this.polling)await new Promise(r=>setTimeout(r,10));}
 }

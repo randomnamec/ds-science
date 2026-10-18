@@ -31,7 +31,7 @@ wsl --list --verbose
 bash scripts/windows/setup-wsl-ubuntu.sh
 ```
 
-脚本使用 sudo 安装 Python、R、基础绘图包、Bubblewrap 和用户服务依赖，并启用当前用户的 linger。其他分析模块所需的软件包另行安装。工作台本身不会自动安装发行版、执行 sudo、修改系统设置或关闭其他 WSL 环境。
+脚本使用 sudo 安装 Python、R、NumPy、SciPy、Matplotlib、scikit-learn、ggplot2、Shiny、Bubblewrap 和用户服务依赖，并启用当前用户的 linger。其他分析模块所需的软件包另行安装。工作台本身不会自动安装发行版、执行 sudo、修改系统设置或关闭其他 WSL 环境。
 
 若 PID 1 不是 systemd，在 `/etc/wsl.conf` 中保留现有配置并增加：
 
@@ -82,7 +82,7 @@ WSL2 不会自动配齐 nf-core、Nextflow、容器引擎或课程数据。按�
 
 ## 验证
 
-仓库的 `WSL2 Ubuntu` 工作流在真实 Windows 2025 x64 主机安装 Ubuntu 24.04 / WSL2，以普通用户运行集成检查。测试包括环境选择、Linux Python/R、资源与访问限制、取消及超时、中文路径与文件预览、DSH ConPTY/Bash、内置绘图、Shiny HTTP/WebSocket 与控制通道，以及发行版中断后的状态核对。软件上游版本源使用明确标注的离线测试数据，计算和图像由真实解释器生成。
+仓库的 `WSL2 Ubuntu` 工作流在真实 Windows 2025 x64 主机安装 Ubuntu 24.04 / WSL2，以普通用户运行集成检查。测试包括环境选择、Linux Python/R、Python 与 R 实际绘图、资源与访问限制、取消及超时、中文路径与文件预览、DSH ConPTY/Bash、内置绘图、Shiny HTTP/WebSocket 与控制通道，以及发行版中断后的状态核对。软件上游版本源使用明确标注的离线测试数据，计算和图像由真实解释器生成。
 
 ```powershell
 $env:SCIENCE_TEST_WSL = '1'

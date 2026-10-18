@@ -11,7 +11,7 @@ if [ "$ID" != ubuntu ] || [ "$VERSION_ID" != 24.04 ]; then
   exit 1
 fi
 sudo apt-get update
-sudo apt-get install --no-install-recommends -y python3 python3-packaging bubblewrap dbus-user-session systemd-sysv r-base r-cran-jsonlite r-cran-ggplot2 r-cran-shiny r-cran-httpuv r-cran-curl
+sudo apt-get install --no-install-recommends -y python3 python3-packaging python3-numpy python3-scipy python3-matplotlib python3-sklearn bubblewrap dbus-user-session systemd-sysv r-base r-cran-jsonlite r-cran-ggplot2 r-cran-shiny r-cran-httpuv r-cran-curl
 if [ "$(ps -p 1 -o comm=)" != systemd ]; then
   echo 'Enable [boot] systemd=true in /etc/wsl.conf, restart this distribution from Windows, then run this script again.' >&2
   exit 1
