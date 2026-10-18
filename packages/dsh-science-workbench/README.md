@@ -4,7 +4,7 @@
 
 ## 安装
 
-当前源码版为 **0.10.0-dev.20**，要求 Node.js ≥24 和 DSH **0.2.1-rc.2**。安装到自己的 DSH profile：
+当前源码版为 **0.10.0-dev.21**，要求 Node.js ≥24 和 DSH **0.2.1-rc.2**。安装到自己的 DSH profile：
 
 ```sh
 dsh plugin --profile web add "git+https://github.com/randomnamec/ds-science.git#main"
@@ -14,7 +14,7 @@ dsh --profile web
 也可安装已构建的产品包：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.20.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.21.tgz
 ```
 
 重启后选择 **Science · 科研工作区**。模型使用 DSH 已配置的原生 provider；运行目录中的 `node bin/science.mjs doctor` 可检查环境。

@@ -40,8 +40,8 @@ class LauncherTest(unittest.TestCase):
             folder=Path(temporary)
             # The real cmd/PowerShell wrappers pass only the intended argv.
             fake=folder/'dsh.cmd'
-            fake.write_text('@echo off\necho %* > "%~dp0args.txt"\nexit /b 0\n')
-            env={**os.environ,'PATH':str(folder)+os.pathsep+os.environ['PATH']}
+            fake.write_text('@echo off\necho %* > "%~dp0args.txt"\necho %SCIENCE_WINDOWS_RUNTIME% %SCIENCE_WSL_DISTRIBUTION% %SCIENCE_WSL_USER% > "%~dp0runtime.txt"\nexit /b 0\n')
+            env={**os.environ,'PATH':str(folder)+os.pathsep+os.environ['PATH'],'DSH_HOME':str(folder/'dsh-home')}
             start=ROOT/'scripts/windows/start-workbench.cmd'
             subprocess.run([os.environ['ComSpec'],'/d','/c',str(start),'-Profile','science'],env=env,check=True,capture_output=True,timeout=20)
             self.assertEqual((folder/'args.txt').read_text().strip(),'--profile science')
@@ -49,6 +49,13 @@ class LauncherTest(unittest.TestCase):
             subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(ROOT/'scripts/windows/install-workbench.ps1'),'-Package',str(package)],env=env,check=True,capture_output=True,timeout=20)
             self.assertIn('plugin --profile web add', (folder/'args.txt').read_text())
             self.assertIn('workbench package.tgz', (folder/'args.txt').read_text())
+            subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(ROOT/'scripts/windows/install-workbench.ps1'),'-Package',str(package),'-Profile','science','-Runtime','WSL2','-Distribution','Ubuntu-24.04','-LinuxUser','science'],env=env,check=True,capture_output=True,timeout=20)
+            saved=json.loads((folder/'dsh-home/science-windows/science.json').read_text(encoding='utf-8-sig'))
+            self.assertEqual(saved['runtime'],'WSL2')
+            subprocess.run([os.environ['ComSpec'],'/d','/c',str(start),'-Profile','science'],env=env,check=True,capture_output=True,timeout=20)
+            self.assertEqual((folder/'runtime.txt').read_text().strip(),'WSL2 Ubuntu-24.04 science')
+            subprocess.run([os.environ['ComSpec'],'/d','/c',str(start),'-Profile','science','-Runtime','Native'],env=env,check=True,capture_output=True,timeout=20)
+            self.assertTrue((folder/'runtime.txt').read_text().startswith('Native '))
 
     def test_cli_doctor_and_skills(self):
         cli=ROOT/'packages/dsh-science-workbench/bin/science.mjs'

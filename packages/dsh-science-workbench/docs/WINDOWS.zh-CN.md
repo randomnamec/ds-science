@@ -22,7 +22,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\windows\instal
 
 ```powershell
 python scripts/workbench/package.py
-.\scripts\windows\install-workbench.ps1 -Package (Resolve-Path .\dist\dsh-science-workbench-0.10.0-dev.20.tgz).Path
+.\scripts\windows\install-workbench.ps1 -Package (Resolve-Path .\dist\dsh-science-workbench-0.10.0-dev.21.tgz).Path
 ```
 
 ## 路径与运行环境

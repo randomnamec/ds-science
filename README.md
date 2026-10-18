@@ -2,7 +2,7 @@
 
 Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作台，提供公开数据检索、Python/R 分析、绘图、成果管理、独立复核和 nf-core 生物信息学流程。
 
-当前源码版为 **0.10.0-dev.20**，配套 DSH **0.2.1-rc.2**。
+当前源码版为 **0.10.0-dev.21**，配套 DSH **0.2.1-rc.2**。
 
 ## 功能
 
@@ -52,10 +52,10 @@ dsh --profile web
 git clone https://github.com/randomnamec/ds-science.git
 cd ds-science
 python3 scripts/workbench/package.py
-dsh plugin --profile web add "$(pwd)/dist/dsh-science-workbench-0.10.0-dev.20.tgz"
+dsh plugin --profile web add "$(pwd)/dist/dsh-science-workbench-0.10.0-dev.21.tgz"
 ```
 
-Windows 构建安装包使用 `python scripts/workbench/package.py`，再执行 `dsh plugin --profile web add (Resolve-Path .\dist\dsh-science-workbench-0.10.0-dev.20.tgz).Path`。
+Windows 构建安装包使用 `python scripts/workbench/package.py`，再执行 `dsh plugin --profile web add (Resolve-Path .\dist\dsh-science-workbench-0.10.0-dev.21.tgz).Path`。
 
 构建产物按版本保存；同一版本的包已存在时，打包脚本会停止以避免覆盖。当前版本要求 DSH `0.2.1-rc.2`；遇到版本不兼容提示时，按[更新指南](packages/dsh-science-workbench/docs/PLUGIN_UPDATES.zh-CN.md)更换配套版本。
 
