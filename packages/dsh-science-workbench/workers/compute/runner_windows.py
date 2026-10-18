@@ -67,6 +67,7 @@ def native_run(policy, spec, work, name, out, err, callback):
     try:
         roots = runtime_roots(policy, spec['environment']['executable'])
         for root in roots:
+            container.path_metadata(root)
             container.grant(root, 'RX')
         if spec['language']=='r':
             for library in spec['environment'].get('locked',{}).get('libraryPaths',[]):
@@ -74,6 +75,7 @@ def native_run(policy, spec, work, name, out, err, callback):
                 core.require(any(path.is_relative_to(root) for root in roots), 'WINDOWS_R_LIBRARY_OUTSIDE_RUNTIME_ROOTS')
                 # R installations can protect the library ACL from inheritance.
                 container.grant(path,'RX')
+        container.path_metadata(work)
         container.grant(work, 'RX')
         container.grant(work/'outputs', 'M')
         temporary = str(work/'outputs'/'tmp')
@@ -82,6 +84,7 @@ def native_run(policy, spec, work, name, out, err, callback):
             # NTFS volumes where 8.3 aliases are disabled.
             scratch = Path(tempfile.mkdtemp(prefix='dsscience-',dir=Path(os.environ['SystemRoot'])/'Temp'))
             win.private_directory(scratch)
+            container.path_metadata(scratch)
             container.grant(scratch,'M')
             temporary = str(scratch)
             core.require(' ' not in temporary, 'WINDOWS_R_TEMP_PATH_CONTAINS_SPACES')

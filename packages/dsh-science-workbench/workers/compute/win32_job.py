@@ -155,9 +155,10 @@ class Container:
         self.text = value.value
         local_free(value)
 
-    def grant(self, path, rights):
+    def grant(self, path, rights, inherited=True):
         path = Path(path).resolve(strict=True)
-        result = subprocess.run(['icacls.exe', str(path), '/grant', '*'+self.text+':(OI)(CI)'+rights], capture_output=True)
+        access = '(OI)(CI)'+rights if inherited else rights
+        result = subprocess.run(['icacls.exe', str(path), '/grant', '*'+self.text+':'+access], capture_output=True)
         if result.returncode:
             # Program Files may already permit AppContainer reads while denying
             # ACL edits to a regular user. The OS still checks every actual read.
@@ -168,6 +169,13 @@ class Container:
         self.grants.append(path)
         if rights == 'M':
             subprocess.run(['icacls.exe', str(path), '/setintegritylevel', '(OI)(CI)L'], capture_output=True, check=True)
+
+    def path_metadata(self, path):
+        # GetFinalPathNameByHandle/GetLongPathName inspect parent directories.
+        # These ACEs apply to each ancestor itself, never its other children.
+        for parent in reversed(Path(path).resolve(strict=True).parents):
+            if parent not in self.grants:
+                self.grant(parent,'RX',inherited=False)
 
     def close(self):
         errors = []
