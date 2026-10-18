@@ -1,7 +1,7 @@
 import { windows, localRuntimeDefaults, protectControlDirectory } from '../platform.mjs';
 import { createHmac, randomBytes, randomUUID } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, realpathSync } from 'node:fs';
-import { join, resolve, relative, extname } from 'node:path';
+import { join, resolve, relative, extname, delimiter } from 'node:path';
 import { schemas, validate } from '../contracts.mjs';
 import { hash, now, fail } from '../store.mjs';
 import { payloadHash } from '../workflow.mjs';
@@ -155,7 +155,7 @@ export class ComputeService{
     this.adapter(backend.id).validatePlan(spec);
     const executable=gate.lockedEnvironment.executorPath??gate.lockedEnvironment.identity.path;
     const executionEnv=backend.type==='local'?this.service.versions.execution(scope,code.language).env??{}:backend.environment_env??{};
-    const environment={fingerprint:gate.lockedEnvironment.fingerprint,locked:gate.lockedEnvironment,executable,executable_hash:gate.lockedEnvironment.identity.sha256,env:{...code.language==='r'?{R_LIBS_USER:(gate.lockedEnvironment.libraryPaths??[]).join(':')}:{},...executionEnv}};
+    const environment={fingerprint:gate.lockedEnvironment.fingerprint,locked:gate.lockedEnvironment,executable,executable_hash:gate.lockedEnvironment.identity.sha256,env:{...code.language==='r'?{R_LIBS_USER:(gate.lockedEnvironment.libraryPaths??[]).join(backend.type==='local'?delimiter:':')}:{},...executionEnv}};
     const full={...spec,code_review_id:codeReview.id,environment,check_id:gate.id,health_interval_seconds:limits.health_interval_seconds,grant_id:grant.id,external_limits:backend.external_limits??null};
     let transferEvidence=null;
     if(backend.type!=='local')try{transferEvidence=this.authorizeComputePayload(scope,this.wire(scope,full,code),backend.id);}catch(e){return {status:'BLOCKED',missing:[e.message],check_id:gate.id,spec:cleanRecord(full),sideEffects:'METADATA_ONLY; NO_SCIENTIFIC_JOB_OR_DATA_SUBMIT'};}

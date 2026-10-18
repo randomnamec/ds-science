@@ -32,6 +32,8 @@ jobs:
       - name: Native PowerShell terminal and portable paths
         run: node --test tests/workbench/platform.test.mjs tests/workbench/windows-terminal.test.mjs
       - name: Native Python and R computation
+        if: ${{ !cancelled() }}
         run: python tests/workbench/windows_compute_test.py
       - name: Launcher and package verification
+        if: ${{ !cancelled() }}
         run: python tests/workbench/windows_launcher_test.py

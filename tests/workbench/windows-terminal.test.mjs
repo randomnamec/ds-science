@@ -12,8 +12,8 @@ test('real DSH ConPTY: PowerShell Unicode I/O, resize and termination',{skip:pro
   const {LocalSubprocessRuntime}=await import(pathToFileURL(join(modules,'@deepseek-ai/dsh-subprocess-local/lib/index.js')).href);
   const ctx=new Context();
   ctx.logger={warn:()=>{},error:console.error,info:()=>{},debug:()=>{}};
-  ctx.plugin(LocalSubprocessRuntime);
-  await ctx.start();
+  const fork=ctx.plugin(LocalSubprocessRuntime);
+  await new Promise(resolve=>setTimeout(resolve,50));
   const cwd=mkdtempSync(join(tmpdir(),'science 终端 space '));let handle;
   try {
     const argv=await terminalArgv(name=>ctx.subprocess.resolveExecutable(name));
@@ -27,5 +27,5 @@ test('real DSH ConPTY: PowerShell Unicode I/O, resize and termination',{skip:pro
     assert.ok(output.includes('SCIENCE_终端_OK'),output);
     assert.ok(output.includes('science 终端 space'),output);
     handle.terminate();await handle.done;
-  } finally {handle?.terminate();await ctx.stop();rmSync(cwd,{recursive:true,force:true});}
+  } finally {handle?.terminate();await fork.dispose();rmSync(cwd,{recursive:true,force:true});}
 });

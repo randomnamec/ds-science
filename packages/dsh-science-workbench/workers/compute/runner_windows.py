@@ -144,7 +144,7 @@ def execute(policy, path):
         if spec['wall_time_seconds'] is not None and time.monotonic()-started >= spec['wall_time_seconds']: return 'TIMEOUT'
         if time.monotonic()-last_health >= min(spec['health_interval_seconds'],1):
             last_health = time.monotonic()
-            core.atomic_json(path/'health.json', {'heartbeat_at':time.time(),'active_processes':job.active(),'scientific_progress':'NOT_OBSERVED'})
+            core.atomic_json(path/'health.json', {'heartbeat_at':time.time(),'runner_pid':os.getpid(),'child_pid':os.getpid(),'signals':{},'scientific_progress':'NOT_OBSERVED'})
 
     with (path/'stdout.log').open('wb') as out, (path/'stderr.log').open('wb') as err:
         result,reason = native_run(policy, spec, work, 'dsscience.'+path.name, out, err, health)
@@ -189,7 +189,7 @@ def status(policy, request):
     path,owner = core.owned(policy,request)
     if (path/'result.json').exists():
         result = json.loads((path/'result.json').read_text())
-        return {'supervised':True,**result}
+        return {'supervised':True,**{k:v for k,v in result.items() if k!='ended'}}
     # A missing/stale heartbeat never proves success or releases a reservation.
     heartbeat = json.loads((path/'health.json').read_text()) if (path/'health.json').exists() else None
     if heartbeat and time.time()-heartbeat['heartbeat_at']>10:
