@@ -288,7 +288,7 @@ def publish_immutable(target: pathlib.Path, payload: bytes) -> None:
 
 
 def main() -> None:
-    package = json.loads((PACKAGE_ROOT / "package.json").read_text())
+    package = json.loads((PACKAGE_ROOT / "package.json").read_text(encoding="utf-8"))
     require(isinstance(package, dict), "package metadata must be an object")
     package_name, package_version = validate_package_identity(
         package.get("name"), package.get("version")
@@ -326,9 +326,9 @@ def main() -> None:
         if path.suffix in {".mjs", ".js"}:
             subprocess.run(["node", "--check", str(path)], check=True)
         if path.suffix == ".py":
-            compile(path.read_text(), str(path), "exec")
+            compile(path.read_text(encoding="utf-8"), str(path), "exec")
         if path.suffix == ".md":
-            for link in re.findall(r"\]\(([^)]+)\)", path.read_text()):
+            for link in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
                 if re.match(r"^(https?://|#)", link):
                     continue
                 require(
@@ -338,13 +338,13 @@ def main() -> None:
     for name in ["src", "bin", "mcp", "workers", "skills"]:
         for path in [item for item in files if item.relative_to(PACKAGE_ROOT).parts[0] == name]:
             if path.suffix in {".mjs", ".json", ".py", ".R", ".md"}:
-                text = path.read_text()
+                text = path.read_text(encoding="utf-8")
                 require(
                     "/Users/sam/" not in text and "/Volumes/d/" not in text,
                     f"Nonportable path in {path}",
                 )
 
-    vendor = json.loads((PACKAGE_ROOT / "third_party/kdense/index.json").read_text())
+    vendor = json.loads((PACKAGE_ROOT / "third_party/kdense/index.json").read_text(encoding="utf-8"))
     for path, expected in vendor["files"].items():
         actual = hashlib.sha256(
             (PACKAGE_ROOT / "third_party/kdense" / path).read_bytes()
@@ -388,7 +388,7 @@ def main() -> None:
     manifest = {
         "name": package_name,
         "version": package_version,
-        "archive": str(archive_target.relative_to(ROOT)),
+        "archive": archive_target.relative_to(ROOT).as_posix(),
         "sha256": hashlib.sha256(data).hexdigest(),
         "bytes": len(data),
         "fileCount": len(files),

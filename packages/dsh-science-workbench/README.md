@@ -4,7 +4,7 @@
 
 ## 安装
 
-当前源码版为 **0.10.0-dev.19**，要求 Node.js ≥24 和 DSH **0.2.1-rc.2**。安装到自己的 DSH profile：
+当前源码版为 **0.10.0-dev.20**，要求 Node.js ≥24 和 DSH **0.2.1-rc.2**。安装到自己的 DSH profile：
 
 ```sh
 dsh plugin --profile web add "git+https://github.com/randomnamec/ds-science.git#main"
@@ -14,12 +14,12 @@ dsh --profile web
 也可安装已构建的产品包：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.19.tgz
+dsh plugin --profile web add /absolute/path/dsh-science-workbench-0.10.0-dev.20.tgz
 ```
 
 重启后选择 **Science · 科研工作区**。模型使用 DSH 已配置的原生 provider；运行目录中的 `node bin/science.mjs doctor` 可检查环境。
 
-Python 默认 `python3`；R 默认 `Rscript` 且需要 `jsonlite`。可在 profile 的 `science-workbench-service` 中配置 `python` 和 `r` 的绝对路径。具体分析包、模型权重和远程账号按任务准备。版本更新与兼容问题见[插件更新](docs/PLUGIN_UPDATES.zh-CN.md)，详细设置见[配置](docs/CONFIGURATION.md)。
+支持 Windows 10/11 x64、Linux 和 macOS。Windows 默认使用 `python.exe`（建议 Python 3.12），Linux/macOS 默认 `python3`；R 默认 `Rscript` 且需要 `jsonlite`。可在 profile 的 `science-workbench-service` 中配置 `python` 和 `r` 的绝对路径。具体分析包、模型权重和远程账号按任务准备。版本更新与兼容问题见[插件更新](docs/PLUGIN_UPDATES.zh-CN.md)，详细设置见[配置](docs/CONFIGURATION.md)。
 
 ## 用法
 
@@ -131,3 +131,5 @@ science-workbench figure studio --port 8780
 ## 参考图复现
 
 按参考图建立结构化绘图任务，核对数据契约、参数和输出。支持原生图形、分层检查、有界修复与 Shiny 调参。使用方法见[参考图复现](docs/FIGURE_RECONSTRUCTION.zh-CN.md)、[图形编辑](docs/PLOT_EDITOR.zh-CN.md)和[版本设置](docs/SOFTWARE_VERSION_POLICY.zh-CN.md)。
+
+Windows 原生终端、本地 Python/R 计算、安装和启动脚本见 [Windows 使用指南](docs/WINDOWS.zh-CN.md)。

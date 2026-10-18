@@ -5,6 +5,9 @@ on:
     branches: [main, windows-native]
 permissions:
   contents: read
+concurrency:
+  group: windows-native-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   windows:
     runs-on: windows-latest

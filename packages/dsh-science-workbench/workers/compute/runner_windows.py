@@ -204,7 +204,7 @@ def submit(policy, request, policy_path):
         return {'remote_id':remote,'status':'SUBMITTED','supervised':True}
 
 
-def status(policy, request):
+def status(policy, request, scheduler_rows=None):
     path,owner = core.owned(policy,request)
     if (path/'result.json').exists():
         result = json.loads((path/'result.json').read_text())
@@ -253,6 +253,8 @@ def main():
     except Exception as error:
         # If dispatch failed before target creation, there is no scientific
         # process. If cleanup failed, leave termination explicitly unconfirmed.
+        import traceback
+        traceback.print_exc(file=sys.stderr)
         print(json.dumps({'error':str(error)}))
         return 1
 

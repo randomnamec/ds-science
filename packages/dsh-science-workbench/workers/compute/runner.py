@@ -567,7 +567,7 @@ def execute_job(policy, path):
     permit = request["permit"]
     spec = request["spec"]
     verify_dispatch(policy, path, request)
-    env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "LANG": "C.UTF-8", "HOME": "/tmp", "TMPDIR": "/tmp", "MPLBACKEND": "Agg", "MPLCONFIGDIR": "/tmp/matplotlib", "PYTHONNOUSERSITE": "1", "R_ENVIRON_SITE": "/dev/null", "R_PROFILE_SITE": "/dev/null", "R_ENVIRON_USER": "/dev/null", "R_PROFILE_USER": "/dev/null", "OPENBLAS_NUM_THREADS": str(spec["resources"]["cpus"]), "OMP_NUM_THREADS": str(spec["resources"]["cpus"])}
+    env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "LANG": "C.UTF-8", "HOME": "/tmp", "TMPDIR": "/tmp", "SCIENCE_INPUTS": "/inputs", "SCIENCE_OUTPUTS": "/outputs", "MPLBACKEND": "Agg", "MPLCONFIGDIR": "/tmp/matplotlib", "PYTHONNOUSERSITE": "1", "R_ENVIRON_SITE": "/dev/null", "R_PROFILE_SITE": "/dev/null", "R_ENVIRON_USER": "/dev/null", "R_PROFILE_USER": "/dev/null", "OPENBLAS_NUM_THREADS": str(spec["resources"]["cpus"]), "OMP_NUM_THREADS": str(spec["resources"]["cpus"])}
     for k, v in spec["environment"].get("env", {}).items():
         require(k in ("R_LIBS_USER", "R_LIBS", "PYTHONPATH", "CONDA_PREFIX"), "UNSAFE_COMPUTE_ENV")
         env[k] = v
