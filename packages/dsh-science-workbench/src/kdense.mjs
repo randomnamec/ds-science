@@ -1,6 +1,6 @@
 import { kdenseAdaptation } from './prompts/scientific-contract.mjs';
 import { readFileSync, realpathSync, lstatSync } from 'node:fs';
-import { join, resolve, dirname, isAbsolute } from 'node:path';
+import { join, resolve, dirname, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
@@ -11,7 +11,7 @@ const identifier = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 function inside(root, path) {
   if (typeof path !== 'string' || isAbsolute(path) || path.includes('\\') || path.split('/').includes('..') || path.includes('\0')) throw Error('KDENSE_PATH_INVALID');
   const base = realpathSync(root), target = resolve(base, path);
-  if (!target.startsWith(base + '/') || lstatSync(target).isSymbolicLink() || !realpathSync(target).startsWith(base + '/')) throw Error('KDENSE_PATH_OUTSIDE_LIBRARY');
+  if (!target.startsWith(base + sep) || lstatSync(target).isSymbolicLink() || !realpathSync(target).startsWith(base + sep)) throw Error('KDENSE_PATH_OUTSIDE_LIBRARY');
   return target;
 }
 

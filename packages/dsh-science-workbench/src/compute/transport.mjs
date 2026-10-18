@@ -1,3 +1,5 @@
+import { isAbsolute } from 'node:path';
+import { nativeEnvironment, sshExecutable } from '../platform.mjs';
 import { spawn } from 'node:child_process';
 import { readFileSync,realpathSync,lstatSync } from 'node:fs';
 import { fail } from '../store.mjs';
@@ -7,7 +9,7 @@ import { hash } from '../store.mjs';
 // and an explicit environment; only the SSH transport receives agent references.
 export function rpcJSON(executable,args,request,{timeoutMs=30000,env={},maxBytes=4*1024*1024}={}){
   return new Promise((accept,reject)=>{
-    const child=spawn(executable,args,{env:{PATH:'/usr/local/bin:/usr/bin:/bin',LANG:'C.UTF-8',...env},stdio:['pipe','pipe','pipe'],shell:false});
+    const child=spawn(executable,args,{env:{...nativeEnvironment(),...env},windowsHide:true,stdio:['pipe','pipe','pipe'],shell:false});
     let out='',err='',settled=false;
     const finish=(error,result)=>{if(settled)return;settled=true;clearTimeout(timer);error?reject(error):accept(result);};
     const timer=setTimeout(()=>{child.kill('SIGKILL');finish(new Error('SCIENCE_COMPUTE_RPC_TIMEOUT_RESULT_UNKNOWN'));},timeoutMs);
@@ -23,7 +25,7 @@ export function sshArgv(config){
   if(!/^[A-Za-z0-9_-]{1,120}$/.test(config.alias??''))fail('SCIENCE_SSH_ALIAS_INVALID');
   // A dedicated reviewed config snapshot is required; -G cannot safely inspect
   // arbitrary Match exec / Include / ProxyCommand from an unreviewed config.
-  if(!config.reviewed_config||!config.config_path?.startsWith('/'))fail('SCIENCE_SSH_REVIEWED_CONFIG_REQUIRED');
+  if(!config.reviewed_config||!isAbsolute(config.config_path??''))fail('SCIENCE_SSH_REVIEWED_CONFIG_REQUIRED');
   if(config.config_sha256){const path=config.config_path;if(realpathSync(path)!==path||lstatSync(path).isSymbolicLink()||hash(readFileSync(path))!==config.config_sha256)fail('SCIENCE_SSH_CONFIG_CHANGED');validateSSHConfig(readFileSync(path,'utf8'));}
   else fail('SCIENCE_SSH_CONFIG_HASH_REQUIRED');
   if(!config.runner_path?.startsWith('/')||!config.policy_path?.startsWith('/'))fail('SCIENCE_REMOTE_TRUSTED_RUNNER_REQUIRED');
@@ -37,5 +39,5 @@ export function validateSSHConfig(text){
 }
 export class SSHTransport{
   constructor(config,call=rpcJSON){this.config=config;this.call=call;}
-  request(request){return this.call('/usr/bin/ssh',sshArgv(this.config),request,{timeoutMs:30000,maxBytes:48*1024*1024,env:{HOME:this.config.home,...process.env.SSH_AUTH_SOCK?{SSH_AUTH_SOCK:process.env.SSH_AUTH_SOCK}:{}}});}
+  request(request){return this.call(sshExecutable(),sshArgv(this.config),request,{timeoutMs:30000,maxBytes:48*1024*1024,env:{HOME:this.config.home,...process.env.SSH_AUTH_SOCK?{SSH_AUTH_SOCK:process.env.SSH_AUTH_SOCK}:{}}});}
 }

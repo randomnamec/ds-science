@@ -1,3 +1,4 @@
+import { pythonExecutable, nativeExecutable } from './platform.mjs';
 import { evidenceConfig } from './contracts.mjs';
 import { sourceIndex, readArtifact, findArtifact, spanRegister, textWindow } from './evidence.mjs';
 import { claimRegister,gapRegister,searchScreen,synthesisRegister,synthesisFinalize } from './synthesis.mjs';
@@ -26,7 +27,7 @@ export class ScienceWorkbench extends Service {
   constructor(ctx, config = {}) {
     super(ctx, 'scienceWorkbench'); this.ctx = ctx;
     if (!isAbsolute(config.stateRoot ?? '')) fail('SCIENCE_ABSOLUTE_STATE_ROOT_REQUIRED');
-    this.config = { python: 'python3', r: 'Rscript', memoryEnabled:true, reviewerEnabled: true, reviewerProvider: 'deepseek', reviewerModel: 'deepseek-flash', endpoints: [], ...config };
+    this.config = { python: pythonExecutable(), r: nativeExecutable('Rscript'), memoryEnabled:true, reviewerEnabled: true, reviewerProvider: 'deepseek', reviewerModel: 'deepseek-flash', endpoints: [], ...config };
     this.config.reviewPolicy=reviewPolicy(config.reviewPolicy,config.scienceEvidence?.reviewerAutoRun);
     this.config.reviewMigration={schemaVersion:'review-policy-migration/1',reviewerEnabled:this.config.reviewerEnabled,mode:this.config.reviewPolicy.mode,reason:config.reviewerEnabled===false?'EXPLICIT_DISABLED_PRESERVED':config.scienceEvidence?.reviewerAutoRun===false?'LEGACY_EXPLICIT_AUTORUN_FALSE_PRESERVED':'FULL_DELIVERABLES_DEFAULT_OR_ENABLED_CONFIGURATION',provenance:'RESOLVED_NATIVE_CONFIG; no inference about user intent from inherited false'};
     if(typeof this.config.reviewerEnabled!=='boolean'||typeof this.config.memoryEnabled!=='boolean'||!Array.isArray(this.config.endpoints))fail('SCIENCE_CONFIG_INVALID');

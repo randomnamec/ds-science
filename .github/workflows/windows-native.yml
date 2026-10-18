@@ -1,0 +1,37 @@
+name: Windows native
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, windows-native]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+          use-public-rspm: true
+      - name: Prepare native DSH terminal runtime
+        shell: pwsh
+        run: |
+          $runtime = Join-Path $env:RUNNER_TEMP 'science-dsh-runtime'
+          New-Item -ItemType Directory -Force $runtime | Out-Null
+          npm install --prefix "$runtime" --no-audit --no-fund @deepseek-ai/cordis@4.0.5 @deepseek-ai/dsh-subprocess-local@0.2.1-rc.2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "SCIENCE_TEST_DSH_RUNTIME=$runtime" >> $env:GITHUB_ENV
+      - name: Native PowerShell terminal and portable paths
+        run: node --test tests/workbench/platform.test.mjs tests/workbench/windows-terminal.test.mjs
+      - name: Native Python and R computation
+        run: python tests/workbench/windows_compute_test.py
+      - name: Launcher and package verification
+        run: python tests/workbench/windows_launcher_test.py

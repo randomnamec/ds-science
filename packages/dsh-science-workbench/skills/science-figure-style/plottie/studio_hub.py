@@ -642,7 +642,7 @@ def main():
     ap.add_argument("--force", action="store_true", help="Force removal in remove subcommand")
     ap.add_argument("--input", "--data", dest="input", help="Input CSV/TSV path (defaults to template demo dataset)")
     ap.add_argument("--engine", choices=["python", "r"], default="python", help="Rendering engine")
-    ap.add_argument("--rscript", default="/Users/aya/miniconda3/bin/Rscript", help="Path to Rscript executable")
+    ap.add_argument("--rscript", default=os.environ.get("RSCRIPT", "Rscript"), help="Path to Rscript executable")
     ap.add_argument("--output-prefix", default="hub_render", help="Output file prefix or output directory for ingest")
     ap.add_argument("--export-script", help="Optional standalone .R or .py script path to export")
     ap.add_argument("--params", help="Optional JSON string of style/parameter overrides")

@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
+import { join } from 'node:path';
+import { mkdtempSync,rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { terminalArgv } from '../../packages/dsh-science-workbench/src/platform.mjs';
+
+test('real DSH ConPTY: PowerShell Unicode I/O, resize and termination',{skip:process.platform!=='win32',timeout:45000},async()=>{
+  const modules=join(process.env.SCIENCE_TEST_DSH_RUNTIME,'node_modules');
+  const {Context}=await import(pathToFileURL(join(modules,'@deepseek-ai/cordis/lib/index.mjs')).href).catch(()=>import(pathToFileURL(join(modules,'@deepseek-ai/cordis/lib/index.js')).href));
+  const {LocalSubprocessRuntime}=await import(pathToFileURL(join(modules,'@deepseek-ai/dsh-subprocess-local/lib/index.js')).href);
+  const ctx=new Context();
+  ctx.logger={warn:()=>{},error:console.error,info:()=>{},debug:()=>{}};
+  ctx.plugin(LocalSubprocessRuntime);
+  await ctx.start();
+  const cwd=mkdtempSync(join(tmpdir(),'science 终端 space '));let handle;
+  try {
+    const argv=await terminalArgv(name=>ctx.subprocess.resolveExecutable(name));
+    assert.match(argv[0],/pwsh|powershell/i);
+    handle=await ctx.subprocess.spawnTerminal({argv,cwd,cols:80,rows:24,terminalType:'xterm-256color',graceMs:1000,env:{}});
+    let output='';handle.output.on('data',chunk=>{output+=chunk.toString('utf8');});
+    handle.resize(120,40);
+    handle.write("[Console]::WriteLine('SCIENCE_' + '终端_OK'); [Console]::WriteLine((Get-Location).Path)\r");
+    const deadline=Date.now()+20000;
+    while(Date.now()<deadline&&!output.includes('SCIENCE_终端_OK'))await new Promise(r=>setTimeout(r,100));
+    assert.ok(output.includes('SCIENCE_终端_OK'),output);
+    assert.ok(output.includes('science 终端 space'),output);
+    handle.terminate();await handle.done;
+  } finally {handle?.terminate();await ctx.stop();rmSync(cwd,{recursive:true,force:true});}
+});

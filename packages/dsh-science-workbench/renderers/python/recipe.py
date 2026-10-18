@@ -1,3 +1,4 @@
+import os
 """Versioned native Python analysis/render adapter. No parameter is executed as code."""
 import json, sys, pathlib, math, warnings
 import numpy as np
@@ -244,7 +245,14 @@ def render(t,d,r,p,path):
     fig.suptitle(p['title']);fig.tight_layout();fig.savefig(path,format=p['format'],dpi=p['dpi'],transparent=p['exportBackground']=='transparent',facecolor=p['exportBackground'] if p['exportBackground']!='transparent' else 'none');plt.close(fig)
 
 def main():
-    req=json.load(open(sys.argv[1]));d=json.load(open(req['input']));p={'color':'#285d49','palette':'viridis','pointSize':3,'lineWidth':1.5,'alpha':.8,'legend':False,'logX':False,'logY':False,'sort':'input','seed':42,**req['parameters']};t=req['type'];out=pathlib.Path(req['directory']);
+    req=json.load(open(sys.argv[1]));
+    if os.name=='nt':
+        for k in ('input','directory','fixedResults'):
+            if k in req:
+                for mount in ('inputs','outputs'):
+                    prefix='/'+mount
+                    if req[k]==prefix or req[k].startswith(prefix+'/'): req[k]=os.environ['SCIENCE_'+mount.upper()]+req[k][len(prefix):]
+    d=json.load(open(req['input']));p={'color':'#285d49','palette':'viridis','pointSize':3,'lineWidth':1.5,'alpha':.8,'legend':False,'logX':False,'logY':False,'sort':'input','seed':42,**req['parameters']};t=req['type'];out=pathlib.Path(req['directory']);
     if t in ['box','violin']:p['x']=p['group']
     out.mkdir(parents=True,exist_ok=True)
     result=json.load(open(req['fixedResults'])) if req.get('fixedResults') else analyze(t,d,p)

@@ -36,9 +36,9 @@ for _cand in (PLOTTIE_ROOT.parent / "_pylib", DEV_PYLIB):
     if _cand.exists() and str(_cand) not in sys.path:
         sys.path.insert(0, str(_cand))
 
-GLOBAL_STATE_FILE = Path("/tmp/ds_science_plottie_studio_state.json")
-POPUP_LOCK_FILE = Path("/tmp/ds_science_plottie_popup_lock.json")
-CLIENT_HEARTBEAT_FILE = Path("/tmp/ds_science_plottie_client_heartbeat.json")
+GLOBAL_STATE_FILE = Path(tempfile.gettempdir()) / Path("ds_science_plottie_studio_state.json")
+POPUP_LOCK_FILE = Path(tempfile.gettempdir()) / Path("ds_science_plottie_popup_lock.json")
+CLIENT_HEARTBEAT_FILE = Path(tempfile.gettempdir()) / Path("ds_science_plottie_client_heartbeat.json")
 DEFAULT_STUDIO_PORT = 8780
 
 SKILL_LABELS = {
@@ -56,7 +56,7 @@ def _build_env() -> dict[str, str]:
     env = os.environ.copy()
     pylibs = [str(p) for p in (PLOTTIE_ROOT.parent / "_pylib", DEV_PYLIB) if p.exists()]
     if pylibs:
-        env["PYTHONPATH"] = ":".join(pylibs + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
+        env["PYTHONPATH"] = os.pathsep.join(pylibs + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
     env["PLOTTIE_INTERNAL_RENDER"] = "1"
     return env
 
@@ -109,7 +109,8 @@ def ensure_studio_server(preferred_port: int = DEFAULT_STUDIO_PORT) -> int:
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             stdin=subprocess.DEVNULL,
-            start_new_session=True,
+            start_new_session=os.name != "nt",
+            creationflags=(subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP) if os.name == "nt" else 0,
             env=_build_env(),
         )
         for _ in range(28):
@@ -208,7 +209,7 @@ def write_reopen_artifacts(out_dir: Path, state: dict) -> dict[str, str]:
     """Create persistent reopen scripts & HTML portal in out_dir so the user can open Shiny anytime."""
     out_dir.mkdir(parents=True, exist_ok=True)
     entry_json = out_dir / "shiny_studio_entry.json"
-    cmd_file = out_dir / "open_shiny_studio.command"
+    cmd_file = out_dir / ("open_shiny_studio.cmd" if os.name == "nt" else "open_shiny_studio.command")
     html_file = out_dir / "open_shiny_studio.html"
 
     studio_url = state["studio_url"]
@@ -224,6 +225,16 @@ def write_reopen_artifacts(out_dir: Path, state: dict) -> dict[str, str]:
 set -e
 python3 "{launcher_py}" --open-now --skill "{skill_id}" --template "{tpl_id}" --port {port}
 """
+    if os.name == "nt":
+        ps_file = out_dir / "open_shiny_studio.ps1"
+        ps_file.write_text("$ErrorActionPreference = 'Stop'\n$c = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'shiny_studio_entry.json') -Raw -Encoding UTF8 | ConvertFrom-Json\n& $c.python_executable $c.launcher_script --open-now --skill $c.skill_id --template $c.template_id --port $c.studio_port\nexit $LASTEXITCODE\n", encoding="utf-8-sig")
+        cmd_content = '@echo off\r\npowershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0open_shiny_studio.ps1"\r\nexit /b %errorlevel%\r\n'
+        state["launcher_powershell"] = str(ps_file)
+    else:
+        import shlex
+        cmd_content = "#!/usr/bin/env bash\nset -e\nexec " + shlex.join([sys.executable, launcher_py, "--open-now", "--skill", skill_id, "--template", tpl_id, "--port", str(port)]) + "\n"
+    state["python_executable"] = sys.executable
+    state["launcher_script"] = launcher_py
     try:
         cmd_file.write_text(cmd_content, encoding="utf-8")
         cmd_file.chmod(0o755)
@@ -390,7 +401,8 @@ def on_render_complete(
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
                 stdin=subprocess.DEVNULL,
-                start_new_session=True,
+                start_new_session=os.name != "nt",
+            creationflags=(subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP) if os.name == "nt" else 0,
                 env=_build_env(),
             )
         except Exception:
@@ -493,6 +505,9 @@ return (button returned of res) & "|" & (gave up of res)
                 choice = "deferred"
         except Exception:
             choice = "deferred"
+    elif os.name == "nt":
+        import ctypes
+        choice = "opened" if ctypes.windll.user32.MessageBoxW(None, msg, title, 0x24) == 6 else "deferred"
     elif sys.platform.startswith("linux"):
         try:
             proc = subprocess.run(
