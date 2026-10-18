@@ -31,9 +31,10 @@ jobs:
         run: |
           $runtime = Join-Path $env:RUNNER_TEMP 'science-dsh-runtime'
           New-Item -ItemType Directory -Force $runtime | Out-Null
-          npm install --prefix "$runtime" --no-audit --no-fund @deepseek-ai/cordis@4.0.5 @deepseek-ai/dsh-subprocess-local@0.2.1-rc.2 @xterm/headless@5.5.0
+          npm install --prefix "$runtime" --no-audit --no-fund @deepseek-ai/dsh@0.2.1-rc.2 @deepseek-ai/cordis@4.0.5 @deepseek-ai/dsh-subprocess-local@0.2.1-rc.2 @xterm/headless@5.5.0 pnpm@11.7.0
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           "SCIENCE_TEST_DSH_RUNTIME=$runtime" >> $env:GITHUB_ENV
+          (Join-Path $runtime 'node_modules/.bin') >> $env:GITHUB_PATH
       - name: Native PowerShell terminal and portable paths
         run: node --test tests/workbench/platform.test.mjs tests/workbench/windows-terminal.test.mjs
       - name: Native Python and R computation
@@ -45,3 +46,6 @@ jobs:
       - name: Launcher and package verification
         if: ${{ !cancelled() }}
         run: python tests/workbench/windows_launcher_test.py
+      - name: Install and launch native DSH profile
+        if: ${{ !cancelled() }}
+        run: python tests/workbench/windows_host_test.py
