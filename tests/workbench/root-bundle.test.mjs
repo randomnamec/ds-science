@@ -6,6 +6,8 @@ import { existsSync, readFileSync, mkdtempSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath,pathToFileURL } from 'node:url';
 
+// Keep publication checks independent of the user's npm cache permissions.
+const npmEnv={...process.env,npm_config_cache:mkdtempSync(join(tmpdir(),'science-npm-cache-'))};
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const repository = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
 const productRoot = resolve(root, 'packages/dsh-science-workbench');
@@ -45,11 +47,12 @@ test('repository bundle exposes the same runtime entrypoints as the release pack
 test('both npm publication sets include schemas and executable scientific prompts after extraction',()=>{
   // npm pack dry-run uses the actual publication rules of each package, never the source tree alone.
   for(const cwd of [root,productRoot]) {
-    const packed=spawnSync('npm',['pack','--dry-run','--json','--ignore-scripts'],{cwd,encoding:'utf8',timeout:30000});assert.equal(packed.status,0,packed.stderr);
+    const packed=spawnSync('npm',['pack','--dry-run','--json','--ignore-scripts'],{cwd,env:npmEnv,encoding:'utf8',timeout:30000});assert.equal(packed.status,0,packed.stderr);
     const files=JSON.parse(packed.stdout)[0].files.map(f=>f.path);const prefix=cwd===root?'packages/dsh-science-workbench/':'';
     for(const id of ['rnaseq','single-cell','spatial','epigenetics','plotting','reconstruction','report'])
       assert.ok(files.includes(prefix+'src/workspace/help-covers/'+id+'.png'),'bundled help cover '+id);
     assert.ok(files.includes(prefix+'src/workspace/help.css'),'bundled help gallery CSS');
+    for(const resource of ['src/compute/ssh-setup.mjs','workers/ssh_setup.py','examples/remote-compute/ssh-demo.mjs'])assert.ok(files.includes(prefix+resource),'bundled SSH setup resource '+resource);
     for(const resource of ['src/classroom/catalog.mjs','src/classroom/service.mjs','src/classroom/view.mjs','src/classroom/classroom.js','src/classroom/classroom.css','workers/classroom.py','src/updates/service.mjs','docs/PLUGIN_UPDATES.zh-CN.md'])
       assert.ok(files.includes(prefix+resource),'bundled classroom resource '+resource);
     assert.ok(files.includes(prefix+'src/workspace/help-covers/prompts.json'),'cover generation prompts');
@@ -59,7 +62,7 @@ test('both npm publication sets include schemas and executable scientific prompt
     for(const resource of ['schemas/evidence.schema.json','schemas/claim.schema.json','schemas/source.schema.json','schemas/synthesis.schema.json','schemas/review-v2.schema.json','src/prompts/scientific-contract.mjs','src/prompts/scientific-review.mjs','src/prompts/unified-workbench.mjs','src/review-budget.mjs','schemas/software-check.schema.json','schemas/version-decision.schema.json','schemas/plot-spec.schema.json','schemas/parameter.schema.json','schemas/analysis-recipe.schema.json','schemas/workflow.schema.json','shiny/app.R','renderers/r/recipe.R','renderers/python/recipe.py','workers/software_probe.py','workers/software_probe.R','skills/science-nfcore/scripts/version_policy.py','docs/PARAMETER_COVERAGE.csv'])assert.ok(files.includes(prefix+resource),resource);
   }
   const directory=mkdtempSync(join(tmpdir(),'science-unpacked-'));
-  const packed=spawnSync('npm',['pack','--json','--ignore-scripts','--pack-destination',directory],{cwd:productRoot,encoding:'utf8',timeout:30000});assert.equal(packed.status,0,packed.stderr);
+  const packed=spawnSync('npm',['pack','--json','--ignore-scripts','--pack-destination',directory],{cwd:productRoot,env:npmEnv,encoding:'utf8',timeout:30000});assert.equal(packed.status,0,packed.stderr);
   const filename=JSON.parse(packed.stdout)[0].filename;const unpack=spawnSync('tar',['-xzf',join(directory,filename),'-C',directory],{encoding:'utf8'});assert.equal(unpack.status,0,unpack.stderr);
   const test=spawnSync(process.execPath,['--input-type=module','-e',`const {schemas}=await import(${JSON.stringify(pathToFileURL(join(directory,'package/src/contracts.mjs')).href)}); const {textWindow}=await import(${JSON.stringify(pathToFileURL(join(directory,'package/src/evidence.mjs')).href)}); if(!schemas.claim||textWindow('late',{offset:2}).preview!=='te')throw Error('unpacked runtime failed');`],{cwd:directory,encoding:'utf8'});assert.equal(test.status,0,test.stderr);
 });

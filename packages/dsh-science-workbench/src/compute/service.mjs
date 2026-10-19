@@ -13,6 +13,7 @@ import { WSLBackend } from './wsl.mjs';
 import { SSHBackend } from './ssh.mjs';
 import { SlurmBackend } from './slurm.mjs';
 import { ColabBackend } from './colab.mjs';
+import { createSSHConfiguration, deploySSHRunner } from './ssh-setup.mjs';
 import { checkGrant, grantValid, runtime, safeOutput, terminalStates, trustedUser, workspaceBoundary, observeHealth } from './policy.mjs';
 
 const canonical=value=>JSON.stringify(sort(value));
@@ -22,7 +23,7 @@ const outputMediaType=path=>({'.json':'application/json','.txt':'text/plain','.c
 export class ComputeService{
   constructor(service,config={},{adapters={},clock=Date.now}={}){
     for(const k of Object.keys(config))if(!['backends','local_runtime_roots','local_executables'].includes(k))fail('SCIENCE_COMPUTE_CONFIG_UNKNOWN:'+k);
-    this.service=service;this.store=service.store;this.config=config;this.clock=clock;this.adapters=new Map(Object.entries(adapters));this.versionPolicies=new Map();this.inflightSubmissions=new Set();this.polling=false;this.closed=false;
+    this.service=service;this.store=service.store;this.config=config;this.clock=clock;this.adapters=new Map(Object.entries(adapters));this.versionPolicies=new Map();this.inflightSubmissions=new Set();this.sshSetups=new Map();this.polling=false;this.closed=false;
     const dir=join(this.store.root,'compute');mkdirSync(dir,{recursive:true,mode:0o700});protectControlDirectory(dir,service.config?.python);this.directory=dir;this.keyPath=join(dir,'permit.key');
     if(!existsSync(this.keyPath))writeFileSync(this.keyPath,randomBytes(32),{flag:'wx',mode:0o600});this.key=readFileSync(this.keyPath);
     const defaults=localRuntimeDefaults(service.config?.python,service.config?.r);
@@ -44,11 +45,41 @@ export class ComputeService{
   signingKey(backend){return this.localTarget(backend)?this.key:readFileSync(backend.permit_key_path);}
   backend(id){return this.store.get(id,'COMPUTE_CONFIGURATION','compute-backend');}
   list(){return this.store.all('COMPUTE_CONFIGURATION','compute-backend').map(({id,type,name,status,capabilities,external_limits,probeAt})=>({id,type,name,status,capabilities,external_limits,probeAt,requestable:true,usable:status==='PROBED'&&!this.revocationPending(id),revocationPending:this.revocationPending(id),liveValidation:'NOT_RUN_UNLESS_RECORDED'}));}
-  requestBackend(scope,args){validate(schemas['compute-backend-request'],args);return this.store.create('compute-backend-request',scope,{...args,status:'AWAITING_USER_CONFIGURATION'});}
+  requestBackend(scope,args){validate(schemas['compute-backend-request'],args);const record=this.store.create('compute-backend-request',scope,{...args,status:'AWAITING_USER_CONFIGURATION'});return {...record,workbench:`/science?session=${encodeURIComponent(scope.session)}#${record.id}`,nextStep:args.type==='ssh'?'Open the SSH setup card. Reuse the exact existing local SSH alias (for example PI), then connect and install the packaged runner. OpenSSH uses local identity references or ssh-agent; never request private key contents.':'Configure this request in the Science view.'};}
   configureBackend(scope,id,config,actor){
     trustedUser(actor);validate(schemas['compute-backend-config'],config);const request=this.store.get(id,scope.project,'compute-backend-request');
     if(config.type!==request.type||request.alias&&config.alias!==request.alias)fail('SCIENCE_BACKEND_TYPE_MISMATCH');
     const bid='compute-backend-'+randomUUID();return this.store.create('compute-backend',{project:'COMPUTE_CONFIGURATION',session:'TRUSTED_CONFIGURATION'},{...config,name:request.name,status:'REGISTERED',capabilities:{enforcement:{}},configuredBy:actor.identity,ownerProject:scope.project},bid);
+  }
+  async setupSSH(scope,requestId,{alias},actor,options={}){
+    trustedUser(actor);workspaceBoundary(this.store.root,scope.root);
+    const request=this.store.get(requestId,scope.project,'compute-backend-request');if(request.type!=='ssh')fail('SCIENCE_SSH_REQUEST_REQUIRED');
+    const pending=this.sshSetups.get(requestId);if(pending)return pending;
+    const task=this.applySSHSetup(scope,request,alias??request.alias,actor,options);this.sshSetups.set(requestId,task);
+    try{return await task;}finally{this.sshSetups.delete(requestId);}
+  }
+  async applySSHSetup(scope,request,alias,actor,{configuration={},deployment={}}={}){
+    let backend=this.store.all('COMPUTE_CONFIGURATION','compute-backend').find(b=>b.request_id===request.id&&b.ownerProject===scope.project);
+    if(backend&&backend.alias!==alias)fail('SCIENCE_SSH_SETUP_ALIAS_CHANGED_CREATE_REQUEST');
+    if(!backend){
+      const id='compute-backend-'+randomUUID(),config=createSSHConfiguration({...configuration,alias,backendId:id,directory:this.directory},actor);
+      backend=this.store.create('compute-backend',{project:'COMPUTE_CONFIGURATION',session:'TRUSTED_CONFIGURATION'},
+        {...config,name:request.name,status:'REGISTERED',capabilities:{enforcement:{}},configuredBy:actor.identity,ownerProject:scope.project,request_id:request.id},id);
+    }
+    const attempt=this.store.create('compute-backend-setup',scope,{request_id:request.id,backend_id:backend.id,alias,status:'INSTALLING',decidedBy:actor.identity});
+    try{
+      const installed=await deploySSHRunner(backend,actor,deployment);
+      backend=this.store.update(backend.id,'COMPUTE_CONFIGURATION',installed,'trusted-compute');this.adapters.delete(backend.id);
+      if(!this.grants(scope,backend.id).some(g=>['connect','probe'].every(op=>g.terms.operations.includes(op)))){
+        const terms={backend_id:backend.id,operations:['connect','probe'],input_ids:[],output_paths:[],resources:{cpus:1,memory_mb:256,gpus:0,disk_mb:16},
+          max_concurrent:1,max_plot_seconds:300,unbounded_analysis:false,max_analysis_seconds:300,health_interval_seconds:60,
+          expires_at:new Date(this.clock()+3600000).toISOString(),required_enforcement:[],data_labels:['PUBLIC','SYNTHETIC'],network_destinations:[],cost_usd:0};
+        const grant=this.requestGrant(scope,terms);this.approveGrant(scope,grant.id,actor);
+      }
+      const result=await this.probe(scope,backend.id);
+      this.store.update(attempt.id,scope.project,{status:'READY',ended:now(),capabilities:result.capabilities},'trusted-compute');
+      return {backendId:backend.id,alias,status:'READY',capabilities:result.capabilities,execution:'REQUIRES_PROJECT_EXECUTION_GRANT_AND_CODE_REVIEW'};
+    }catch(error){this.store.update(attempt.id,scope.project,{status:'FAILED',ended:now(),error:String(error.message).slice(0,2000)},'trusted-compute');throw error;}
   }
   adapter(id){
     if(this.adapters.has(id))return this.adapters.get(id);

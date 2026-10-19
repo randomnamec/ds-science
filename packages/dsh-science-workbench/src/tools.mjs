@@ -18,7 +18,7 @@ const figureBuild=obj({figureId:str,expectedSequence:{type:'integer',minimum:0},
 const figureRepair=obj({figureId:str,validationId:str,expectedSequence:{type:'integer',minimum:0},panelId:str,parameters:{type:'object',additionalProperties:true},scientificChange:{type:'boolean'},reason:str},['figureId','validationId','expectedSequence','panelId','parameters','reason']);
 export const contracts = {
  science_compute_backend_list:['List configured backend capability evidence; registration and connectivity grant no execution permission.',obj({})],
- science_compute_backend_register:['Request backend registration. An authenticated user supplies and reviews transport configuration; no connection occurs.',schemas['compute-backend-request']],
+ science_compute_backend_register:['Request backend registration. For SSH use the exact existing local SSH alias, e.g. PI; do not invent a new alias such as pi-ssh. The Science setup card can reuse ~/.ssh/config and local identity references or ssh-agent, deploy the bundled runner and probe through an authenticated user action. Never request or read private key contents. Registration alone makes no connection; return its workbench link and nextStep.',schemas['compute-backend-request']],
  science_compute_backend_probe:['Fixed bounded backend queries under project probe permission. No arbitrary remote commands.',obj({backendId:str})],
  science_compute_grant_request:['Propose project compute scope for the authenticated authorization card. This cannot approve or change grants.',schemas['compute-grant']],
  science_compute_code_register:['Register immutable Python/R code for a separate trusted security review. Code registration grants no execution permission.',schemas['compute-code']],

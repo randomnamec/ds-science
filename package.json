@@ -1,6 +1,6 @@
 {
   "name": "dsh-science-workbench",
-  "version": "0.10.0-dev.23",
+  "version": "0.10.0-dev.26",
   "description": "A native DeepSeek Harness research workspace with provenance, persistent computation, scientific skills and MCP connectors",
   "private": true,
   "type": "module",
@@ -59,7 +59,7 @@
     "test:classroom": "node --test tests/workbench/classroom.test.mjs tests/workbench/classroom-pipeline-v2.test.mjs",
     "test:classroom-worker": "python3 tests/workbench/classroom_worker_test.py",
     "test:classroom-browser": "node tests/workbench/classroom-host-browser.mjs",
-    "test:workbench": "node --test --test-concurrency=2 tests/workbench/unit.test.mjs tests/workbench/plugin-updates.test.mjs tests/workbench/plugin-update-client.test.mjs tests/workbench/desktop-origin.test.mjs tests/workbench/classroom.test.mjs tests/workbench/classroom-pipeline-v2.test.mjs tests/workbench/ui-lifecycle.test.mjs tests/workbench/kdense.test.mjs tests/workbench/root-bundle.test.mjs tests/workbench/dsh-0.2-compatibility.test.mjs tests/workbench/evidence.test.mjs tests/workbench/synthesis.test.mjs tests/workbench/review-v2.test.mjs tests/workbench/literature-integrity.test.mjs tests/workbench/version-policy.test.mjs tests/workbench/plots.test.mjs tests/workbench/auto-workflow.test.mjs tests/workbench/auto-review.test.mjs tests/workbench/review-budget.test.mjs tests/workbench/executor.test.mjs tests/workbench/compute.test.mjs tests/workbench/compute-local.test.mjs",
+    "test:workbench": "node --test --test-concurrency=2 tests/workbench/unit.test.mjs tests/workbench/plugin-updates.test.mjs tests/workbench/plugin-update-client.test.mjs tests/workbench/desktop-origin.test.mjs tests/workbench/classroom.test.mjs tests/workbench/classroom-pipeline-v2.test.mjs tests/workbench/ui-lifecycle.test.mjs tests/workbench/kdense.test.mjs tests/workbench/root-bundle.test.mjs tests/workbench/dsh-0.2-compatibility.test.mjs tests/workbench/evidence.test.mjs tests/workbench/synthesis.test.mjs tests/workbench/review-v2.test.mjs tests/workbench/literature-integrity.test.mjs tests/workbench/version-policy.test.mjs tests/workbench/plots.test.mjs tests/workbench/auto-workflow.test.mjs tests/workbench/auto-review.test.mjs tests/workbench/review-budget.test.mjs tests/workbench/executor.test.mjs tests/workbench/compute.test.mjs tests/workbench/compute-local.test.mjs tests/workbench/ssh-setup.test.mjs",
     "test:workbench-host": "node tests/workbench/native.mjs",
     "test:kdense-host": "node tests/workbench/kdense-native.mjs",
     "pack:workbench": "python3 scripts/workbench/package.py",
@@ -77,8 +77,9 @@
     "test:figures": "node --test tests/workbench/figure-*.test.mjs",
     "test:figure-native": "node tests/workbench/figure-native.mjs",
     "test:figure-browser": "node tests/workbench/figure-browser.mjs",
-    "test:compute": "node --test tests/workbench/compute.test.mjs tests/workbench/compute-local.test.mjs",
+    "test:compute": "node --test tests/workbench/compute.test.mjs tests/workbench/compute-local.test.mjs tests/workbench/ssh-setup.test.mjs",
     "test:compute-plots": "node tests/workbench/compute-plot-native.mjs",
-    "test:desktop-origin-host": "node tests/workbench/desktop-origin-host.mjs"
+    "test:desktop-origin-host": "node tests/workbench/desktop-origin-host.mjs",
+    "test:ssh-setup": "node --test tests/workbench/ssh-setup.test.mjs && python3 tests/workbench/ssh_setup_test.py"
   }
 }

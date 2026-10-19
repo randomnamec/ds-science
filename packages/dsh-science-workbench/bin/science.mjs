@@ -21,6 +21,18 @@ const emit=v=>console.log(JSON.stringify(v,null,2));
 const safePath=(root,path)=>{if(typeof path!=='string'||isAbsolute(path)||path.split(/[\\/]/).includes('..')||path.includes('\0'))throw Error('UNSAFE_BUNDLE_PATH');const target=resolve(root,path);if(target===root||!target.startsWith(root+sep))throw Error('UNSAFE_BUNDLE_PATH');return target;};
 const packageLocks=rows=>rows.map(p=>[p.id,p.version,p.location??null,p.importFileSHA256??null,p.metadataMD5??null]);
 async function main(){
+  if(command==='compute-ssh-setup'){
+    const {ComputeService}=await import('../src/compute/service.mjs');
+    const root=realpathSync(resolve(option('--project-root',process.cwd()))),stateRoot=option('--state-root'),alias=option('--alias');
+    if(!stateRoot||!alias||!args.includes('--connect-and-install'))throw Error('REQUIRES_--state-root_--alias_--connect-and-install');
+    const store=new Store(resolve(stateRoot)),scope={root,project:`project-${hash(root).slice(0,24)}`,session:option('--session','interactive-cli')};
+    const service={store,config:{python:pythonExecutable(),r:nativeExecutable('Rscript')}};const compute=new ComputeService(service);service.compute=compute;
+    try{
+      const requestId=option('--request-id')??compute.requestBackend(scope,{type:'ssh',name:alias,alias}).id;
+      emit(await compute.setupSSH(scope,requestId,{alias},{actor:'user',identity:'local-cli-operator',source:'TRUSTED_CONFIGURATION'}));
+    }finally{await compute.close();store.close();}
+    return;
+  }
   if(command==='software-check'||command==='software-decide'){
     const stateRoot=resolve(option('--state-root',join(process.cwd(),'.science-version-state'))),store=new Store(stateRoot);
     const scope={root:process.cwd(),project:hash(process.cwd()),session:'interactive-cli'},config={python:option('--python',pythonExecutable()),r:option('--r',nativeExecutable('Rscript'))},service={ctx:localContext(),config,store},policy=new VersionPolicy(service);

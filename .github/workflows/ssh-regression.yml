@@ -1,0 +1,33 @@
+name: SSH regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ssh-regression-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare version metadata dependency
+        run: python -m pip install packaging==24.2
+      - name: SSH configuration, deployment, authorization and UI regression
+        run: npm run test:ssh-setup
+      - name: Workbench regression including executor, metadata and publication
+        run: npm run test:workbench
+      - name: Packaged runner contracts
+        run: python tests/workbench/compute_runner_test.py
+      - name: Release archive validation
+        run: npm run pack:workbench

@@ -135,3 +135,17 @@ science-workbench figure studio --port 8780
 按参考图建立结构化绘图任务，核对数据契约、参数和输出。支持原生图形、分层检查、有界修复与 Shiny 调参。使用方法见[参考图复现](docs/FIGURE_RECONSTRUCTION.zh-CN.md)、[图形编辑](docs/PLOT_EDITOR.zh-CN.md)和[版本设置](docs/SOFTWARE_VERSION_POLICY.zh-CN.md)。
 
 Windows 保留 PowerShell 与原生 Python/R 运行，也可按项目选择 WSL2 Ubuntu 24.04 LTS，用 Bash、Linux Python/R 和绘图环境。安装与启动见 [Windows 使用指南](docs/WINDOWS.zh-CN.md)，WSL2 准备、路径和测试范围见 [WSL2 使用指南](docs/WSL2.zh-CN.md)。
+
+## 复用本地 SSH 服务器
+
+Science 页的「计算后端与能力证据」可直接输入本地 `~/.ssh/config` 中的别名，例如 `PI`。点击「接入 SSH 服务器」后，插件创建只包含所需主机及跳板引用的固定配置快照，调用本机 OpenSSH，在远端用户的 `~/.local/share/ds-science/backends/` 中部署自带运行器并记录能力探测。已有的 SSH 注册请求也有同样的配置按钮；可把误写的 `pi-ssh` 改为实际别名 `PI`。私钥由 OpenSSH 使用，插件不读取私钥正文，也不自动接受主机指纹。带 `Match`、`ProxyCommand` 或其他可执行指令的配置需手动提供已审核快照。
+
+此操作只授予当前项目 1 小时的连接与探测权限。分析任务继续使用项目执行授权、固定代码审查、精确上传范围和软件版本选择，并通过作业 ID 监控与回收结果。SSH 主机需普通 Linux 用户、Python >=3.9、Bubblewrap、用户级 systemd、linger 及资源控制；缺少能力时不能宣称已可执行。运行器部署不安装系统或科研软件包。
+
+独立 CLI（同一 state-root 不能被运行中的桌面宿主占用）：
+
+```sh
+science-workbench compute-ssh-setup --alias PI --state-root /absolute/private/science-state --project-root /absolute/project --connect-and-install
+```
+
+使用 Node >=24 运行 `examples/remote-compute/ssh-demo.mjs --execute --keep-current --alias PI --output /absolute/new/python-demo`，可在指定服务器上验证 1 CPU、512 MB、最长 60 秒的模拟分析及结果哈希。加 `--r` 验证 R。只发送例子生成的代码和数值，不读取科研数据；`--keep-current` 仅作用于此测试。输出 `result.json`、`evidence.json` 与持久作业记录。
