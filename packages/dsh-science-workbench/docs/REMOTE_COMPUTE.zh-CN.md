@@ -97,7 +97,7 @@ PlotManager 的科学重算生成独立分析作业，随后绘图作业仅消�
 
 兼容变化：`science_run` 使用冷的隔离持久作业，旧宿主持久内核 execute 关闭。需要跨步骤变量的代码应合并到一个作业或保存为显式 artifact。旧 kernel inspect/reset 接口和历史记录保留，但不会恢复变量。Standalone replay 的用户显式 CLI 与宿主通用 shell/MCP 不受本插件统一门控制；整个 Agent 不可绕过验收为 NOT_RUN，不能把受管工具内的边界扩大成整个宿主的保证。
 
-已有 nf-core standalone CLI 的计划/缓存/显式用户运行保留；新 ComputeService 尚无受管 Nextflow controller adapter，模型不能通过该技能的普通 shell/SSH/Docker 路线回退执行。该入口的受管远程运行明确 UNSUPPORTED/NOT_RUN，不能拿 CLI 旧计划哈希冒充新 grant/permit，也不能宣称其全部任务已纳入新的资源硬限制。
+服务器上游分析默认选择适合的 nf-core pipeline 和 Docker。显式授权的 nf-core/Docker 工作流可通过 [nfcore remote](NFCORE_REMOTE.zh-CN.md) 及 DSH 原生权限检查、前台任务执行，复用已有 SSH 别名并校验回传结果。此 standalone 路线保留计划、版本选择和运行记录，但不实现 Python/R ComputeService 的 grant/permit 与全体 Docker 任务的资源、网络、文件系统硬限制。要求这些保证的项目仍须先证明执行条件；无法证明时该执行为 UNSUPPORTED。不得把 CLI 计划哈希视为 grant 或通过此路线绕过既有权限。
 
 可运行 Python/R 代表例在 [examples/remote-compute](../examples/remote-compute/README.md)。完整修改映射、工程/故障测试、审查证据与候选包位置记录在仓库 `docs/REMOTE_COMPUTE_IMPLEMENTATION.zh-CN.md` （dev.6 历史）及 `docs/REMOTE_COMPUTE_AUDITED.zh-CN.md` / `audit/remote-compute-0.10.0-dev.7/`；本文件不把 MOCK 或未运行后端升级成 LIVE_PASS。
 

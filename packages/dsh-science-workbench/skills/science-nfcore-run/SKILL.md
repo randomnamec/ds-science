@@ -5,7 +5,9 @@ description: "调用 Nextflow 执行固定版本的 nf-core 流程，保存实�
 
 # Execute and recover nf-core work
 
-For 0.10.0-dev.6, model-driven execution must use the managed ComputeService permission and monitoring path. This candidate has Python/R adapters but no managed Nextflow controller adapter. Do not launch or resume this CLI through unrestricted shell/SSH/MCP as a fallback. Report managed nf-core execution as UNSUPPORTED and preserve the prepared plan. The commands below describe the existing standalone route for an explicitly authorized human operator; its native job and helper limits do not establish the new project grant or hard resource contract.
+Server upstream work defaults to nf-core with Docker. Use the [foreground remote entry point](../../docs/NFCORE_REMOTE.zh-CN.md) for an explicitly user-authorized nf-core/Docker workflow through DSH's permission-checked native terminal/jobs and the existing exact SSH alias. Preserve the authorized project, data destination and resource/cost scope; a prepared plan or `--execute` flag alone grants no permission. Missing native permission blocks launch. Do not use unrestricted shell/SSH/MCP to evade that restriction.
+
+This standalone Docker route preserves frozen plans, signed software choices and controller/task evidence. It does not implement the Python/R ComputeService grant/permit or aggregate hard resource, filesystem or network isolation contract. If the project requires those hard guarantees and they cannot be demonstrated, report that affected execution UNSUPPORTED and retain the prepared files. Python/R jobs continue through ComputeService. Do not silently downgrade required enforcement because a Docker daemon is reachable.
 
 Use the frozen run directory from `science-nfcore-prepare`. For existing runs, recover their directory, Nextflow run name/session, executor and task IDs before making a new plan. Read [commands and state handling](../science-nfcore/references/commands.md). The invocation helper is the `scripts/nfcore.py` resource of `science-nfcore`.
 
@@ -23,6 +25,8 @@ Call `launch --run-dir DIR --expected-plan-sha256 HASH --execute` through a nati
 
 For SSH/Slurm, prepare and validate paths on the execution host, using user-managed credentials. Track the launcher and scheduler IDs through native jobs plus `science_remote_job` when its approved scope applies. A local PID is not a Slurm job ID. The helper cannot authoritatively cancel, reconnect to or verify remote tasks on its own.
 
+For SSH, use `nfcore remote run --ssh PI --project REMOTE_PROJECT -- <helper-command>`; Docker is always the execution route and preparation defaults to `--profile docker`. Explicit read roots are resolved on the server. `remote setup --execute` uploads only content-pinned helper files; it never installs Docker or pulls runtime images. Reuse an observed compatible runtime image with `--image`, then retain its immutable image ID in the frozen plan. Runtime bootstrap and signed software choices remain explicit real-user operations.
+
 ## Monitor, stop and resume
 
 Use `status --run-dir DIR` and bounded log/trace inspection. A trace can contain failed attempts that were successfully retried; interpret the final process result and latest task outcomes separately from historical failures. If input data or frozen files changed, create a new prepared plan rather than quietly amending the old one.
@@ -36,3 +40,5 @@ The Docker adapter records the unique controller name in `.science-nfcore-runtim
 ## Complete the handoff
 
 Register the frozen plan/inputs and each attempt's result JSON, trace, logs, resource reports, software-version files and selected outputs with `science_artifact`; connect their input IDs. Inspect expected outputs and invoke `science-nfcore-results`. Report execution, artifact completeness and scientific interpretation separately. This skill does not turn an exit code or nf-core's own tests into acceptance of the user's biological conclusion.
+
+Use `nfcore remote collect --ssh PI --project REMOTE_PROJECT --run-dir RELATIVE_RUN --out NEW_LOCAL_DIRECTORY` for result recovery. It transfers published results and run metadata, dereferences only links inside the remote project, verifies every SHA-256 and writes a VERIFIED receipt only after successful SSH exit. Work/cache/raw-input directories stay remote. Use `--include results/SUBDIRECTORY` for selected outputs and `--allow-partial` only when deliberately collecting an incomplete run; partial recovery never establishes successful execution. A failed/interrupted transfer has no VERIFIED receipt and is retried into a new directory.

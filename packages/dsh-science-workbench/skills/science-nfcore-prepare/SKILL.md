@@ -7,6 +7,8 @@ description: "为选定 nf-core pipeline 准备样本表、参考基因组、参
 
 Recover the scientific objective, source files, chosen pipeline and any existing plan before preparing new files. If no pipeline was chosen, use `science-nfcore` first. Use the helper in that skill's `scripts/nfcore.py`; its location follows the native skill resource base.
 
+Server upstream analyses default to an appropriate nf-core pipeline with Docker. `prepare` defaults to the Docker profile; select any additional site profile from the pinned release's documentation. Prepare through `nfcore remote run` on the actual server so input paths, runtime image, daemon, user, version receipt and mounts describe the executor. Plan local result recovery alongside the remote output contract.
+
 For the Docker route, use `docker run --project PROJECT -- <helper-command>` from the [Docker guide](../../docs/NFCORE_DOCKER.zh-CN.md). Prepare inside that runtime so the plan records the actual image ID, daemon, user and mounts. Choose a Docker-compatible release/profile and declare outside data/reference directories with `--read-root`; Docker cannot see arbitrary host files. Keep the runtime's project-local cache. A host-prepared 0.7.0 plan needs a new Docker preparation rather than editing its hash or provenance.
 
 1. Resolve a deliberate release to an immutable commit with `inspect`. Read that commit's usage, parameter schema and output documentation. Use the release's Nextflow compatibility and supported executor/container profiles. Do not silently update to a branch or substitute a pipeline because an executable is missing.

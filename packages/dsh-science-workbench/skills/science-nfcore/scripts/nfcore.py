@@ -527,6 +527,8 @@ def parser():
     commands.add_parser("list", help="Invoke the installed nf-core live pipeline catalogue")
     docker = commands.add_parser("docker", help="Run the tools inside the bundled Docker runtime")
     docker.add_argument("docker_args", nargs=argparse.REMAINDER)
+    remote = commands.add_parser("remote", help="Use an existing SSH alias for server-side Docker workflows and verified result recovery")
+    remote.add_argument("remote_args", nargs=argparse.REMAINDER)
     versions = commands.add_parser("versions")
     versions.add_argument("--pipeline",required=True)
     versions.add_argument("--revision",required=True)
@@ -550,7 +552,7 @@ def parser():
             sub.add_argument("--inspection", required=True)
             sub.add_argument("--params", required=True)
             sub.add_argument("--run-dir", required=True)
-            sub.add_argument("--profile", required=True)
+            sub.add_argument("--profile", default="docker")
             sub.add_argument("--config", action="append", default=[])
             sub.add_argument("--path-param", action="append", default=[])
             sub.add_argument("--expect", action="append", required=True)
@@ -573,6 +575,9 @@ def main():
     if args.command == "docker":
         from docker_runtime import main as docker_main
         return docker_main(args.docker_args)
+    if args.command == "remote":
+        from remote import main as remote_main
+        return remote_main(args.remote_args)
     if getattr(args, "delimiter", None) == "tab":
         args.delimiter = "\t"
     if args.command == "catalog":

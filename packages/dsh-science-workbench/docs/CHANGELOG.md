@@ -1,3 +1,11 @@
+# 0.10.0-dev.27 服务器 nf-core / Docker 与结果回传
+
+- 服务器上游分析默认选择适合的官方 nf-core pipeline 和 Docker profile。
+- 增加复用既有 OpenSSH 别名的前台 remote doctor/setup/run，以及内容寻址 helper 部署。
+- remote collect 流式回传 published 结果与固定运行证据，逐文件校验 SHA-256，保留远端 work/cache。
+- 保留版本、原生任务权限、固定计划与恢复检查；standalone Docker 不冒充 ComputeService 硬隔离。
+- 新增远端传输测试与 CI；PI Docker 入口、合成结果回传已实测，真实测序 pipeline 未在本次启动。
+
 # 0.10.0-dev.8 提交准入竞态修复候选
 
 - 独立封包复核发现 dev.7 的 SUBMITTING/NOT_FOUND 可提前释放资源，保留 dev.7 包/缺陷证据并使用新版本修复。

@@ -7,6 +7,8 @@ description: "解读 nf-core / Nextflow 的 MultiQC、trace、pipeline_info 与�
 
 Recover the original objective, design table, exact pipeline commit, parameters, profile/config, reference versions and execution attempt. Use the recorded run directory, not a guessed latest folder. The helper's `status` output is an inventory and execution summary; it does not validate biological claims. Load only the relevant output guide from the pinned pipeline inspection.
 
+Recover server results with the verified `nfcore remote collect` command into a new local project directory. Check `transfer-receipt.json` is VERIFIED and tie it to `transfer-manifest.json`, the original SSH alias/run directory, frozen plan hash and per-file SHA-256. Register the actual local files with their execution provenance for downstream analysis. A successful copy of partial outputs or a synthetic fixture does not make the upstream workflow complete. Retain remote work/cache unless the user separately requests cleanup.
+
 For Docker runs also recover the plan's runtime image ID, architecture, mounts and the controller dispatch record. A successful infrastructure smoke test only proves its tiny Nextflow task, schema call, mounting and cache reuse; it does not validate the selected scientific pipeline, all of its container images, or the user's dataset.
 
 Separate four questions:

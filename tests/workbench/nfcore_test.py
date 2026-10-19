@@ -21,6 +21,8 @@ STUB = r'''
 import json,os,sys,time
 from pathlib import Path
 args=sys.argv[1:]
+if Path(sys.argv[0]).name=='java' and args==['-version']:
+ print('openjdk version "21.0.0"');sys.exit(0)
 if args in [['-version'],['--version']]:
  print('Nextflow version 25.10.0' if Path(sys.argv[0]).name=='nextflow' else 'nf-core 4.1.0');sys.exit(0)
 if Path(sys.argv[0]).name=='nf-core':
@@ -75,7 +77,7 @@ class NfcoreContracts(unittest.TestCase):
         self.sheet.write_text('sample,fastq_1,fastq_2\nsample_a,"'+self.fastq1.name+'",'+self.fastq2.name+'\n')
         self.bin = self.directory / "bin"
         self.bin.mkdir()
-        for name in ["nextflow", "nf-core"]:
+        for name in ["nextflow", "nf-core", "java"]:
             path = self.bin / name
             path.write_text("#!" + sys.executable + "\n" + STUB)
             path.chmod(0o755)
