@@ -59,6 +59,8 @@ test('Update now renews an expired CSRF token before installing the checked comm
   assert.equal(f.panel().props['data-status'],'UPDATING');
   assert.equal(f.requests.at(-2).method,'GET');assert.equal(f.requests.at(-1).method,'POST');
   assert.notEqual(f.requests.at(-1).body.csrf,expired);assert.equal(f.requests.at(-1).body.revision,next);
+  // Receipt persistence is real async I/O; event-loop turns do not settle it.
+  await f.updater.installing;
   await f.poll();assert.equal(f.panel().props['data-status'],'RESTART_REQUIRED');
 });
 
@@ -91,13 +93,14 @@ test('a refreshed target requires a new click and never installs the superseded 
 test('a lost POST response polls the successful install without resubmitting',async t=>{
   const f=await fixture(t,{transport:async(path,options,send)=>{const response=await send(path,options);if(options.method==='POST')throw TypeError('lost response');return response;}});
   await f.click();assert.equal(f.panel().props['data-status'],'UNKNOWN');assert.equal(f.calls.length,1);
+  await f.updater.installing;
   await f.poll();assert.equal(f.panel().props['data-status'],'RESTART_REQUIRED');assert.equal(f.requests.filter(req=>req.method==='POST').length,1);
 });
 
 test('an HTTP 500 or malformed successful POST remains uncertain and only queries status',async t=>{
   for(const response of [()=>new Response('unavailable',{status:500}),()=>new Response('invalid JSON',{status:202}),()=>new Response('{}',{status:202})]){
     const f=await fixture(t,{transport:async(path,options,send)=>{const result=await send(path,options);return options.method==='POST'?response():result;}});
-    await f.click();assert.equal(f.panel().props['data-status'],'UNKNOWN');await f.click();
+    await f.click();assert.equal(f.panel().props['data-status'],'UNKNOWN');await f.updater.installing;await f.click();
     assert.equal(f.panel().props['data-status'],'RESTART_REQUIRED');assert.equal(f.calls.length,1);assert.equal(f.requests.filter(req=>req.method==='POST').length,1);
   }
 });
