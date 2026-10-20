@@ -1,6 +1,10 @@
 /* Shared interface styling for the standalone Python and R plotting studios.
    Figure images, SVG content and chart palettes are controlled by the engines. */
 :root{--b:var(--science-line);--p:var(--science-accent);--bs-body-bg:var(--science-paper);--bs-body-color:var(--science-ink);--bs-border-color:var(--science-line)}
+.science-data-recommendations{border:1px solid var(--science-line);padding:16px 20px;margin:0 0 24px;background:var(--science-surface);font-size:13px;min-width:0;overflow-wrap:anywhere}
+.science-data-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.science-data-heading strong{flex:1;min-width:180px;font-weight:600}
+.science-data-picker{position:relative;overflow:hidden;display:inline-flex;border:1px solid var(--science-line);padding:6px 10px;cursor:pointer}.science-data-picker input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.science-data-picker:focus-within{outline:2px solid var(--science-accent);outline-offset:2px}.science-data-status{margin:8px 0;color:var(--science-muted)}.science-data-note{color:var(--science-muted);font-size:12px}.science-data-recommendations details p{margin:6px 0}.science-data-links{display:flex;gap:8px;flex-wrap:wrap}.science-data-links a{border:1px solid var(--science-line);padding:5px 10px;text-decoration:none}.studio-data-recommendations{margin:8px 18px}.science-help-card.science-recommended{border-color:var(--science-accent)}.science-recommendation-badge{color:var(--science-accent)!important}.science-recommendation-reason{font-size:12px!important;color:var(--science-accent)!important;margin-top:8px!important}
 body{background:var(--science-paper);color:var(--science-ink);font-family:var(--science-font);line-height:1.6}
 header,.navbar{background:var(--science-paper);color:var(--science-ink);border-color:var(--science-line)}
 header h1,.navbar-brand,h2{font-family:var(--science-heading);font-weight:500;color:var(--science-ink)}
@@ -32,3 +36,50 @@ pre{background:var(--science-tint);color:var(--science-ink);border-color:var(--s
 .alert{background:var(--science-tint);color:var(--science-ink);border:1px solid var(--science-line);border-left-width:3px;border-radius:var(--science-radius)}
 .alert-success{border-left-color:var(--science-accent)}.alert-warning{border-left-color:var(--science-warning)}.alert-danger{border-left-color:var(--science-danger)}
 .nav-tabs>li>a,.nav-tabs>li.active>a,.nav-tabs>li.active>a:focus,.nav-tabs>li.active>a:hover{color:var(--science-ink);background:var(--science-surface);border-color:var(--science-line);border-radius:var(--science-radius)}
+
+/* Guide-style spacing and navigation; chart rendering stays engine-owned. */
+[hidden]{display:none!important}
+body{margin:0}
+body>header{padding:22px 28px;border-bottom:1px solid var(--science-line)}
+body>header h1{font-size:20px;letter-spacing:-.5px;font-weight:500}
+.studio-navigation{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;padding:14px 28px;border-bottom:1px solid var(--science-line);color:var(--science-muted);font-size:11px}
+.studio-navigation a{text-decoration:none;color:var(--science-muted)}
+.studio-navigation a:hover{color:var(--science-accent)}
+.studio-navigation #plottie_loaded_badge{flex:1;min-width:140px;font-weight:400}
+.studio-render-toolbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;padding:14px 28px;background:var(--science-paper);border-bottom:1px solid var(--science-line)}
+.studio-render-toolbar .studio-run-button{min-height:40px;padding:9px 20px;background:var(--science-accent);color:var(--science-paper);border-color:var(--science-accent);font-size:13px}
+.studio-render-toolbar .studio-run-button:hover{filter:brightness(.9)}
+.studio-render-toolbar .studio-run-button:disabled{cursor:wait;opacity:.6}
+.studio-auto{display:flex;align-items:center;gap:8px;margin:0;font-size:12px;font-weight:400;white-space:nowrap}
+.studio-auto input{width:auto;margin:0}
+#studio-render-status{flex:1;min-width:180px;font-size:12px;color:var(--science-muted)}
+.studio-render-toolbar[data-state=error] #studio-render-status{color:var(--science-danger)}
+.studio-preview-placeholder{display:grid;place-items:center;min-height:240px;padding:24px;text-align:center;color:var(--science-muted);border:1px dashed var(--science-line);font-size:13px}
+.wrap .card{scroll-margin-top:96px}
+.wrap{padding:24px;gap:24px}
+.side{padding:18px 20px}
+.side details{padding:12px 0}
+.side summary{font-weight:500;font-size:13px}
+.side label{font-weight:400;line-height:1.6;margin-top:10px}
+.side input:not([type=checkbox]):not([type=radio]):not([type=color]),.side select{padding:8px 10px}
+.card{padding:20px;min-width:0}
+.card h3{font-weight:500;margin-bottom:16px}
+.seg button{border:1px solid var(--science-line)}
+.seg button.on{color:var(--science-accent)}
+body.studio-hub{height:100dvh;overflow:hidden}
+.studio-hub *{font-family:inherit}
+.studio-hub>.hub-topbar{flex:none;padding:20px 28px}
+.hub-topbar .science-help-back{margin:0}
+.hub-topbar .hub-templates{margin-left:auto;padding:4px 0;border:0;font-size:11px;color:var(--science-muted)}
+.studio-hub>.science-help{flex:1;height:auto;min-height:0}
+.studio-hub .science-help-heading{display:block;background:var(--science-paper);border:0}
+.studio-hub .science-help-heading h2{font-size:32px}
+.studio-hub .science-help-heading p{max-width:350px}
+.studio-hub .science-help-card{color:var(--science-ink);text-decoration:none}
+.studio-hub .science-help-card:hover{background:var(--science-paper)}
+.studio-hub .science-help-card:focus-visible{outline:2px solid var(--science-accent);outline-offset:-4px}
+.studio-hub .main{min-height:0}
+@media(min-width:1100px){.wrap{grid-template-columns:minmax(300px,350px) minmax(0,1fr)}.side{max-height:calc(100dvh - 175px)}.main{gap:24px}}
+@media(max-width:760px){body>header{padding:20px;flex-direction:column;align-items:flex-start;gap:8px}.studio-navigation{padding:14px 20px}.wrap{padding:16px;gap:16px}.side{max-height:none}.main{gap:16px}.card{padding:16px}.studio-hub>.hub-topbar{flex-direction:row;align-items:center}.studio-hub .side{max-height:38vh}.studio-hub .main{overflow:auto;display:block}.studio-hub .content{overflow:visible}.studio-hub .recent-banner.show{flex-wrap:wrap}}
+@media(max-width:440px){.studio-hub .science-help-heading h2{font-size:28px}}
+@media(max-width:760px){.studio-render-toolbar{padding:12px 16px;gap:8px 16px}#studio-render-status{flex-basis:100%;min-width:0}.wrap .card{scroll-margin-top:128px}}

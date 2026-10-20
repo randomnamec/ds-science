@@ -287,8 +287,8 @@ node packages/dsh-science-workbench/bin/science.mjs figure ingest \\
       },
     };
     const copy={
-      en:{title:'How to use',intro:'Choose a workflow. Bring your data. Start with a clear question.',workflows:'Analysis workflows',open:'Open example',back:'All workflows',prompt:'Prompt',inputs:'Data & inputs',tools:'Tools & methods',outputs:'Deliverables',tutorial:'Plotting tutorials & practical examples',copy:'Copy prompt',copied:'Copied. Paste into the conversation and replace the <…> placeholders.',manual:'Select the prompt and press Ctrl+C / ⌘C to copy it.',toolNote:'Bundled methods and workflow helpers; software dependencies are checked for the chosen analysis.',headerTitle:'Browse analysis, plotting and reporting examples',cover:'illustration',language:'Help language'},
-      zh:{title:'如何使用',intro:'选择分析场景，准备数据，从一个清晰的问题开始。',workflows:'分析场景',open:'打开示例',back:'全部分析场景',prompt:'提示词',inputs:'数据与材料',tools:'可用工具与方法',outputs:'预期产物',tutorial:'绘图教程与实战例子',copy:'复制提示词',copied:'已复制，请粘贴到对话框并替换 <…> 中的内容。',manual:'请选中提示词，按 Ctrl+C / ⌘C 复制。',toolNote:'工作台技能与流程工具；具体分析使用前需核对软件依赖。',headerTitle:'查看分析、绘图和报告的使用示例',cover:'简笔画封面',language:'帮助页语言'},
+      en:{title:'How to use',intro:'View data requirements, examples and outputs for each analysis type.',workflows:'Analysis workflows',open:'Open example',back:'All workflows',prompt:'Prompt',inputs:'Data & inputs',tools:'Tools & methods',outputs:'Deliverables',tutorial:'Plotting tutorials & practical examples',copy:'Copy prompt',copied:'Copied. Paste into the conversation and replace the <…> placeholders.',manual:'Select the prompt and press Ctrl+C / ⌘C to copy it.',toolNote:'Bundled methods and workflow helpers; software dependencies are checked for the chosen analysis.',headerTitle:'Browse analysis, plotting and reporting examples',cover:'illustration',language:'Help language'},
+      zh:{title:'如何使用',intro:'按分析类型查看数据要求、操作示例和输出内容。',workflows:'分析场景',open:'打开示例',back:'全部分析场景',prompt:'提示词',inputs:'数据与材料',tools:'可用工具与方法',outputs:'预期产物',tutorial:'绘图教程与实战例子',copy:'复制提示词',copied:'已复制，请粘贴到对话框并替换 <…> 中的内容。',manual:'请选中提示词，按 Ctrl+C / ⌘C 复制。',toolNote:'工作台技能与流程工具；具体分析使用前需核对软件依赖。',headerTitle:'查看分析、绘图和报告的使用示例',cover:'简笔画封面',language:'帮助页语言'},
     };
     const languageKey='science-workbench:help-language',languageEvent='science-help-language';
     let memoryLanguage=null;
@@ -484,6 +484,15 @@ node packages/dsh-science-workbench/bin/science.mjs figure ingest \\
       ['plot-enrichment-bar','Enrich Bar','富集条形'],
       ['plot-wgcna','WGCNA','WGCNA 网络'],
     ];
+    const shinyCards=[
+      [12,'Differential expression, thresholds and gene labels.','调整差异表达阈值、散点配色与基因标签。'],
+      [10,'Explore sample groups, axes and confidence ellipses.','查看样本分组，调整坐标轴与置信椭圆。'],
+      [10,'Arrange clusters, annotations and expression colors.','调整聚类、样本注释与表达量色阶。'],
+      [10,'Refine enrichment curves and gene set comparisons.','调整富集曲线与基因集比较的展示方式。'],
+      [10,'Compare pathways with dot size, color and order.','用气泡大小、颜色与排序展示通路富集。'],
+      [10,'Refine pathway bars, labels and comparison layouts.','调整通路条形、文字标签与双向比较布局。'],
+      [10,'Explore co-expression modules and trait relationships.','查看共表达模块，调整模块与性状关系图。'],
+    ];
     const shinyLabels={
       en:{
         tab:'Science · Shiny Studio',
@@ -496,6 +505,7 @@ node packages/dsh-science-workbench/bin/science.mjs figure ingest \\
         hub:'72-Template Hub',
         external:'Open in Browser',
         starting:'Starting the interactive plotting studio…',
+        title:'Plot settings',intro:'Choose a plot type to view templates and edit parameters.',families:'Plot families',back:'All plot families',templates:'templates',failed:'The studio could not be started. Try again.',retry:'Try again',resume:'Continue with your latest figure',
         reopenHint:'Tip: You can re-open Shiny Studio anytime via the "Shiny Studio" header button or open_shiny_studio.command in your output folder.',
       },
       zh:{
@@ -509,6 +519,7 @@ node packages/dsh-science-workbench/bin/science.mjs figure ingest \\
         hub:'72 模板总览',
         external:'浏览器新窗口打开',
         starting:'正在启动交互调参工作台…',
+        title:'图形调参',intro:'选择图形类型，查看模板并调整参数。',families:'图形类型',back:'全部图形类型',templates:'套模板',failed:'工作台暂时无法启动，请重试。',retry:'重新连接',resume:'继续调整最近的图形',
         reopenHint:'提示：后续可随时点击右上角「Shiny 调参」按钮，或双击输出目录中的 open_shiny_studio.command 重新打开。',
       },
     };
@@ -544,7 +555,7 @@ node packages/dsh-science-workbench/bin/science.mjs figure ingest \\
             method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
             body:JSON.stringify({action,...extra,csrf}),
           });
-          if(!res.ok)return state;
+          if(!res.ok)return {...state,status:'FAILED'};
           const data=await res.json();
           if(typeof data?.csrf==='string')csrf=data.csrf;
           const render=data?.render??state.render;
@@ -556,7 +567,8 @@ node packages/dsh-science-workbench/bin/science.mjs figure ingest \\
             hubUrl:data?.hubUrl??data?.hub_url??render?.hub_url??state.hubUrl,
             promptOpen:false,
           });
-        }catch{}
+          return {...state,datasetId:data.dataset_id??null};
+        }catch{return {...state,status:'FAILED'};}
         return state;
       };
       const loop=session=>{
@@ -587,37 +599,92 @@ node packages/dsh-science-workbench/bin/science.mjs figure ingest \\
       const [language]=useLanguage();return createElement('span',null,shinyLabels[language].tab);
     }
     function ShinyStudioPane({scienceSessionId}) {
-      const [language]=useLanguage(),state=useSyncExternalStore(shinyStudio.subscribe,shinyStudio.getSnapshot);
+      const [language,setLanguage]=useLanguage(),state=useSyncExternalStore(shinyStudio.subscribe,shinyStudio.getSnapshot);
       const [activeSkill,setActiveSkill]=useState(null),[showHub,setShowHub]=useState(false);
+      const [connection,setConnection]=useState('IDLE'),[retry,setRetry]=useState(0);
+      const [data,setData]=useState(null),[dataStatus,setDataStatus]=useState('CHECKING'),[dataError,setDataError]=useState('');
+      const [selectedData,setSelectedData]=useState(null),[datasetId,setDatasetId]=useState(null);
+      const dataRequest=useRef(0);
+      const scroller=useRef(null),heading=useRef(null),lastCard=useRef(null),galleryScroll=useRef(0);
       const labels=shinyLabels[language];
-      useEffect(()=>{shinyStudio.ensure({},scienceSessionId);},[scienceSessionId]);
+      const detail=Boolean(activeSkill||showHub);
+      const inspectData=async(file)=>{
+        const generation=++dataRequest.current;setDataStatus('CHECKING');setDataError('');
+        try{
+          const query='?session='+encodeURIComponent(scienceSessionId)+(file?'&source='+encodeURIComponent(file.source)+'&path='+encodeURIComponent(file.path):'');
+          const response=await fetch('/science/workspace/plot-recommendations'+query,{credentials:'same-origin'}),result=await response.json();
+          if(generation!==dataRequest.current)return;
+          if(!response.ok)throw Error(result.error||'DATA_CHECK_FAILED');
+          setData(result);setDataError(result.error||'');setDataStatus('READY');
+        }catch(error){if(generation===dataRequest.current){setDataStatus('FAILED');setDataError(error.message);}}
+      };
+      useEffect(()=>{
+        if(detail)return;
+        inspectData();
+        const refresh=()=>inspectData();window.addEventListener('focus',refresh);window.addEventListener('science-plot-data',refresh);
+        return()=>{++dataRequest.current;window.removeEventListener('focus',refresh);window.removeEventListener('science-plot-data',refresh);};
+      },[detail,scienceSessionId]);
+      useEffect(()=>{
+        if(!detail)return;
+        let stopped=false;setConnection('STARTING');setDatasetId(null);
+        shinyStudio.ensure(activeSkill?{skill:activeSkill,...selectedData?{dataPath:selectedData.path,dataSource:selectedData.source}:{}}:{},scienceSessionId).then(result=>{
+          if(!stopped){setDatasetId(result.datasetId||null);setConnection(['READY','OPENED'].includes(result.status)?'READY':'FAILED');}
+        });
+        return()=>{stopped=true;};
+      },[activeSkill,showHub,scienceSessionId,retry,selectedData]);
+      useEffect(()=>{
+        if(detail)heading.current?.focus({preventScroll:true});
+        else {scroller.current?.scrollTo({top:galleryScroll.current,behavior:'instant'});scroller.current?.querySelector('[data-plot-skill="'+lastCard.current+'"]')?.focus({preventScroll:true});}
+      },[detail]);
+      useEffect(()=>{setActiveSkill(null);setShowHub(false);setData(null);setSelectedData(null);setDatasetId(null);},[scienceSessionId]);
       const baseHub=state.hubUrl||'http://127.0.0.1:8780/';
-      const chosenSkill=activeSkill||state.render?.skill_id||'plot-volcano';
-      const tplQuery=state.render?.template_id&&(!activeSkill||activeSkill===state.render.skill_id)?'&tpl='+encodeURIComponent(state.render.template_id):'';
-      const targetUrl=showHub?baseHub:(baseHub.replace(/\/$/,'')+'/studio/'+chosenSkill+'/?autoload=1'+tplQuery);
-      return createElement('div',{className:'science-shiny-pane'},
+      const skill=shinySkills.find(item=>item[0]===activeSkill);
+      const tplQuery=state.render?.template_id&&activeSkill===state.render.skill_id?'&tpl='+encodeURIComponent(state.render.template_id):'';
+      const targetUrl=showHub?baseHub+'?view=templates':(baseHub.replace(/\/$/,'')+'/studio/'+activeSkill+'/?autoload=1'+(datasetId?'&dataset='+encodeURIComponent(datasetId):tplQuery+(data?.report?'&example=1':'')));
+      const open=(id,useData=false)=>{galleryScroll.current=scroller.current?.scrollTop??0;lastCard.current=id;setConnection('STARTING');setSelectedData(useData?data.file:null);setActiveSkill(id);};
+      const recommendations=dataStatus==='READY'?data?.report?.recommendations??[]:[];
+      const zh=language==='zh';
+      return createElement('div',{className:'science-shiny-pane'+(detail?' science-shiny-detail':''),lang:language},
         createElement('link',{rel:'stylesheet',href:'/science/workspace/help.css'}),
-        createElement('div',{className:'science-shiny-toolbar'},
-          createElement('div',{className:'science-shiny-skills'},
-            ...shinySkills.map(([id,enName,zhName])=>createElement('button',{
-              key:id,type:'button',
-              className:'science-shiny-skill-btn'+(!showHub&&chosenSkill===id?' active':''),
-              onClick:()=>{setShowHub(false);setActiveSkill(id);},
-            },language==='en'?enName:zhName)),
-            createElement('button',{
-              type:'button',
-              className:'science-shiny-skill-btn'+(showHub?' active':''),
-              onClick:()=>setShowHub(true),
-            },labels.hub)),
-          createElement('a',{
-            className:'science-shiny-ext-link',
-            href:targetUrl,target:'_blank',rel:'noopener noreferrer',
-          },labels.external)),
-        createElement('iframe',{
-          title:readLanguage()==='en'?'Science · Figure recreation':'Science · 美图复现',
-          src:targetUrl,
-          style:{display:'block',flex:1,width:'100%',height:'100%',minHeight:0,border:0},
-        }));
+        detail?createElement(Fragment,null,
+          createElement('div',{className:'science-shiny-toolbar'},
+            createElement('button',{type:'button',className:'science-help-back',onClick:()=>{setActiveSkill(null);setShowHub(false);}},createElement(Arrow,{back:true}),labels.back),
+            createElement('h2',{ref:heading,tabIndex:-1},showHub?labels.hub:skill?.[language==='en'?1:2]),
+            createElement('a',{className:'science-shiny-ext-link',href:targetUrl,target:'_blank',rel:'noopener noreferrer'},labels.external)),
+          connection==='READY'?createElement('iframe',{key:targetUrl,title:showHub?labels.hub:skill?.[language==='en'?1:2],src:targetUrl}):
+            createElement('div',{className:'science-shiny-loading',role:'status'},connection==='FAILED'?labels.failed:labels.starting,
+              connection==='FAILED'&&createElement('button',{type:'button',onClick:()=>setRetry(value=>value+1)},labels.retry))):
+          createElement('div',{ref:scroller,className:'science-help science-shiny-gallery'},
+            createElement('div',{className:'science-help-topbar'},
+              createElement('div',{className:'science-help-language',role:'group','aria-label':copy[language].language},
+                createElement('button',{type:'button','aria-label':'English','aria-pressed':language==='en',onClick:()=>setLanguage('en')},'EN'),
+                createElement('span',{'aria-hidden':true},'/'),
+                createElement('button',{type:'button','aria-label':'中文','aria-pressed':language==='zh',onClick:()=>setLanguage('zh')},'中文')),
+              createElement('span',{className:'science-help-eyebrow'},'SCIENCE / SHINY STUDIO')),
+            createElement('header',{className:'science-help-heading'},createElement('h2',null,labels.title),createElement('p',null,labels.intro),
+              createElement('div',{className:'science-shiny-gallery-actions'},
+                createElement('button',{type:'button',onClick:()=>{galleryScroll.current=scroller.current?.scrollTop??0;setConnection('STARTING');setShowHub(true);}},labels.hub),
+                state.render?.template_id&&createElement('button',{type:'button',onClick:()=>open(state.render.skill_id)},labels.resume+' · '+state.render.template_id))),
+            createElement('section',{className:'science-data-recommendations','aria-label':zh?'数据图形推荐':'Plots for your data'},
+              createElement('div',{className:'science-data-heading'},createElement('strong',null,zh?'当前数据推荐':'Plots for your data'),
+                createElement('button',{type:'button',onClick:()=>inspectData(data?.file)},zh?'重新检查':'Check again')),
+              data?.files?.length>0&&createElement('label',null,zh?'数据表 ':'Table ',createElement('select',{'aria-label':zh?'用于推荐的数据表':'Data table for recommendations',value:JSON.stringify(data.file),onChange:event=>inspectData(JSON.parse(event.target.value))},...data.files.map(file=>createElement('option',{key:JSON.stringify(file),value:JSON.stringify(file)},(file.source==='local'?'':file.source+' · ')+file.path)))),
+              createElement('p',{role:'status'},dataStatus==='CHECKING'?(zh?'正在检查工作区表格…':'Checking workspace tables…'):dataError?(zh?'数据检查未完成：':'Data check failed: ')+dataError:recommendations.length?(zh?'已识别 '+recommendations.length+' 类可用图形，点击推荐卡片载入当前数据。':recommendations.length+' plot families match. Open a recommended card to load this table.'):(zh?'未发现匹配的表格。可选择工作区中的 CSV / TSV，或进入调参页上传数据。':'No matching table found. Select a CSV / TSV in the workspace, or upload one in an editor.')),
+              data?.report&&createElement('details',null,createElement('summary',null,zh?'识别依据与输入要求':'Matching details and input requirements'),
+                createElement('p',null,zh?'按列名与前 500 行识别；生成时校验完整数据。请核对分组、归一化与实验设计。':'Matching uses column names and up to 500 rows; rendering validates the full table. Check groups, normalization and experimental design.'),
+                ...[...recommendations,...data.report.unavailable??[]].map(item=>createElement('p',{key:item.skill_id},(zh?item.label:item.label_en)+'：'+(zh?item.reason:item.reason_en),...(item.warnings||[]).map((warning,index)=>createElement('span',{key:index,className:'science-data-note'},' '+warning)))))),
+            createElement('nav',{className:'science-help-gallery','aria-label':labels.families},...shinySkills.map(([id,enName,zhName],index)=>{
+              const [count,enDescription,zhDescription]=shinyCards[index];
+              const rec=recommendations.find(item=>item.skill_id===id);
+              return createElement('button',{type:'button',className:'science-help-card'+(rec?' science-recommended':''),style:{order:rec?0:1},key:id,'data-plot-skill':id,onClick:()=>open(id,Boolean(rec))},
+                createElement('span',{className:'science-help-cover'},createElement('img',{src:'/science/workspace/plot-covers/'+id+'.png',alt:'',loading:'lazy'})),
+                createElement('span',{className:'science-help-caption'},
+                  createElement('span',{className:'science-help-card-heading'},createElement('h3',null,language==='en'?enName:zhName),createElement(Arrow,{})),
+                  createElement('p',null,language==='en'?enDescription:zhDescription),
+                  createElement('span',{className:'science-help-tags'},rec&&createElement('span',{className:'science-recommendation-badge'},zh?'当前数据可用':'Matches your data'),createElement('span',null,count+' '+labels.templates),createElement('span',null,'Python / R')),
+                  rec&&createElement('p',{className:'science-recommendation-reason'},zh?rec.reason:rec.reason_en),
+                  createElement('span',{className:'science-help-index'},String(index+1).padStart(2,'0'))));
+            }))));
     }
     function OpenShinyStudio({openShiny,scienceSessionId}) {
       const [language]=useLanguage(),state=useSyncExternalStore(shinyStudio.subscribe,shinyStudio.getSnapshot);
@@ -635,7 +702,7 @@ node packages/dsh-science-workbench/bin/science.mjs figure ingest \\
           className:'science-shiny-header-btn',
           'data-ready':hasRender,
           title:hasRender?`${labels.buttonTitle} (${state.render.template_id})`:labels.buttonTitle,
-          onClick:()=>{shinyStudio.open({skill:state.render?.skill_id,templateId:state.render?.template_id},scienceSessionId);openShiny();},
+          onClick:()=>{window.dispatchEvent(new Event('science-plot-data'));openShiny();},
           style:{font:'inherit',fontSize:12,color:'inherit',background:'transparent',border:'1px solid currentColor',borderRadius:2,padding:'4px 9px',cursor:'pointer',display:'inline-flex',alignItems:'center',gap:5,whiteSpace:'nowrap'},
         },
           hasRender&&createElement('span',{style:{width:6,height:6,borderRadius:'50%',background:'var(--science-accent,#55745d)',display:'inline-block'}}),

@@ -50,7 +50,7 @@
     "@deepseek-ai/dsh-mcp-client": "0.2.1-rc.2"
   },
   "scripts": {
-    "test:workbench-ui": "node --test tests/workbench/ui-lifecycle.test.mjs",
+    "test:workbench-ui": "node --test tests/workbench/ui-lifecycle.test.mjs tests/workbench/shiny-gallery.test.mjs tests/workbench/studio-controls.test.mjs tests/workbench/plot-data.test.mjs",
     "test:workbench-ui-native": "node tests/workbench/ui-native.mjs",
     "test:workspace-native": "node tests/workbench/workspace-native.mjs",
     "test:usage-help-browser": "node tests/workbench/usage-help-host-browser.mjs",
