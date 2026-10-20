@@ -23,3 +23,5 @@ jobs:
         run: python tests/workbench/nfcore_docker_test.py
       - name: SSH dispatch and verified result streaming
         run: python tests/workbench/nfcore_remote_test.py
+      - name: Run telemetry and actual task code
+        run: python tests/workbench/run_monitor_test.py

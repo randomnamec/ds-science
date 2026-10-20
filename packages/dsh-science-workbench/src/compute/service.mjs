@@ -13,6 +13,7 @@ import { WSLBackend } from './wsl.mjs';
 import { SSHBackend } from './ssh.mjs';
 import { SlurmBackend } from './slurm.mjs';
 import { ColabBackend } from './colab.mjs';
+import { cleanMetrics } from './monitor.mjs';
 import { createSSHConfiguration, deploySSHRunner } from './ssh-setup.mjs';
 import { checkGrant, grantValid, runtime, safeOutput, terminalStates, trustedUser, workspaceBoundary, observeHealth } from './policy.mjs';
 
@@ -278,7 +279,7 @@ export class ComputeService{
       const confirmed=terminalStates.has(o.status)&&o.supervised===true&&o.termination_confirmed===true&&(o.status!=='COMPLETED'||o.exit_code===0);
       const activity={...o,cpu_active:o.cpu_active===true||Number(o.signals?.CPUUsageNSec)>Number(job.observation?.signals?.CPUUsageNSec??Infinity)};
       const health=observeHealth(job.health,activity,{time:this.clock()});
-      this.store.update(job.id,job.project,{observation:o,health,monitoring_failures:0,status:terminalStates.has(o.status)&&!confirmed?'RECOVERY_REQUIRED':o.status,next_poll_at:this.clock()+job.health_interval_seconds*1000,last_observed:now(),reservation:confirmed?'RELEASED':'HELD',termination_confirmed:confirmed,...this.clock()-(job.summary_at??0)>=900000?{summary_at:this.clock(),summary:{status:o.status,health:health.status,at:now(),maximum_check_interval_seconds:job.health_interval_seconds}}:{}},'trusted-monitor');
+      this.store.update(job.id,job.project,{observation:o,host_metrics:cleanMetrics(result.host_metrics),health,monitoring_failures:0,status:terminalStates.has(o.status)&&!confirmed?'RECOVERY_REQUIRED':o.status,next_poll_at:this.clock()+job.health_interval_seconds*1000,last_observed:now(),reservation:confirmed?'RELEASED':'HELD',termination_confirmed:confirmed,...this.clock()-(job.summary_at??0)>=900000?{summary_at:this.clock(),summary:{status:o.status,health:health.status,at:now(),maximum_check_interval_seconds:job.health_interval_seconds}}:{}},'trusted-monitor');
     }
   }
   async status(scope,id){const job=this.getJob(scope,id);if(!job.remote_id)return this.reconcile(scope,id);let batch=[job];if(this.backend(job.backend_id).type==='slurm'){const projects=this.store.db.prepare("SELECT DISTINCT project FROM records WHERE kind='compute-job'").all();batch=projects.flatMap(p=>this.store.all(p.project,'compute-job')).filter(j=>j.backend_id===job.backend_id&&j.remote_id&&j.reservation!=='RELEASED');if(!batch.some(j=>j.id===job.id))batch.push(job);}await this.pollJobs(job.backend_id,batch);return this.getJob(scope,id);}

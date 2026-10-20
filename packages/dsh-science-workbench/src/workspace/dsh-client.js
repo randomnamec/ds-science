@@ -5,6 +5,7 @@ window.__ModuleLoader__.load({
     const { createElement, Fragment, useEffect, useRef, useState, useSyncExternalStore } = require('react');
     const provider='dsh-science-workbench',kind='science-workspace';
     const helpProvider='dsh-science-workbench-help',helpKind='science-usage-help';
+    const monitorProvider='dsh-science-workbench-monitor',monitorKind='science-compute-monitor';
     const updates=(()=>{
       let state={status:'IDLE',current:null,latest:null},csrf=null,timer=null,checking=null,posting=false,abort=new AbortController();
       const listeners=new Set(),publish=value=>{state=value;for(const listener of listeners)listener();};
@@ -668,6 +669,32 @@ node packages/dsh-science-workbench/bin/science.mjs figure ingest \\
                 },
               },labels.openNow)))));
     }
+    function ComputeMonitorPane({scienceSessionId}) {
+      return createElement('iframe',{title:'Science · 算力与流程',src:'/science/workspace/monitor?session='+encodeURIComponent(scienceSessionId),
+        allowFullScreen:true,style:{display:'block',width:'100%',height:'100%',minHeight:0,border:0}});
+    }
+    function OpenComputeMonitor({scienceSessionId,openMonitor}) {
+      const [active,setActive]=useState(false);
+      useEffect(()=>{
+        let stopped=false,timer=null,pending=false;const abort=new AbortController(),seen=new Set();
+        const poll=async()=>{
+          if(stopped||pending||document.visibilityState==='hidden')return;pending=true;clearTimeout(timer);
+          try{
+            const response=await fetch('/science/workspace/monitor-state?session='+encodeURIComponent(scienceSessionId),{credentials:'same-origin',signal:AbortSignal.any([abort.signal,AbortSignal.timeout(15000)])});
+            if(!response.ok)return;const value=await response.json();if(stopped)return;
+            setActive(value.active===true);
+            const ids=Array.isArray(value.activityIds)?value.activityIds:[];
+            if(ids.some(id=>!seen.has(id))){for(const id of ids)seen.add(id);openMonitor();}
+          }catch{}finally{pending=false;if(!stopped)timer=setTimeout(poll,4000);}
+        };
+        const visible=()=>{clearTimeout(timer);if(document.visibilityState==='visible')poll();};
+        document.addEventListener('visibilitychange',visible);poll();
+        return()=>{stopped=true;abort.abort();clearTimeout(timer);document.removeEventListener('visibilitychange',visible);};
+      },[scienceSessionId]);
+      return createElement('button',{type:'button',onClick:openMonitor,title:'查看本地、远程算力与 nf-core 流程进度',
+        style:{font:'inherit',fontSize:12,color:'inherit',background:'transparent',border:'1px solid currentColor',borderRadius:2,padding:'4px 9px',cursor:'pointer'}},
+        active?'● 算力与流程':'算力与流程');
+    }
     function Workspace({scienceSessionId}) {
       return createElement('iframe',{
         title:'Science · 服务器文件与终端',
@@ -700,6 +727,16 @@ node packages/dsh-science-workbench/bin/science.mjs figure ingest \\
           return()=>{observer.disconnect();window.removeEventListener('message',receive);peers.clear();};
         },'science-guide.theme');
         ctx.effect(()=>{updates.start();return()=>updates.close();},'science-updates.poll');
+        ctx.effect(()=>ctx.sidebarRightTabs.register({id:monitorProvider,kind:monitorKind,multiple:false,priority:'extension',
+          title:()=> 'Science · 算力与流程',guide:[{id:'science-compute-monitor',order:24.8,title:()=> 'Science · 算力与流程',
+            description:()=> '本地 / 远程 CPU、内存、磁盘与 nf-core 流程地铁图'}]}),'science-monitor.tab');
+        ctx.effect(()=>ctx.slots.inject('sidebar.right.pane.tab',()=>ctx.slots.register({
+          name:'sidebar.right.pane.tab',key:monitorProvider,inject:sessionId=>({scienceSessionId:sessionId}),
+        },ComputeMonitorPane)),'science-monitor.body');
+        ctx.effect(()=>ctx.slots.inject('conversation.session.header.actions',()=>ctx.slots.register({
+          name:'conversation.session.header.actions',id:'science-compute-monitor-open',order:-2,
+          inject:sessionId=>({scienceSessionId:sessionId,openMonitor:()=>ctx.sidebarRight.openTabIn(sessionId,monitorKind)}),
+        },OpenComputeMonitor)),'science-monitor.header');
         ctx.effect(()=>ctx.sidebarRightTabs.register({id:provider,kind,multiple:false,priority:'extension',
           title:()=> 'Science · 文件与终端',guide:[{id:'science-server',order:25,title:()=> 'Science · 服务器',
             description:()=> '目录浏览、文件预览、SSH 与 Colab 终端'}]}),'science-workspace.tab');

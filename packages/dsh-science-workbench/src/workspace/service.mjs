@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { StringDecoder } from 'node:string_decoder';
 import { fail } from '../store.mjs';
 import { rpcJSON, shellQuote, sshArgv } from '../compute/transport.mjs';
+import { ComputeMonitor } from '../compute/monitor.mjs';
 import { windows, nullDevice, sshExecutable, terminalArgv, portableRelative, absoluteHostPath, hostRoot } from '../platform.mjs';
 
 const worker = fileURLToPath(new URL('../../workers/workspace_bridge.py', import.meta.url));
@@ -30,6 +31,7 @@ export class WorkspaceService {
   constructor(ctx, service, {rpc=rpcJSON, fetcher=fetch}={}) {
     this.ctx=ctx;this.service=service;this.rpc=rpc;this.fetcher=fetcher;
     this.connections=new Map();this.terminals=new Map();this.closed=false;
+    this.monitor=new ComputeMonitor(service,this,{rpc});
     this.timer=setInterval(()=>this.sweep(),30000);this.timer.unref();
   }
   policy(scope) {return this.ctx.sandboxPolicy.resolve({session:this.ctx.sessions.get(scope.session)});}
@@ -221,6 +223,7 @@ export class WorkspaceService {
     }
   }
   async close() {
+    this.monitor.close();
     this.closed=true;clearInterval(this.timer);
     await Promise.allSettled([...this.terminals.values()].map(t=>this.stop(t)));
     for(const s of [...this.connections.values()])await this.disconnect({session:s.session,project:s.project},s.id).catch(()=>{});

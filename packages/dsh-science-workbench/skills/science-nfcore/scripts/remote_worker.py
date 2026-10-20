@@ -11,10 +11,10 @@ import subprocess
 import sys
 import tempfile
 
-BUNDLE_FILES = ('scripts/nfcore.py', 'scripts/docker_runtime.py', 'scripts/version_policy.py',
+BUNDLE_FILES = ('scripts/nfcore.py', 'scripts/docker_runtime.py', 'scripts/version_policy.py', 'scripts/run_monitor.py',
                 'references/catalog.json', 'docker/Dockerfile', 'docker/entrypoint.py', 'docker/smoke.nf')
 METADATA = ('plan.json', 'params.json', 'samplesheet.csv', 'samplesheet.tsv', 'nextflow_schema.json', 'inspection.json',
-            'nfcore-helper.py', 'version_policy.py', 'software-check.json', 'current.json', 'attempts')
+            'nfcore-helper.py', 'version_policy.py', 'run_monitor.py', 'software-check.json', 'current.json', 'attempts')
 COMMANDS = {'doctor', 'catalog', 'list', 'inspect', 'sheet', 'prepare', 'versions',
             'choose-versions', 'launch', 'resume', 'status'}
 

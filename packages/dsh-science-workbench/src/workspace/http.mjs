@@ -3,10 +3,13 @@ import { timingSafeEqual,randomBytes } from 'node:crypto';
 import { fail } from '../store.mjs';
 import { lessonById } from '../classroom/catalog.mjs';
 import { classroomPage } from '../classroom/view.mjs';
+import { monitorPage } from './monitor-view.mjs';
 import { getPlottieStudioState, ensurePlottieShinyStudio, recordPlottieStudioChoice } from '../plottie-templates.mjs';
 
 const assets={
   'client.js':['./client.js','text/javascript; charset=utf-8'],
+  'monitor.js':['./monitor.js','text/javascript; charset=utf-8'],
+  'monitor.css':['./monitor.css','text/css; charset=utf-8'],
   'workspace.css':['./workspace.css','text/css; charset=utf-8'],
   'workspace-page.css':['./workspace-page.css','text/css; charset=utf-8'],
   'help.css':['./help.css','text/css; charset=utf-8'],
@@ -142,10 +145,19 @@ export function workspaceHandler(ctx,service,workspace,tokens,classroom,updater)
       if(req.method==='GET'&&path==='colab.ipynb') {
         res.setHeader('Content-Type','application/x-ipynb+json');res.setHeader('Content-Disposition','attachment; filename="science-workspace-colab.ipynb"');res.end(colabNotebook());return;
       }
-      if(!['api','download','classroom','classroom-api'].includes(path)){res.writeHead(404).end();return;}
+      if(!['api','download','classroom','classroom-api','monitor','monitor-state'].includes(path)){res.writeHead(404).end();return;}
       const session=url.searchParams.get('session');if(!session)fail('WORKSPACE_SESSION_REQUIRED');
       if(!ctx.sessions.get(session))await ctx.sessionController.resolveAgent(session);
       const scope=service.scope(session);
+      if(path==='monitor'||path==='monitor-state'){
+        if(req.method!=='GET'){res.writeHead(405).end();return;}
+        if(path==='monitor-state'){
+          res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(await workspace.monitor.snapshot(scope)));return;
+        }
+        const nonce=randomBytes(18).toString('base64');
+        res.setHeader('Content-Security-Policy',`default-src 'none'; style-src 'self'; script-src 'nonce-${nonce}' 'strict-dynamic'; connect-src 'self'; base-uri 'none'; frame-ancestors 'self'`);
+        res.setHeader('Content-Type','text/html; charset=utf-8');res.end(monitorPage({session,nonce}));return;
+      }
       if(path==='classroom'){
         if(req.method!=='GET'){res.writeHead(405).end();return;}
         const lesson=lessonById(url.searchParams.get('lesson')),language=url.searchParams.get('language')==='zh'?'zh':'en';
