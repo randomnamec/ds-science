@@ -163,6 +163,10 @@ def main(argv=None):
                 worker.fail('INTERACTIVE_REQUIRES_REAL_USER_TERMINAL')
             request.update(command=command, image=args.image, read_roots=args.read_root)
     interactive = getattr(args, 'interactive', False)
+    if args.action == 'run' and command[0] in ('launch', 'resume'):
+        import run_monitor
+        from docker_runtime import option
+        run_monitor.register(Path.cwd(), option(command, '--run-dir'), alias=args.ssh, remote_project=args.project)
     result = subprocess.run(ssh_command(args.ssh, request, interactive),
                             input=json.dumps(request).encode() if args.action == 'setup' else None)
     if result.returncode == 255:

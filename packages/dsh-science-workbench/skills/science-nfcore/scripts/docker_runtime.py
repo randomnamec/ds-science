@@ -198,6 +198,9 @@ def run_container(args, prefix, info, command):
     if not command or command[0] not in COMMANDS | {'_smoke'}:
         fail('HELPER_COMMAND_REQUIRED')
     runtime, helper = runtime_for(args, prefix, info, command)
+    if command[0] in ('launch', 'resume'):
+        import run_monitor
+        run_monitor.register(runtime['project'], Path(runtime['project']) / option(command, '--run-dir'))
     name = 'science-nfcore-' + uuid.uuid4().hex[:16]
     if command[0]=='_smoke':
         import version_policy
@@ -299,6 +302,7 @@ def main(argv=None):
                 shutil.copyfile(HERE.parent / 'docker' / name, directory / name)
             shutil.copyfile(HERE / 'nfcore.py', directory / 'nfcore.py')
             shutil.copyfile(HERE / 'version_policy.py', directory / 'version_policy.py')
+            shutil.copyfile(HERE / 'run_monitor.py', directory / 'run_monitor.py')
             shutil.copyfile(HERE.parent / 'references/catalog.json', directory / 'catalog.json')
             argv = [*prefix, 'build', '--tag', args.image,'--build-arg','SCIENCE_NFCORE_BASE='+selected_base]
             if args.platform:argv += ['--platform', args.platform]

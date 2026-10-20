@@ -280,6 +280,7 @@ def prepare(args):
     # Capture the executable helper itself; later package updates do not silently change this plan.
     (directory / "nfcore-helper.py").write_bytes(Path(__file__).read_bytes())
     (directory / "version_policy.py").write_bytes((HERE / "version_policy.py").read_bytes())
+    (directory / "run_monitor.py").write_bytes((HERE / "run_monitor.py").read_bytes())
     save(directory / "software-check.json",versions)
     frozen = {file.name: digest(file.read_bytes()) for file in directory.iterdir() if file.is_file()}
     plan = {"format": "science-nfcore-plan/1", "preparedAt": now(), "runDirectory": str(directory),
@@ -439,6 +440,9 @@ def launch(args):
             result["priorStopObservation"] = prior_observation
         save(attempt / "result.json", result)
         save(directory / "current.json", {"attempt": str(attempt.relative_to(directory)), "runName": name})
+        import run_monitor
+        monitor_project = Path.cwd() if directory.is_relative_to(Path.cwd()) else directory.parent
+        run_monitor.register(monitor_project, directory)
         validation_argv = [nfcore, "pipelines", "schema", "validate", str(directory / "nextflow_schema.json"), str(directory / "params.json")]
         # nf-core/tools 4.1 can log invalid parameters but return zero. Require a separate JSON Schema result.
         schema_argv = [nfcore_python(nfcore), "-c",

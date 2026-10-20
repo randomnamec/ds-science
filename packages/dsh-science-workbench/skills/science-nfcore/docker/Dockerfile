@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends procps \
     && mkdir -p /opt/science/nextflow-seed \
     && if [ -d /root/.nextflow ]; then cp -a /root/.nextflow/. /opt/science/nextflow-seed/; fi \
     && chmod -R a+rX /opt/science/nextflow-seed
-COPY nfcore.py version_policy.py /opt/science/scripts/
+COPY nfcore.py version_policy.py run_monitor.py /opt/science/scripts/
 COPY catalog.json /opt/science/references/catalog.json
 COPY entrypoint.py smoke.nf /opt/science/
 ENV PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 NXF_DISABLE_CHECK_LATEST=true

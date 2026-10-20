@@ -655,6 +655,34 @@ def execute_job(policy, path):
     return code
 
 
+def resource_metrics(policy):
+    # Slurm RPC runs on the login host, whose load is not the allocation's load.
+    if policy['type'] == 'slurm':
+        return {'scope': 'UNAVAILABLE', 'reason': 'SLURM_COMPUTE_NODE_METRICS_REQUIRED', 'sampledAt': time.time() * 1000}
+    value = {'scope': 'HOST', 'sampledAt': time.time() * 1000, 'cpuPercent': None,
+             'memoryUsed': None, 'memoryTotal': None, 'diskUsed': None, 'diskTotal': None}
+    try:
+        def ticks():
+            row = [int(n) for n in Path('/proc/stat').read_text().splitlines()[0].split()[1:9]]
+            return sum(row), row[3] + row[4]
+        before = ticks()
+        time.sleep(0.12)
+        after = ticks()
+        delta = after[0] - before[0]
+        if delta > 0:
+            value['cpuPercent'] = max(0, min(100, 100 * (1 - (after[1] - before[1]) / delta)))
+        memory = {k: int(v.split()[0]) * 1024 for k, v in (line.split(':', 1) for line in Path('/proc/meminfo').read_text().splitlines())}
+        value.update(memoryTotal=memory['MemTotal'], memoryUsed=memory['MemTotal'] - memory['MemAvailable'])
+    except (OSError, ValueError, KeyError, IndexError):
+        pass
+    try:
+        disk = shutil.disk_usage(policy['state_root'])
+        value.update(diskUsed=disk.used, diskTotal=disk.total, diskPath=policy['state_root'])
+    except OSError:
+        pass
+    return value
+
+
 def handle(policy, request, policy_path):
     action = request.get("action")
     if action == "revoke":
@@ -667,7 +695,8 @@ def handle(policy, request, policy_path):
         return submit(policy, request, policy_path)
     if action == "status":
         scheduler_rows = slurm_status_rows([owned(policy, j)[1]["remote_id"] for j in request["jobs"]]) if policy["type"] == "slurm" else None
-        return {"jobs": {j["id"]: status_one(policy, j, scheduler_rows) for j in request["jobs"]}}
+        jobs = {j["id"]: status_one(policy, j, scheduler_rows) for j in request["jobs"]}
+        return {"jobs": jobs, "host_metrics": resource_metrics(policy) if jobs else None}
     if action == "reconcile":
         return reconcile(policy, request)
     path, owner = owned(policy, request)
