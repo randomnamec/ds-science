@@ -350,11 +350,7 @@ def _try_load_matrix_mode(headers: list[str], body: list[list[str]], scale_featu
                     f"已自动通过 SVD 计算主成分坐标：PC1 ({var_pct[0]}%), PC2 ({var_pct[1]}%)。"
                 ],
             }
-            globals()["_LAST_LOAD_CONTEXT"] = {
-        "source": str(source) if isinstance(source, (str, Path)) and len(str(source)) < 1024 and "\n" not in str(source) else None,
-        "design": design,
-    }
-    return records, diag
+            return records, diag
 
     # Case 2: Features x Samples (row = feature/gene, col 0 = feature_id or '', cols 1..end = >=3 numeric sample columns)
     if first_norm in feat_aliases or headers[0] == "":

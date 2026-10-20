@@ -3,10 +3,17 @@ from pathlib import Path
 import re
 
 
-def themed_page(page: str) -> str:
-    assets = Path(__file__).resolve().parents[3] / "src" / "workspace"
+PLOT_COVERS = frozenset(("plot-volcano", "plot-pca", "plot-heatmap", "plot-gsea",
+                         "plot-enrichment-dot", "plot-enrichment-bar", "plot-wgcna"))
+WORKSPACE_ASSETS = Path(__file__).resolve().parents[3] / "src" / "workspace"
+
+
+def themed_page(page: str, *, guide: bool = False) -> str:
+    assets = WORKSPACE_ASSETS
     css = "\n".join((assets / name).read_text(encoding="utf-8")
-                    for name in ("theme.css", "studio-theme.css"))
+                    for name in (("theme.css", "help.css", "studio-theme.css") if guide
+                                 else ("theme.css", "studio-theme.css")))
+    css = re.sub(r"@import url\([^;]+;", "", css)
     # Old pages had a few inline status/input colors. Replace those interface
     # declarations only, leaving chart controls and embedded figure data intact.
     colors = {"#38bdf8": "var(--science-accent)", "#94a3b8": "var(--science-muted)",

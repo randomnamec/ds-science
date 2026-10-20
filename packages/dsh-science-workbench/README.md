@@ -82,6 +82,8 @@ science-workbench nfcore list
 
 工作台内置 7 大核心双引擎绘图技能（`plot-volcano`、`plot-pca`、`plot-heatmap`、`plot-gsea`、`plot-enrichment-dot`、`plot-enrichment-bar`、`plot-wgcna`，共 **72 套顶刊 1:1 模板** + **32 类组学 477 套预设**），每个技能均具备语义化列名映射（`DataContract`）、样本量统计护栏（`design_guardrail`）、Python (`matplotlib`) 与 R (`ggplot2`) 1:1 双引擎渲染、零外部依赖独立脚本导出及**渲染后自动弹窗确认打开 Shiny Studio + 永久保留一键重开入口**。
 
+「图形调参」会优先检查工作区当前打开的 CSV / TSV；未选择表格时，检查工作区根目录及 `data`、`results`、`output`、`tables` 等常用目录（最多 8 个目录、6 个候选表）。也可以在图形总览或调参页选择本地表格。系统按列名及前 500 行数据匹配七类图形，显示推荐依据和缺少的输入；点击推荐卡片后直接载入同一份完整数据，并选择匹配的模板。表达矩阵可推荐 PCA 与热图，差异表达结果可推荐火山图，已有富集或模块结果可推荐相应展示；推荐不代替上游统计分析。输入限 UTF-8 CSV / TSV、8 MiB、256 列。数据临时保存在本机服务内存中，1 小时后过期，重启服务后需重新选择。点击「运行并预览」生成图片，也可启用自动更新。
+
 ```sh
 # 1) 浏览模板与完整性校验
 science-workbench figure list plot-volcano

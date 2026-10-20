@@ -26,7 +26,8 @@ import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from ui_theme import themed_page
+from ui_theme import themed_page, PLOT_COVERS, WORKSPACE_ASSETS
+from data_recommendations import handle_request as recommendation_request
 
 SKILLS_ROOT = Path(__file__).resolve().parent
 DEV_ARCHIVE_SKILLS = Path("/Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/skills")
@@ -313,18 +314,24 @@ header h1{font-size:15px;margin:0;color:#38bdf8;font-weight:700}
 pre{background:#0f172a;padding:10px;border-radius:6px;font-size:11.5px;overflow-x:auto;border:1px solid #334155;color:#a5f3fc}
 </style>
 </head>
-<body>
-<header>
-  <h1>绘图教程与实战例子</h1>
-  <div class="tabs" id="skillTabs"></div>
+<body class="studio-hub">
+<header class="hub-topbar">
+  <button type="button" class="science-help-back" id="backGallery" onclick="showGallery()" hidden>← 全部图形类型</button>
+  <span class="science-help-eyebrow" id="templateTitle">SCIENCE / SHINY STUDIO</span>
+  <button type="button" class="hub-templates" onclick="selectSkill(curSkillIdx)">浏览模板与教程 →</button>
 </header>
+<section class="science-help" id="plotGallery" aria-label="图形类型">
+  <header class="science-help-heading"><h2>图形调参</h2><p>选择图形类型，查看模板并调整参数。</p></header>
+  <section id="dataRecommendations" class="science-data-recommendations" aria-label="数据图形推荐"></section>
+  <nav class="science-help-gallery" id="skillCards" aria-label="图形类型"></nav>
+</section>
 <div class="recent-banner" id="recentBanner">
   <div id="recentText"></div>
   <div style="display:flex;gap:8px;align-items:center">
     <a class="tab shiny-btn" id="recentOpenBtn" href="#">🎨 立即打开该图表 Shiny 交互调参</a>
   </div>
 </div>
-<div class="main">
+<div class="main" id="templateBrowser" hidden>
   <div class="side" id="tplList"></div>
   <div class="content">
     <div class="card" id="tplDetail"></div>
@@ -354,7 +361,8 @@ let CATALOG=null, curSkillIdx=0, curTplIdx=0;
 async function init(){
   const r=await fetch('/api/catalog');
   CATALOG=await r.json();
-  renderTabs();
+  renderCards();
+  plotRecommendations.mount(document.getElementById('dataRecommendations'), {gallery:true});
   const qs=new URLSearchParams(window.location.search);
   const reqSkill=qs.get('skill')||'';
   const reqTpl=qs.get('tpl')||'';
@@ -363,7 +371,7 @@ async function init(){
     const found=CATALOG.skills.findIndex(s=>s.skill_id===reqSkill||s.category===reqSkill);
     if(found>=0)sIdx=found;
   }
-  selectSkill(sIdx, reqTpl);
+  if(reqSkill||reqTpl||qs.get('view')==='templates')selectSkill(sIdx, reqTpl);
   try{
     const sr=await fetch('/api/studio-state');
     if(sr.ok){
@@ -395,21 +403,43 @@ async function ingestNewFigure(){
   selectSkill(curSkillIdx);
   selectTpl(CATALOG.skills[curSkillIdx].templates.length-1);
 }
-function renderTabs(){
-  const el=document.getElementById('skillTabs');
+function renderCards(){
+  const descriptions=['调整差异表达阈值、散点配色与基因标签。','查看样本分组，调整坐标轴与置信椭圆。','调整聚类、样本注释与表达量色阶。','调整富集曲线与基因集比较的展示方式。','用气泡大小、颜色与排序展示通路富集。','调整通路条形、文字标签与双向比较布局。','查看共表达模块，调整模块与性状关系图。'];
+  const names=['火山图','PCA 降维','聚类热图','GSEA 富集','富集气泡','富集条形','WGCNA 网络'];
+  const el=document.getElementById('skillCards');
   el.innerHTML='';
   CATALOG.skills.forEach((s,i)=>{
-    const b=document.createElement('button');
-    b.className='tab'+(i===curSkillIdx?' active':'');
-    b.textContent=`${s.label} (${s.template_count})`;
-    b.onclick=()=>selectSkill(i);
-    el.appendChild(b);
+    const card=document.createElement('a');
+    card.className='science-help-card';card.dataset.plotSkill=s.skill_id;
+    card.href=`/studio/${encodeURIComponent(s.skill_id)}/?autoload=1`;
+    const cover=document.createElement('span');cover.className='science-help-cover';
+    const image=document.createElement('img');image.src='/assets/plot-covers/'+s.skill_id+'.png';image.alt='';image.loading='lazy';cover.appendChild(image);
+    const caption=document.createElement('span');caption.className='science-help-caption';
+    const heading=document.createElement('span');heading.className='science-help-card-heading';
+    const title=document.createElement('h3');title.textContent=names[i];
+    const arrow=document.createElement('span');arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');heading.append(title,arrow);
+    const description=document.createElement('p');description.textContent=descriptions[i];
+    const tags=document.createElement('span');tags.className='science-help-tags';
+    for(const text of [s.template_count+' 套模板','Python / R']){const tag=document.createElement('span');tag.textContent=text;tags.appendChild(tag);}
+    const index=document.createElement('span');index.className='science-help-index';index.textContent=String(i+1).padStart(2,'0');
+    caption.append(heading,description,tags,index);card.append(cover,caption);el.appendChild(card);
   });
+}
+function showGallery(){
+  document.getElementById('plotGallery').hidden=false;
+  document.getElementById('templateBrowser').hidden=true;
+  document.getElementById('backGallery').hidden=true;
+  document.getElementById('templateTitle').textContent='SCIENCE / SHINY STUDIO';
+  ++previewGeneration;
+  document.querySelectorAll('#skillCards a')[curSkillIdx]?.focus({preventScroll:true});
 }
 function selectSkill(idx, preferTplId){
   curSkillIdx=idx; curTplIdx=0;
-  renderTabs();
   const s=CATALOG.skills[idx];
+  document.getElementById('plotGallery').hidden=true;
+  document.getElementById('templateBrowser').hidden=false;
+  document.getElementById('backGallery').hidden=false;
+  document.getElementById('templateTitle').textContent=s.label;
   const list=document.getElementById('tplList');
   list.innerHTML=`<div style="font-size:11px;color:#94a3b8;margin-bottom:10px">选择参考图，查看论文来源和对应的绘图示例。</div>`;
   s.templates.forEach((t,ti)=>{
@@ -480,7 +510,8 @@ init();
 """
 
 
-HUB_HTML = themed_page(HUB_HTML)
+HUB_HTML = HUB_HTML.replace('<script>', '<script>' + (WORKSPACE_ASSETS / 'plot-recommendations.js').read_text() + '\n', 1)
+HUB_HTML = themed_page(HUB_HTML, guide=True)
 
 class HubHandler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
@@ -534,6 +565,8 @@ class HubHandler(BaseHTTPRequestHandler):
         return True
 
     def do_GET(self):
+        if recommendation_request(self):
+            return
         if self._dispatch_studio(is_post=False):
             return
         import urllib.parse
@@ -542,6 +575,12 @@ class HubHandler(BaseHTTPRequestHandler):
         if parsed.path in ("/", "/index.html"):
             body = HUB_HTML.encode("utf-8")
             self._send(200, body, "text/html; charset=utf-8")
+        elif parsed.path.startswith("/assets/plot-covers/"):
+            name = parsed.path.removeprefix("/assets/plot-covers/")
+            if name.removesuffix(".png") not in PLOT_COVERS or not name.endswith(".png"):
+                self.send_error(404)
+                return
+            self._send(200, (WORKSPACE_ASSETS / "plot-covers" / name).read_bytes(), "image/png")
         elif parsed.path == "/api/catalog":
             self._send_json(build_catalog(save=False))
         elif parsed.path == "/api/studio-state":
@@ -551,7 +590,7 @@ class HubHandler(BaseHTTPRequestHandler):
             inc = qs.get("include_data", ["0"])[0] == "1"
             sk = qs.get("skill", [None])[0]
             st = shiny_launcher.read_studio_state(include_data=inc, skill_filter=sk)
-            self._send_json({"hub_version": "2.0.0", "render": st})
+            self._send_json({"hub_version": "2.0.0", "data_recommendations": 1, "render": st})
         elif parsed.path == "/api/preview":
             qs = urllib.parse.parse_qs(parsed.query)
             skill_id = qs.get("skill", [""])[0]
@@ -566,6 +605,8 @@ class HubHandler(BaseHTTPRequestHandler):
             self.send_error(404)
 
     def do_POST(self):
+        if recommendation_request(self):
+            return
         if self._dispatch_studio(is_post=True):
             return
         try:

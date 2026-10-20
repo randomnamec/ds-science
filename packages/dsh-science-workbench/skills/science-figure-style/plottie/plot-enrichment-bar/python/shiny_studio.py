@@ -211,6 +211,9 @@ class H(BaseHTTPRequestHandler):
         self._send(code, json.dumps(obj, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
 
     def do_GET(self):
+        from data_recommendations import handle_request
+        if handle_request(self):
+            return
         path, _, qs = self.path.partition("?")
         q = dict(kv.split("=", 1) for kv in qs.split("&") if "=" in kv)
         if path in ("/", "/index.html"):
@@ -238,6 +241,9 @@ class H(BaseHTTPRequestHandler):
         self._send(404, b"not found", "text/plain")
 
     def do_POST(self):
+        from data_recommendations import handle_request
+        if handle_request(self):
+            return
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
         try:
             if self.path == "/api/headers":
@@ -253,7 +259,7 @@ class H(BaseHTTPRequestHandler):
                     png, meta = ebe.render(records, tpl["id"], params, fmt="png", dpi=170)
                 prov = tpl["provenance"]
                 d = (f"来源: {tpl['journal']} {tpl['year']} {tpl['figure_panel']}  doi:{tpl['doi']}\n"
-                     f"复现方式: 数据={prov['data']}  样式={prov['style']}\n" + (f"代码仓库: {prov['code_repo']}\n" if prov.get("code_repo") else "") +
+                     f"复现方式: 数据={('用户上传' if body.get('upload') else prov['data'])}  样式={prov['style']}\n" + (f"代码仓库: {prov['code_repo']}\n" if prov.get("code_repo") else "") +
                      f"列映射: {diag['mapped_columns']}  ({diag['x_kind']})\n有效行: {diag['n_rows']} / {diag['n_input_rows']}\n"
                      f"计数: {meta['counts']}  版式={meta['layout']}  引擎={body.get('engine', 'python')}\n已展示: {', '.join(meta['labelled'][:20])}")
                 return self._json({"png": base64.b64encode(png).decode(), "warnings": diag["warnings"] + meta["warnings"], "guardrail": diag["guardrail"], "diag": d})

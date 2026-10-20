@@ -217,6 +217,9 @@ class H(BaseHTTPRequestHandler):
         self._send(code, json.dumps(obj, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
 
     def do_GET(self):
+        from data_recommendations import handle_request
+        if handle_request(self):
+            return
         path, _, qs = self.path.partition("?")
         q = dict(kv.split("=", 1) for kv in qs.split("&") if "=" in kv)
         if path in ("/", "/index.html"):
@@ -244,6 +247,9 @@ class H(BaseHTTPRequestHandler):
         self._send(404, b"not found", "text/plain")
 
     def do_POST(self):
+        from data_recommendations import handle_request
+        if handle_request(self):
+            return
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
         try:
             if self.path == "/api/headers":

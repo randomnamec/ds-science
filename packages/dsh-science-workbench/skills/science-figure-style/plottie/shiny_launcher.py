@@ -28,7 +28,7 @@ import urllib.parse
 import urllib.request
 import webbrowser
 from pathlib import Path
-from ui_theme import themed_page
+from ui_theme import themed_page, WORKSPACE_ASSETS
 
 PLOTTIE_ROOT = Path(__file__).resolve().parent
 DEV_PYLIB = Path("/Volumes/Elements/SynologyDrive/SynologyDrive/codex/ds_sci/plottie_archive/_pylib")
@@ -66,7 +66,7 @@ def is_server_alive(port: int, timeout: float = 0.35) -> bool:
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/studio-state", timeout=timeout) as resp:
             if resp.status == 200:
                 data = json.loads(resp.read().decode("utf-8"))
-                return bool(data.get("hub_version"))
+                return bool(data.get("hub_version")) and data.get("data_recommendations") == 1
     except Exception:
         pass
     return False
@@ -534,8 +534,10 @@ return (button returned of res) & "|" & (gave up of res)
 
 
 def enhance_studio_page(page_html: str, skill_id: str, api_prefix: str = "/api") -> str:
-    """Inject top navigation bar and automatic template/data pre-loading into any skill's shiny_studio PAGE."""
+    """Inject navigation, preview controls and template/data pre-loading."""
     html = page_html
+    controls_js = (WORKSPACE_ASSETS / "studio-controls.js").read_text(encoding="utf-8")
+    recommendations_js = (WORKSPACE_ASSETS / "plot-recommendations.js").read_text(encoding="utf-8")
     if api_prefix != "/api":
         html = html.replace('"/api/', f'"{api_prefix}/').replace("'/api/", f"'{api_prefix}/")
 
@@ -545,32 +547,11 @@ def enhance_studio_page(page_html: str, skill_id: str, api_prefix: str = "/api")
   const SKILL_ID = {json.dumps(skill_id)};
   const API_PREFIX = {json.dumps(api_prefix)};
   const nav = document.createElement("div");
-  nav.style.cssText = "background:var(--science-tint);border-bottom:1px solid var(--science-line);padding:7px 20px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--science-muted);gap:12px;flex-wrap:wrap";
-  const skills = [
-    ["plot-volcano", "火山图"],
-    ["plot-pca", "PCA"],
-    ["plot-heatmap", "热图"],
-    ["plot-gsea", "GSEA"],
-    ["plot-enrichment-dot", "富集气泡"],
-    ["plot-enrichment-bar", "富集条形"],
-    ["plot-wgcna", "WGCNA"]
-  ];
-  const linksHtml = skills.map(([sid, label]) => {{
-    const active = sid === SKILL_ID;
-    const bg = active ? "var(--science-selection)" : "var(--science-paper)";
-    const bd = active ? "var(--science-accent)" : "var(--science-line)";
-    return `<a href="/studio/${{sid}}/" style="color:var(--science-ink);text-decoration:none;padding:3px 8px;border-radius:var(--science-radius);background:${{bg}};border:1px solid ${{bd}};font-weight:${{active ? 700 : 500}}">${{label}}</a>`;
-  }}).join("");
+  nav.className = "studio-navigation";
   nav.innerHTML = `
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-      <span style="background:var(--science-selection);color:var(--science-ink);padding:2px 8px;border-radius:var(--science-radius);font-weight:700">Shiny Studio 交互调参</span>
-      <span id="plottie_loaded_badge" style="color:var(--science-accent);font-weight:600">正在同步最新渲染参数与数据...</span>
-    </div>
-    <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
-      <span style="color:var(--science-muted)">切换图类：</span>
-      ${{linksHtml}}
-      <a href="/" style="color:var(--science-accent);text-decoration:none;padding:3px 9px;border-radius:var(--science-radius);background:var(--science-tint);border:1px solid var(--science-accent);font-weight:700">📚 72 模板总览 Hub</a>
-    </div>`;
+    <a href="/" class="studio-back">← 全部图形类型</a>
+    <span id="plottie_loaded_badge" role="status">正在同步最新渲染参数与数据…</span>
+    <a href="/?view=templates&skill=${{encodeURIComponent(SKILL_ID)}}">模板来源与教程 ↗</a>`;
   const hdr = document.querySelector("header");
   if (hdr && hdr.parentNode) {{
     hdr.parentNode.insertBefore(nav, hdr.nextSibling);
@@ -607,7 +588,16 @@ def enhance_studio_page(page_html: str, skill_id: str, api_prefix: str = "/api")
       const qs = new URLSearchParams(window.location.search);
       let targetTpl = qs.get("tpl") || "";
       let stateRender = j.initial || null;
-      try {{
+      if (qs.has("dataset")) {{
+        const response = await fetch("/api/recommendation-data?dataset=" + encodeURIComponent(qs.get("dataset")) + "&skill=" + encodeURIComponent(SKILL_ID));
+        const data = await response.json();
+        if (!response.ok || !data.render?.upload_text) throw Error(data.error || "当前数据无法载入，请返回图形列表重新选择表格。");
+        stateRender = data.render;
+        targetTpl = stateRender.template_id;
+        nav.querySelector(".studio-back").href = "/?dataset=" + encodeURIComponent(qs.get("dataset"));
+      }} else if (qs.get("example") === "1") {{
+        stateRender = null;
+      }} else try {{
         const sr = await fetch("/api/studio-state?skill=" + encodeURIComponent(SKILL_ID) + "&include_data=1");
         if (sr.ok) {{
           const sj = await sr.json();
@@ -633,7 +623,9 @@ def enhance_studio_page(page_html: str, skill_id: str, api_prefix: str = "/api")
         if (badge) badge.textContent = `📂 当前模板: ${{s.value}}（默认示例数据，可在左侧上传自定义表）`;
       }}
 
-      await _origResetTpl();
+      const renderer = render;
+      render = async function() {{}};
+      try {{ await _origResetTpl(); }} finally {{ render = renderer; }}
 
       if (!_initialApplied && stateRender) {{
         _initialApplied = true;
@@ -658,12 +650,43 @@ def enhance_studio_page(page_html: str, skill_id: str, api_prefix: str = "/api")
             else {{ el.value = Array.isArray(v) ? v.join(",") : v; dirty = true; }}
           }}
         }}
-        if (dirty) await render();
+      }}
+      await render();
+      if (!qs.has("dataset") && UP) {{
+        await plotRecommendations.upload(new File([UP], UPNAME || "data.tsv", {{type:"text/plain"}}), {{load:false}});
       }}
     }};
   }}
 }})();
-init();
+{recommendations_js}
+const recommendationPanel = document.createElement("section");
+recommendationPanel.className = "science-data-recommendations studio-data-recommendations";
+document.querySelector(".studio-navigation").after(recommendationPanel);
+plotRecommendations.mount(recommendationPanel, {{skill:{json.dumps(skill_id)},
+  onClear:async()=>{{UP=null;UPNAME="";$("file").value="";document.getElementById("plottie_loaded_badge").textContent="当前使用示例数据";await resetTpl();}},
+  onData:async(file,text,report)=>{{
+    const rec=report.recommendations.find(r=>r.skill_id==={json.dumps(skill_id)});
+    UP=text;UPNAME=file.name;
+    document.getElementById("plottie_loaded_badge").textContent="当前数据："+file.name;
+    if(!rec){{studioControls.fail(Error("当前数据未通过此图形的输入检查，请选择上方推荐图形。"));return;}}
+    $("tpl").value=rec.template_id;
+    const renderer=render;render=async()=>{{}};
+    try{{await resetTpl();}}finally{{render=renderer;}}
+    for(const [key,value] of Object.entries(rec.params)){{if($(key))$(key).value=value;}}
+    await render();
+  }}
+}});
+const originalOnFile = onFile;
+onFile = async function(event) {{
+  const file = event?.target?.files?.[0] || $("file")?.files?.[0];
+  if (file) {{
+    plotRecommendations.upload(file, {{load:false}});
+    document.getElementById("plottie_loaded_badge").textContent = "当前数据：" + file.name;
+  }}
+  return originalOnFile(event);
+}};
+{controls_js}
+Promise.resolve().then(init).catch(studioControls.fail);
 </script>"""
     if "init();\n</script>" in html:
         return html.replace("init();\n</script>", autoload_js, 1)

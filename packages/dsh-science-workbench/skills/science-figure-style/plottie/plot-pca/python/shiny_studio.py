@@ -221,6 +221,9 @@ class H(BaseHTTPRequestHandler):
         self._send(code, json.dumps(obj, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
 
     def do_GET(self):
+        from data_recommendations import handle_request
+        if handle_request(self):
+            return
         path, _, qs = self.path.partition("?")
         q = dict(kv.split("=", 1) for kv in qs.split("&") if "=" in kv)
         if path in ("/", "/index.html"):
@@ -248,6 +251,9 @@ class H(BaseHTTPRequestHandler):
         self._send(404, b"not found", "text/plain")
 
     def do_POST(self):
+        from data_recommendations import handle_request
+        if handle_request(self):
+            return
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
         try:
             if self.path == "/api/headers":
@@ -265,7 +271,7 @@ class H(BaseHTTPRequestHandler):
                 diag_txt = (
                     f"渲染引擎: {body.get('engine', 'python').upper()}\n"
                     f"来源: {tpl['journal']} {tpl['year']} {tpl['figure_panel']}  doi:{tpl['doi']}\n"
-                    f"复现方式: 数据={prov['data']}  样式={prov['style']}  引擎={body.get('engine', 'python')}\n"
+                    f"复现方式: 数据={('用户上传' if body.get('upload') else prov['data'])}  样式={prov['style']}  引擎={body.get('engine', 'python')}\n"
                     f"输入模式: {diag['input_mode']}  |  列映射: {diag['mapped_columns']}\n"
                     f"有效行: {diag['n_rows']} / {diag['n_input_rows']}\n"
                     f"摘要: {meta['counts']}  |  版式: {meta['layout']}"

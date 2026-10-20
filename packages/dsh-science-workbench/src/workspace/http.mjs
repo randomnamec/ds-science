@@ -5,6 +5,7 @@ import { lessonById } from '../classroom/catalog.mjs';
 import { classroomPage } from '../classroom/view.mjs';
 import { monitorPage } from './monitor-view.mjs';
 import { getPlottieStudioState, ensurePlottieShinyStudio, recordPlottieStudioChoice } from '../plottie-templates.mjs';
+import {recommendWorkspaceData,readPlotData,transferPlotData} from './plot-data.mjs';
 
 const assets={
   'client.js':['./client.js','text/javascript; charset=utf-8'],
@@ -26,6 +27,8 @@ const assets={
 };
 for(const id of ['rnaseq','single-cell','spatial','epigenetics','plotting','reconstruction','report'])
   assets['help-covers/'+id+'.png']=['./help-covers/'+id+'.png','image/png'];
+for(const id of ['plot-volcano','plot-pca','plot-heatmap','plot-gsea','plot-enrichment-dot','plot-enrichment-bar','plot-wgcna'])
+  assets['plot-covers/'+id+'.png']=['./plot-covers/'+id+'.png','image/png'];
 const pdfFiles=JSON.parse(readFileSync(new URL('./vendor/manifest.json',import.meta.url),'utf8'))
   .find(v=>v.package==='pdfjs-dist').files;
 for(const path of Object.keys(pdfFiles))if(/^(cmaps|standard_fonts|wasm)\//.test(path))assets[path]=['./vendor/'+path,
@@ -84,12 +87,22 @@ export function colabNotebook() {
 
 export function workspaceHandler(ctx,service,workspace,tokens,classroom,updater) {
   let plottieCsrf=null;
+  const currentTables=new Map();
   return async(req,res)=>{
     try {
       if(!ctx.connection.authorizeIndex(req,res))return;
       res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
       res.setHeader('Referrer-Policy','same-origin');
       const url=new URL(req.url,'http://localhost'),path=url.pathname.slice('/science/workspace/'.length);
+      if(path==='plot-recommendations'){
+        if(req.method!=='GET'){res.writeHead(405).end();return;}
+        const session=url.searchParams.get('session');if(!session)fail('WORKSPACE_SESSION_REQUIRED');
+        if(!ctx.sessions.get(session))await ctx.sessionController.resolveAgent(session);
+        const scope=service.scope(session),key=JSON.stringify([session,scope.root]);
+        const selected=url.searchParams.has('path')?{source:url.searchParams.get('source')||'local',path:url.searchParams.get('path')}:currentTables.get(key);
+        const result=await recommendWorkspaceData(workspace,scope,selected);
+        res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(result));return;
+      }
       if(path==='updates') {
         if(!updater){res.writeHead(503).end();return;}
         res.setHeader('Content-Type','application/json');
@@ -127,9 +140,18 @@ export function workspaceHandler(ctx,service,workspace,tokens,classroom,updater)
             res.end(JSON.stringify({...launched,status:'OPENED',render:state.render,csrf:plottieCsrf.value}));return;
           }
           if(args.action==='ensure') {
+            let table=null;
+            if(args.dataPath!==undefined){
+              if(!sessionParam)fail('WORKSPACE_SESSION_REQUIRED');
+              if(!ctx.sessions.get(sessionParam))await ctx.sessionController.resolveAgent(sessionParam);
+              const scope=service.scope(sessionParam);cwd=scope.root;
+              table=await readPlotData(workspace,scope,{source:args.dataSource||'local',path:args.dataPath});
+            }
             const launched=ensurePlottieShinyStudio({cwd,skill:args.skill,templateId:args.templateId,inputPath:args.inputPath,openBrowser:false,port:args.port});
+            const report=table?await transferPlotData(launched,table):null;
+            if(report&&!report.recommendations.some(r=>r.skill_id===args.skill))fail('PLOT_DATA_NO_LONGER_MATCHES');
             const state=getPlottieStudioState({cwd});
-            res.end(JSON.stringify({...launched,status:'READY',render:state.render,csrf:plottieCsrf.value}));return;
+            res.end(JSON.stringify({...launched,status:'READY',render:state.render,dataset_id:report?.dataset_id??null,csrf:plottieCsrf.value}));return;
           }
           if(args.action==='dismiss') {
             const state=recordPlottieStudioChoice('deferred',{cwd});
@@ -203,7 +225,7 @@ export function workspaceHandler(ctx,service,workspace,tokens,classroom,updater)
         case 'connect':result=await workspace.connect(scope,args);break;
         case 'disconnect':result=await workspace.disconnect(scope,args.source);break;
         case 'list':result=await workspace.list(scope,args.source,args.path,args.offset);break;
-        case 'read':result=await workspace.read(scope,args.source,args.path);break;
+        case 'read':result=await workspace.read(scope,args.source,args.path);if(/\.(csv|tsv|txt)$/i.test(args.path)){currentTables.set(JSON.stringify([session,scope.root]),{source:args.source,path:args.path});if(currentTables.size>1000)currentTables.delete(currentTables.keys().next().value);}break;
         case 'terminal-open':result=await workspace.open(scope,args);break;
         case 'terminal-poll':result=await workspace.poll(scope,args.id,args.cursor);break;
         case 'terminal-input':result=await workspace.input(scope,args.id,args.base64);break;
