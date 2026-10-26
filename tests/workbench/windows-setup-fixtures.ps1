@@ -10,7 +10,7 @@ function Invoke-SetupProbe([string]$File, [string[]]$Arguments, [string]$InputTe
     switch -Regex ($File) {
         'node.exe$' { $text='v24.0.0' }
         'pnpm.cmd$' { $text='11.7.0' }
-        'dsh.cmd$' { $text=if($script:state -eq 'wrongDsh'){'0.2.0-rc.2'}else{'0.2.1-rc.2'} }
+        'dsh.cmd$' { $text=if($script:state -eq 'wrongDsh'){'0.2.1-rc.2'}else{'0.2.1-rc.3'} }
         'wsl.exe$' {
             if ($Arguments[0] -eq '--list') { $text="U`0b`0u`0n`0t`0u`0-`02`04`0.`00`04`0`r`0`n`0" }
             else {

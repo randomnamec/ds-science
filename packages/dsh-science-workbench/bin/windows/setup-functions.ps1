@@ -147,7 +147,7 @@ function Get-WorkbenchSetupReport([string]$Runtime, [string]$Distribution, [stri
     $checks = @(); $installed = @(); $linux = @{}
     $result = Invoke-SetupProbe (Find-SetupCommand @('node.exe')) @('--version')
     $checks += New-SetupCheck node 'Node.js 24+' ($result.code -eq 0 -and $result.text -match '^v(2[4-9]|[3-9][0-9])\.') $result.text node 'https://nodejs.org/en/download'
-    foreach ($item in @(@('pnpm','pnpm 11','11.7.0','https://pnpm.io/installation'), @('dsh','DSH 0.2.1-rc.2','0.2.1-rc.2','https://www.npmjs.com/package/@deepseek-ai/dsh'))) {
+    foreach ($item in @(@('pnpm','pnpm 11','11.7.0','https://pnpm.io/installation'), @('dsh','DSH 0.2.1-rc.3','0.2.1-rc.3','https://www.npmjs.com/package/@deepseek-ai/dsh'))) {
         $result = Invoke-SetupProbe (Find-SetupCommand @("$($item[0]).cmd","$($item[0]).exe",$item[0])) @('--version')
         $ok = if ($item[0] -eq 'pnpm') { $result.text.Trim() -match '^11\.' } else { $result.text.Trim() -eq $item[2] }
         $checks += New-SetupCheck $item[0] $item[1] ($result.code -eq 0 -and $ok) $result.text $item[0] $item[3]
@@ -213,7 +213,7 @@ function Invoke-WorkbenchSetupAction([string]$Action, [string]$Distribution, [st
     }
     switch ($Action) {
         'pnpm' { & (Find-SetupCommand @('npm.cmd','npm.exe')) install --global pnpm@11.7.0 }
-        'dsh' { & (Find-SetupCommand @('npm.cmd','npm.exe')) install --global '@deepseek-ai/dsh@0.2.1-rc.2' }
+        'dsh' { & (Find-SetupCommand @('npm.cmd','npm.exe')) install --global '@deepseek-ai/dsh@0.2.1-rc.3' }
         'pythonPlot' { & (Find-SetupCommand @('python.exe')) -m pip install packaging numpy scipy matplotlib scikit-learn }
         'rPlot' {
             $script = Join-Path ([IO.Path]::GetTempPath()) ([IO.Path]::GetRandomFileName() + '.R')

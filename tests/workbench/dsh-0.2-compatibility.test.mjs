@@ -35,3 +35,23 @@ test('credential-free native test driver targets the same DSH runtime', () => {
   assert.equal(driver.peerDependencies?.['@deepseek-ai/dsh-llm'], hostVersion);
   assert.equal(driver.peerDependencies?.['@deepseek-ai/cordis'], '4.0.5');
 });
+
+test('Windows and WSL CI install the DSH runtime required by the product', () => {
+  for (const file of ['.github/workflows/windows-native.yml', '.github/workflows/wsl2-ubuntu.yml']) {
+    const workflow = readFileSync(resolve(root, file), 'utf8');
+    for (const name of ['dsh', 'dsh-subprocess-local']) {
+      const versions = [...workflow.matchAll(new RegExp(`@deepseek-ai/${name}@([^\\s]+)`, 'g'))];
+      assert.equal(versions.length, 1, `${file}: one pinned ${name} runtime`);
+      assert.equal(versions[0][1], product.engines.dsh, `${file}: ${name}`);
+    }
+  }
+});
+
+test('Windows setup detects and installs the DSH runtime required by the product', () => {
+  const setup = readFileSync(resolve(root, 'packages/dsh-science-workbench/bin/windows/setup-functions.ps1'), 'utf8');
+  const detected = setup.match(/@\('dsh','DSH ([^']+)','([^']+)'/);
+  assert.ok(detected, 'Windows setup declares its expected DSH version');
+  assert.equal(detected[1], product.engines.dsh, 'displayed requirement');
+  assert.equal(detected[2], product.engines.dsh, 'read-only version detection');
+  assert.equal(setup.match(/@deepseek-ai\/dsh@([^']+)'/)?.[1], product.engines.dsh, 'installation target');
+});

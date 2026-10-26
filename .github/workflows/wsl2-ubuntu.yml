@@ -60,7 +60,7 @@ jobs:
         shell: pwsh
         run: |
           $runtime = Join-Path $env:RUNNER_TEMP 'science-dsh-runtime'
-          npm install --prefix "$runtime" --no-audit --no-fund @deepseek-ai/dsh@0.2.1-rc.2 pnpm@11.7.0 @deepseek-ai/cordis@4.0.5 @deepseek-ai/dsh-subprocess-local@0.2.1-rc.2 @xterm/headless@5.5.0
+          npm install --prefix "$runtime" --no-audit --no-fund @deepseek-ai/dsh@0.2.1-rc.3 pnpm@11.7.0 @deepseek-ai/cordis@4.0.5 @deepseek-ai/dsh-subprocess-local@0.2.1-rc.3 @xterm/headless@5.5.0
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           "SCIENCE_TEST_DSH_RUNTIME=$runtime" >> $env:GITHUB_ENV
           (Join-Path $runtime 'node_modules/.bin') >> $env:GITHUB_PATH

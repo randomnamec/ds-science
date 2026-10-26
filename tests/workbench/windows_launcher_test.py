@@ -41,7 +41,7 @@ class LauncherTest(unittest.TestCase):
             # The real cmd/PowerShell wrappers pass only the intended argv.
             fake=folder/'dsh.cmd'
             (folder/'node_modules/@deepseek-ai/dsh/lib').mkdir(parents=True)
-            (folder/'node_modules/@deepseek-ai/dsh/lib/bin.js').write_text('console.log("0.2.1-rc.2")')
+            (folder/'node_modules/@deepseek-ai/dsh/lib/bin.js').write_text('console.log("0.2.1-rc.3")')
             fake.write_text('@echo off\necho %* > "%~dp0args.txt"\necho %SCIENCE_WINDOWS_RUNTIME% %SCIENCE_WSL_DISTRIBUTION% %SCIENCE_WSL_USER% > "%~dp0runtime.txt"\nexit /b 0\n')
             env={**os.environ,'PATH':str(folder)+os.pathsep+os.environ['PATH'],'DSH_HOME':str(folder/'dsh-home')}
             start=ROOT/'scripts/windows/start-workbench.cmd'
