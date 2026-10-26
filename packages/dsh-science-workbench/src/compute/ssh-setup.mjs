@@ -90,7 +90,7 @@ export function createSSHConfiguration({alias,backendId,directory,configPath,hom
   return {type:'ssh',paid:false,alias,home,reviewed_config:true,config_path,config_sha256:snapshot.sha256,permit_key_path};
 }
 
-const bundleFiles=['workers/compute/runner.py','workers/software_probe.py','workers/software_probe.R'];
+const bundleFiles=['workers/compute/runner.py','workers/python_defaults.py','workers/software_probe.py','workers/software_probe.R'];
 const bootstrap="import base64,json,sys; p=json.loads(sys.stdin.buffer.readline(8*1048576)); ns={'__name__':'science_ssh_setup'}; exec(compile(base64.b64decode(p.pop('installer')),'science_ssh_setup.py','exec'),ns); print(json.dumps(ns['install'](p)))";
 export async function deploySSHRunner(config,actor,{call=rpcJSON}={}){
   trustedUser(actor);

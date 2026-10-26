@@ -32,6 +32,45 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def file_digest(path, target=None):
+    """Hash/copy in bounded chunks, including multi-GB omics inputs."""
+    value = hashlib.sha256()
+    size = 0
+    with Path(path).open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            value.update(chunk)
+            size += len(chunk)
+            if target is not None:
+                target.write(chunk)
+    return value.hexdigest(), size
+
+
+def external_path(policy, item):
+    require(policy["type"] == "local", "EXTERNAL_INPUT_LOCAL_BACKEND_REQUIRED")
+    reference = item["external"]
+    root = Path(reference["root"])
+    path = root / reference["path"]
+    require(root.is_absolute() and root.resolve() == root and path.is_absolute()
+            and path.resolve() == path and path.is_relative_to(root) and path != root
+            and not path.is_symlink() and path.is_file(), "UNSAFE_EXTERNAL_INPUT_PATH")
+    return path
+
+
+def stage_input(policy, item, target):
+    if "external" in item:
+        with target.open("xb") as output:
+            actual = file_digest(external_path(policy, item), output)
+        require(actual == (item["sha256"], item["bytes"]), "INPUT_HASH_OR_SIZE_MISMATCH")
+    else:
+        data = base64.b64decode(item["base64"], validate=True)
+        require(digest(data) == item["sha256"] and len(data) == item["bytes"], "INPUT_HASH_OR_SIZE_MISMATCH")
+        target.write_bytes(data)
+
+
+def python_entry():
+    return (Path(__file__).resolve().parents[1] / "python_defaults.py").read_bytes()
+
+
 def linux_boot_identity():
     # WSL distributions share a kernel: restarting one distro can retain the
     # kernel boot ID. Include its init start time as distro-specific evidence.
@@ -340,7 +379,10 @@ def verify_request(policy, request):
     for item in spec["inputs"]:
         require(safe_name(item["id"]) and "/" not in item["id"], "INVALID_INPUT_ID")
         require(item["label"] in permit["data_labels"], "DATA_SCOPE")
-        require(digest(base64.b64decode(item["base64"], validate=True)) == item["sha256"], "INPUT_HASH_MISMATCH")
+        if "external" in item:
+            require(file_digest(external_path(policy, item)) == (item["sha256"], item["bytes"]), "INPUT_HASH_OR_SIZE_MISMATCH")
+        else:
+            require(digest(base64.b64decode(item["base64"], validate=True)) == item["sha256"], "INPUT_HASH_MISMATCH")
 
 
 def sandbox_argv(policy, path, spec):
@@ -366,7 +408,7 @@ def sandbox_argv(policy, path, spec):
     argv += ["--ro-bind", str(path / "matplotlibrc"), "/etc/matplotlibrc"]
     argv += ["--ro-bind", str(path / "inputs"), "/inputs", "--bind", str(path / "outputs"), "/outputs", "--chdir", "/outputs"]
     executable = spec["environment"]["executable"]
-    return argv + [executable] + (["-B"] if spec["language"] == "python" else ["--vanilla"]) + ["/inputs/code.py" if spec["language"] == "python" else "/inputs/code.R"] + spec.get("argv", [])
+    return argv + [executable] + (["-B"] + (["/inputs/python-entry.py"] if spec.get("python_defaults") == "matplotlib-svg/1" else []) + ["/inputs/code.py"] if spec["language"] == "python" else ["--vanilla", "/inputs/code.R"]) + spec.get("argv", [])
 
 
 def slurm_args(spec, policy):
@@ -403,12 +445,14 @@ def submit_locked(policy, request, policy_path):
     (path / "outputs").mkdir(mode=0o700)
     spec = request["spec"]
     (path / "inputs" / ("code.py" if spec["language"] == "python" else "code.R")).write_text(spec["code"], encoding="utf-8")
+    if spec["language"] == "python" and spec.get("python_defaults") == "matplotlib-svg/1":
+        (path / "inputs" / "python-entry.py").write_bytes(python_entry())
     for item in spec["inputs"]:
         target = path / "inputs" / item["id"]
         require(target.parent == path / "inputs", "INVALID_INPUT_ID")
-        target.write_bytes(base64.b64decode(item["base64"], validate=True))
+        stage_input(policy, item, target)
     for name, contents in spec.get("fixed_files", {}).items():
-        require(re.fullmatch(r"[A-Za-z0-9_.-]+", name) and name not in ("code.py", "code.R"), "INVALID_FIXED_INPUT")
+        require(re.fullmatch(r"[A-Za-z0-9_.-]+", name) and name not in ("code.py", "code.R", "python-entry.py"), "INVALID_FIXED_INPUT")
         (path / "inputs" / name).write_text(contents)
     execute = [sys.executable, str(Path(__file__).resolve()), "--policy", str(policy_path), "--execute", str(path)]
     if policy["type"] == "slurm":
@@ -561,10 +605,13 @@ def verify_dispatch(policy, path, request):
     require(permit["spec_hash"] == digest(canonical(spec)), "DISPATCH_SPEC_CHANGED")
     code_path = path / "inputs" / ("code.py" if spec["language"] == "python" else "code.R")
     require(not code_path.is_symlink() and digest(code_path.read_bytes()) == spec["code_hash"], "DISPATCH_CODE_CHANGED")
+    if spec["language"] == "python" and spec.get("python_defaults") == "matplotlib-svg/1":
+        entry = path / "inputs" / "python-entry.py"
+        require(not entry.is_symlink() and entry.read_bytes() == python_entry(), "DISPATCH_PYTHON_DEFAULTS_CHANGED")
     require(digest(Path(spec["environment"]["executable"]).read_bytes()) == spec["environment"]["executable_hash"], "DISPATCH_EXECUTABLE_CHANGED")
     for item in spec["inputs"]:
         target = path / "inputs" / item["id"]
-        require(target.parent == path / "inputs" and not target.is_symlink() and digest(target.read_bytes()) == item["sha256"], "DISPATCH_INPUT_CHANGED")
+        require(target.parent == path / "inputs" and not target.is_symlink() and file_digest(target) == (item["sha256"], item["bytes"]), "DISPATCH_INPUT_CHANGED")
     for name, contents in spec.get("fixed_files", {}).items():
         target = path / "inputs" / name
         require(target.parent == path / "inputs" and not target.is_symlink() and digest(target.read_bytes()) == digest(contents.encode()), "DISPATCH_FIXED_INPUT_CHANGED")
@@ -741,6 +788,16 @@ def handle(policy, request, policy_path):
     raise ValueError("UNSUPPORTED_OPERATION")
 
 
+def read_rpc_request(stream, max_bytes=256 * 1048576 + 65536):
+    # The signed spec permits a bounded 256 MiB aggregate wire. Leave a small
+    # envelope for the permit/action, and reject truncation before parsing or
+    # admitting work. A per-input 32 MiB limit does not bound the aggregate.
+    line = stream.readline(max_bytes + 1)
+    require(len(line) <= max_bytes, "RPC_REQUEST_SIZE_EXCEEDED")
+    require(line.endswith(b"\n"), "RPC_REQUEST_FRAME_INCOMPLETE")
+    return json.loads(line)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--policy", required=True)
@@ -750,7 +807,7 @@ def main():
         policy = load_policy(args.policy)
         if args.execute:
             return execute_job(policy, Path(args.execute))
-        request = json.loads(sys.stdin.buffer.readline(48 * 1048576))
+        request = read_rpc_request(sys.stdin.buffer)
         print(json.dumps(handle(policy, request, args.policy)))
         return 0
     except Exception as error:

@@ -9,7 +9,9 @@ export function textWindow(text,{offset=0,limit=12000}={}) {
 }
 export function readArtifact(store,scope,{id,offset,limit},config=evidenceDefaults) {
   const a=store.get(id,scope.project,'artifact');const text=/^(text\/|application\/(json|xml|.*\+xml))/.test(a.mediaType);
-  const result={artifact:a,artifactId:a.id,sha256:a.sha256,download:`/science?session=${encodeURIComponent(scope.session)}&artifact=${a.id}`,...(text?textWindow(store.readBlob(a.sha256).toString('utf8'),{offset,limit:limit??config.textWindowUnits}):{preview:null,visualInspection:'NOT_RUN'})};
+  const external=a.storage?.kind==='external';
+  const result={artifact:a,artifactId:a.id,sha256:a.sha256,download:`/science?session=${encodeURIComponent(scope.session)}&artifact=${a.id}`,...(text?textWindow(store.readArtifactBytes(a,{maxBytes:external?1024*1024:32*1024*1024}).toString('utf8'),{offset,limit:limit??config.textWindowUnits}):{preview:null,visualInspection:'NOT_RUN'})};
+  if(external){if(!text)store.verifyArtifact(a);Object.assign(result,{contentCoverage:text?'FIRST_1MB_PREFIX_ONLY':'HASH_VERIFIED_BINARY_NOT_INSPECTED',partial:true,truncated:true,eof:false,totalUnits:null,readHint:'Create a bounded derived artifact for content beyond the prefix; download returns the external reference manifest.'});}
   if(text)store.create('context-delivery',scope,{artifactId:a.id,sha256:a.sha256,range:result.range,status:'PASSAGE_DELIVERED'});
   return result;
 }
@@ -27,6 +29,7 @@ export function findText(text,{needle,cursor=0,maxMatches=20,contextUnits=200,ca
 }
 export function findArtifact(store,scope,args) {
   const a=store.get(args.id,scope.project,'artifact');if(!/^(text\/|application\/(json|xml|.*\+xml))/.test(a.mediaType))fail('SCIENCE_FIND_TEXT_REQUIRED');
+  if(a.storage?.kind==='external')fail('SCIENCE_EXTERNAL_TEXT_SEARCH_REQUIRES_BOUNDED_DERIVED_ARTIFACT');
   const result={artifactId:a.id,sha256:a.sha256,...findText(store.readBlob(a.sha256).toString('utf8'),args)};
   for(const m of result.matches)store.create('context-delivery',scope,{artifactId:a.id,sha256:a.sha256,range:m.contextRange,status:'PASSAGE_DELIVERED'});
   return result;
@@ -78,7 +81,7 @@ export function parseSources(body,mediaType,provenance={}) {
 }
 export function sourceIndex(store,scope,{artifactId,cursor=0,limit=20},config=evidenceDefaults) {
   if(!Number.isInteger(cursor)||cursor<0||!Number.isInteger(limit)||limit<1||limit>100)fail('SCIENCE_INDEX_PAGE_INVALID');
-  const raw=store.get(artifactId,scope.project,'artifact');store.readBlob(raw.sha256);
+  const raw=store.get(artifactId,scope.project,'artifact');store.verifyArtifact(raw);
   if(raw.bytes>config.maxSourceIndexBytes)return {sourceIds:[],warnings:['SOURCE_INDEX_BYTE_LIMIT'],indexSummary:{status:'UNPARSED'},nextCursor:null};
   const parserVersion='science-source-2.0';let index=store.all(scope.project,'source-index').find(x=>x.rawArtifactId===raw.id&&x.rawSha256===raw.sha256&&x.parserVersion===parserVersion);
   if(!index) {

@@ -10,7 +10,9 @@ export async function processJSON(ctx, scope, executable, args, {signal, timeout
   if(!resolved)fail('SCIENCE_EXECUTOR_MISSING:'+executable);
   const policy=ctx.sandboxPolicy.resolve({session:ctx.sessions.get(scope.session)});
   const argv=[resolved,...args];
-  const fixedProbe=args[1]===resourcePath('workers/software_probe.py')&&args[0]==='-B'||args[1]===resourcePath('workers/software_probe.R')&&args[0]==='--vanilla';
+  // Python metadata is write-free. R itself requires R_TempDir even for a
+  // metadata probe, so retain the user's native standing policy for R.
+  const fixedProbe=args[1]===resourcePath('workers/software_probe.py')&&args[0]==='-B';
   const confined=policy.mode==='danger-full-access'?{argv,enforcement:'none'}:await ctx.sandbox.confine(argv,fixedProbe?{...policy,mode:'read-only'}:policy);
   signal?.throwIfAborted();
   const handle=ctx.subprocess.spawn({argv:confined.argv,cwd:scope.root,env:{PYTHONNOUSERSITE:'1',PYTHONDONTWRITEBYTECODE:'1',PYTHONPATH:'',MPLBACKEND:'Agg',R_ENVIRON_USER:nullDevice,R_PROFILE_USER:nullDevice,OPENBLAS_NUM_THREADS:'1',OMP_NUM_THREADS:'1',...env},stdio:{stdin:'pipe',stdout:'pipe',stderr:{maxBytes:16000}},graceMs:1000});

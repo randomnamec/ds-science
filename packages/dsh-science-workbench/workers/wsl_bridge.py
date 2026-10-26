@@ -61,7 +61,7 @@ def bootstrap(request):
         if digest != request["bundle_hash"]:
             raise ValueError("SCIENCE_WSL_BUNDLE_CHANGED")
         bundle = private(snapshots / digest, True)
-        allowed = {"workers/wsl_bridge.py", "workers/workspace_bridge.py", "workers/compute/runner.py", "workers/software_probe.py", "workers/software_probe.R", "shiny/app.R", "src/workspace/theme.css", "src/workspace/studio-theme.css", "src/workspace/theme.js"}
+        allowed = {"workers/wsl_bridge.py", "workers/workspace_bridge.py", "workers/compute/runner.py", "workers/python_defaults.py", "workers/software_probe.py", "workers/software_probe.R", "shiny/app.R", "src/workspace/theme.css", "src/workspace/studio-theme.css", "src/workspace/theme.js"}
         if set(request["files"]) != allowed:
             raise ValueError("SCIENCE_WSL_BUNDLE_INVALID")
         for name, encoded in request["files"].items():

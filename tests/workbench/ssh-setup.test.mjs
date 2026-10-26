@@ -87,7 +87,7 @@ test('Science SSH setup forms require host authentication, same origin and valid
     const page=await request('GET'),csrf=page.body.match(/name="csrf" value="([^"]+)"/)[1];
     const body=new URLSearchParams({action:'compute-ssh-add',alias:'PI',csrf}).toString();
     for(const [headers,token] of [[{'x-auth':'wrong'},csrf],[{origin:'https://evil.example'},csrf],[{},'bad']]){
-      const response=await request('POST',body.replace(csrf,token),headers);assert.ok([400,401].includes(response.status));assert.equal(calls.length,0);assert.equal(f.store.all(f.scope.project,'compute-backend-request').length,0);
+      const response=await request('POST',body.replace(csrf,token),headers);assert.equal(response.status,headers['x-auth']==='wrong'?401:token==='bad'?403:400);assert.equal(calls.length,0);assert.equal(f.store.all(f.scope.project,'compute-backend-request').length,0);
     }
     assert.equal((await request('POST',body)).status,303);assert.equal(calls.length,1);assert.equal(calls[0][0].project,f.scope.project);assert.deepEqual(calls[0][2],{alias:'PI'});assert.equal(calls[0][3].source,'AUTHENTICATED_BROWSER');
   }finally{for(const dispose of disposers.reverse())await dispose?.();await f.close();}

@@ -89,7 +89,7 @@ def native_run(policy, spec, work, name, out, err, callback):
             temporary = str(scratch)
             core.require(' ' not in temporary, 'WINDOWS_R_TEMP_PATH_CONTAINS_SPACES')
         job = win.Job('Local\\'+name, spec['resources']['cpus'], spec['resources']['memory_mb'])
-        argv = [spec['environment']['executable']] + (['-B','-s'] if spec['language']=='python' else ['--vanilla']) + [str(work/'inputs'/('code.py' if spec['language']=='python' else 'code.R'))]
+        argv = [spec['environment']['executable']] + (['-B','-s'] + ([str(work/'inputs'/'python-entry.py')] if spec.get('python_defaults')=='matplotlib-svg/1' else []) if spec['language']=='python' else ['--vanilla']) + [str(work/'inputs'/('code.py' if spec['language']=='python' else 'code.R'))]
         for arg in spec.get('argv', []):
             argv.append(str(work/arg.removeprefix('/')) if arg.startswith(('/inputs/','/outputs/')) else arg)
         streams = []
@@ -156,11 +156,13 @@ def prepare_work(path, spec):
     (path/'outputs'/'tmp').mkdir()
     # The signed hash is over UTF-8 bytes. Windows text mode must not add CRs.
     (path/'inputs'/('code.py' if spec['language']=='python' else 'code.R')).write_bytes(spec['code'].encode('utf-8'))
+    if spec['language']=='python' and spec.get('python_defaults')=='matplotlib-svg/1':
+        (path/'inputs'/'python-entry.py').write_bytes(core.python_entry())
     for item in spec['inputs']:
         core.require(core.safe_name(item['id']) and '/' not in item['id'], 'INVALID_INPUT_ID')
-        (path/'inputs'/item['id']).write_bytes(base64.b64decode(item['base64'], validate=True))
+        core.stage_input({'type':'local'}, item, path/'inputs'/item['id'])
     for name,contents in spec.get('fixed_files', {}).items():
-        core.require(core.safe_name(name) and '/' not in name and name not in ('code.py','code.R'), 'INVALID_FIXED_INPUT')
+        core.require(core.safe_name(name) and '/' not in name and name not in ('code.py','code.R','python-entry.py'), 'INVALID_FIXED_INPUT')
         (path/'inputs'/name).write_bytes(contents.encode('utf-8'))
 
 

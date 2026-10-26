@@ -9,6 +9,7 @@
 *.p12
 *.pfx
 node_modules/
+/output/
 .venv/
 __pycache__/
 *.py[cod]

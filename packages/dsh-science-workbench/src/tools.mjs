@@ -65,9 +65,12 @@ export const contracts = {
   science_kernel_interrupt: ['Request a Python KeyboardInterrupt while preserving the namespace. Native-library calls may defer it. Native job cancellation terminates the kernel instead.', obj({language:choice(['python'])})],
   science_kernel_inspect: ['Inspect the last completed cell namespace and current ownership without executing code or creating a kernel. Running cells may have newer unsampled values.', obj({language:choice(['python','r'])})],
   science_record: ['Read one project record, including completed job output, captured code or findings.', obj({ id: str })],
-  science_artifact: ['Capture an immutable version of a workspace file; inputs and generating run are explicit links.', obj({ path:str, name:str, inputs:strs, runId:str, notes:str }, ['path'])],
+  science_artifact: ['Capture a workspace file version with explicit input/run links. Files over 32 MB use a streamed SHA-256 external reference, require the original file unchanged, and support local managed compute only.', obj({ path:str, name:str, inputs:strs, runId:str, notes:str }, ['path'])],
   science_artifact_read: ['Read a bounded text preview of a pinned artifact version. Binary artifacts return metadata and download link.', obj({ id:str,offset:{type:'integer',minimum:0},limit:{type:'integer',minimum:2,maximum:24000}},['id'])],
   science_artifact_context: ['Read a pinned result together with input versions, generating code/environment, annotations and review findings. Old findings remain attached to their exact evidence.',obj({id:str})],
+  science_image_context: ['Read the exact image canvas, version-pinned region annotations, fixed-table recipe, redraw requests and native provenance. Opening never computes or starts Shiny.',obj({artifactId:str})],
+  science_image_recipe_register: ['Bind an existing image to its declared fixed CSV result table and optional paper reference for canvas comparison and on-demand Shiny preview. This does not rerun analysis or infer data from pixels.',obj({artifactId:str,sha256:str,kind:choice(['line-band']),data:obj({artifactId:str,x:str,y:str,sd:str},['artifactId','x','y']),referenceArtifactId:str,referenceCrop:obj({x:{type:'number'},y:{type:'number'},width:{type:'number'},height:{type:'number'}}),backendId:str,parameters:{type:'object'},notes:str},['artifactId','sha256','kind','data'])],
+  science_image_redraw_complete: ['Link a canvas/Shiny redraw request to a newly verified managed-compute image. The new image must declare the prior image and fixed result table as inputs; old versions and annotations remain pinned.',obj({requestId:str,artifactId:str})],
   science_continue: ['Continue a question from an exact artifact. current records the research focus; fork creates a native session fork with cold kernels and shared workspace files, without starting a model or replay.',obj({artifactId:str,question:str,mode:choice(['current','fork'])},['artifactId','question'])],
   science_recover: ['Read the durable project task ledger and explicit next actions. Never automatically replay an interrupted computation or infer remote completion.',obj({})],
   science_connector_catalog: ['List scientific connector operations and required fields across 24 data families.', obj({group:str},[])],
@@ -118,6 +121,9 @@ export function apply(ctx,config={}) {
           case 'science_figure_digitize':result=science.figures.digitize(scope,args);break;
           case 'science_software_check':{const backendId=args.backendId??science.compute.defaultBackend(scope),backend=science.compute.backend(backendId);science.compute.requireOperation(scope,backendId,'probe');result=backend.type==='local'?await science.versions.check(scope,args):await science.compute.versionGate(scope,backend,{id:args.taskId??scope.session,language:args.language,code:'',packages:args.packages??[],builtin:true},{});break;}
           case 'science_version_context':result=store.get(args.id,scope.project);if(!['software-check','version-decision'].includes(result.kind)||result.session!==scope.session)fail('SCIENCE_VERSION_SCOPE_INVALID');break;
+          case 'science_image_context':result=science.images.context(scope,args.artifactId);break;
+          case 'science_image_recipe_register':result=science.images.register(scope,args);break;
+          case 'science_image_redraw_complete':result=science.images.complete(scope,args);break;
           case 'science_plot_register':result=science.plots.register(scope,args);break;
           case 'science_plot_context':result=science.plots.context(scope,args.plotId);break;
           case 'science_plot_open':result=await science.plots.shiny.open(scope);break;
@@ -151,7 +157,7 @@ export function apply(ctx,config={}) {
           }
           case 'science_record': result=store.get(args.id,scope.project);break;
           case 'science_artifact': result=await science.snapshot(scope,ctx.fs,args,exec.signal);break;
-          case 'science_artifact_context': result=store.artifactContext(scope,args.id);break;
+          case 'science_artifact_context': result=science.artifactContext(scope,args.id);break;
           case 'science_continue': result=await science.continueFrom(scope,args);break;
           case 'science_recover': result=store.recovery(scope);break;
           case 'science_artifact_read': result=science.readArtifact(scope,args);break;

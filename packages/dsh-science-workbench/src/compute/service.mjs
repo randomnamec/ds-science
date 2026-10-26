@@ -1,11 +1,12 @@
 import { windows, localRuntimeDefaults, protectControlDirectory } from '../platform.mjs';
 import { createHmac, randomBytes, randomUUID } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, realpathSync } from 'node:fs';
-import { join, resolve, relative, extname, delimiter } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, realpathSync, lstatSync } from 'node:fs';
+import { join, resolve, relative, delimiter } from 'node:path';
 import { schemas, validate } from '../contracts.mjs';
 import { hash, now, fail } from '../store.mjs';
 import { payloadHash } from '../workflow.mjs';
 import { resourcePath } from '../executor.mjs';
+import { mediaTypeFor, blobLimit, inspectExternal } from '../artifact-files.mjs';
 import { VersionPolicy } from '../version-check.mjs';
 import { version } from '../version.mjs';
 import { LocalBackend } from './local.mjs';
@@ -20,7 +21,7 @@ import { checkGrant, grantValid, runtime, safeOutput, terminalStates, trustedUse
 const canonical=value=>JSON.stringify(sort(value));
 function sort(value){return Array.isArray(value)?value.map(sort):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(k=>[k,sort(value[k])])):value;}
 const cleanRecord=record=>Object.fromEntries(Object.entries(record).filter(([k])=>!['inputs','code','fixed_files'].includes(k)));
-const outputMediaType=path=>({'.json':'application/json','.txt':'text/plain','.csv':'text/csv','.tsv':'text/tab-separated-values','.xml':'application/xml','.png':'image/png','.pdf':'application/pdf','.tiff':'image/tiff','.tif':'image/tiff','.svg':'image/svg+xml'}[extname(path).toLowerCase()]??'application/octet-stream');
+const outputMediaType=mediaTypeFor;
 export class ComputeService{
   constructor(service,config={},{adapters={},clock=Date.now}={}){
     for(const k of Object.keys(config))if(!['backends','local_runtime_roots','local_executables'].includes(k))fail('SCIENCE_COMPUTE_CONFIG_UNKNOWN:'+k);
@@ -157,10 +158,31 @@ export class ComputeService{
     if(!grant)fail('SCIENCE_MODEL_PAYLOAD_UPLOAD_NOT_AUTHORIZED:'+artifact.id+':'+destination);
     return {artifact_id:artifact.id,sha256,destination,grant_id:grant.id};
   }
-  wire(scope,spec,code){return {...spec,inputs:spec.input_hashes.map((a,i)=>{const bytes=this.store.readBlob(a.sha256);if(hash(bytes)!==a.sha256)fail('SCIENCE_COMPUTE_INPUT_CHANGED');return {...a,label:spec.data_labels[i],base64:bytes.toString('base64')};}),...code.fixed_files?{fixed_files:code.fixed_files,argv:code.argv}:{}};}
+  wire(scope,spec,code){return {...spec,inputs:spec.input_hashes.map((a,i)=>{const artifact=this.store.get(a.id,scope.project,'artifact');if(artifact.sha256!==a.sha256||artifact.bytes!==a.bytes)fail('SCIENCE_COMPUTE_INPUT_CHANGED');
+    if(artifact.storage?.kind==='external'){if(this.backend(spec.backend_id).type!=='local')fail('SCIENCE_EXTERNAL_INPUT_LOCAL_BACKEND_REQUIRED');this.store.verifyArtifact(artifact);return {...a,label:spec.data_labels[i],external:artifact.storage};}
+    const bytes=this.store.readBlob(a.sha256);return {...a,label:spec.data_labels[i],base64:bytes.toString('base64')};}),...code.fixed_files?{fixed_files:code.fixed_files,argv:code.argv}:{}};}
   authorizeComputePayload(scope,payload,backendId){
     const bytes=Buffer.from(canonical(payload)),sha256=hash(bytes);
-    const artifact=this.store.all(scope.project,'artifact').find(a=>a.sha256===sha256&&a.source?.kind==='managed-compute-payload'&&a.source.backend_id===backendId)??this.store.artifact(scope,{name:'compute-payload/'+sha256+'.json',bytes,mediaType:'application/json',source:{kind:'managed-compute-payload',backend_id:backendId},notes:'Entire outgoing data payload, including embedded code, fixed results and metadata; classify and authorize upload before any transfer.'});
+    // The authorization evidence covers the entire wire, so several individually
+    // bounded input blobs can exceed the per-artifact inline limit after base64.
+    // Keep that exact, hash-locked evidence in managed storage rather than dropping
+    // inputs from the authorization snapshot or raising the general blob limit.
+    if(bytes.length>256*1024*1024)fail('SCIENCE_COMPUTE_PAYLOAD_LIMIT_256MB');
+    let artifact=this.store.all(scope.project,'artifact').find(a=>a.sha256===sha256&&a.source?.kind==='managed-compute-payload'&&a.source.backend_id===backendId);
+    if(!artifact){
+      let content={bytes};
+      if(bytes.length>blobLimit){
+        const directory=join(this.directory,'payloads');mkdirSync(directory,{recursive:true,mode:0o700});
+        if(lstatSync(directory).isSymbolicLink()||realpathSync(directory)!==directory)fail('SCIENCE_UNSAFE_COMPUTE_PAYLOAD_STORAGE');
+        const path=join(directory,sha256+'.json');
+        try{writeFileSync(path,bytes,{flag:'wx',mode:0o600});}catch(e){if(e.code!=='EEXIST')throw e;}
+        const storage={kind:'external',root:this.store.root,path:'compute/payloads/'+sha256+'.json'};
+        inspectExternal(storage,{expected:{sha256,bytes:bytes.length}});
+        content={external:{sha256,bytes:bytes.length,storage}};
+      }
+      artifact=this.store.artifact(scope,{name:'compute-payload/'+sha256+'.json',...content,mediaType:'application/json',source:{kind:'managed-compute-payload',backend_id:backendId},notes:'Entire outgoing data payload, including embedded code, fixed results and metadata; classify and authorize upload before any transfer.'});
+    }
+    this.store.verifyArtifact(artifact);
     const label=this.dataLabels(scope,[artifact])[0];
     if(!['PUBLIC','SYNTHETIC'].includes(label))fail('SCIENCE_COMPUTE_PAYLOAD_CLASSIFICATION_REQUIRED:'+artifact.id);
     const grant=this.grants(scope,backendId).find(g=>g.terms.operations.includes('upload')&&g.terms.input_ids.includes(artifact.id)&&g.terms.data_labels.includes(label)&&g.terms.cost_usd===0);
@@ -195,8 +217,9 @@ export class ComputeService{
     if((args.recipe_id??null)!==(code.recipe_id??null))fail('SCIENCE_COMPUTE_CODE_RECIPE_MISMATCH');
     const codeReview=this.store.all(scope.project,'compute-code-review').findLast(r=>r.code_id===code.id&&r.code_hash===code.code_hash),jobKind=code.builtin?code.job_kind:codeReview?.job_kind??code.job_kind;
     const rt=runtime(jobKind,args.runtime_mode,args.wall_time_seconds);args.output_paths.forEach(safeOutput);
-    const inputs=args.input_ids.map(id=>this.store.get(id,scope.project,'artifact'));for(const a of inputs)this.store.readBlob(a.sha256);
-    const spec={...args,...rt,execution_version:version,runner_version:'compute-runner/3',project:scope.project,session:scope.session,code:code.code,code_hash:code.code_hash,language:code.language,packages:code.packages??[],input_hashes:inputs.map(a=>({id:a.id,sha256:a.sha256,bytes:a.bytes})),data_labels:this.dataLabels(scope,inputs)};
+    const inputs=args.input_ids.map(id=>this.store.get(id,scope.project,'artifact'));for(const a of inputs)this.store.verifyArtifact(a);
+    if(backend.type!=='local'&&inputs.some(a=>a.storage?.kind==='external'))return {status:'BLOCKED',missing:['SCIENCE_EXTERNAL_INPUT_LOCAL_BACKEND_REQUIRED'],sideEffects:'NONE'};
+    const spec={...args,...rt,execution_version:version,runner_version:'compute-runner/3',python_defaults:code.language==='python'?'matplotlib-svg/1':null,project:scope.project,session:scope.session,code:code.code,code_hash:code.code_hash,language:code.language,packages:code.packages??[],input_hashes:inputs.map(a=>({id:a.id,sha256:a.sha256,bytes:a.bytes})),data_labels:this.dataLabels(scope,inputs)};
     const available=this.grants(scope,backend.id);const grant=available.find(g=>{try{checkGrant(g,spec,backend,this.clock());return true;}catch{return false;}})??available[0];
     const missing=[];let limits;
     try{limits=checkGrant(grant??{},spec,backend,this.clock());}catch(e){missing.push(e.message);}
@@ -218,6 +241,10 @@ export class ComputeService{
   }
   getJob(scope,id){return this.store.get(id,scope.project,'compute-job');}
   async submit(scope,planId,signal){
+    const operation=()=>this.submitPlan(scope,planId,signal);
+    return this.service.runtime?this.service.runtime.withRecord(scope,planId,operation):operation();
+  }
+  async submitPlan(scope,planId,signal){
     signal?.throwIfAborted();const plan=this.store.get(planId,scope.project,'compute-plan');workspaceBoundary(this.store.root,scope.root);this.assertExecutable(scope,plan.spec.workflow_id);
     if(plan.spec.session!==scope.session||plan.spec_hash!==payloadHash(plan.spec))fail('SCIENCE_IMMUTABLE_PLAN_MISMATCH');
     const spec=plan.spec,b=this.backend(spec.backend_id),code=this.store.get(spec.code_id,scope.project,'compute-code');const review=this.reviewed(scope,code);if(review.id!==spec.code_review_id||!code.builtin&&review.job_kind!==spec.job_kind)fail('SCIENCE_CODE_REVIEW_OR_CLASSIFICATION_CHANGED');
@@ -286,6 +313,10 @@ export class ComputeService{
   async logs(scope,id){const job=this.getJob(scope,id);this.requireOperation(scope,job.backend_id,'read',job);const result=await this.adapter(job.backend_id).readLogs(job);validate({type:'object',properties:{stdout:{type:'string',maxLength:20000},stderr:{type:'string',maxLength:5000}},required:['stdout','stderr'],additionalProperties:false},result);this.requireOperation(scope,job.backend_id,'read',job);this.store.update(id,scope.project,{log_snapshot:{...result,sha256:payloadHash(result),captured_at:now(),coverage:'BOUNDED_TAIL; NOT_COMPLETE_LOG',status:'CAPTURED'}},'trusted-compute');return result;}
   async cancel(scope,id){let job=this.getJob(scope,id);this.requireOperation(scope,job.backend_id,'cancel',job);job=this.store.update(id,scope.project,{status:'CANCEL_REQUESTED',user_cancel_pending:true},'trusted-compute');if(!job.remote_id){job=await this.reconcile(scope,id);if(!job.remote_id)return job;}await this.adapter(job.backend_id).cancel(job);await this.pollJobs(job.backend_id,[job]);return this.getJob(scope,id);}
   async collect(scope,id){
+    const operation=()=>this.collectOutputs(scope,id);
+    return this.service.runtime?this.service.runtime.withRecord(scope,id,operation):operation();
+  }
+  async collectOutputs(scope,id){
     const job=this.getJob(scope,id),plan=this.store.get(job.plan_id,scope.project,'compute-plan');this.requireOperation(scope,job.backend_id,'download',job);
     if(job.status!=='COMPLETED'||!job.termination_confirmed||job.observation?.exit_code!==0)fail('SCIENCE_COMPUTE_RESULT_NOT_VERIFIED');
     const result=await this.adapter(job.backend_id).collectArtifacts(job);if(result.exit_code!==0||result.termination_confirmed!==true)fail('SCIENCE_COMPUTE_RESULT_NOT_VERIFIED');

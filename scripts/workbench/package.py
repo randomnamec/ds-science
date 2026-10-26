@@ -29,30 +29,30 @@ SECURITY_SCOPE = {
 }
 INSTALLER_PEERS = {
     "@deepseek-ai/cordis": {
-        "version": "4.0.4",
-        "lockIntegrity": "sha512-obgyxqWAmFn3Re8kvsuUnyW+ihrz6eJCnJO4fh1cQzDtmPYz/zzVeUkH9R94I0OwSVOocK67Kgakm04j/oQXzg==",
+        "version": "4.0.5",
+        "lockIntegrity": "sha512-Sktq5axy0owk9PdnivBRNOJjHEVEibCt0+TDDZcv0+UH2KS1M910fX4kn5y45YFsrpZIi1mJf/1s5VzywMUnyg==",
         "bin": {"cordis": "bin.js"},
         "files": {
-            "package.json": "41c9dee4715a89ef94f227384460c8445857c8faf33493eb545604a948828649",
+            "package.json": "b73831b926b16cbd684aa1b277461e7800a2b35e2dd351ad3c2c8c0db158589d",
             "bin.js": "cf84978c7e4165bf090b0d50c34c1986d06577f2ada27c902660783a142c3f81",
             "lib/index.js": "6a9394c0877ff45218818c6e815edd038f8057e1a1deb390a8d43ec81c57691e",
         },
         "selectedDirectEntrypoints": {
             "@deepseek-ai/cordis-plugin-loader": {
-                "version": "1.0.5",
-                "lockIntegrity": "sha512-200huL2ttWcjyeYllvPYn+qMR7I89qy8MhZasbHltPzB/KMrSfsyoCYKdCGc5KqPGj5iJugcmibQzjINMO9I+Q==",
+                "version": "1.0.6",
+                "lockIntegrity": "sha512-fr011A782oEjkJXCY4pePt2qaPpkGvem7Rmst6Rhwgg6icgwI4eN9QBRb6S/q9XOYGVQUdvL0wXUWyNxO8WipA==",
                 "main": "lib/index.js",
                 "files": {
-                    "package.json": "c2afb78d0ae8968184dc1d1377b60726339337e24ea8193bebb27f2ce3e4073a",
-                    "lib/index.js": "b57c5075e881b4ceb3a15382f506ce549bcbdcd2a0f5bae292f67e6a83a45b1f",
+                    "package.json": "270d8d1ee5751e4173e7c4f9953bc19a1d370306d254c0ffaf21c37bc6deb78a",
+                    "lib/index.js": "638b9ad360e01236120772323f80a65570c4f3f42f4cfc6243330241025b6d72",
                 },
             },
             "@deepseek-ai/cordis-plugin-include": {
-                "version": "1.0.9",
-                "lockIntegrity": "sha512-Xmekm7u5Kpeym6nABL4T1/Mg6aQYFZxsipB0WycmCctvX1DqAv8nCFwRmg2XMx/f7EbZgNEbXQwJfabcMu8zxQ==",
+                "version": "1.0.10",
+                "lockIntegrity": "sha512-Rdo6Uqf9WfDbfN3dsYkYj/EW+SGuWCSfthz1PoOtZYUr6qrRpqD7ND4Gj3nUYj8XhSGIo8E3xpsck6J5nM5BYQ==",
                 "main": "lib/index.js",
                 "files": {
-                    "package.json": "d4040e962a18e7e6ee8fe3cf63082320224a1390e3491c6ad98eb24fd6423aba",
+                    "package.json": "b2c80e65046bafc7327aed738ddd7d5f405aa605526731c0102c5167ffc4d84c",
                     "lib/index.js": "ad5eaf3b80a8fd9945466486493a0d1a8e9590895bcde01e5673f3d07b4fd306",
                 },
             },

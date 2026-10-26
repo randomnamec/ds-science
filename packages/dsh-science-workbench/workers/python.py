@@ -1,5 +1,7 @@
 """JSONL persistent analysis kernel. Host owns process confinement and cancellation."""
 import sys, json, io, os, platform, traceback, contextlib, importlib.metadata, threading, _thread
+from python_defaults import configure
+configure()
 
 protocol = sys.stdout
 namespace = {"__name__": "__science__"}

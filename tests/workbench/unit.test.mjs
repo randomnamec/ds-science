@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Store } from '../../packages/dsh-science-workbench/src/store.mjs';
+import { Store,hash } from '../../packages/dsh-science-workbench/src/store.mjs';
 import { validateReview, review } from '../../packages/dsh-science-workbench/src/reviewer.mjs';
 import { catalog, query, buildRequest } from '../../packages/dsh-science-workbench/mcp/catalog.mjs';
 import { skillDefinitions, discover } from '../../packages/dsh-science-workbench/src/skills.mjs';
@@ -135,6 +135,25 @@ test('artifact context links real code, exact versions and unresolved repairs; o
  store.claimRepair(scope,f.id,b.id,'recomputed');const context=store.artifactContext(scope,b.id);
  assert.equal(context.generatingRun.codePreview,'x=1');assert.equal(context.inputs[0].id,input.id);assert.equal(context.linkedRecords[0].status,'CLAIMED_FIXED');assert.equal(context.linkedRecords[0].repairArtifactId,b.id);
  assert.equal(store.artifactContext(scope,a.id).artifact.sha256,a.sha256);assert.throws(()=>store.artifactContext({...scope,project:'other'},a.id),/NOT_FOUND/);
+ }finally{store.close();}
+});
+test('managed SSH artifact context resolves its verified job, frozen code and locked environment',()=>{
+ const {store,scope}=fixture();try{
+ const codeText='print(1)\n'+'# reviewed\n'.repeat(500);
+ const code=store.create('compute-code',scope,{code:codeText,code_hash:hash(codeText),language:'python'});
+ const plan=store.create('compute-plan',scope,{spec_hash:'plan-hash',spec:{backend_id:'ssh-pi',code_id:code.id,code_hash:code.code_hash,environment:{locked:{version:'3.10.12',fingerprint:'measured'}}}});
+ const job=store.create('compute-job',scope,{backend_id:'ssh-pi',plan_id:plan.id,plan_hash:plan.spec_hash,spec_hash:'wire-hash',status:'COMPLETED',collection_status:'VERIFIED',termination_confirmed:true,outputs:[]});
+ const source={kind:'managed-compute',job_id:job.id,backend_id:'ssh-pi',spec_hash:job.spec_hash};
+ const artifact=store.artifact(scope,{name:'PI-result.png',bytes:Buffer.from('png'),mediaType:'image/png',source});
+ store.update(job.id,scope.project,{outputs:[artifact.id]},'trusted-compute');
+ const context=store.artifactContext(scope,artifact.id),compute=context.generatingCompute;
+ assert.equal(context.generatingRun,null);assert.equal(compute.jobId,job.id);assert.equal(compute.planId,plan.id);
+ assert.equal(compute.codeId,code.id);assert.equal(compute.codeHash,hash(codeText));assert.equal(compute.codePreview.length,4000);assert.equal(compute.codeTruncated,true);
+ assert.equal(compute.environment.version,'3.10.12');assert.equal(compute.collectionStatus,'VERIFIED');assert.equal(compute.scientificReview,'NOT_RUN');
+ const html=render(scope,[artifact],'csrf','nonce',{focus:context});assert.ok(html.includes(code.id)&&html.includes(job.id)&&html.includes('3.10.12'));assert.ok(!html.includes('外部资料，无生成计算'));
+ const unowned=store.artifact(scope,{name:'not-a-job-output',bytes:Buffer.from('other'),source});
+ assert.deepEqual(store.artifactContext(scope,unowned.id).generatingCompute,{kind:'managed-compute',status:'UNRESOLVED',reason:'GENERATOR_RECORDS_NOT_VERIFIED'});
+ assert.throws(()=>store.artifactContext({...scope,project:'foreign'},artifact.id),/NOT_FOUND/);
  }finally{store.close();}
 });
 test('recovery preserves human ownership and reports interrupted work without automatic replay',()=>{

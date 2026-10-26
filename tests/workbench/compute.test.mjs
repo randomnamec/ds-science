@@ -56,6 +56,26 @@ test('MOCK_SSH full code and fixed-data payload needs exact trusted classificati
     const g=f.store.all(f.scope.project,'compute-grant').find(g=>g.id===j.upload_grant_id);await f.compute.revokeGrant(f.scope,g.id,user);assert.ok(adapter.calls.some(c=>c.action==='cancel'&&c.id===j.id));
   }finally{await f.close();}
 });
+test('MOCK_SSH aggregate wire above 32MB keeps exact bounded evidence and still requires trusted upload',async()=>{
+  const adapter=new MockBackend(),f=fixture({adapter});try{
+    const payload={code:'print("owned large-wire test")',inputs:[{base64:'A'.repeat(32*1024*1024)}]};
+    assert.throws(()=>f.store.blob(Buffer.alloc(32*1024*1024+1)),/ARTIFACT_LIMIT_32MB/);
+    assert.throws(()=>f.compute.authorizeComputePayload(f.scope,payload,'compute-backend-local'),/PAYLOAD_CLASSIFICATION_REQUIRED/);
+    const a=f.store.all(f.scope.project,'artifact').findLast(a=>a.source?.kind==='managed-compute-payload');
+    assert.equal(a.storage.kind,'external');assert.ok(a.bytes>32*1024*1024);
+    const path=join(a.storage.root,a.storage.path),wire=readFileSync(path);
+    assert.equal(hash(wire),a.sha256);assert.deepEqual(JSON.parse(wire),payload);
+    f.compute.labelData(f.scope,a.id,'SYNTHETIC',user,'owned synthetic aggregate wire including all bytes');
+    assert.throws(()=>f.compute.authorizeComputePayload(f.scope,payload,'compute-backend-local'),/UPLOAD_NOT_AUTHORIZED/);
+    grant(f,{operations:['upload'],input_ids:[a.id]});
+    const evidence=f.compute.authorizeComputePayload(f.scope,payload,'compute-backend-local');
+    assert.equal(evidence.sha256,a.sha256);assert.equal(evidence.artifact_id,a.id);
+    assert.equal(adapter.calls.length,0);
+    assert.throws(()=>f.compute.authorizeComputePayload(f.scope,{...payload,code:'changed'},'compute-backend-local'),/CLASSIFICATION_REQUIRED/);
+    writeFileSync(path,'tampered');
+    assert.throws(()=>f.compute.authorizeComputePayload(f.scope,payload,'compute-backend-local'),/EXTERNAL_INPUT_CHANGED/);
+  }finally{await f.close();}
+});
 test('MOCK_SSH signed revocation persists retry state, blocks admissions and requires confirmed cleanup',async()=>{
   let time=Date.now();const adapter=new MockBackend(),f=fixture({adapter,clock:()=>time});try{
     f.store.update('compute-backend-local','COMPUTE_CONFIGURATION',{type:'ssh',permit_key_path:f.compute.keyPath},'trusted-compute');const g=grant(f),messages=[];
