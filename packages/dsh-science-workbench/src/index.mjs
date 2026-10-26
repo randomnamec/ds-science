@@ -8,7 +8,8 @@ import { Kernels } from './kernel.mjs';
 import { ComputeService } from './compute/service.mjs';
 import { WindowsRuntime } from './windows-runtime.mjs';
 import { review } from './reviewer.mjs';
-import { resolve, extname, isAbsolute } from 'node:path';
+import { resolve, isAbsolute } from 'node:path';
+import { snapshotFile } from './artifact-files.mjs';
 import { catalog, query } from '../mcp/catalog.mjs';
 import { kdenseIndex } from './kdense.mjs';
 import { version } from './version.mjs';
@@ -20,15 +21,20 @@ import { PlotManager } from './plots.mjs';
 import { AutoWorkflow } from './auto-workflow.mjs';
 import { ReviewBudget } from './review-budget.mjs';
 import { AutoReview,reviewPolicy } from './auto-review.mjs';
+import { RuntimeTrace } from './runtime/service.mjs';
+import { ModelRoutes } from './runtime/models.mjs';
+import { reproductionBundle } from './reproduction.mjs';
+import { ImageCanvas } from './image-canvas.mjs';
 
 export const name = 'science-workbench';
-export const inject = ['fs', 'sessions', 'sessionController', 'subprocess', 'sandbox', 'sandboxPolicy', 'jobs', 'llm','webServer','connection'];
+export const inject = ['fs', 'sessions', 'sessionController', 'sessionProjections', 'subprocess', 'sandbox', 'sandboxPolicy', 'jobs', 'llm','webServer','connection'];
 export class ScienceWorkbench extends Service {
   static inject = inject;
   constructor(ctx, config = {}) {
     super(ctx, 'scienceWorkbench'); this.ctx = ctx;
     if (!isAbsolute(config.stateRoot ?? '')) fail('SCIENCE_ABSOLUTE_STATE_ROOT_REQUIRED');
-    this.config = { python: pythonExecutable(), r: nativeExecutable('Rscript'), memoryEnabled:true, reviewerEnabled: true, reviewerProvider: 'deepseek', reviewerModel: 'deepseek-flash', endpoints: [], ...config };
+    const modelDefault=new ModelRoutes(config.modelRouting??{}).selection();
+    this.config = { python: pythonExecutable(), r: nativeExecutable('Rscript'), memoryEnabled:true, reviewerEnabled: true, reviewerProvider: modelDefault.provider, reviewerModel: modelDefault.model, endpoints: [], ...config };
     if(windows){this.config.python=nativeExecutable(["python","python3"].includes(this.config.python)?"python":this.config.python);this.config.r=nativeExecutable(this.config.r);}
     this.config.reviewPolicy=reviewPolicy(config.reviewPolicy,config.scienceEvidence?.reviewerAutoRun);
     this.config.reviewMigration={schemaVersion:'review-policy-migration/1',reviewerEnabled:this.config.reviewerEnabled,mode:this.config.reviewPolicy.mode,reason:config.reviewerEnabled===false?'EXPLICIT_DISABLED_PRESERVED':config.scienceEvidence?.reviewerAutoRun===false?'LEGACY_EXPLICIT_AUTORUN_FALSE_PRESERVED':'FULL_DELIVERABLES_DEFAULT_OR_ENABLED_CONFIGURATION',provenance:'RESOLVED_NATIVE_CONFIG; no inference about user intent from inherited false'};
@@ -36,9 +42,10 @@ export class ScienceWorkbench extends Service {
     for(const key of ['reviewerProvider','reviewerModel'])if(typeof this.config[key]!=='string'||!this.config[key]||this.config[key].length>200)fail(`SCIENCE_CONFIG_INVALID:${key}`);
     this.config.scienceEvidence=evidenceConfig(config.scienceEvidence);
     this.store = new Store(config.stateRoot); this.kernels = new Kernels(ctx, this.config); this.active = new Map();this.tasks=new Set();
-    this.versions=new VersionPolicy(this);this.workflows=new AutoWorkflow(this);this.autoReview=new AutoReview(this);this.reviewBudget=new ReviewBudget(this);this.plots=new PlotManager(this);this.figures=new FigureManager(this);this.compute=new ComputeService(this,config.compute??{});this.windowsRuntime=new WindowsRuntime(this);
+    this.runtime=new RuntimeTrace(this,config.modelRouting??{});this.runtime.install(ctx);
+    this.versions=new VersionPolicy(this);this.workflows=new AutoWorkflow(this);this.autoReview=new AutoReview(this);this.reviewBudget=new ReviewBudget(this);this.plots=new PlotManager(this);this.figures=new FigureManager(this);this.compute=new ComputeService(this,config.compute??{});this.windowsRuntime=new WindowsRuntime(this);this.images=new ImageCanvas(this);
     ctx.on('session/event',(session,event)=>{if(event.type==='user/message'&&event.data?.source?.kind==='user')this.versions.observeUser(this.scope(session.id),event);});
-    ctx.effect(() => async () => { this.reviewBudget.close();await this.compute.close();for (const controller of this.active.values()) controller.abort(); await this.plots.close();await this.kernels.close();await Promise.allSettled([...this.tasks]); this.store.close(); });
+    ctx.effect(() => async () => { this.runtime.close();this.reviewBudget.close();await this.compute.close();for (const controller of this.active.values()) controller.abort(); await this.plots.close();await this.images.close();await this.kernels.close();await Promise.allSettled([...this.tasks]); this.store.close(); });
   }
   scope(session) {
     const host = this.ctx.sessions.get(session); const root = host?.header?.cwd;
@@ -47,11 +54,13 @@ export class ScienceWorkbench extends Service {
   }
   status(scope) {
     const library = kdenseIndex();
+    const freshness = this.store.artifactFreshness(scope.project);
     if(!this.store.all(scope.project,'configuration-migration').some(r=>r.session===scope.session&&r.configurationHash===payloadHash(this.config.reviewMigration)))this.store.create('configuration-migration',scope,{...this.config.reviewMigration,configurationHash:payloadHash(this.config.reviewMigration),status:'RECORDED'});
     return { version, ...scope, policy: this.kernels.policy(scope),
+      runtime:this.runtime.summary(scope),
       skills: { workbench:skillDefinitions().length, kdense:library.skills.length, total:skillDefinitions().length+library.skills.length, commit:library.commit, bodyLoading:'ON_DEMAND', dependencies:'NOT_PROBED', excluded:library.excluded.map(x=>x.name) },
       workbench: `/science?session=${encodeURIComponent(scope.session)}`,
-      records: this.store.list(scope.project,undefined,20).map(x=>({id:x.id,kind:x.kind,name:(x.name??x.title??x.text)?.slice(0,120),status:x.status,verdict:x.verdict,version:x.version,created:x.created})),
+      records: this.store.list(scope.project,undefined,20).map(x=>({id:x.id,kind:x.kind,name:(x.name??x.title??x.text)?.slice(0,120),status:x.status,...(x.kind==='artifact'?freshness.get(x.id):{}),verdict:x.verdict,version:x.version,created:x.created})),
       recordListing:'LATEST_20_SUMMARIES; full history is available in the Science view',
       kernels:['python','r'].map(language=>{const {namespace,...state}=this.kernelStatus(scope,language);return state;}),
       researchFocus:this.store.list(scope.project,'continuation',20).filter(x=>x.session===scope.session&&x.status==='READY').map(({id,artifactId,question})=>({id,artifactId,question})),
@@ -60,13 +69,7 @@ export class ScienceWorkbench extends Service {
       gettingStarted: ['检索一个问题的原始文献并保存证据', '分析工作区数据并生成可复查的图表', '核查已有结论与统计设计'] };
   }
   async snapshot(scope, fs, args, signal) {
-    const path = bounded(args.path, 4096);
-    if (isAbsolute(path) || path.split(/[\\/]/).includes('..')) fail('SCIENCE_RELATIVE_WORKSPACE_PATH_REQUIRED');
-    const root = await fs.resolve(scope.root, { signal }); const target = await fs.resolve(path, { cwd: scope.root, signal });
-    if (!fs.contains(root, target)) fail('SCIENCE_PATH_OUTSIDE_WORKSPACE');
-    const bytes = await fs.readBytes(target, signal, 32 * 1024 * 1024);
-    const types = { '.csv': 'text/csv', '.tsv': 'text/tab-separated-values', '.md': 'text/markdown', '.txt': 'text/plain', '.json': 'application/json', '.py': 'text/x-python', '.r': 'text/plain', '.png': 'image/png', '.pdf': 'application/pdf', '.svg': 'image/svg+xml', '.tiff':'image/tiff', '.tif':'image/tiff', '.pdb': 'text/plain', '.cif': 'text/plain' };
-    return this.store.artifact(scope, { ...args, name: args.name ?? path, bytes, mediaType: types[extname(path).toLowerCase()] ?? 'application/octet-stream', source: { kind: 'workspace', path } });
+    return snapshotFile(this.store, scope, fs, args, signal);
   }
   kernelStatus(scope, language) { return {...this.kernels.inspect(scope,language),owner:this.store.kernelOwner(scope,language)}; }
   checkControl(scope, language, actor='agent') {
@@ -118,14 +121,11 @@ export class ScienceWorkbench extends Service {
     return operations[operation](this.store,scope,args,this.config.scienceEvidence);
   }
   readArtifact(scope,args){return readArtifact(this.store,scope,args,this.config.scienceEvidence);}
+  artifactContext(scope,id){return {...this.store.artifactContext(scope,id),
+    runtimeProvenance:this.runtime?.lineage.record(scope,id)??{coverage:'NOT_AVAILABLE'}};}
   async review(scope,args,signal,budgetContext){const config={...this.config,authorizeReviewPayload:payload=>this.compute.authorizeModelPayload(scope,payload,'reviewer:'+this.config.reviewerProvider+'/'+this.config.reviewerModel)};const payload=await review(this.ctx,this.store,scope,config,args,signal,true);config.authorizeReviewPayload(payload);const done=this.reviewBudget.invoke(scope,args,signal,(sc,a,sg,metadata)=>review(this.ctx,this.store,sc,config,{...a,...metadata},sg),budgetContext);this.tasks.add(done);done.finally(()=>this.tasks.delete(done)).catch(()=>{});return done;}
   export(scope, runId) {
-    const run = this.store.get(runId, scope.project, 'run');
-    const cells = [...(run.priorCells ?? []), { code: run.code, cellId: run.cellId }];
-    const replayInputs=[...new Set([...(run.priorCells??[]).flatMap(c=>c.inputs??[]),...(run.inputs??[])])];
-    const artifacts = [...new Set([...replayInputs, ...(run.outputs ?? [])])].map(id => this.store.get(id, scope.project, 'artifact'));
-    return { format: 'science-reproduction-bundle/1', captured: now(), run, cells, replayInputs, computeEvidence:this.compute?.evidenceSnapshot(scope,run.computeJobIds??[])??{status:'NOT_AVAILABLE_LEGACY_RECORD'},artifacts, blobs: artifacts.map(a => ({ sha256: a.sha256, base64: this.store.readBlob(a.sha256).toString('base64') })),
-      reproducibility: 'NOT_RUN', caveats: ['Exact submitted cells, including earlier failed cells, are recorded; external reads and hidden mutable inputs may be missing.', 'Package versions describe the observed runtime, not a complete environment lock.', 'Re-run in a new directory and compare outputs before claiming reproduction.'] };
+    return reproductionBundle(this,scope,runId);
   }
 }
 export default ScienceWorkbench;

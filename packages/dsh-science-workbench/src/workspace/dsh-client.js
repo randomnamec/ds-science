@@ -6,6 +6,140 @@ window.__ModuleLoader__.load({
     const provider='dsh-science-workbench',kind='science-workspace';
     const helpProvider='dsh-science-workbench-help',helpKind='science-usage-help';
     const monitorProvider='dsh-science-workbench-monitor',monitorKind='science-compute-monitor';
+    const activityProvider='dsh-science-workbench-activity',activityKind='science-run-activity';
+    // P1 display: shared subscriptions per session/turn; a snapshot replaces all prior
+    // state on reconnect. The native transcript continues to own tool inputs/outputs.
+    const activityStores=new Map();
+    const activityStore=(session,turn=null)=>{
+      const key=JSON.stringify([session,turn]);if(activityStores.has(key))return activityStores.get(key);
+      let state={status:'CONNECTING',runs:[]},stream=null,abort=null,timer=null,closed=true,revision=null;
+      const listeners=new Set(),publish=value=>{state=value;for(const listener of listeners)listener();};
+      const path='/science/runtime/activity?session='+encodeURIComponent(session)+(turn===null?'':'&turn='+turn);
+      const accept=value=>{
+        if(value?.schemaVersion!=='science-activity/1'||value.session!==session||!Array.isArray(value.runs)||typeof value.revision!=='string')throw Error('INVALID_RESPONSE');
+        if(value.revision!==revision||state.status!=='LIVE'){revision=value.revision;publish({...value,status:'LIVE'});}
+      };
+      const refresh=async()=>{
+        const signal=abort.signal;
+        try{
+          const response=await fetch(path,{credentials:'same-origin',signal:AbortSignal.any([signal,AbortSignal.timeout(15000)])});
+          if(closed||signal.aborted)return;
+          if(response.status===404){publish({status:'UNAVAILABLE',runs:[]});return false;}
+          if(!response.ok)throw Error('HTTP_'+response.status);
+          const value=await response.json();if(!closed&&!signal.aborted)accept(value);return true;
+        }catch{if(!closed&&!signal.aborted)publish({...state,status:'RECONNECTING'});return false;}
+      };
+      const start=async()=>{
+        closed=false;abort=new AbortController();
+        const signal=abort.signal;let healthy=false;
+        await refresh();if(closed||signal.aborted||state.status==='UNAVAILABLE')return;
+        const delay=()=>turn!==null&&!state.runs?.some(run=>['ACCEPTED','RUNNING','WAITING'].includes(run.status)||run.jobs.some(job=>['SUBMITTING','SUBMITTED','PENDING','RUNNING','COMPLETING'].includes(job.status)))?30000:healthy?30000:3000;
+        const poll=async()=>{await refresh();if(!closed&&!signal.aborted)timer=setTimeout(poll,delay());};
+        // Completed turn cards use bounded refreshes; only the current session
+        // panel/dock holds an SSE connection, avoiding one stream per old turn.
+        if(turn===null&&typeof EventSource==='function'&&state.status!=='UNAVAILABLE')try{
+          stream=new EventSource(path+'&stream=1');
+          stream.addEventListener('snapshot',event=>{if(closed||signal.aborted)return;try{accept(JSON.parse(event.data));healthy=true;}catch{healthy=false;publish({...state,status:'RECONNECTING'});}});
+          stream.onerror=()=>{if(!closed&&!signal.aborted){healthy=false;publish({...state,status:'RECONNECTING'});clearTimeout(timer);timer=setTimeout(poll,1000);}};
+        }catch{healthy=false;}
+        // Refresh also detects expired authentication and recovers if EventSource
+        // is unavailable. No tool, model or SSH mutation is made by the display.
+        timer=setTimeout(poll,delay());
+      };
+      const close=()=>{closed=true;abort?.abort();stream?.close();stream=null;clearTimeout(timer);};
+      const value={getSnapshot:()=>state,subscribe(listener){listeners.add(listener);if(listeners.size===1)start();return()=>{listeners.delete(listener);if(!listeners.size){close();activityStores.delete(key);}};},close};
+      activityStores.set(key,value);return value;
+    };
+    const activityLabels={ACCEPTED:'已接收',RUNNING:'运行中',WAITING:'等待处理',COMPLETED:'执行完成',FAILED:'失败',
+      NOT_DISPATCHED:'未执行',CANCELLED:'已取消',INTERRUPTED:'已中断',NOT_OBSERVED:'未观测',RECORDED:'已登记',
+      PREPARED:'已准备',ANNOUNCED:'已声明',STREAMING:'接收中',PENDING:'排队中',SUBMITTING:'正在提交',SUBMITTED:'已提交',
+      COMPLETING:'正在结束',CANCEL_REQUESTED:'正在取消',RECOVERY_REQUIRED:'需要核对',SUBMISSION_UNKNOWN:'提交待核对'};
+    const activityLabel=(status,zh)=>zh?(activityLabels[status]??status):status.replaceAll('_',' ').toLowerCase();
+    const activityGlyph=status=>['COMPLETED','RECORDED'].includes(status)?'✓':['FAILED','NOT_DISPATCHED'].includes(status)?'!':
+      ['RUNNING','STREAMING','PENDING','SUBMITTING','SUBMITTED','COMPLETING','PREPARED'].includes(status)?'◌':['CANCELLED','INTERRUPTED'].includes(status)?'⊘':'·';
+    function ActivityGallery({artifacts,zh}) {
+      const [expanded,setExpanded]=useState(false),[selected,setSelected]=useState(null),[failed,setFailed]=useState({}),dialog=useRef(null);
+      const images=artifacts.filter(a=>a.previewable),current=images.find(a=>a.id===selected);
+      useEffect(()=>{const el=dialog.current;if(!el)return;if(current&&!el.open)el.showModal();else if(!current&&el.open)el.close();},[current?.id]);
+      const cells=expanded||images.length<=6?images:images.slice(0,5);
+      const image=a=>failed[a.id]?createElement('span',{className:'science-activity-image-missing'},zh?'预览不可用':'Preview unavailable'):
+        createElement('img',{src:a.download+'&preview=1',alt:a.name,loading:'lazy',decoding:'async',onError:()=>setFailed(value=>({...value,[a.id]:true}))});
+      const nav=delta=>setSelected(images[(images.findIndex(a=>a.id===selected)+delta+images.length)%images.length]?.id);
+      return createElement(Fragment,null,
+        images.length>0&&createElement('div',{className:'science-activity-grid','aria-label':zh?'图片产物':'Image artifacts'},
+          ...cells.map(a=>createElement('button',{type:'button',key:a.id,className:'science-activity-thumbnail',onClick:()=>setSelected(a.id),title:a.name},image(a),createElement('span',null,a.name.split('/').at(-1)))),
+          !expanded&&images.length>6&&createElement('button',{type:'button',className:'science-activity-more',onClick:()=>setExpanded(true)},'+ '+(images.length-5)+(zh?' 张图片':' more'))),
+        artifacts.length>0&&createElement('details',{className:'science-activity-artifacts'},createElement('summary',null,(zh?'全部产物与溯源':'Artifacts & provenance')+' · '+artifacts.length),
+          ...artifacts.map(a=>createElement('div',{key:a.id,className:'science-activity-artifact'},
+            createElement('a',{href:a.download,target:'_blank',rel:'noopener noreferrer'},a.name),
+            createElement('a',{href:a.context,target:'_blank',rel:'noopener noreferrer'},zh?'来源与复跑':'Provenance'),
+            createElement('code',null,'SHA256 '+a.sha256)))),
+        createElement('dialog',{ref:dialog,className:'science-activity-lightbox','aria-label':zh?'图片预览':'Image preview',onClose:()=>setSelected(null),
+          onKeyDown:event=>{if(event.key==='ArrowRight'){event.preventDefault();nav(1);}if(event.key==='ArrowLeft'){event.preventDefault();nav(-1);}}},
+          current&&createElement(Fragment,null,
+            createElement('header',null,createElement('strong',null,current.name),createElement('button',{type:'button',autoFocus:true,onClick:()=>setSelected(null)},zh?'关闭':'Close')),
+            createElement('iframe',{className:'science-image-canvas-frame',title:zh?'图片画布':'Image canvas',src:'/science/canvas?session='+(current.download.match(/[?&]session=([^&]+)/)?.[1]??'')+'&artifact='+encodeURIComponent(current.id)}),createElement('footer',null,
+              createElement('button',{type:'button',disabled:images.length<2,onClick:()=>nav(-1)},zh?'上一张':'Previous'),
+              createElement('span',null,(images.findIndex(a=>a.id===selected)+1)+' / '+images.length),
+              createElement('button',{type:'button',disabled:images.length<2,onClick:()=>nav(1)},zh?'下一张':'Next'),
+              createElement('a',{href:current.download,target:'_blank',rel:'noopener noreferrer'},zh?'下载':'Download'),
+              createElement('a',{href:current.context,target:'_blank',rel:'noopener noreferrer'},zh?'查看溯源':'Provenance')))));
+    }
+    function ActivityRun({run,zh,compact=false}) {
+      const cancelled=run.failures.filter(f=>['CANCELLED','INTERRUPTED'].includes(f.status));
+      const errors=run.failures.filter(f=>!cancelled.includes(f));
+      return createElement('article',{className:'science-activity-run','data-run-id':run.id,'data-run-status':run.status},
+        createElement('header',{className:'science-activity-run-heading'},createElement('strong',null,zh?'运行过程':'Run activity'),
+          createElement('span',{'data-state':run.status},activityLabel(run.status,zh))),
+        createElement('div',{className:'science-activity-stages','aria-label':zh?'运行阶段':'Run stages'},...run.stages.map(stage=>createElement('div',{key:stage.id,'data-state':stage.status},
+          createElement('span',{'aria-hidden':true},activityGlyph(stage.status)),createElement('strong',null,zh?stage.label:({model:'Model',tools:'Tools',compute:'Compute',artifacts:'Artifacts'})[stage.id]),
+          createElement('span',null,activityLabel(stage.status,zh)+(stage.count?' · '+stage.count:''))))),
+        (errors.length>0||cancelled.length>0)&&createElement('details',{className:'science-activity-failures',open:true},
+          createElement('summary',null,(zh?'失败与中断摘要':'Failures & interruptions')+' · '+run.failures.length),
+          ...run.failures.map(f=>createElement('p',{key:f.id},createElement('strong',null,f.label),' · '+activityLabel(f.status,zh)+(f.errorCode?' · '+f.errorCode:''))),
+          createElement('small',null,zh?'保留每次失败记录；原始输入输出见对话中的同名工具记录。':'Each attempt is retained. Original inputs and outputs remain in the native transcript.')),
+        run.tools.length>0&&createElement('details',{className:'science-activity-tools',open:compact?false:undefined},
+          createElement('summary',null,(zh?'工具调用':'Tool calls')+' · '+run.tools.length+(errors.filter(f=>f.kind==='tool').length?' · '+errors.filter(f=>f.kind==='tool').length+(zh?' 次失败':' failed'):'')),
+          ...run.tools.map(tool=>createElement('details',{key:tool.id,className:'science-activity-tool','data-tool-status':tool.status},
+            createElement('summary',null,createElement('span',{'data-state':tool.status,'aria-hidden':true},activityGlyph(tool.status)),
+              createElement('span',null,tool.name),createElement('small',{'data-state':tool.status},activityLabel(tool.status,zh)+(tool.errorCode?' · '+tool.errorCode:''))),
+            createElement('dl',null,...[[zh?'调用编号':'Call ID',tool.callId],[zh?'模型请求':'Model request',tool.modelRequestId??(zh?'未观测':'Not observed')],
+              [zh?'关联依据':'Binding',tool.modelBinding],[zh?'输入摘要哈希':'Input hash',tool.argumentsHash],[zh?'输出摘要哈希':'Output hash',tool.resultHash??'—'],
+              [zh?'状态来源':'Outcome source',tool.outcomeSource??'NATIVE_TOOL_DISPATCH']].flatMap(([label,value])=>[createElement('dt',{key:label+'-dt'},label),createElement('dd',{key:label+'-dd'},value)]))))),
+        run.jobs.length>0&&createElement('details',{className:'science-activity-jobs'},createElement('summary',null,(zh?'计算与 SSH 作业':'Compute & SSH jobs')+' · '+run.jobs.length),
+          ...run.jobs.map(job=>createElement('p',{key:job.id},createElement('strong',null,job.backendType==='ssh'?'SSH':job.backendType??'Compute'),' · '+job.id+' · '+activityLabel(job.status,zh),
+            createElement('small',null,(zh?'产物收集：':'Collection: ')+(job.collection_status??'NOT_OBSERVED'))))),
+        createElement(ActivityGallery,{artifacts:run.artifacts,zh}),
+        !compact&&createElement('details',{className:'science-activity-models'},createElement('summary',null,zh?'模型与运行链':'Model & run chain'),
+          createElement('code',null,run.id),...run.models.map(m=>createElement('p',{key:m.id},m.provider+' / '+m.model+' · '+activityLabel(m.status,zh))),
+          createElement('a',{href:run.chain,target:'_blank',rel:'noopener noreferrer'},zh?'查看 P1 运行链 JSON':'P1 run chain JSON')),
+        run.truncated&&createElement('p',{className:'science-activity-note'},zh?'此卡片已达展示上限；完整关联见 P1 运行链。':'Display limit reached; inspect the P1 run chain for additional records.'),
+        createElement('p',{className:'science-activity-note'},zh?'执行状态与科学结果验证分别记录。':'Execution status and scientific validation are recorded separately.'));
+    }
+    function ActivityView({scienceSessionId,turn=null,mode='panel',openActivity}) {
+      const [language]=useLanguage(),zh=language!=='en',store=activityStore(scienceSessionId,turn);
+      const state=useSyncExternalStore(store.subscribe,store.getSnapshot);
+      let runs=state.runs??[];
+      if(mode==='dock')runs=runs.filter(run=>['ACCEPTED','RUNNING','WAITING'].includes(run.status)||run.jobs.some(job=>['SUBMITTING','SUBMITTED','PENDING','RUNNING','COMPLETING','CANCEL_REQUESTED','RECOVERY_REQUIRED','SUBMISSION_UNKNOWN'].includes(job.status))).slice(0,1);
+      if(mode!=='panel'&&!runs.length)return null;
+      return createElement('section',{className:'science-activity science-activity-'+mode,lang:zh?'zh-CN':'en','aria-label':zh?'运行过程':'Run activity'},
+        createElement('link',{rel:'stylesheet',href:'/science/workspace/activity.css'}),
+        mode==='panel'&&createElement('header',{className:'science-activity-heading'},createElement('h2',null,zh?'运行过程':'Run activity'),createElement('span',null,'P1')),
+        mode==='dock'&&createElement('button',{type:'button',className:'science-activity-open',onClick:openActivity},zh?'展开运行过程 ↗':'Open run activity ↗'),
+        state.status!=='LIVE'&&createElement('p',{role:'status',className:'science-activity-note'},state.status==='UNAVAILABLE'?(zh?'当前会话没有可用的 P1 运行记录。':'P1 records are unavailable for this session.'):
+          state.status==='CONNECTING'?(zh?'正在连接运行记录…':'Connecting…'):(zh?'连接中断，正在重连；下方保留最后一次状态。':'Reconnecting; showing the last received state.')),
+        !runs.length&&state.status==='LIVE'&&createElement('p',{className:'science-activity-note'},zh?'开始 Science 任务后，这里显示实际观测到的阶段、工具和产物。':'Start a Science task to see observed stages, tools and artifacts.'),
+        ...runs.map(run=>createElement(ActivityRun,{key:run.id,run,zh,compact:mode==='dock'})),
+        state.hasMore&&mode==='panel'&&createElement('p',{className:'science-activity-note'},zh?'显示最近 10 次运行；较早记录可从对应对话的运行卡片查看。':'Showing 10 recent runs. Earlier runs remain attached to their conversation turns.'));
+    }
+    function ActivityDock(props){return createElement(ActivityView,{...props,mode:'dock'});}
+    function ActivityTail(props){
+      // Native turnTail owns a TurnLocation, not its numeric event coordinate.
+      const turn=typeof props.turn==='number'?props.turn:props.turn?.turn;
+      return Number.isSafeInteger(turn)?createElement(ActivityView,{...props,turn,mode:'tail'}):null;
+    }
+    function OpenActivity({openActivity}){const [language]=useLanguage();return createElement('button',{type:'button',onClick:openActivity,
+      style:{font:'inherit',fontSize:12,color:'inherit',background:'transparent',border:0,padding:'4px 6px',cursor:'pointer',whiteSpace:'nowrap'}},language==='en'?'Run activity':'运行过程');}
     const updates=(()=>{
       let state={status:'IDLE',current:null,latest:null},csrf=null,timer=null,checking=null,posting=false,abort=new AbortController();
       const listeners=new Set(),publish=value=>{state=value;for(const listener of listeners)listener();};
@@ -794,6 +928,22 @@ node packages/dsh-science-workbench/bin/science.mjs figure ingest \\
           return()=>{observer.disconnect();window.removeEventListener('message',receive);peers.clear();};
         },'science-guide.theme');
         ctx.effect(()=>{updates.start();return()=>updates.close();},'science-updates.poll');
+        ctx.effect(()=>()=>{for(const store of activityStores.values())store.close();activityStores.clear();},'science-activity.dispose');
+        ctx.effect(()=>ctx.sidebarRightTabs.register({id:activityProvider,kind:activityKind,multiple:false,priority:'extension',
+          title:()=>readLanguage()==='en'?'Science · Run activity':'Science · 运行过程'}),'science-activity.tab');
+        ctx.effect(()=>ctx.slots.inject('sidebar.right.pane.tab',()=>ctx.slots.register({
+          name:'sidebar.right.pane.tab',key:activityProvider,inject:sessionId=>({scienceSessionId:sessionId}),
+        },ActivityView)),'science-activity.body');
+        const activityInjection=sessionId=>({scienceSessionId:sessionId,openActivity:()=>ctx.sidebarRight.openTabIn(sessionId,activityKind)});
+        ctx.effect(()=>ctx.slots.inject('conversation.session.header.actions',()=>ctx.slots.register({
+          name:'conversation.session.header.actions',id:'science-activity-open',order:-4,inject:activityInjection,
+        },OpenActivity)),'science-activity.header');
+        ctx.effect(()=>ctx.slots.inject('conversation.input.dock',()=>ctx.slots.register({
+          name:'conversation.input.dock',id:'science-activity-live',order:-2,inject:activityInjection,
+        },ActivityDock)),'science-activity.live');
+        ctx.effect(()=>ctx.slots.inject('conversation.chat.turnTail',()=>ctx.slots.register({
+          name:'conversation.chat.turnTail',id:'science-activity-turn',order:5,inject:activityInjection,
+        },ActivityTail)),'science-activity.turn');
         ctx.effect(()=>ctx.sidebarRightTabs.register({id:monitorProvider,kind:monitorKind,multiple:false,priority:'extension',
           title:()=> 'Science · 算力与流程',guide:[{id:'science-compute-monitor',order:24.8,title:()=> 'Science · 算力与流程',
             description:()=> '本地 / 远程 CPU、内存、磁盘与 nf-core 流程地铁图'}]}),'science-monitor.tab');

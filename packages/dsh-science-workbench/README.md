@@ -2,11 +2,15 @@
 
 在同一研究工作区中检索证据、运行 Python/R、绘图、学习分析流程、保存成果版本、复核和复跑。
 
+源码新增运行与模型请求记录、Prompt 分块留档及只读事件续读，默认策略使用 DeepSeek；配置、接口和验证范围见 [P0 运行记录](docs/P0_RUNTIME.zh-CN.md)。
+
+P1 已增加原生工具、SSH 作业与产物的运行链路、成果反查和复现包溯源导出；见 [P1 接口与验证范围](docs/P1_RUN_CHAIN.zh-CN.md)。
+
 右上角「算力与流程」支持本地/SSH CPU、内存、磁盘监控，以及随 nf-core 任务事件更新的流程地铁图；启动计算时自动展开。[使用范围与验证说明](docs/COMPUTE_MONITOR.zh-CN.md)。
 
 ## 安装
 
-当前源码版为 **0.10.0-dev.23**，要求 Node.js ≥24 和 DSH **0.2.1-rc.2**。安装到自己的 DSH profile：
+当前源码版为 **0.10.0-dev.39**，要求 Node.js ≥24 和 DSH **0.2.1-rc.3**。安装到自己的 DSH profile：
 
 ```sh
 dsh plugin --profile web add "git+https://github.com/randomnamec/ds-science.git#main"
@@ -42,6 +46,10 @@ Windows 可下载并解压仓库，双击 `scripts/windows/install-workbench.cmd
 新会话只显示 **Science · 科研工作区**，按任务自动组合证据、计算、图形和审查；旧 preset 可在专用兼容 profile 恢复，旧只读范围保留。恢复工作时打开「任务账本」，核对未完成事项；重启后的内核明确显示 COLD。
 
 成果续接、计算控制和复核操作见[工作区操作](docs/SIX_PRINCIPLES.zh-CN.md)。
+
+源码支持 VCF、BED、GTF、GFF/GFF3、FA/FASTA 和 YAML/YML 文本成果，独立复核可读取其有界文本预览。`science_artifact` 对超过 32 MiB 的文件流式计算 SHA-256，保存路径、大小和哈希的外部引用，不复制到 blobs；原文件必须保留，使用前重新核验。受管理本地计算流式复制到隔离作业并再次校验；SSH、Slurm、WSL、Colab 的外部引用传输尚不支持。大文本只预览首 1 MiB，复核最多读取 16000 字符；全文分析请生成有界的派生产物。外部引用的下载和复跑包包含引用清单，复跑时通过 `--external-root /original/or/relocated/workspace` 明确提供原文件根目录，CLI 流式复制并校验输入。
+
+成果卡和 `science_status` 会显示 `STALE_INPUT`，指出声明的直接或间接上游已有同名新版本；历史成果、批注与复核仍绑定原版本。成果卡的「提交独立复核」使用现有模型配置、共享预算和数据上传授权，未启用或未授权时返回具体原因。Python 默认使用 Agg、固定 `svg.hashsalt` 和 `SOURCE_DATE_EPOCH=0`，消除 Matplotlib SVG 的随机 ID 与默认时间差异；显式设置日期、随机数据、字体或环境变化仍可能导致字节不同。受管理 runner 更新时须同步分发 `workers/python_defaults.py`；默认值版本写入新作业规格，旧作业仍按其原规格执行。
 
 ## 内容
 

@@ -14,7 +14,7 @@ export function wslArgv(distribution,user){
   if(user!==undefined&&(!/^[a-z_][a-z0-9_-]{0,31}$/.test(user)||user==='root'))fail('SCIENCE_WSL_ORDINARY_USER_REQUIRED');
   return ['--distribution',distribution,...user?['--user',user]:[]];
 }
-const files=['workers/wsl_bridge.py','workers/workspace_bridge.py','workers/compute/runner.py','workers/software_probe.py','workers/software_probe.R','shiny/app.R','src/workspace/theme.css','src/workspace/studio-theme.css','src/workspace/theme.js'];
+const files=['workers/wsl_bridge.py','workers/workspace_bridge.py','workers/compute/runner.py','workers/python_defaults.py','workers/software_probe.py','workers/software_probe.R','shiny/app.R','src/workspace/theme.css','src/workspace/studio-theme.css','src/workspace/theme.js'];
 // Only packaged bootstrap code is executed. Payloads travel over stdin, never
 // command-line interpolation, shared /mnt/c state, or a listening TCP service.
 const bootstrap=`import base64,json,sys; p=json.loads(sys.stdin.buffer.readline(48*1048576)); ns={'__name__':'science_wsl_bootstrap'}; exec(compile(base64.b64decode(p['bootstrap']),'science_wsl_bootstrap.py','exec'),ns); ns['bootstrap'](p)`;

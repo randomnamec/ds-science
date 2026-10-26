@@ -12,7 +12,7 @@ import re
 import stat
 import sys
 
-FILES = {"workers/compute/runner.py",
+FILES = {"workers/compute/runner.py", "workers/python_defaults.py",
          "workers/software_probe.py", "workers/software_probe.R"}
 
 

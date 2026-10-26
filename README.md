@@ -2,7 +2,7 @@
 
 Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作台，提供公开数据检索、Python/R 分析、绘图、成果管理、独立复核和 nf-core 生物信息学流程。
 
-当前源码版为 **0.10.0-dev.23**，配套 DSH **0.2.1-rc.2**。
+当前源码版为 **0.10.0-dev.39**，配套 DSH **0.2.1-rc.3**。
 
 ## 功能
 
@@ -12,6 +12,10 @@ Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作
 - **计算与文件**：本地或已配置的远程计算、文件预览、SSH/Bridge 终端、资源授权和任务状态管理。
 - **研究成果**：保存输入、代码、运行、图表、成果版本和复核记录，支持导出实际代码并在新目录复跑。
 
+源码新增运行与模型请求记录、Prompt 分块留档及只读事件续读，默认策略使用 DeepSeek；见 [P0 实现与验证说明](packages/dsh-science-workbench/docs/P0_RUNTIME.zh-CN.md)。
+
+P1 将原生工具调用、受管 SSH 作业和产物归入运行链路，支持成果反查及复现包溯源导出；见 [P1 运行链路](packages/dsh-science-workbench/docs/P1_RUN_CHAIN.zh-CN.md)。
+
 ## 安装
 
 ### 环境要求
@@ -19,7 +23,7 @@ Science Workbench 是面向科研人员的 DeepSeek Harness（DSH）原生工作
 - Windows 10/11 x64、Linux 或 macOS
 - Node.js ≥24
 - pnpm 11，用于 DSH 插件依赖安装
-- DeepSeek Harness **0.2.1-rc.2**
+- DeepSeek Harness **0.2.1-rc.3**
 - Python：Windows 默认 `python.exe`，建议 Python 3.12；Linux/macOS 默认 `python3`
 - R：默认 `Rscript`，需要 `jsonlite`；选择 WSL2 时安装 Ubuntu 内的 R 即可，具体绘图和分析依赖按任务准备
 - nf-core Docker 运行方式需要 Docker，并按流程准备参考数据和计算资源
@@ -67,7 +71,7 @@ dsh plugin --profile web add "$(pwd)/dist/dsh-science-workbench-0.10.0-dev.23.tg
 
 Windows 构建安装包使用 `python scripts/workbench/package.py`，再执行 `dsh plugin --profile web add (Resolve-Path .\dist\dsh-science-workbench-0.10.0-dev.23.tgz).Path`。
 
-构建产物按版本保存；同一版本的包已存在时，打包脚本会停止以避免覆盖。当前版本要求 DSH `0.2.1-rc.2`；遇到版本不兼容提示时，按[更新指南](packages/dsh-science-workbench/docs/PLUGIN_UPDATES.zh-CN.md)更换配套版本。
+构建产物按版本保存；同一版本的包已存在时，打包脚本会停止以避免覆盖。当前版本要求 DSH `0.2.1-rc.3`；遇到版本不兼容提示时，按[更新指南](packages/dsh-science-workbench/docs/PLUGIN_UPDATES.zh-CN.md)更换配套版本。
 
 在插件安装目录检查运行环境：
 

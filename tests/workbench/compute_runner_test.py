@@ -3,6 +3,8 @@ import base64
 import copy
 import hashlib
 import hmac
+import io
+import json
 import importlib.util
 import pathlib
 import tempfile
@@ -17,6 +19,18 @@ spec.loader.exec_module(runner)
 
 
 class RunnerProtocolTests(unittest.TestCase):
+    def test_aggregate_rpc_above_old_48mb_boundary_is_complete(self):
+        line = b'{"owned":"' + b'A' * (49 * 1048576) + b'"}\n'
+        value = runner.read_rpc_request(io.BytesIO(line))
+        self.assertEqual(len(value['owned']), 49 * 1048576)
+
+    def test_rpc_overflow_and_incomplete_frame_are_rejected_before_admission(self):
+        with self.assertRaisesRegex(ValueError, 'RPC_REQUEST_SIZE_EXCEEDED'):
+            runner.read_rpc_request(io.BytesIO(b'{"owned":"' + b'A' * 128 + b'"}\n'), 128)
+        with self.assertRaisesRegex(ValueError, 'RPC_REQUEST_FRAME_INCOMPLETE'):
+            runner.read_rpc_request(io.BytesIO(b'{"action":"probe"}'))
+        self.assertEqual(runner.read_rpc_request(io.BytesIO(b'{"action":"probe"}\n')), {'action': 'probe'})
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="owned-runner-policy-")
         self.root = pathlib.Path(self.temporary.name)
@@ -43,6 +57,40 @@ class RunnerProtocolTests(unittest.TestCase):
 
     def test_valid_permit_binds_explicit_unbounded_analysis(self):
         runner.verify_request(self.policy, self.request)
+
+    def test_external_input_streams_into_isolated_copy_and_rejects_changes(self):
+        source = self.root / 'counts.h5ad'
+        with source.open('wb') as stream:
+            stream.truncate(33 * 1024 * 1024)
+        sha256, size = runner.file_digest(source)
+        item = {'id':'artifact-owned', 'sha256':sha256, 'bytes':size, 'label':'SYNTHETIC',
+                'external':{'kind':'external', 'root':str(self.root.resolve()), 'path':'counts.h5ad'}}
+        request = copy.deepcopy(self.request)
+        request['spec']['inputs'] = [item]
+        request = self.resign(request)
+        runner.verify_request(self.policy, request)
+        target = self.root / 'staged.h5ad'
+        runner.stage_input(self.policy, item, target)
+        self.assertEqual(runner.file_digest(target), (sha256, size))
+        # Mutating the source cannot mutate the staged input.
+        source.write_bytes(b'changed')
+        self.assertEqual(runner.file_digest(target), (sha256, size))
+        with self.assertRaisesRegex(ValueError, 'INPUT_HASH_OR_SIZE_MISMATCH'):
+            runner.verify_request(self.policy, request)
+        with self.assertRaisesRegex(ValueError, 'INPUT_HASH_OR_SIZE_MISMATCH'):
+            runner.stage_input(self.policy, item, self.root / 'changed.h5ad')
+        with self.assertRaisesRegex(ValueError, 'LOCAL_BACKEND_REQUIRED'):
+            runner.external_path({**self.policy, 'type':'ssh'}, item)
+
+    def test_external_input_paths_cannot_escape_the_signed_root(self):
+        source = self.root / 'owned.txt'
+        source.write_text('owned')
+        reference = {'kind':'external', 'root':str(self.root.resolve()), 'path':'../outside'}
+        with self.assertRaisesRegex(ValueError, 'UNSAFE_EXTERNAL_INPUT_PATH'):
+            runner.external_path(self.policy, {'external':reference})
+        (self.root/'link').symlink_to(source)
+        with self.assertRaisesRegex(ValueError, 'UNSAFE_EXTERNAL_INPUT_PATH'):
+            runner.external_path(self.policy, {'external':{**reference, 'path':'link'}})
 
     def test_absence_only_releases_after_signed_persistent_admission_closure(self):
         request = {"id": self.request["permit"]["job_id"], "spec_hash": self.request["permit"]["spec_hash"]}
@@ -149,7 +197,7 @@ class RunnerProtocolTests(unittest.TestCase):
 
     def test_dispatch_rechecks_fixed_bytes_packages_and_revocation_but_not_admission_ttl(self):
         request = copy.deepcopy(self.request)
-        request["spec"].update({"language": "python", "fixed_files": {"request.json": '{"synthetic":true}'}})
+        request["spec"].update({"language": "python", "python_defaults":"matplotlib-svg/1", "fixed_files": {"request.json": '{"synthetic":true}'}})
         environment = {"version": "owned-test", "packages": [{"name": "owned", "ecosystem": "pypi", "version": "1"}]}
         request["spec"]["environment"]["locked"] = environment
         request["permit"]["admit_until"] = 0
@@ -157,10 +205,16 @@ class RunnerProtocolTests(unittest.TestCase):
         path = self.root / request["permit"]["job_id"]
         (path / "inputs").mkdir(parents=True)
         (path / "inputs/code.py").write_text(request["spec"]["code"])
+        (path / "inputs/python-entry.py").write_bytes(runner.python_entry())
         fixed = path / "inputs/request.json"
         fixed.write_text(request["spec"]["fixed_files"]["request.json"])
         with mock.patch.object(runner, "environment_probe", return_value=environment):
             runner.verify_dispatch(self.policy, path, request)
+            entry = path / 'inputs/python-entry.py'
+            entry.write_bytes(b'changed defaults')
+            with self.assertRaisesRegex(ValueError, 'PYTHON_DEFAULTS_CHANGED'):
+                runner.verify_dispatch(self.policy, path, request)
+            entry.write_bytes(runner.python_entry())
             fixed.write_text('{"synthetic":false}')
             with self.assertRaisesRegex(ValueError, "FIXED_INPUT_CHANGED"):
                 runner.verify_dispatch(self.policy, path, request)

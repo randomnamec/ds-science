@@ -8,7 +8,9 @@ import { getPlottieStudioState, ensurePlottieShinyStudio, recordPlottieStudioCho
 import {recommendWorkspaceData,readPlotData,transferPlotData} from './plot-data.mjs';
 
 const assets={
+  'activity.css':['./activity.css','text/css; charset=utf-8'],
   'client.js':['./client.js','text/javascript; charset=utf-8'],
+  'science-forms.js':['./science-forms.js','text/javascript; charset=utf-8'],
   'monitor.js':['./monitor.js','text/javascript; charset=utf-8'],
   'monitor.css':['./monitor.css','text/css; charset=utf-8'],
   'workspace.css':['./workspace.css','text/css; charset=utf-8'],

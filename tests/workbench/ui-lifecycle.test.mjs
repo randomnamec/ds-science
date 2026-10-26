@@ -32,7 +32,7 @@ test('UI disable and re-enable release all routes and use the current plot servi
   const proxies = [];
   for (let generation = 0; generation < 3; generation++) {
     const dispose = enable({ plots: { shiny: { proxy: () => proxies.push(generation) } } });
-    assert.equal(routes.size, 3);
+    assert.equal(routes.size, 4);
     const headers = {};
     let html;
     await routes.get('exact:/science').handler({ url: '/science' }, {
@@ -57,7 +57,7 @@ test('failed exact route activation releases the plot route and preserves its ex
   assert.equal(routes.get('exact:/science'), existing);
   releaseExisting();
   const dispose = enable({});
-  assert.equal(routes.size, 3, 'activation must succeed after the conflict is removed');
+  assert.equal(routes.size, 4, 'activation must succeed after the conflict is removed');
   dispose();
   assert.equal(routes.size, 0);
 });
@@ -73,4 +73,20 @@ test('failed plot route activation preserves its existing owner without register
   const dispose = enable({});
   dispose();
   assert.equal(routes.size, 0);
+});
+
+test('runtime route follows UI lifecycle and a conflicting runtime owner survives failed activation', () => {
+  const {routes,webServer,enable}=host();
+  for(let generation=0;generation<2;generation++){
+    const dispose=enable({runtime:{}});
+    assert.equal(routes.size,5);
+    assert.ok(routes.has('prefix:/science/runtime'));
+    assert.ok(routes.has('prefix:/science/canvas'));
+    dispose();assert.equal(routes.size,0);
+  }
+  const existing={kind:'prefix',path:'/science/runtime',handler(){}};
+  const release=webServer.register(existing);
+  assert.throws(()=>enable({runtime:{}}),/duplicate prefix route/);
+  assert.equal(routes.size,1);assert.equal(routes.get('prefix:/science/runtime'),existing);
+  release();
 });

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { pythonExecutable, nativeExecutable, nullDevice } from '../src/platform.mjs';
 import { spawnSync, spawn } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, realpathSync, lstatSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, realpathSync, lstatSync, openSync, closeSync, readSync, writeSync, unlinkSync } from 'node:fs';
 import { resolve, join, dirname, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -14,12 +14,21 @@ import { Store } from '../src/store.mjs';
 import { VersionPolicy } from '../src/version-check.mjs';
 import { localContext } from '../src/local-executor.mjs';
 import { processJSON,resourcePath } from '../src/executor.mjs';
+import { openExternal } from '../src/artifact-files.mjs';
 const args=process.argv.slice(2);const command=args.shift();
 const option=(key,fallback)=>{const i=args.indexOf(key);return i<0?fallback:args[i+1];};
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const emit=v=>console.log(JSON.stringify(v,null,2));
 const safePath=(root,path)=>{if(typeof path!=='string'||isAbsolute(path)||path.split(/[\\/]/).includes('..')||path.includes('\0'))throw Error('UNSAFE_BUNDLE_PATH');const target=resolve(root,path);if(target===root||!target.startsWith(root+sep))throw Error('UNSAFE_BUNDLE_PATH');return target;};
 const packageLocks=rows=>rows.map(p=>[p.id,p.version,p.location??null,p.importFileSHA256??null,p.metadataMD5??null]);
+function copyExternal(artifact,target,externalRoot){
+  if(!externalRoot)throw Error('EXTERNAL_INPUT_REQUIRES_--external-root');
+  const source=openExternal({...artifact.storage,root:resolve(externalRoot)}),digest=createHash('sha256');let output,bytes=0,complete=false;
+  try{output=openSync(target,'wx',0o600);const chunk=Buffer.allocUnsafe(1024*1024);
+    for(let n;(n=readSync(source,chunk,0,chunk.length,null))>0;){digest.update(chunk.subarray(0,n));bytes+=n;for(let offset=0;offset<n;)offset+=writeSync(output,chunk,offset,n-offset);}
+    if(bytes!==artifact.bytes||digest.digest('hex')!==artifact.sha256)throw Error('EXTERNAL_INPUT_HASH_OR_SIZE_MISMATCH');complete=true;
+  }finally{closeSync(source);if(output!==undefined){closeSync(output);if(!complete)unlinkSync(target);}}
+}
 async function main(){
   if(command==='compute-ssh-setup'){
     const {ComputeService}=await import('../src/compute/service.mjs');
@@ -110,7 +119,7 @@ async function main(){
     if(realpathSync(dest)!==dest)throw Error('DESTINATION_MUST_BE_CANONICAL');
     const blobs=new Map(bundle.blobs.map(b=>{const bytes=Buffer.from(b.base64,'base64');if(bytes.length>32*1024*1024||hash(bytes)!==b.sha256)throw Error('BLOB_HASH_MISMATCH');return[b.sha256,bytes];}));
     const inputIds=new Set(bundle.replayInputs??bundle.run.inputs??[]);
-    for(const artifact of bundle.artifacts){if(!blobs.has(artifact.sha256))throw Error('MISSING_BLOB');if(inputIds.has(artifact.id)&&artifact.source?.kind==='workspace'){const target=safePath(dest,artifact.source.path);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,blobs.get(artifact.sha256),{flag:'wx'});}}
+    for(const artifact of bundle.artifacts){if(artifact.storage?.kind!=='external'&&!blobs.has(artifact.sha256))throw Error('MISSING_BLOB');if(inputIds.has(artifact.id)&&artifact.source?.kind==='workspace'){const target=safePath(dest,artifact.source.path);mkdirSync(dirname(target),{recursive:true});if(artifact.storage?.kind==='external')copyExternal(artifact,target,option('--external-root'));else writeFileSync(target,blobs.get(artifact.sha256),{flag:'wx'});}}
     for(const path of bundle.run.declaredOutputs??[])mkdirSync(dirname(safePath(dest,path)),{recursive:true});
     writeFileSync(join(dest,'reproduction-manifest.json'),JSON.stringify(bundle,null,2));
     if(command==='unpack'){emit({status:'UNPACKED_RERUN_NOT_RUN',directory:dest});return;}

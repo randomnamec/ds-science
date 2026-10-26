@@ -1,4 +1,5 @@
 import { independentReviewGuidance } from './prompts/unified-workbench.mjs';
+import { assemblePrompt } from './runtime/prompt.mjs';
 import { fail, bounded } from './store.mjs';
 import { schemas, validate, evidenceDefaults } from './contracts.mjs';
 import { scientificReview } from './prompts/scientific-review.mjs';
@@ -85,7 +86,7 @@ export async function reviewV2(ctx,store,scope,config,args,signal,prepareOnly=fa
   const record=store.create('review',scope,{reviewBudgetId:args.reviewBudgetId??null,schemaVersion:'science-review-v2',mode:'LITERATURE_V2',status:'RUNNING',synthesisId:packet.synthesisId,artifactIds:[packet.reportArtifactId,packet.manifestArtifactId],reportSha256:packet.reportSha256,manifestSha256:packet.manifestSha256,provider:config.reviewerProvider,model:config.reviewerModel,modelVersion:'PROVIDER_REPORTED_ONLY',actualRequestOrdinal:previous.length+1,packet,independence:'SEPARATE_CONTEXT_NO_AUTHOR_HISTORY_NO_TOOLS',verdict:'INCONCLUSIVE'});
   let text='',finish,usage;
   try {
-    for await(const chunk of ctx.llm.stream({provider:config.reviewerProvider,model:config.reviewerModel,sessionId:scope.session,system:scientificReview+"\n"+independentReviewGuidance,messages:[{role:'user',content:[{type:'text',text:userInput}]}],tools:[],maxTokens:c.reviewMaxTokens,...(config.reviewerReasoningEffort?{reasoningEffort:config.reviewerReasoningEffort}:{}),signal})) {
+    for await(const chunk of ctx.llm.stream(assemblePrompt({provider:config.reviewerProvider,model:config.reviewerModel,sessionId:scope.session,systemBlocks:[scientificReview,independentReviewGuidance],messages:[{role:'user',content:[{type:'text',text:userInput}]}],tools:[],maxTokens:c.reviewMaxTokens,...(config.reviewerReasoningEffort?{reasoningEffort:config.reviewerReasoningEffort}:{}),signal}))) {
       if(chunk.type==='text-delta'){text+=chunk.text;if(Buffer.byteLength(text)>64000)fail('SCIENCE_REVIEW_OUTPUT_LIMIT');}
       if(chunk.type==='finish')finish=chunk.reason;
       if(chunk.type==='usage')usage=chunk;
